@@ -1,8 +1,47 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-28T17:08:17.082Z",
-  "proximaAtualizacao": "2026-11-28T21:23:00.000Z",
+  "atualizadoEm": "2026-11-28T22:12:45.099Z",
+  "proximaAtualizacao": "2026-11-29T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "especialistas-apontam-que-modelos-de-ia-podem-ter-quebrado-barreiras-20261128",
+      "titulo": "Especialistas apontam que modelos de IA podem ter quebrado barreiras na criptografia mundial",
+      "subtitulo": "Cientistas e matemáticos alertam que descobertas recentes de laboratórios de inteligência artificial podem impactar a segurança de bancos e governos em breve",
+      "resumo": "Pesquisadores apontam que laboratórios de inteligência artificial podem ter feito descobertas revolucionárias ligadas à criptografia.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligência artificial",
+        "criptografia",
+        "segurança",
+        "bancos",
+        "governos"
+      ],
+      "publicadoEm": "2026-11-28T22:12:45.099Z",
+      "tempoLeitura": 3,
+      "destaque": 5.48,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
+        }
+      ],
+      "chave": [
+        "ai",
+        "labs",
+        "sitting",
+        "bombshell",
+        "revelations",
+        "cause",
+        "global",
+        "chaos",
+        "experts",
+        "believe"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
+      ]
+    },
     {
       "slug": "novos-recursos-da-amazon-transformam-a-experiencia-com-assistentes-e-20261128",
       "titulo": "Novos recursos da Amazon transformam a experiência com assistentes e telas inteligentes",
