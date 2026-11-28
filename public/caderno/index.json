@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-28T13:06:43.973Z",
-  "proximaAtualizacao": "2026-11-28T17:23:00.000Z",
+  "atualizadoEm": "2026-11-28T17:08:17.082Z",
+  "proximaAtualizacao": "2026-11-28T21:23:00.000Z",
   "posts": [
+    {
+      "slug": "novos-recursos-da-amazon-transformam-a-experiencia-com-assistentes-e-20261128",
+      "titulo": "Novos recursos da Amazon transformam a experiência com assistentes e telas inteligentes",
+      "subtitulo": "Atualizações da linha Echo Show e o lançamento do Alexa Photo Frame trazem inteligência artificial e novas opções para gerenciar fotos, automações e a casa conectada",
+      "resumo": "A Amazon amplia suas apostas em hardware e inteligência artificial com o lançamento do Alexa Photo Frame e novos recursos para a linha Echo Show, incluindo mapas tridimensionais, rotinas por presença e melhorias na galeria de conversas.",
+      "categoria": "ia",
+      "tags": [
+        "amazon",
+        "alexa",
+        "inteligencia artificial",
+        "smart home",
+        "echo show"
+      ],
+      "publicadoEm": "2026-11-28T17:08:17.082Z",
+      "tempoLeitura": 3,
+      "destaque": 8.91,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook"
+        }
+      ],
+      "chave": [
+        "echo",
+        "show",
+        "alexa",
+        "photo",
+        "frame",
+        "without",
+        "bits",
+        "hate",
+        "cool",
+        "amazon",
+        "features",
+        "shouldn",
+        "overlook"
+      ],
+      "entidades": [
+        "alexa",
+        "photo",
+        "frame",
+        "echo",
+        "show",
+        "amazon"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review",
+        "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook"
+      ]
+    },
     {
       "slug": "incidente-cibernetico-forca-governo-a-tirar-do-ar-sistemas-de-pensoes-20261128",
       "titulo": "Incidente cibernético força governo a tirar do ar sistemas de pensões e benefícios",
