@@ -1,8 +1,72 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-29T12:08:35.591Z",
-  "proximaAtualizacao": "2026-11-29T16:23:00.000Z",
+  "atualizadoEm": "2026-11-29T16:04:41.948Z",
+  "proximaAtualizacao": "2026-11-29T20:23:00.000Z",
   "posts": [
+    {
+      "slug": "o-impacto-cultural-e-os-desafios-de-grand-theft-auto-vi-entre-20261129",
+      "titulo": "O Impacto Cultural e os Desafios de Grand Theft Auto VI entre Jogadores Mais Velhos",
+      "subtitulo": "Enquanto o novo jogo da Rockstar quebra recordes de bilheteria e atrai veteranos nostálgicos, adultos enfrentam falta de tempo e dilemas morais na recriação de Vice City.",
+      "resumo": "O lançamento de Grand Theft Auto VI gerou uma onda de nostalgia e engajamento global, movimentando bilhões e esgotando consoles.",
+      "categoria": "negocios",
+      "tags": [
+        "gta vi",
+        "games",
+        "cultura",
+        "tecnologia",
+        "entretenimento"
+      ],
+      "publicadoEm": "2026-11-29T16:04:41.948Z",
+      "tempoLeitura": 3,
+      "destaque": 10.69,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests"
+        }
+      ],
+      "chave": [
+        "gta",
+        "vi",
+        "instagram",
+        "clone",
+        "time",
+        "waster",
+        "worth",
+        "human",
+        "me",
+        "feels",
+        "bad",
+        "over-40s",
+        "gamers",
+        "struggling",
+        "enjoy",
+        "world",
+        "crime"
+      ],
+      "entidades": [
+        "gta",
+        "vi",
+        "instagram",
+        "over-40s",
+        "impacto",
+        "cultural",
+        "desafios",
+        "grand",
+        "theft",
+        "auto",
+        "jogadores",
+        "velhos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime",
+        "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests"
+      ]
+    },
     {
       "slug": "a-ascensao-dos-bilionarios-da-inteligencia-artificial-e-as-incertezas-20261129",
       "titulo": "A ascensão dos bilionários da inteligência artificial e as incertezas econômicas do setor",
