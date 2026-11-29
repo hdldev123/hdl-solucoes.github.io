@@ -1,8 +1,45 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-29T07:41:34.115Z",
-  "proximaAtualizacao": "2026-11-29T11:23:00.000Z",
+  "atualizadoEm": "2026-11-29T12:08:35.591Z",
+  "proximaAtualizacao": "2026-11-29T16:23:00.000Z",
   "posts": [
+    {
+      "slug": "a-ascensao-dos-bilionarios-da-inteligencia-artificial-e-as-incertezas-20261129",
+      "titulo": "A ascensão dos bilionários da inteligência artificial e as incertezas econômicas do setor",
+      "subtitulo": "Oferta pública de ações de empresas de inteligência artificial consolida nova plutocracia tecnológica, mas analistas apontam riscos e dúvidas sobre a real lucratividade e o impacto na produtividade global.",
+      "resumo": "A recente abertura de capital de empresas de inteligência artificial gerou fortunas bilionárias para seus fundadores, mas o mercado financeiro ainda debate quem realmente lucrará com a tecnologia diante da adoção corporativa lenta e de incertezas econômicas.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "economia",
+        "mercado financeiro",
+        "produtividade",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-29T12:08:35.591Z",
+      "tempoLeitura": 2,
+      "destaque": 5.84,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality"
+        }
+      ],
+      "chave": [
+        "reap",
+        "riches",
+        "ai",
+        "gilded",
+        "age"
+      ],
+      "entidades": [
+        "gilded",
+        "age"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality"
+      ]
+    },
     {
       "slug": "o-fenomeno-do-consumismo-em-aplicativos-de-segunda-mao-20261129",
       "titulo": "O Fenômeno do Consumismo em Aplicativos de Segunda Mão",
