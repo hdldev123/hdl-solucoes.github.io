@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-28T22:12:45.099Z",
-  "proximaAtualizacao": "2026-11-29T09:23:00.000Z",
+  "atualizadoEm": "2026-11-29T07:41:34.115Z",
+  "proximaAtualizacao": "2026-11-29T11:23:00.000Z",
   "posts": [
+    {
+      "slug": "o-fenomeno-do-consumismo-em-aplicativos-de-segunda-mao-20261129",
+      "titulo": "O Fenômeno do Consumismo em Aplicativos de Segunda Mão",
+      "subtitulo": "Especialistas discutem os impactos psicológicos do hábito de buscar pechinchas e gastar em plataformas online durante a madrugada",
+      "resumo": "O crescimento dos aplicativos de comércio de itens usados levanta debates sobre compulsão, algoritmos de recompensa e o impacto psicológico do hábito de buscar pechinchas online a qualquer hora.",
+      "categoria": "negocios",
+      "tags": [
+        "consumo",
+        "tecnologia",
+        "comportamento",
+        "aplicativos"
+      ],
+      "publicadoEm": "2026-11-29T07:41:34.115Z",
+      "tempoLeitura": 3,
+      "destaque": 5.76,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted"
+        }
+      ],
+      "chave": [
+        "bargain",
+        "hunting",
+        "4.30am",
+        "hiding",
+        "post",
+        "family",
+        "am",
+        "addicted",
+        "vinted"
+      ],
+      "entidades": [
+        "4.30am",
+        "vinted",
+        "fenomeno",
+        "consumismo",
+        "aplicativos",
+        "mao"
+      ],
+      "urls": [
+        "https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted"
+      ]
+    },
     {
       "slug": "especialistas-apontam-que-modelos-de-ia-podem-ter-quebrado-barreiras-20261128",
       "titulo": "Especialistas apontam que modelos de IA podem ter quebrado barreiras na criptografia mundial",
