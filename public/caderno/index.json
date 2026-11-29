@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-29T16:04:41.948Z",
-  "proximaAtualizacao": "2026-11-29T20:23:00.000Z",
+  "atualizadoEm": "2026-11-29T20:04:48.583Z",
+  "proximaAtualizacao": "2026-11-30T00:23:00.000Z",
   "posts": [
+    {
+      "slug": "meta-aposta-no-muse-seu-novo-assistente-de-inteligencia-artificial-20261129",
+      "titulo": "Meta aposta no Muse, seu novo assistente de inteligência artificial baseado em agentes",
+      "subtitulo": "Ferramenta lançada pela Meta promete gerenciar tarefas e rotinas em segundo plano, mas enfrenta desafios operacionais e alertas rigorosos de órgãos reguladores",
+      "resumo": "A Meta lançou o Muse, um assistente de inteligência artificial em formato de agente que executa tarefas complexas em segundo plano, acumulando milhões de downloads e parcerias comerciais, mas gerando debates sobre privacidade e eficácia.",
+      "categoria": "ia",
+      "tags": [
+        "ia",
+        "meta",
+        "muse",
+        "tecnologia",
+        "regulacao"
+      ],
+      "publicadoEm": "2026-11-29T20:04:48.583Z",
+      "tempoLeitura": 3,
+      "destaque": 9.94,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/inovacao/noticia/2026/11/29/minha-semana-usando-o-muse-a-grande-aposta-da-meta-na-corrida-de-ia-util-mas-atrapalhado.ghtml"
+        }
+      ],
+      "chave": [
+        "muse",
+        "meta",
+        "ve",
+        "joined",
+        "mafia",
+        "ai",
+        "assistant",
+        "basically",
+        "protection",
+        "racket",
+        "emily",
+        "bell",
+        "minha",
+        "semana",
+        "usando",
+        "grande",
+        "aposta",
+        "corrida",
+        "ia",
+        "util",
+        "atrapalhado"
+      ],
+      "entidades": [
+        "muse",
+        "meta",
+        "emily",
+        "bell",
+        "util"
+      ],
+      "urls": [
+        "https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket",
+        "https://g1.globo.com/inovacao/noticia/2026/11/29/minha-semana-usando-o-muse-a-grande-aposta-da-meta-na-corrida-de-ia-util-mas-atrapalhado.ghtml"
+      ]
+    },
     {
       "slug": "o-impacto-cultural-e-os-desafios-de-grand-theft-auto-vi-entre-20261129",
       "titulo": "O Impacto Cultural e os Desafios de Grand Theft Auto VI entre Jogadores Mais Velhos",
