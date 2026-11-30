@@ -1,8 +1,82 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-30T17:04:49.319Z",
-  "proximaAtualizacao": "2026-11-30T21:23:00.000Z",
+  "atualizadoEm": "2026-11-30T21:05:06.520Z",
+  "proximaAtualizacao": "2026-12-01T01:23:00.000Z",
   "posts": [
+    {
+      "slug": "lucasfilm-divulga-o-primeiro-trailer-de-star-wars-starfighter-20261130",
+      "titulo": "Lucasfilm divulga o primeiro trailer de Star Wars Starfighter estrelado por Ryan Gosling",
+      "subtitulo": "Novo filme da franquia espacial tem estreia prevista para maio de 2027 e inaugura uma era inédita na cronologia dos cinemas",
+      "resumo": "A Lucasfilm revelou o primeiro trailer oficial de Star Wars Starfighter, longa estrelado por Ryan Gosling e dirigido por Shawn Levy. A produção estreia em maio de 2027.",
+      "categoria": "negocios",
+      "tags": [
+        "star wars",
+        "cinema",
+        "lucasfilm",
+        "ryan gosling",
+        "ficcao cientifica"
+      ],
+      "publicadoEm": "2026-11-30T21:05:06.520Z",
+      "tempoLeitura": 2,
+      "destaque": 23.8,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1046815/star-wars-starfighter-trailer-ryan-gosling"
+        }
+      ],
+      "chave": [
+        "star",
+        "wars",
+        "starfighter",
+        "trailer",
+        "finally",
+        "ryan",
+        "gosling",
+        "first",
+        "kicks",
+        "off",
+        "entirely",
+        "era",
+        "teaser",
+        "here",
+        "mysterious",
+        "ganha",
+        "primeiro",
+        "sabre",
+        "luz",
+        "video",
+        "inedito",
+        "mostra",
+        "orca",
+        "ambicioso"
+      ],
+      "entidades": [
+        "wars",
+        "starfighter",
+        "star",
+        "ryan",
+        "gosling",
+        "orca",
+        "ea"
+      ],
+      "urls": [
+        "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here",
+        "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz",
+        "https://www.theverge.com/entertainment/1046815/star-wars-starfighter-trailer-ryan-gosling",
+        "https://canaltech.com.br/games/video-inedito-mostra-star-wars-orca-o-ambicioso-mundo-aberto-cancelado-pela-ea",
+        "https://www.engadget.com/2331213/we-finally-have-a-trailer-for-the-mysterious-star-wars-starfighter",
+        "https://olhardigital.com.br/2026/11/30/cinema-e-streaming/ryan-gosling-e-um-fora-da-lei-em-novo-filme-de-star-wars-veja-o-trailer"
+      ]
+    },
     {
       "slug": "ataque-cibernetico-ao-departamento-de-trabalho-e-pensoes-do-reino-20261130",
       "titulo": "Ataque cibernético ao Departamento de Trabalho e Pensões do Reino Unido foi impulsionado por inteligência artificial",

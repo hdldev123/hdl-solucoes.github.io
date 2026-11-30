@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "slug": "lucasfilm-divulga-o-primeiro-trailer-de-star-wars-starfighter-20261130",
+  "titulo": "Lucasfilm divulga o primeiro trailer de Star Wars Starfighter estrelado por Ryan Gosling",
+  "subtitulo": "Novo filme da franquia espacial tem estreia prevista para maio de 2027 e inaugura uma era inédita na cronologia dos cinemas",
+  "resumo": "A Lucasfilm revelou o primeiro trailer oficial de Star Wars Starfighter, longa estrelado por Ryan Gosling e dirigido por Shawn Levy. A produção estreia em maio de 2027.",
+  "categoria": "negocios",
+  "tags": [
+    "star wars",
+    "cinema",
+    "lucasfilm",
+    "ryan gosling",
+    "ficcao cientifica"
+  ],
+  "publicadoEm": "2026-11-30T21:05:06.520Z",
+  "atualizadoEm": "2026-11-30T21:05:06.520Z",
+  "tempoLeitura": 2,
+  "palavras": 389,
+  "pontosChave": [
+    "Primeiro trailer de Star Wars Starfighter foi lançado pela Lucasfilm.",
+    "Elenco principal conta com Ryan Gosling, Amy Adams, Matt Smith e Mia Goth.",
+    "Filme tem estreia marcada para maio de 2027.",
+    "A trama apresenta uma nova fase cronológica na franquia."
+  ],
+  "secoes": [
+    {
+      "titulo": "A chegada do primeiro trailer",
+      "paragrafos": [
+        "A Lucasfilm liberou o primeiro teaser oficial de Star Wars Starfighter, produção que traz Ryan Gosling no papel principal. A prévia oferece o primeiro vislumbre do ator em ação na pele do personagem Kade Auberon, um mercenário cínico cuja vida de farra e lutas clandestinas sofre uma reviravolta após confrontar seu passado misterioso.",
+        "Enquanto uma das fontes aponta que a trama se passa cinco ou seis anos após A Ascensão Skywalker em um planeta aquoso, outra destaca de forma mais ampla que o longa inaugura uma era inteiramente nova na narrativa da franquia, distanciando-se das três trilogias clássicas que compõem a Saga Skywalker para introduzir personagens e locações totalmente inéditos."
+      ]
+    },
+    {
+      "titulo": "Elenco de peso e equipe de produção",
+      "paragrafos": [
+        "Além de Ryan Gosling, o longa conta com um elenco repleto de grandes nomes da atuação. Estão confirmados na produção atores como Amy Adams, Matt Smith, Mia Goth e Flynn Gray, além de Aaron Pierre, Jamael Westman e Daniel Ings. Nos bastidores, a direção fica sob a responsabilidade de Shawn Levy, enquanto o roteiro é assinado por Jonathan Tropper.",
+        "De acordo com a Lucasfilm, a prévia também revelou pistas sobre a missão de Auberon, que precisa proteger um jovem interpretado por Flynn Gray após ser escolhido pela mãe do menino, vivida por Amy Adams. O material promocional ainda exibe vilões caçando o grupo, incluindo a aparição de um Sith empunhando um sabre de luz vermelho."
+      ]
+    },
+    {
+      "titulo": "Calendário de lançamento e o cinquentenário",
+      "paragrafos": [
+        "O lançamento de Star Wars Starfighter nos cinemas está agendado para maio de 2027. A escolha do período coincide com as comemorações do quinquagésimo aniversário da franquia, iniciada em 1977 com a chegada do filme Uma Nova Esperança às telonas. O estúdio planeja usar o apelo da nova fase para reconectar-se com fãs antigos e atrair uma nova geração de espectadores.",
+        "A proposta de expansão nos cinemas ocorre em um momento em que o estúdio busca firmar seus próximos passos nas telonas, contando com a direção de Shawn Levy — conhecido por seu trabalho em produções de grande apelo comercial — para dar o tom de espetáculo, perigo e humor que marca a nova fase da saga espacial."
+      ]
+    }
+  ],
+  "porQueImporta": "O lançamento de Star Wars Starfighter representa o esforço contínuo da Lucasfilm em renovar suas propriedades intelectuais nos cinemas, apostando em elencos de alto calibre comercial e em novos marcos cronológicos para engajar tanto o público tradicional quanto novas gerações de espectadores na indústria do entretenimento.",
+  "fontes": [
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here",
+      "titulo": "The Star Wars: Starfighter teaser is finally here",
+      "publicadoEm": "2026-11-30T18:18:28.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz",
+      "titulo": "Star Wars: Starfighter ganha primeiro trailer com Ryan Gosling e sabre de luz",
+      "publicadoEm": "2026-11-30T19:44:12.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/entertainment/1046815/star-wars-starfighter-trailer-ryan-gosling",
+      "titulo": "Star Wars: Starfighter’s first trailer kicks off ‘an entirely new era’",
+      "publicadoEm": "2026-11-30T17:19:12.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-11-30T21:05:06.520Z"
+  }
+}
