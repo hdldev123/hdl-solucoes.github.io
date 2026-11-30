@@ -1,0 +1,63 @@
+{
+  "versao": 1,
+  "slug": "startup-indiana-astrobase-capta-75-milhoes-de-dolares-para-20261129",
+  "titulo": "Startup indiana Astrobase capta 75 milhões de dólares para desenvolver foguetes reutilizáveis",
+  "subtitulo": "Com foco em arquitetura inspirada na SpaceX, empresa pretende realizar seu primeiro lançamento orbital em 2029",
+  "resumo": "A startup indiana Astrobase levantou 75 milhões de dólares em uma rodada Série A liderada pela Peak XV Partners para desenvolver foguetes reutilizáveis de porte médio e motores criogênicos avançados.",
+  "categoria": "ciencia",
+  "tags": [
+    "foguetes",
+    "espacial",
+    "startup",
+    "india",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-11-30T00:10:46.310Z",
+  "atualizadoEm": "2026-11-30T00:10:46.310Z",
+  "tempoLeitura": 3,
+  "palavras": 539,
+  "pontosChave": [
+    "Astrobase captou 75 milhões de dólares em rodada Série A.",
+    "Empresa foi fundada em 2024 por Neeraj Khandelwal e Devakumar Thammisetty.",
+    "Projeto utiliza arquitetura de combustão semelhante à da SpaceX.",
+    "Primeiro lançamento orbital está planejado para o início de 2029."
+  ],
+  "secoes": [
+    {
+      "titulo": "Investimento e histórico da empresa",
+      "paragrafos": [
+        "A Astrobase, uma startup espacial indiana com dois anos de existência, conseguiu arrecadar 75 milhões de dólares em uma nova rodada de financiamento do tipo Série A, toda composta por ações. A operação foi liderada pela Peak XV Partners, fundo de capital de risco derivado da Sequoia Capital, e contou com a participação de uma subsidiária da Autoridade de Investimento de Abu Dhabi, além de investidores indianos como Stargazer Fund e All In Capital. Com este aporte, o montante total de capital próprio levantado pela empresa chega a 84 milhões de dólares.",
+        "Embora a startup não tenha divulgado sua avaliação de mercado oficial, uma fonte familiarizada com o processo informou que a rodada avaliou a companhia em cerca de meio bilhão de dólares após o investimento. A Astrobase foi fundada em 2024 por Neeraj Khandelwal, cofundador da exchange de criptomoedas CoinDCX, e por Devakumar Thammisetty, ex-cientista de propulsão de foguetes da Organização Indiana de Pesquisa Espacial."
+      ]
+    },
+    {
+      "titulo": "Tecnologia de propulsão e fabricação",
+      "paragrafos": [
+        "A empresa está desenvolvendo foguetes reutilizáveis de capacidade média para transportar satélites e outras cargas úteis para a órbita terrestre. O plano da companhia é utilizar o motor criogênico batizado de Everest, que opera com oxigênio líquido e metano e emprega a combustão encenada de fluxo total, uma tecnologia complexa de propulsão também presente nos motores Raptor da SpaceX. O projeto direciona ambos os propelentes por pré-queimadores e turbinas separados antes da combustão, visando maior eficiência e durabilidade.",
+        "A Astrobase relata que cerca de oitenta por cento de seu motor é impresso em três dimensões, com a maioria dos componentes fabricados internamente. A infraestrutura da startup inclui um terreno de dez acres para uma nova fábrica perto do aeroporto de Bengaluru e uma área de 360 fazendas e instalações de testes no estado de Andhra Pradesh. Até o momento, componentes individuais e subconjuntos principais já foram testados, mas a empresa ainda precisa concluir um teste de fogo real com o motor integrado em escala real."
+      ]
+    },
+    {
+      "titulo": "Cronograma e planos futuros",
+      "paragrafos": [
+        "O primeiro foguete da Astrobase foi projetado para transportar até oito toneladas métricas de carga útil para a órbita terrestre baixa em uma configuração descartável, ou três toneladas quando o primeiro estágio for recuperado para reutilização. A estrutura principal será construída predominantemente em aço inoxidável, material similar ao utilizado na Starship da SpaceX. O primeiro estágio contará com quatro motores Everest e o estágio superior com um quinto motor, com a meta de alcançar mais de sessenta voos por veículo.",
+        "A meta da startup é realizar o seu primeiro lançamento orbital no início de 2029. Para suportar o crescimento, a empresa planeja dobrar sua força de trabalho de cento e cinquenta para trezentos funcionários nos próximos meses e elevar a produção anual de cerca de cinco a sete motores para aproximadamente cinquenta unidades até 2029. A companhia ainda não fechou contratos com clientes de lançamento, mas já recebe interesse de potenciais compradores e pretende abrir reservas apenas após os testes bem-sucedidos do motor completo."
+      ]
+    }
+  ],
+  "porQueImporta": "O avanço da Astrobase evidencia a expansão da indústria espacial privada na Índia e o surgimento de alternativas globais na fabricação de foguetes reutilizáveis. Para o ecossistema de tecnologia e engenharia, o movimento demonstra como reformas regulatórias e o aproveitamento de talentos locais podem impulsionar inovações complexas em setores historicamente dominados por agências estatais.",
+  "fontes": [
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets",
+      "titulo": "India’s Astrobase raises $75M to build SpaceX-style reusable rockets",
+      "publicadoEm": "2026-11-30T00:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-11-30T00:10:46.310Z"
+  }
+}

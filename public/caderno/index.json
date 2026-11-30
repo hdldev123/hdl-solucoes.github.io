@@ -1,8 +1,49 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-29T20:04:48.583Z",
-  "proximaAtualizacao": "2026-11-30T00:23:00.000Z",
+  "atualizadoEm": "2026-11-30T00:10:46.310Z",
+  "proximaAtualizacao": "2026-11-30T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "startup-indiana-astrobase-capta-75-milhoes-de-dolares-para-20261129",
+      "titulo": "Startup indiana Astrobase capta 75 milhões de dólares para desenvolver foguetes reutilizáveis",
+      "subtitulo": "Com foco em arquitetura inspirada na SpaceX, empresa pretende realizar seu primeiro lançamento orbital em 2029",
+      "resumo": "A startup indiana Astrobase levantou 75 milhões de dólares em uma rodada Série A liderada pela Peak XV Partners para desenvolver foguetes reutilizáveis de porte médio e motores criogênicos avançados.",
+      "categoria": "ciencia",
+      "tags": [
+        "foguetes",
+        "espacial",
+        "startup",
+        "india",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-30T00:10:46.310Z",
+      "tempoLeitura": 3,
+      "destaque": 4.99,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets"
+        }
+      ],
+      "chave": [
+        "india",
+        "astrobase",
+        "raises",
+        "75m",
+        "build",
+        "spacex-style",
+        "reusable",
+        "rockets"
+      ],
+      "entidades": [
+        "astrobase",
+        "75m",
+        "spacex-style"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets"
+      ]
+    },
     {
       "slug": "meta-aposta-no-muse-seu-novo-assistente-de-inteligencia-artificial-20261129",
       "titulo": "Meta aposta no Muse, seu novo assistente de inteligência artificial baseado em agentes",
