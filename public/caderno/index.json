@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-30T09:07:09.272Z",
-  "proximaAtualizacao": "2026-11-30T13:23:00.000Z",
+  "atualizadoEm": "2026-11-30T13:05:49.563Z",
+  "proximaAtualizacao": "2026-11-30T17:23:00.000Z",
   "posts": [
+    {
+      "slug": "jensen-huang-enfrenta-o-congresso-dos-estados-unidos-em-meio-a-20261130",
+      "titulo": "Jensen Huang enfrenta o Congresso dos Estados Unidos em meio a investigações de segurança",
+      "subtitulo": "O executivo-chefe da Nvidia deve prestar depoimento em sessões fechadas e públicas para esclarecer laços comerciais e questões de governança",
+      "resumo": "O cofundador e executivo-chefe da Nvidia, Jensen Huang, se prepara para depor perante o Congresso dos Estados Unidos.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "inteligencia artificial",
+        "seguranca nacional",
+        "congresso dos estados unidos"
+      ],
+      "publicadoEm": "2026-11-30T13:05:49.563Z",
+      "tempoLeitura": 3,
+      "destaque": 10.58,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "congress",
+        "scheduled",
+        "testify",
+        "week",
+        "three",
+        "questions",
+        "facing",
+        "nvidia",
+        "appears"
+      ],
+      "entidades": [
+        "huang",
+        "congress",
+        "nvidia",
+        "jensen",
+        "congresso",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+      ]
+    },
     {
       "slug": "atores-britanicos-exigem-leis-contra-uso-nao-autorizado-de-20261130",
       "titulo": "Atores britânicos exigem leis contra uso não autorizado de inteligência artificial em deepfakes",
