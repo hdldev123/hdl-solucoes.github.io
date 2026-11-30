@@ -1,8 +1,49 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-30T00:10:46.310Z",
-  "proximaAtualizacao": "2026-11-30T09:23:00.000Z",
+  "atualizadoEm": "2026-11-30T09:07:09.272Z",
+  "proximaAtualizacao": "2026-11-30T13:23:00.000Z",
   "posts": [
+    {
+      "slug": "atores-britanicos-exigem-leis-contra-uso-nao-autorizado-de-20261130",
+      "titulo": "Atores britânicos exigem leis contra uso não autorizado de inteligência artificial em deepfakes",
+      "subtitulo": "Nomes consagrados do cinema pedem ao governo a criação de direitos de personalidade para barrar cópias digitais maliciosas e proteger a imagem de artistas e do público.",
+      "resumo": "Grandes nomes do cinema britânico assinam carta aberta organizada pelo sindicato Equity exigindo regulamentação contra deepfakes de inteligência artificial. A iniciativa busca instituir direitos de personalidade para proteger voz, aparência e trejeitos contra abusos.",
+      "categoria": "ia",
+      "tags": [
+        "inteligencia artificial",
+        "deepfake",
+        "direitos autorais",
+        "cinema",
+        "regulamentacao"
+      ],
+      "publicadoEm": "2026-11-30T09:07:09.272Z",
+      "tempoLeitura": 2,
+      "destaque": 5.84,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes"
+        }
+      ],
+      "chave": [
+        "blanchett",
+        "winslet",
+        "mckellen",
+        "call",
+        "action",
+        "against",
+        "malicious",
+        "ai",
+        "deepfakes"
+      ],
+      "entidades": [
+        "winslet",
+        "mckellen"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes"
+      ]
+    },
     {
       "slug": "startup-indiana-astrobase-capta-75-milhoes-de-dolares-para-20261129",
       "titulo": "Startup indiana Astrobase capta 75 milhões de dólares para desenvolver foguetes reutilizáveis",
