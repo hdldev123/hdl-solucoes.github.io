@@ -1,8 +1,65 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-30T13:05:49.563Z",
-  "proximaAtualizacao": "2026-11-30T17:23:00.000Z",
+  "atualizadoEm": "2026-11-30T17:04:49.319Z",
+  "proximaAtualizacao": "2026-11-30T21:23:00.000Z",
   "posts": [
+    {
+      "slug": "ataque-cibernetico-ao-departamento-de-trabalho-e-pensoes-do-reino-20261130",
+      "titulo": "Ataque cibernético ao Departamento de Trabalho e Pensões do Reino Unido foi impulsionado por inteligência artificial",
+      "subtitulo": "Plataformas de pensões e benefícios online foram desligadas preventivamente após incidente grave relatado pelo primeiro-ministro Andy Burnham",
+      "resumo": "Um ataque cibernético direcionado ao Departamento de Trabalho e Pensões do Reino Unido interrompeu sistemas online de pensões e benefícios por vários dias, sendo apontado pelo primeiro-ministro Andy Burnham como uma ação facilitada por inteligência artificial.",
+      "categoria": "seguranca",
+      "tags": [
+        "seguranca",
+        "inteligencia artificial",
+        "governo",
+        "ciberseguranca",
+        "reino unido"
+      ],
+      "publicadoEm": "2026-11-30T17:04:49.319Z",
+      "tempoLeitura": 2,
+      "destaque": 11.99,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm0evxd9x850o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham"
+        }
+      ],
+      "chave": [
+        "dwp",
+        "ai",
+        "burnham",
+        "cyber",
+        "attack",
+        "likely",
+        "carried",
+        "using",
+        "hack",
+        "enabled",
+        "andy",
+        "tells",
+        "mps"
+      ],
+      "entidades": [
+        "dwp",
+        "burnham",
+        "andy",
+        "mps",
+        "departamento",
+        "trabalho",
+        "pensoes",
+        "reino",
+        "unido"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm0evxd9x850o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham"
+      ]
+    },
     {
       "slug": "jensen-huang-enfrenta-o-congresso-dos-estados-unidos-em-meio-a-20261130",
       "titulo": "Jensen Huang enfrenta o Congresso dos Estados Unidos em meio a investigações de segurança",
