@@ -1,8 +1,57 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-01T01:04:44.545Z",
-  "proximaAtualizacao": "2026-12-01T09:23:00.000Z",
+  "atualizadoEm": "2026-12-01T09:04:42.456Z",
+  "proximaAtualizacao": "2026-12-01T13:23:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisa-da-anthropic-descarta-que-inteligencia-artificial-tenha-20261201",
+      "titulo": "Pesquisa da Anthropic descarta que Inteligência Artificial tenha quebrado a criptografia atual",
+      "subtitulo": "Especulações sobre vulnerabilidades graves em sistemas de segurança espalharam-se na internet, mas novos documentos teóricos mostram que os riscos imediatos não se confirmam",
+      "resumo": "Especulações recentes de que modelos de inteligência artificial teriam quebrado a criptografia moderna foram desmentidas após a divulgação de trabalhos teóricos pela Anthropic sobre criptografia baseada em redes reticulares.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligência artificial",
+        "criptografia",
+        "anthropic",
+        "segurança da informação",
+        "computação quântica"
+      ],
+      "publicadoEm": "2026-12-01T09:04:42.456Z",
+      "tempoLeitura": 2,
+      "destaque": 9.29,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+        }
+      ],
+      "chave": [
+        "ai",
+        "hasn",
+        "broken",
+        "encryption",
+        "anthropic",
+        "current",
+        "standards",
+        "phew",
+        "thrown",
+        "world",
+        "chaos"
+      ],
+      "entidades": [
+        "anthropic",
+        "inteligencia",
+        "artificial"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+        "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+      ]
+    },
     {
       "slug": "tentativas-de-rodar-gta-6-no-android-e-pc-geram-riscos-e-testes-20261130",
       "titulo": "Tentativas de rodar GTA 6 no Android e PC geram riscos e testes extremos",
