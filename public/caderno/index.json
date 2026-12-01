@@ -1,8 +1,79 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-30T21:05:06.520Z",
-  "proximaAtualizacao": "2026-12-01T01:23:00.000Z",
+  "atualizadoEm": "2026-12-01T01:04:44.545Z",
+  "proximaAtualizacao": "2026-12-01T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "tentativas-de-rodar-gta-6-no-android-e-pc-geram-riscos-e-testes-20261130",
+      "titulo": "Tentativas de rodar GTA 6 no Android e PC geram riscos e testes extremos",
+      "subtitulo": "Enquanto a comunidade tenta portar o jogo para computadores e celulares com resultados limitados, criminosos aproveitam a alta expectativa para aplicar golpes cibernéticos.",
+      "resumo": "Enquanto entusiastas testam portar GTA 6 para PC e celulares com ferramentas improvisadas, empresas de segurança alertam sobre golpes virtuais usando o jogo como isca para roubar dados.",
+      "categoria": "seguranca",
+      "tags": [
+        "games",
+        "seguranca",
+        "hardware",
+        "golpes",
+        "pc"
+      ],
+      "publicadoEm": "2026-12-01T01:04:44.545Z",
+      "tempoLeitura": 2,
+      "destaque": 9.31,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/gta-6-no-android-teste-com-emulador-de-pc-quase-faz-tablet-derreter"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/gta-6-no-pc-projeto-scarlettport-avanca-com-amd-fsr-3-e-salta-ate-71-em-fps"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/gta-6-para-pc-vira-isca-para-golpes-que-roubam-senhas-e-dados"
+        }
+      ],
+      "chave": [
+        "gta",
+        "pc",
+        "vira",
+        "isca",
+        "golpes",
+        "roubam",
+        "senhas",
+        "dados",
+        "android",
+        "teste",
+        "emulador",
+        "quase",
+        "faz",
+        "tablet",
+        "derreter",
+        "projeto",
+        "scarlettport",
+        "avanca",
+        "amd",
+        "fsr",
+        "salta",
+        "71",
+        "fps"
+      ],
+      "entidades": [
+        "gta",
+        "pc",
+        "android",
+        "teste",
+        "scarlettport",
+        "amd",
+        "fsr",
+        "fps"
+      ],
+      "urls": [
+        "https://canaltech.com.br/games/gta-6-no-android-teste-com-emulador-de-pc-quase-faz-tablet-derreter",
+        "https://canaltech.com.br/games/gta-6-no-pc-projeto-scarlettport-avanca-com-amd-fsr-3-e-salta-ate-71-em-fps",
+        "https://tecnoblog.net/noticias/gta-6-para-pc-vira-isca-para-golpes-que-roubam-senhas-e-dados"
+      ]
+    },
     {
       "slug": "lucasfilm-divulga-o-primeiro-trailer-de-star-wars-starfighter-20261130",
       "titulo": "Lucasfilm divulga o primeiro trailer de Star Wars Starfighter estrelado por Ryan Gosling",
