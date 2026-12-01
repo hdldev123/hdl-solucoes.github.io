@@ -1,8 +1,68 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-01T13:04:49.728Z",
-  "proximaAtualizacao": "2026-12-01T17:23:00.000Z",
+  "atualizadoEm": "2026-12-01T18:06:58.065Z",
+  "proximaAtualizacao": "2026-12-01T22:23:00.000Z",
   "posts": [
+    {
+      "slug": "google-corrige-falha-no-authenticator-que-bloqueava-iphones-20261201",
+      "titulo": "Google corrige falha no Authenticator que bloqueava iPhones",
+      "subtitulo": "Atualização na versão 5.2.2 gerava falhas de encerramento repentino em aparelhos com iOS 27, impedindo o acesso a códigos de verificação em duas etapas.",
+      "resumo": "Uma falha na versão 5.2.2 do Google Authenticator causou o travamento do aplicativo em iPhones com iOS 27, impedindo o acesso a códigos de autenticação em duas etapas. O Google suspendeu a distribuição e lançou rapidamente a versão 5.2.3 para resolver o problema.",
+      "categoria": "seguranca",
+      "tags": [
+        "google authenticator",
+        "ios 27",
+        "segurança",
+        "iphone",
+        "aplicativos"
+      ],
+      "publicadoEm": "2026-12-01T18:06:58.065Z",
+      "tempoLeitura": 3,
+      "destaque": 14.73,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
+        }
+      ],
+      "chave": [
+        "google",
+        "authenticator",
+        "bug",
+        "iphone",
+        "users",
+        "accounts",
+        "fixes",
+        "locked",
+        "update",
+        "locks",
+        "ios",
+        "27",
+        "impede",
+        "acesso",
+        "codigos"
+      ],
+      "entidades": [
+        "authenticator",
+        "iphone",
+        "google",
+        "ios",
+        "iphones"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts",
+        "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone",
+        "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
+      ]
+    },
     {
       "slug": "governos-alertam-para-onda-de-ataques-ciberneticos-impulsionados-por-20261201",
       "titulo": "Governos alertam para onda de ataques cibernéticos impulsionados por inteligência artificial",
