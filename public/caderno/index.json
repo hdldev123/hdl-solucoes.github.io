@@ -1,8 +1,75 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-01T18:06:58.065Z",
-  "proximaAtualizacao": "2026-12-01T22:23:00.000Z",
+  "atualizadoEm": "2026-12-01T22:05:11.672Z",
+  "proximaAtualizacao": "2026-12-02T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "google-atualiza-o-android-com-criador-de-videos-transcricao-de-sinais-20261201",
+      "titulo": "Google atualiza o Android com criador de vídeos, transcrição de sinais e novos recursos",
+      "subtitulo": "Pacote de novidades expande o compartilhamento por aproximação, integra o Gemini ao Android Auto e reforça a acessibilidade no sistema operacional.",
+      "resumo": "O pacote de atualizações de dezembro do Android traz novas ferramentas de edição inteligente de vídeo no Google Fotos, suporte ampliado à tradução de língua de sinais em texto, expansão do recurso de envio por aproximação e novas funções do Gemini em veículos e dispositivos móveis.",
+      "categoria": "mobile",
+      "tags": [
+        "android",
+        "google",
+        "google fotos",
+        "acessibilidade",
+        "inteligencia artificial",
+        "smartphones"
+      ],
+      "publicadoEm": "2026-12-01T22:05:11.672Z",
+      "tempoLeitura": 4,
+      "destaque": 15.56,
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices"
+        }
+      ],
+      "chave": [
+        "android",
+        "december",
+        "tap",
+        "share",
+        "google",
+        "photos",
+        "asl",
+        "update",
+        "turn",
+        "text",
+        "drop",
+        "brings",
+        "transcription",
+        "devices",
+        "create",
+        "polished",
+        "videos",
+        "everyday",
+        "clips"
+      ],
+      "entidades": [
+        "google",
+        "photos",
+        "asl",
+        "android",
+        "drop",
+        "tap",
+        "share"
+      ],
+      "urls": [
+        "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker",
+        "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl",
+        "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices"
+      ]
+    },
     {
       "slug": "google-corrige-falha-no-authenticator-que-bloqueava-iphones-20261201",
       "titulo": "Google corrige falha no Authenticator que bloqueava iPhones",
