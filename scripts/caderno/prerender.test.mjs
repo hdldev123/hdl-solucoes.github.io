@@ -45,6 +45,16 @@ test('escapar cobre & < > " e aspas simples', () => {
   assert.equal(escapar(null), '');
 });
 
+test('corpo estático fica no DOM, mas visualmente oculto (evita flash de HTML cru)', () => {
+  for (const html of [montarPaginaPost(TEMPLATE, post(), SITE), montarPaginaLista(TEMPLATE, [post()], SITE)]) {
+    const bloco = html.match(/<div id="root">\s*<div data-prerender style="([^"]*)">([\s\S]*?)<\/div>\s*<\/div>/);
+    assert.ok(bloco, 'corpo deve estar dentro de [data-prerender]');
+    assert.match(bloco[1], /position:absolute/);
+    assert.match(bloco[1], /clip:rect\(0,0,0,0\)/);
+    assert.match(bloco[2], /<h[12]>/);
+  }
+});
+
 test('obterSiteUrl respeita a ordem das variáveis e remove barra final', () => {
   assert.equal(obterSiteUrl({ SITE_URL: 'https://a.test/' }), 'https://a.test');
   assert.equal(obterSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'b.test' }), 'https://b.test');
