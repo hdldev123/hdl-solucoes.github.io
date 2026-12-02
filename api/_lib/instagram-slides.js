@@ -124,21 +124,23 @@ function rotulo(texto) {
   );
 }
 
-// Logo "escadinha": colunas de 1, 2, 3 e 3 quadrados alinhadas pela base; o topo da 4ª é laranja.
+// Logo "escadinha": colunas de 1, 2, 3 e 3 quadrados pretos alinhadas pela base, com um
+// quadrado laranja acima da 4ª coluna (4 linhas no total).
 function logo() {
   const q = 22;
   const vao = 5;
-  const colunas = [1, 2, 3, 3];
+  const colunas = [1, 2, 3, 4];
+  const linhas = Math.max(...colunas);
   const quadrados = [];
   colunas.forEach((qtd, c) => {
     for (let i = 0; i < qtd; i += 1) {
       quadrados.push(div({
         position: 'absolute',
         left: c * (q + vao),
-        top: (2 - i) * (q + vao),
+        top: (linhas - 1 - i) * (q + vao),
         width: q,
         height: q,
-        backgroundColor: c === 3 && i === qtd - 1 ? LARANJA : TINTA,
+        backgroundColor: c === colunas.length - 1 && i === qtd - 1 ? LARANJA : TINTA,
       }));
     }
   });
@@ -147,7 +149,7 @@ function logo() {
     right: MARGEM,
     top: 80,
     width: colunas.length * q + (colunas.length - 1) * vao,
-    height: 3 * q + 2 * vao,
+    height: linhas * q + (linhas - 1) * vao,
   }, ...quadrados);
 }
 
@@ -270,7 +272,7 @@ function layoutCta(s) {
   return [
     ...topo(),
     blocoPrincipal(
-      div({ marginBottom: 44 }, rotulo('Caderno HDL')),
+      div({ marginBottom: 44 }, rotulo('Continue lendo')),
       manchete([...palavras(s.titulo, false), ...palavras(s.destaque, true)], 92),
       apoio(s.newsletter),
     ),
