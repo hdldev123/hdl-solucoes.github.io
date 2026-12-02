@@ -12,6 +12,17 @@
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0B1019' : '#F7F7F4');
       } catch {}
     </script>
+    <script>
+      // Dispara cedo a busca do conteúdo do CMS (só na home e fora da prévia) para
+      // que a requisição corra em paralelo ao download do bundle.
+      try {
+        if (location.pathname === '/' && !/[?&]cms-previa=1/.test(location.search)) {
+          window.__hdlCms = fetch('/api/cms/publico', { headers: { Accept: 'application/json' } })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null);
+        }
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A HDL cria produtos digitais web e mobile, da estratégia ao software em operação." />
     <link rel="icon" type="image/png" href="/favicon.png" />
