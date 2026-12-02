@@ -873,5 +873,13 @@ test('vercel.json: /admin só é servido com o cookie de porta; ?acesso vai para
     else assert.deepEqual([r.destination, cond], ['/api/cms/porta', { type: 'query', key: 'acesso' }]);
   }
   // A regra do ?acesso precisa vir antes da do cookie (a primeira que casa vence).
-  assert.equal(admin[0].destination, '/api/cms/porta');
+  const ultimaPorta = admin.map((r) => r.destination).lastIndexOf('/api/cms/porta');
+  const primeiroPainel = admin.map((r) => r.destination).indexOf('/index.html');
+  assert.ok(ultimaPorta < primeiroPainel);
+  // Na Vercel, '/admin/:path*' NÃO casa com '/admin/' (barra final, destino do 303 da porta):
+  // cada condição precisa das três fontes.
+  for (const destino of ['/api/cms/porta', '/index.html']) {
+    const fontes = admin.filter((r) => r.destination === destino).map((r) => r.source).sort();
+    assert.deepEqual(fontes, ['/admin', '/admin/', '/admin/:path*'], destino);
+  }
 });
