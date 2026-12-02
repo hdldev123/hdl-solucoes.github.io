@@ -222,13 +222,23 @@ export function montarCorpoLista(posts) {
 
 // ---------- template ----------
 
+// O corpo estático existe para buscadores e prévias de link. Ele fica no DOM, mas oculto
+// visualmente: sem isso o visitante vê, até o React montar, um HTML cru sem os estilos do
+// Caderno (que chegam num chunk lazy). Estilo inline porque precisa valer antes de qualquer CSS.
+const ESTILO_OCULTO = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
+
 export function aplicarTemplate(template, head, corpo) {
   let html = removerTagsExistentes(template);
   // replace por função: evita interpretar "$&" etc. no conteúdo
   if (/<\/head\s*>/i.test(html)) html = html.replace(/<\/head\s*>/i, () => `    ${head}\n  </head>`);
   else html = `${head}\n${html}`;
   const root = /<div\b[^>]*\bid\s*=\s*["']root["'][^>]*>[\s\S]*?<\/div\s*>/i;
-  if (root.test(html)) html = html.replace(root, () => `<div id="root">\n      ${corpo}\n    </div>`);
+  if (root.test(html)) {
+    html = html.replace(
+      root,
+      () => `<div id="root">\n      <div data-prerender style="${ESTILO_OCULTO}">\n      ${corpo}\n      </div>\n    </div>`,
+    );
+  }
   return html;
 }
 
