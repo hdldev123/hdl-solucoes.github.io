@@ -831,35 +831,47 @@ test('2 etapas: 10 códigos errados em 24h bloqueiam a conta, mesmo vindo de IPs
   assert.equal(certo.statusCode, 429, 'nem o código certo passa durante o bloqueio');
 });
 
-test('middleware: 404 real sem chave/porta, link secreto grava o cookie e libera', async () => {
-  const { default: middleware, CAMINHO_INEXISTENTE } = await import('../../middleware.js');
-  // "404 real": reescreve para um caminho inexistente e a Vercel responde com o 404 padrão dela.
-  const e404 = (r) => String(r.headers.get('x-middleware-rewrite') || '').includes(CAMINHO_INEXISTENTE);
-  const passa = (r) => r.headers.get('x-middleware-next') === '1';
-  const original = process.env.CMS_CHAVE_ACESSO;
-  try {
-    delete process.env.CMS_CHAVE_ACESSO;
-    assert.ok(e404(await middleware(new Request('https://site.test/admin/'))), 'falha fechada');
-
-    const chave = 'c'.repeat(48);
-    process.env.CMS_CHAVE_ACESSO = chave;
-    for (const url of ['/admin', '/admin/', '/api/cms/sessao', '/api/cms/entrar', '/admin/?acesso=errada', '/api/cms/publico/', '/api/cms/PUBLICO']) {
-      assert.ok(e404(await middleware(new Request(`https://site.test${url}`))), url);
-    }
-    // publico passa sempre (o site depende dela)
-    assert.ok(passa(await middleware(new Request('https://site.test/api/cms/publico'))));
-
-    const r = await middleware(new Request(`https://site.test/admin/?acesso=${chave}`));
-    assert.equal(r.status, 303);
-    assert.equal(r.headers.get('location'), '/admin/');
-    const setCookie = r.headers.get('set-cookie');
-    assert.match(setCookie, /^hdl_porta=\d+\.[A-Za-z0-9_-]+; HttpOnly; Secure; SameSite=Lax; Path=\/; Max-Age=2592000$/);
-    const cookie = setCookie.split(';')[0];
-    assert.ok(passa(await middleware(new Request('https://site.test/admin/', { headers: { cookie } }))));
-    assert.ok(passa(await middleware(new Request('https://site.test/api/cms/sessao', { headers: { cookie } }))));
-    assert.ok(e404(await middleware(new Request('https://site.test/admin/', { headers: { cookie: 'hdl_porta=123.falso' } }))));
-  } finally {
-    if (original === undefined) delete process.env.CMS_CHAVE_ACESSO;
-    else process.env.CMS_CHAVE_ACESSO = original;
+test('porta: link secreto grava o cookie assinado; chave errada recebe o mesmo 303 sem cookie', async () => {
+  const chave = 'c'.repeat(48);
+  // Sem Redis de propósito: a porta não depende dele.
+  const handler = criarHandlerCms({ redis: null, env: { CMS_CHAVE_ACESSO: chave, VERCEL_ENV: 'production' } });
+  const chamar = async (url, method = 'GET') => {
+    const res = resFalso();
+    res.end = () => {};
+    await handler({ method, url, query: {}, headers: { host: 'site.test' } }, res);
+    return res;
+  };
+  // A Vercel mantém o caminho original (/admin/...) ao reescrever para a função.
+  for (const url of [`/admin/?acesso=${chave}`, `/admin?acesso=${chave}`, `/api/cms/porta?acesso=${chave}`]) {
+    const r = await chamar(url);
+    assert.equal(r.statusCode, 303, url);
+    assert.equal(r.headers.location, '/admin/');
+    assert.match(r.headers['set-cookie'], /^hdl_porta=\d+\.[A-Za-z0-9_-]+; HttpOnly; Secure; SameSite=Lax; Path=\/; Max-Age=2592000$/);
   }
+  for (const url of ['/admin/?acesso=errada', '/admin/?acesso=', '/admin/']) {
+    const r = await chamar(url);
+    assert.equal(r.statusCode, 303, url);
+    assert.equal(r.headers['set-cookie'], undefined, url);
+  }
+  // Sem chave configurada: nunca emite cookie.
+  const semChave = criarHandlerCms({ redis: null, env: {} });
+  const res = resFalso();
+  res.end = () => {};
+  await semChave({ method: 'GET', url: `/admin/?acesso=${chave}`, query: {}, headers: { host: 'site.test' } }, res);
+  assert.equal(res.headers['set-cookie'], undefined);
+});
+
+test('vercel.json: /admin só é servido com o cookie de porta; ?acesso vai para a função', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const cfg = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'));
+  const admin = cfg.rewrites.filter((r) => r.source.startsWith('/admin'));
+  assert.ok(admin.length >= 4);
+  for (const r of admin) {
+    const cond = r.has?.[0];
+    assert.ok(cond, `${r.source} sem condição: serviria o painel para qualquer um`);
+    if (r.destination === '/index.html') assert.deepEqual(cond, { type: 'cookie', key: 'hdl_porta' });
+    else assert.deepEqual([r.destination, cond], ['/api/cms/porta', { type: 'query', key: 'acesso' }]);
+  }
+  // A regra do ?acesso precisa vir antes da do cookie (a primeira que casa vence).
+  assert.equal(admin[0].destination, '/api/cms/porta');
 });

@@ -19,6 +19,7 @@ import { listarMidia, enviarMidia, removerMidia, midiaDisponivel } from './midia
 import { gerarSegredo, conferirTotp, uriOtpauth } from './totp.js';
 import {
   chaveConfigurada, portaValida, lerCookieDoCabecalho, COOKIE_PORTA, emailPermitido,
+  chaveConfere, gerarPorta, cookiePorta,
 } from './porta.js';
 import { lerJson } from './registro.js';
 
@@ -301,11 +302,13 @@ export const ROTAS = {
 
 const dos = (v) => (Array.isArray(v) ? v : [v]);
 
-// A rota vem SÓ do caminho (/api/cms/{rota}), nunca de ?rota=…: a middleware decide a porta
-// olhando o caminho, e as duas leituras precisam concordar (ex.: /api/cms/publico?rota=entrar).
+// A rota vem SÓ do caminho (/api/cms/{rota}), nunca de ?rota=…: assim /api/cms/publico?rota=entrar
+// não troca de rota nem escapa da checagem da porta.
 function nomeDaRota(req) {
   try {
     const caminho = new URL(req.url || '/', 'http://x').pathname;
+    // /admin?acesso=… é reescrito para cá pelo vercel.json (a Vercel mantém o caminho original).
+    if (caminho === '/admin' || caminho.startsWith('/admin/')) return 'porta';
     const m = /^\/api\/cms\/([a-z-]+)$/.exec(caminho);
     if (m) return m[1];
   } catch { /* cai no 404 */ }
@@ -343,7 +346,26 @@ export function criarHandlerCms(deps = {}) {
     try {
       const nome = nomeDaRota(req);
       const rota = Object.hasOwn(ROTAS, nome) ? ROTAS[nome] : null;
-      if (!rota) return responder(res, 404, { erro: 'Rota não encontrada.' }, sem);
+      if (!rota && nome !== 'porta') return responder(res, 404, { erro: 'Rota não encontrada.' }, sem);
+
+      // Porta: o link secreto /admin/?acesso=<CMS_CHAVE_ACESSO> grava o cookie assinado e volta
+      // para /admin/. Chave errada recebe o mesmo 303, sem cookie, e cai no 404 nativo da Vercel
+      // (o vercel.json só serve /admin com o cookie presente). Não depende do Redis.
+      if (nome === 'porta') {
+        if (req.method !== 'GET' && req.method !== 'HEAD') return responder(res, 404, { erro: 'Rota não encontrada.' }, sem);
+        const env = deps.env || process.env;
+        const agora = typeof deps.agora === 'function' ? deps.agora() : (deps.agora ?? Date.now());
+        const chave = chaveConfigurada(env);
+        res.statusCode = 303;
+        res.setHeader('Location', '/admin/');
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('Referrer-Policy', 'no-referrer');
+        res.setHeader('X-Robots-Tag', 'noindex');
+        if (chave && (await chaveConfere(lerQuery(req).acesso, chave))) {
+          res.setHeader('Set-Cookie', cookiePorta(await gerarPorta(chave, agora)));
+        }
+        return res.end();
+      }
 
       const variantes = dos(rota);
       const cfg = variantes.find((v) => v.metodo === req.method);
@@ -369,8 +391,8 @@ export function criarHandlerCms(deps = {}) {
         return responder(res, r.status, r.corpo, r.extras);
       }
 
-      // Defesa em profundidade: a middleware já barra sem o cookie de porta; aqui repetimos
-      // a checagem quando a chave está configurada, com a mesma resposta de rota inexistente.
+      // Porta: sem o cookie assinado, toda rota (menos publico/porta) responde como inexistente.
+      // Em produção/preview sem a chave configurada, o CMS fica fechado (falha fechada).
       const chavePorta = chaveConfigurada(env);
       const naVercel = env.VERCEL_ENV === 'production' || env.VERCEL_ENV === 'preview';
       if (!chavePorta && naVercel) return responder(res, 404, { erro: 'Rota não encontrada.' }, sem);

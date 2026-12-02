@@ -1,12 +1,13 @@
 // "Porta" do CMS e lista de sócios autorizados.
 //
-// Porta: o painel (/admin) e a API do CMS (/api/cms/*, exceto `publico`) respondem 404 —
-// iguais a uma página inexistente — para quem não tem o cookie de porta. O cookie só é
-// emitido ao abrir o link secreto `/admin/?acesso=<CMS_CHAVE_ACESSO>`, compartilhado só entre
-// os sócios. Varreduras e quem tenta adivinhar rotas não descobrem que o CMS existe.
-// É uma camada extra: login + senha + verificação em duas etapas continuam obrigatórios.
+// Porta: sem o cookie de porta, /admin cai no 404 nativo da Vercel (o vercel.json só serve o
+// painel com o cookie presente) e a API do CMS (/api/cms/*, exceto `publico`) responde 404.
+// O cookie, assinado com HMAC, só é emitido ao abrir o link secreto
+// `/admin/?acesso=<CMS_CHAVE_ACESSO>`, compartilhado só entre os sócios; a API confere a
+// assinatura em toda chamada. É uma camada extra: login + senha + verificação em duas etapas
+// continuam obrigatórios.
 //
-// Só usa Web Crypto (sem node:crypto) para rodar igual na middleware e nas funções.
+// Só usa Web Crypto (sem node:crypto).
 
 export const COOKIE_PORTA = 'hdl_porta';
 export const DURACAO_PORTA_S = 30 * 24 * 60 * 60; // 30 dias
