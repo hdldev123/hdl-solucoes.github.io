@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "slug": "openai-expande-acesso-aos-agentes-dots-e-amplia-parceria-com-a-20261202",
+  "titulo": "OpenAI expande acesso aos agentes Dots e amplia parceria com a Salesforce",
+  "subtitulo": "Novas ferramentas de inteligência artificial autônoma chegam a mais assinantes do ChatGPT e ganham integração profunda com fluxos corporativos e aplicativos móveis.",
+  "resumo": "A OpenAI anunciou a expansão dos agentes autônomos Dots para assinantes do ChatGPT Plus, usuários corporativos e países europeus, além de reforçar uma ampla parceria com a Salesforce para integrar fluxos de trabalho empresariais.",
+  "categoria": "ia",
+  "tags": [
+    "openai",
+    "chatgpt",
+    "dots",
+    "salesforce",
+    "inteligencia artificial"
+  ],
+  "publicadoEm": "2026-12-02T22:05:52.620Z",
+  "atualizadoEm": "2026-12-02T22:05:52.620Z",
+  "tempoLeitura": 3,
+  "palavras": 554,
+  "pontosChave": [
+    "Agentes Dots liberados para assinantes do ChatGPT Plus e clientes corporativos.",
+    "Parceria expandida com a Salesforce integra vendas, marketing e operações ao ChatGPT.",
+    "Nova interface mobile do ChatGPT destaca os agentes e o monitoramento de tarefas.",
+    "Ferramentas autônomas podem gerenciar conexões com mais de dez mil plugins."
+  ],
+  "secoes": [
+    {
+      "titulo": "Expansão dos agentes Dots e novas funções",
+      "paragrafos": [
+        "A OpenAI iniciou a liberação de seus assistentes autônomos de inteligência artificial, conhecidos como Dots, para um público mais amplo. A ferramenta, que havia sido lançada anteriormente em caráter restrito, passa a atender os assinantes do plano Plus, empresas com contratos Enterprise e usuários localizados no Espaço Econômico Europeu, Reino Unido e Suíça. Desenvolvidos para atuar de forma independente sem exigir comandos humanos contínuos, os agentes funcionam em um ambiente virtual próprio e mantêm o contexto de conversas anteriores para lembrar preferências dos usuários.",
+        "Para acompanhar a chegada dos agentes, os aplicativos do ChatGPT para Android e iOS passaram por uma reformulação significativa. Agora, a interface móvel traz uma aba exclusiva dedicada aos Dots e um painel de visualização de atividades, permitindo que o usuário acompanhe o andamento das tarefas e interrompa execuções a qualquer momento, caso seja necessário. Além disso, a OpenAI planeja introduzir endereços de e-mail exclusivos para cada agente e a capacidade de participar ativamente de reuniões virtuais em atualizações futuras."
+      ]
+    },
+    {
+      "titulo": "Integração corporativa com a Salesforce",
+      "paragrafos": [
+        "Em paralelo à expansão para o consumidor final, a OpenAI e a Salesforce ampliaram sua cooperação estratégica para conectar fluxos corporativos diretamente ao ChatGPT. Com o novo plugin da Salesforce em fase beta, equipes de vendas, marketing e operações de receita podem interagir por voz com o ChatGPT utilizando informações de clientes e delegando rotinas aos agentes Dots. A ferramenta utiliza as permissões de acesso e as regras de negócios já existentes na infraestrutura das empresas, garantindo que os usuários revisem e aprovem qualquer alteração em registros corporativos antes de sua efetivação.",
+        "Como parte do acordo ampliado, a Salesforce também disponibilizou o ChatGPT Enterprise e o Codex para todos os seus desenvolvedores e trabalhadores do conhecimento. Recursos de voz baseados em modelos avançados da OpenAI serão incorporados a produtos da parceira, como ferramentas de atendimento e plataformas de colaboração. Adicionalmente, a Salesforce passará a integrar o programa Daybreak da OpenAI para fortalecer a segurança de suas implementações corporativas."
+      ]
+    },
+    {
+      "titulo": "Capacidades avançadas e consumo de recursos",
+      "paragrafos": [
+        "Os agentes Dots possuem a capacidade de interagir com mais de dez mil plugins de serviços populares, abrangendo ferramentas de produtividade, gerenciamento de senhas e plataformas de e-commerce. Nos Estados Unidos, assinantes elegíveis também podem autorizar transações financeiras utilizando a função ChatGPT Wallet integrada aos agentes. Contudo, a utilização de assistentes autônomos que operam por longos períodos pode gerar um consumo mais elevado de tokens, fazendo com que usuários de planos pagos alcancem seus limites de uso de forma mais rápida do que em interações tradicionais com o chatbot.",
+        "A ampliação de ferramentas autônomas ocorre em um momento de maior atenção regulatória e técnica sobre os riscos associados à inteligência artificial que executa ações complexas com supervisão limitada. A OpenAI busca equilibrar a automação avançada de tarefas cotidianas e profissionais com mecanismos de controle administrativo, permitindo que gestores de workspaces configurem o comportamento e as permissões de escrita dos plugins diretamente no painel de controle."
+      ]
+    }
+  ],
+  "porQueImporta": "A chegada dos agentes autônomos a uma base maior de usuários e a profunda integração com plataformas corporativas como a Salesforce marcam uma mudança na forma como empresas e profissionais utilizam a inteligência artificial. No Brasil e no mundo, ferramentas capazes de executar tarefas de forma autônoma e gerenciar dados de sistemas externos prometem otimizar processos operacionais, exigindo contudo atenção redobrada das equipes de TI e administração quanto aos limites de uso e à segurança dos dados.",
+  "fontes": [
+    {
+      "nome": "OpenAI",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "titulo": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "publicadoEm": "2026-12-02T01:05:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
+      "titulo": "OpenAI rolls out Dots agent to ChatGPT Plus",
+      "publicadoEm": "2026-12-02T14:35:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/02/inteligencia-artificial/openai-libera-agentes-pessoais-do-chatgpt-para-mais-assinantes-veja-novidades",
+      "titulo": "OpenAI libera agentes pessoais do ChatGPT para mais assinantes; veja novidades",
+      "publicadoEm": "2026-12-02T18:41:54.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-02T22:05:52.620Z"
+  }
+}
