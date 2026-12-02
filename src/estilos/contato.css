@@ -583,7 +583,7 @@ a.support-link-card:focus-visible {
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--ink);
-  font-size: 15px;
+  font-size: 16px; /* abaixo de 16px o Safari do iPhone dá zoom ao focar o campo */
   line-height: 1.4;
   transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
@@ -708,6 +708,12 @@ a.support-link-card:focus-visible {
 }
 
 @media (max-width: 700px) {
+  /* Texto em duas linhas deixava o ícone solto à esquerda: empilha ícone e texto. */
+  .contact-kicker {
+    flex-direction: column;
+    gap: 6px;
+  }
+
   .journal-heading {
     grid-template-columns: 1fr;
   }
