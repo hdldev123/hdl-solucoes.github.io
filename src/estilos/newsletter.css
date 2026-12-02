@@ -334,6 +334,11 @@
     flex-direction: column;
   }
 
+  /* Em coluna, o flex-basis de 220px viraria altura: o campo fica do tamanho do conteúdo. */
+  .nl-campo {
+    flex: none;
+  }
+
   .nl-botao {
     width: 100%;
   }
