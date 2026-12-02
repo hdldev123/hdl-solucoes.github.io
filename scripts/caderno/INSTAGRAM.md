@@ -2,36 +2,47 @@
 
 Cada notícia nova do Caderno vira um carrossel no Instagram da HDL Soluções. O workflow
 `.github/workflows/caderno-instagram.yml` roda depois da coleta, usa a "Instagram API with
-Instagram Login" (host `graph.instagram.com`, sem Página do Facebook) e publica no máximo
+Unified Login" (host `graph.facebook.com`, token de usuário do sistema) e publica no máximo
 1 notícia por rodada. Os slides são servidos pelo site em `/api/caderno/ig/{slug}.{n}.jpg`.
 
-> Os nomes dos menus no painel da Meta mudam com frequência. Confirme os nomes exatos na
-> tela; o que importa é o produto, as permissões e o token descritos abaixo.
+> Os nomes dos menus no painel da Meta mudam com frequência. Se algum nome abaixo não bater
+> com a tela, procure o equivalente: o que importa é o caso de uso (API do Instagram), a
+> configuração com token de usuário do sistema, as permissões e o token gerado.
 
-## 1. Preparar a conta
+## 1. Pré-requisitos
 
-1. A conta do Instagram da HDL precisa ser **profissional** (Comercial ou Criador de conteúdo).
-   No app: Configurações > Tipo de conta e ferramentas > Mudar para conta profissional.
-2. Não é necessário ter Página do Facebook vinculada.
+1. A conta do Instagram da HDL (`@hdlsolucoes`) precisa ser **profissional** (Comercial ou
+   Criador de conteúdo). No app: Configurações > Tipo de conta e ferramentas > Mudar para
+   conta profissional.
+2. Um **Facebook pessoal** do responsável, com **autenticação em dois fatores** ligada. É com
+   ele que se entra em <https://developers.facebook.com>.
+3. Um **app do tipo Business** em <https://developers.facebook.com/apps> (Criar app >
+   escolha o caso de uso da API do Instagram / tipo Business).
+4. Se o painel pedir, vincule o app a um **portfólio empresarial** da HDL
+   (<https://business.facebook.com>); crie um se ainda não existir.
 
-## 2. Criar o app na Meta for Developers
+## 2. Criar a configuração do login unificado
 
-1. Acesse <https://developers.facebook.com/apps> e crie um app do tipo **Business**.
-2. Adicione o produto **Instagram** e abra **API setup with Instagram login**.
-3. Em funções do app (App roles / Instagram Testers), adicione a conta da HDL como
-   **Instagram Tester** (ou role equivalente).
-4. No Instagram da HDL, aceite o convite: Configurações > Apps e sites > Convites de testadores.
-   Enquanto o app estiver em modo de desenvolvimento, só contas com role conseguem usá-lo,
-   o que basta para publicar na própria conta.
+1. No painel do app, abra **Casos de uso > API do Instagram > Personalizar** e procure
+   "Configuração da API com login unificado" (ou "Configure seu app").
+2. Clique em **Criar nova configuração**.
+3. Em tipo de token, escolha **Token de acesso do usuário do sistema** e, em expiração,
+   **Nunca**.
+4. Em ativos, selecione a **Conta do Instagram** da HDL. A conta de anúncios pode ser pulada.
+5. Em permissões, inclua `instagram_basic` e `instagram_content_publish`. As permissões que o
+   painel marcar como obrigatórias podem ficar.
+6. Salve a configuração.
 
-## 3. Gerar o token e anotar o user ID
+## 3. Gerar o token (app em modo de desenvolvimento)
 
-1. Na tela "API setup with Instagram login", use **Generate token** para a conta da HDL e faça
-   login/autorize. As permissões necessárias são `instagram_business_basic` e
-   `instagram_business_content_publish`.
-2. O token gerado ali já é de **longa duração (60 dias)**. Copie-o (aparece uma vez).
-3. Anote o **Instagram user ID** da conta (aparece ao lado da conta na mesma tela, ou use
-   `GET https://graph.instagram.com/me?fields=user_id,username` com o token).
+Enquanto o app estiver em modo de desenvolvimento, só quem tem função no app consegue usá-lo,
+o que basta para publicar na própria conta.
+
+1. No painel, abra **Funções do app** e adicione `@hdlsolucoes` como **Testador do Instagram**.
+2. No Instagram **pela web** (instagram.com), entre na conta e aceite o convite em
+   Configurações > Apps e sites > Convites de testador.
+3. Volte ao painel (Casos de uso > API do Instagram) e use **Gerar token**. Copie-o na hora:
+   ele **aparece uma única vez**.
 
 ## 4. Cadastrar no GitHub
 
@@ -39,12 +50,13 @@ Em Settings > Secrets and variables > Actions:
 
 | Tipo | Nome | Valor |
 | --- | --- | --- |
-| Secret | `INSTAGRAM_ACCESS_TOKEN` | token de longa duração do passo 3 |
-| Secret | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | já existem (usados pelo site) |
-| Variável | `INSTAGRAM_USER_ID` | user ID anotado (opcional: se vazio, é descoberto via `/me`) |
-| Variável | `INSTAGRAM_ATIVO` | **`false`** no início |
-| Variável | `INSTAGRAM_API_VERSION` | opcional, padrão `v24.0` |
+| Secret | `INSTAGRAM_ACCESS_TOKEN` | token gerado no passo 3 |
+| Secret | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | mesmos valores do Redis na Vercel (lá podem aparecer como `KV_REST_API_URL` / `KV_REST_API_TOKEN`) |
 | Variável | `SITE_URL` | URL pública do site, sem barra final |
+| Variável | `INSTAGRAM_ATIVO` | **`false`** no início |
+| Variável | `INSTAGRAM_USER_ID` | opcional: se vazio, o ID da conta é descoberto automaticamente |
+| Variável | `INSTAGRAM_API_VERSION` | opcional, padrão `v27.0` |
+| Variável | `INSTAGRAM_MODO` | só defina (`instagram`) se precisar do modo antigo (seção "Modo antigo") |
 
 ## 5. Testar em dry-run
 
@@ -60,22 +72,20 @@ Em Settings > Secrets and variables > Actions:
    workflow manualmente (sem dry-run) com um `slug`.
 3. Com `INSTAGRAM_ATIVO` diferente de `true`, o workflow só registra no resumo o que seria
    publicado.
-
-## 7. Link na bio
-
-O carrossel diz "link na bio". Configure o link da bio para `{SITE_URL}/caderno`.
+4. O carrossel diz "link na bio": configure o link da bio para `{SITE_URL}/caderno`.
 
 ## Como pausar
 
 Defina `INSTAGRAM_ATIVO=false`. Nada é publicado e nenhuma chamada à API é feita.
 
-## Token
+## Token revogado
 
-- O token dura 60 dias. O script o renova automaticamente a cada ~3 dias e guarda o novo no
-  Redis (chave `caderno:instagram:token`), que tem prioridade sobre o secret.
-- Se o token expirar (erro 190 / "token inválido ou expirado"): gere um novo no painel
-  (passo 3), atualize o secret `INSTAGRAM_ACCESS_TOKEN` e **apague a chave
-  `caderno:instagram:token` no Redis** (console do Upstash), para o novo secret voltar a valer.
+No login unificado o token de usuário do sistema **não expira e não é renovado** pelo script
+(o Redis não guarda token). Ele só deixa de funcionar se for revogado (erro 190, "token
+revogado ou inválido" no log do workflow). Nesse caso:
+
+1. Gere um novo token em Casos de uso > API do Instagram > Gerar token (passo 3).
+2. Atualize o secret `INSTAGRAM_ACCESS_TOKEN` no GitHub.
 
 ## Idempotência e limites
 
@@ -83,3 +93,13 @@ Defina `INSTAGRAM_ATIVO=false`. Nada é publicado e nenhuma chamada à API é fe
   `caderno:instagram:trava:{slug}`. Para republicar uma notícia, apague a marca dela.
 - A Meta limita a **50 publicações por 24h** por conta (um carrossel conta como 1). O volume
   do Caderno (~7 por dia) fica bem abaixo. Ao atingir limite, o workflow avisa e sai sem erro.
+
+## Modo antigo (login do Instagram)
+
+Para apps antigos que ainda têm a "Instagram API with Instagram Login" (host
+`graph.instagram.com`, permissões `instagram_business_basic` e
+`instagram_business_content_publish`), defina a variável `INSTAGRAM_MODO=instagram`. Nesse modo
+o token gerado em "API setup with Instagram login" dura 60 dias, é renovado automaticamente a
+cada ~3 dias e guardado no Redis (`caderno:instagram:token`, que tem prioridade sobre o
+secret); a versão padrão da API é `v24.0`. Se o token expirar (erro 190): gere outro, atualize
+o secret `INSTAGRAM_ACCESS_TOKEN` e apague a chave `caderno:instagram:token` no Redis.
