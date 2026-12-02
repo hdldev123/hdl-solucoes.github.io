@@ -27,3 +27,6 @@ dist-ssr
 .opencode/
 
 docs/
+
+# Saídas de verificação no navegador (Playwright MCP): podem conter URLs com segredos
+.playwright-mcp/
