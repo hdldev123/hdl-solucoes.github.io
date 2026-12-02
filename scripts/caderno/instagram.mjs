@@ -273,13 +273,17 @@ export async function executarInstagram({
     const total = render.contarSlides(completo);
     const legenda = montarLegenda(completo, site);
 
+    const unificado = env.INSTAGRAM_MODO !== 'instagram';
     const criarCliente = typeof instagram === 'function'
       ? instagram
       : instagram
         ? () => instagram
-        : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, fetchFn });
+        : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, modo: unificado ? 'unificado' : 'instagram', fetchFn });
 
-    const escolha = await escolherToken(redis, env, agora);
+    const escolha = unificado
+      // Login unificado: token de usuário do sistema (não expira); o Redis não guarda token.
+      ? { token: env.INSTAGRAM_ACCESS_TOKEN || '', origem: 'secret', precisaRenovar: false }
+      : await escolherToken(redis, env, agora);
     if (!escolha.token) {
       console.error('ERRO: nenhum token do Instagram disponível (defina o secret INSTAGRAM_ACCESS_TOKEN).');
       return 1;
@@ -316,7 +320,7 @@ export async function executarInstagram({
     try {
       mediaId = await publicarCom(token);
     } catch (e) {
-      if (e?.codigo === 190 && origem === 'redis' && env.INSTAGRAM_ACCESS_TOKEN && env.INSTAGRAM_ACCESS_TOKEN !== token) {
+      if (e?.codigo === 190 && !unificado && origem === 'redis' && env.INSTAGRAM_ACCESS_TOKEN && env.INSTAGRAM_ACCESS_TOKEN !== token) {
         await aviso('AVISO: token do Redis rejeitado (190). Tentando com o secret INSTAGRAM_ACCESS_TOKEN.', env);
         await redis.del(CHAVE_TOKEN);
         mediaId = await publicarCom(env.INSTAGRAM_ACCESS_TOKEN);
@@ -336,6 +340,10 @@ export async function executarInstagram({
       return 0;
     }
     if (e instanceof ErroInstagram) {
+      if (e.codigo === 190 && env.INSTAGRAM_MODO !== 'instagram') {
+        console.error('ERRO: o token do Instagram foi revogado ou é inválido (código 190). Gere um novo em Casos de uso > API do Instagram > Gerar token e atualize o secret INSTAGRAM_ACCESS_TOKEN.');
+        return 1;
+      }
       console.error(`ERRO: Instagram respondeu ${e.status}${e.codigo != null ? ` (código ${e.codigo})` : ''}${e.codigo === 190 ? ' — token inválido ou expirado' : ''}: ${e.mensagem}`);
       return 1;
     }

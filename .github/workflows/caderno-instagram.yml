@@ -4,10 +4,12 @@
 # ao terminar com sucesso, dispara este. O script escolhe a notícia mais antiga das últimas 12h
 # que ainda não tem marca no Redis (1 por rodada), espera o deploy da Vercel servir o JSON e os
 # slides (/api/caderno/ig/{slug}.{n}.jpg), cria os itens do carrossel e publica via
-# "Instagram API with Instagram Login". A idempotência fica no Upstash Redis.
+# "Instagram API with Unified Login" (graph.facebook.com; INSTAGRAM_MODO=instagram usa o login
+# antigo do Instagram). A idempotência fica no Upstash Redis.
 #
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
-# publicado. O token de 60 dias é renovado automaticamente (e guardado no Redis).
+# publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
+# se for revogado, gere outro no painel da Meta e atualize o secret.
 # Guia de configuração: scripts/caderno/INSTAGRAM.md
 name: Caderno HDL — carrossel no Instagram
 
@@ -54,6 +56,7 @@ jobs:
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+          INSTAGRAM_MODO: ${{ vars.INSTAGRAM_MODO }}
           INSTAGRAM_ATIVO: ${{ vars.INSTAGRAM_ATIVO }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
           SITE_URL: ${{ vars.SITE_URL }}

@@ -175,7 +175,7 @@ test('renovação: token do secret sem registro é renovado e gravado', async ()
   const raiz = await criarRaiz([post('a', 1)]);
   const ig = igFalso();
   const redis = redisFalso();
-  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET, INSTAGRAM_MODO: 'instagram' };
   await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env }));
   assert.equal(ig.chamadas.filter((c) => c[0] === 'renovar').length, 1);
   const reg = JSON.parse(redis.m.get('caderno:instagram:token'));
@@ -184,7 +184,7 @@ test('renovação: token do secret sem registro é renovado e gravado', async ()
 });
 
 test('renovação: token do Redis recente não renova; antigo renova', async () => {
-  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET, INSTAGRAM_MODO: 'instagram' };
   const registro = (diasAtras) => JSON.stringify({
     token: TOKEN_REDIS, renovadoEm: new Date(AGORA.getTime() - diasAtras * 86400000).toISOString(), expiraEm: new Date(AGORA.getTime() + 30 * 86400000).toISOString(),
   });
@@ -204,7 +204,7 @@ test('falha na renovação não derruba a publicação', async () => {
   const raiz = await criarRaiz([post('a', 1)]);
   const ig = igFalso({ renovar: 'falha' });
   const redis = redisFalso();
-  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET, INSTAGRAM_MODO: 'instagram' };
   assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
   assert.ok(redis.m.has('caderno:instagram:publicado:a'));
   assert.equal(ig.chamadas.find((c) => c[0] === 'item')[2], TOKEN_SECRET);
@@ -218,7 +218,7 @@ test('erro 190 com token do Redis cai para o secret', async () => {
       token: TOKEN_REDIS, renovadoEm: AGORA.toISOString(), expiraEm: new Date(AGORA.getTime() + 86400000).toISOString(),
     }),
   });
-  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET, INSTAGRAM_MODO: 'instagram' };
   assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
   assert.ok(redis.m.has('caderno:instagram:publicado:a'));
   assert.equal(redis.m.has('caderno:instagram:token'), false);
@@ -277,7 +277,7 @@ test('cliente da API: chamadas, header e espera até FINISHED', async () => {
     if (String(url).includes('fields=status_code')) return { ok: true, status: 200, json: async () => ({ status_code: estados.shift() }) };
     return { ok: true, status: 200, json: async () => ({ id: '99', user_id: '7', access_token: 'n', expires_in: 10 }) };
   };
-  const ig = criarInstagram({ token: 'T', fetchFn });
+  const ig = criarInstagram({ token: 'T', modo: 'instagram', fetchFn });
   assert.equal(await ig.criarItemCarrossel('https://x/1.jpg'), '99'); // resolve /me uma vez
   assert.ok(urls[0][0].includes('/v24.0/me?'));
   assert.ok(urls[1][0].endsWith('/v24.0/7/media'));
@@ -297,4 +297,72 @@ test('deployPronto: fallback do SPA (200 com HTML) não conta como deploy pronto
     headers: { get: () => (String(url).endsWith('.jpg') ? 'image/jpeg' : 'text/html; charset=utf-8') },
   });
   assert.equal(await deployPronto('https://site.test', 'noticia-20261201', fetchFn), false);
+});
+
+test('cliente unificado: usa graph.facebook.com/v27.0 e descobre o ID por /me/assigned_instagram_accounts', async () => {
+  const urls = [];
+  const fetchFn = async (url, init) => {
+    urls.push([String(url), init]);
+    if (String(url).includes('assigned_instagram_accounts')) return { ok: true, status: 200, json: async () => ({ data: [{ id: '1784', username: 'hdlsolucoes' }] }) };
+    return { ok: true, status: 200, json: async () => ({ id: '55' }) };
+  };
+  const ig = criarInstagram({ token: 'T', fetchFn });
+  assert.equal(await ig.criarItemCarrossel('https://x/1.jpg'), '55');
+  assert.ok(urls[0][0].startsWith('https://graph.facebook.com/v27.0/me/assigned_instagram_accounts?'));
+  assert.ok(urls[0][0].includes('fields=id%2Cusername'));
+  assert.equal(urls[1][0], 'https://graph.facebook.com/v27.0/1784/media');
+  assert.equal(urls[1][1].headers.Authorization, 'Bearer T');
+  assert.deepEqual(await ig.obterUsuario(), { id: '1784', username: 'hdlsolucoes' });
+});
+
+test('cliente unificado: lista vazia de contas gera erro claro', async () => {
+  const fetchFn = async () => ({ ok: true, status: 200, json: async () => ({ data: [] }) });
+  const ig = criarInstagram({ token: 'T', fetchFn });
+  await assert.rejects(ig.publicar('c'), (e) => e instanceof ErroInstagram && /Nenhuma conta do Instagram atribuída/.test(e.message));
+});
+
+test('cliente unificado: renovarToken lança erro', async () => {
+  const ig = criarInstagram({ token: 'T', fetchFn: async () => { throw new Error('não deveria chamar'); } });
+  await assert.rejects(ig.renovarToken(), (e) => e instanceof ErroInstagram && /não usa renovação/.test(e.message));
+});
+
+test('modo unificado: não lê/grava a chave de token, não renova e publica com o secret', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = redisFalso({
+    'caderno:instagram:token': JSON.stringify({ token: TOKEN_REDIS, renovadoEm: hAtras(100), expiraEm: new Date(AGORA.getTime() + 86400000).toISOString() }),
+  });
+  const lidas = [];
+  const getOriginal = redis.get;
+  redis.get = async (k) => { lidas.push(k); return getOriginal(k); };
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
+  assert.equal(lidas.includes('caderno:instagram:token'), false);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'renovar').length, 0);
+  assert.equal(ig.chamadas.find((c) => c[0] === 'item')[2], TOKEN_SECRET);
+  assert.equal(JSON.parse(redis.m.get('caderno:instagram:token')).token, TOKEN_REDIS);
+  assert.ok(redis.m.has('caderno:instagram:publicado:a'));
+});
+
+test('modo unificado: erro 190 retorna 1 com orientação de gerar novo token, sem vazar o token', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso({ tokenAceito: 'OUTRO' });
+  const redis = redisFalso();
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const erros = [];
+  const original = console.error;
+  console.error = (...a) => erros.push(a.join(' '));
+  let r;
+  try {
+    r = await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env }));
+  } finally {
+    console.error = original;
+  }
+  assert.equal(r, 1);
+  const saida = erros.join(' | ');
+  assert.match(saida, /revogado ou é inválido/);
+  assert.match(saida, /Gerar token/);
+  assert.ok(!saida.includes(TOKEN_SECRET));
+  assert.equal(redis.m.has('caderno:instagram:publicado:a'), false);
+  assert.equal(redis.m.has('caderno:instagram:trava:a'), false);
 });
