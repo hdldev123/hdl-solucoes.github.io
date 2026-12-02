@@ -1,8 +1,64 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-01T22:05:11.672Z",
-  "proximaAtualizacao": "2026-12-02T09:23:00.000Z",
+  "atualizadoEm": "2026-12-02T09:05:01.684Z",
+  "proximaAtualizacao": "2026-12-02T13:23:00.000Z",
   "posts": [
+    {
+      "slug": "google-enfrenta-processo-de-pais-e-pressao-politica-nos-estados-20261202",
+      "titulo": "Google enfrenta processo de pais e pressão política nos Estados Unidos por causa de inteligência artificial",
+      "subtitulo": "Ação judicial protocolada no Texas exige a remoção da tecnologia Gemini de ambientes escolares e parlamentares solicitam investigação federal.",
+      "resumo": "Pais de alunos e parlamentares americanos movimentam-se contra o Google para barrar a imposição de ferramentas de inteligência artificial em escolas públicas e privadas.",
+      "categoria": "negocios",
+      "tags": [
+        "google",
+        "inteligencia artificial",
+        "educacao",
+        "eua",
+        "processo"
+      ],
+      "publicadoEm": "2026-12-02T09:05:01.684Z",
+      "tempoLeitura": 3,
+      "destaque": 10.59,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/02/pais-processam-google-para-tirar-ia-gemini-de-ferramentas-educacionais-nos-eua.ghtml"
+        }
+      ],
+      "chave": [
+        "google",
+        "gemini",
+        "us",
+        "parents",
+        "sue",
+        "eliminate",
+        "ai",
+        "technology",
+        "schools",
+        "pais",
+        "processam",
+        "tirar",
+        "ia",
+        "ferramentas",
+        "educacionais",
+        "eua"
+      ],
+      "entidades": [
+        "google",
+        "gemini",
+        "eua",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/02/pais-processam-google-para-tirar-ia-gemini-de-ferramentas-educacionais-nos-eua.ghtml"
+      ]
+    },
     {
       "slug": "google-atualiza-o-android-com-criador-de-videos-transcricao-de-sinais-20261201",
       "titulo": "Google atualiza o Android com criador de vídeos, transcrição de sinais e novos recursos",

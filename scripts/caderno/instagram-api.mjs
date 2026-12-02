@@ -1,0 +1,125 @@
+// Cliente mínimo da "Instagram API with Instagram Login" (host graph.instagram.com).
+// Publica carrosséis: cria os itens (imagens), o container do carrossel e publica.
+const HOST = 'https://graph.instagram.com';
+const TIMEOUT_MS = 30000;
+
+export class ErroInstagram extends Error {
+  constructor({ status = 0, codigo = null, mensagem = 'Erro desconhecido' } = {}) {
+    super(mensagem);
+    this.name = 'ErroInstagram';
+    this.status = status;
+    this.codigo = codigo;
+    this.mensagem = mensagem;
+  }
+}
+
+const dormir = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function ocultar(texto, token) {
+  let saida = String(texto ?? '');
+  if (token) saida = saida.split(token).join('***');
+  return saida;
+}
+
+export function criarInstagram({ token, userId, versao = 'v24.0', fetchFn = fetch } = {}) {
+  const base = `${HOST}/${versao}`;
+  let idUsuario = userId || '';
+
+  async function chamar(metodo, url, { params = {}, comHeader = true } = {}) {
+    const headers = { Accept: 'application/json' };
+    if (comHeader && token) headers.Authorization = `Bearer ${token}`;
+    const init = { method: metodo, headers, signal: AbortSignal.timeout(TIMEOUT_MS) };
+    let alvo = url;
+    if (metodo === 'GET') {
+      const qs = new URLSearchParams(params).toString();
+      if (qs) alvo += `${url.includes('?') ? '&' : '?'}${qs}`;
+    } else {
+      headers['Content-Type'] = 'application/x-www-form-urlencoded';
+      init.body = new URLSearchParams(params).toString();
+    }
+
+    let resp;
+    try {
+      resp = await fetchFn(alvo, init);
+    } catch (e) {
+      throw new ErroInstagram({ status: 0, mensagem: `Falha de rede ao chamar o Instagram: ${ocultar(e?.message, token)}` });
+    }
+    const corpo = await resp.json().catch(() => null);
+    if (!resp.ok || corpo?.error) {
+      const erro = corpo?.error || {};
+      throw new ErroInstagram({
+        status: resp.status,
+        codigo: erro.code ?? null,
+        mensagem: ocultar(erro.message || `Instagram respondeu ${resp.status}`, token),
+      });
+    }
+    return corpo;
+  }
+
+  async function obterUsuario() {
+    return chamar('GET', `${base}/me`, { params: { fields: 'user_id,username' } });
+  }
+
+  async function resolverUserId() {
+    if (!idUsuario) {
+      const u = await obterUsuario();
+      idUsuario = String(u.user_id || u.id || '');
+      if (!idUsuario) throw new ErroInstagram({ mensagem: 'Não foi possível descobrir o ID do usuário do Instagram.' });
+    }
+    return idUsuario;
+  }
+
+  return {
+    obterUsuario,
+
+    async criarItemCarrossel(imageUrl) {
+      const id = await resolverUserId();
+      const r = await chamar('POST', `${base}/${id}/media`, { params: { image_url: imageUrl, is_carousel_item: 'true' } });
+      return r.id;
+    },
+
+    async criarCarrossel(children, legenda) {
+      const id = await resolverUserId();
+      const r = await chamar('POST', `${base}/${id}/media`, {
+        params: { media_type: 'CAROUSEL', children: children.join(','), caption: legenda },
+      });
+      return r.id;
+    },
+
+    async statusContainer(containerId) {
+      return chamar('GET', `${base}/${containerId}`, { params: { fields: 'status_code,status' } });
+    },
+
+    async aguardarContainer(containerId, { tentativas = 20, intervaloMs = 3000, esperar = dormir } = {}) {
+      let ultimo = null;
+      for (let i = 0; i < tentativas; i++) {
+        ultimo = await this.statusContainer(containerId);
+        const codigo = ultimo.status_code;
+        if (codigo === 'FINISHED') return ultimo;
+        if (codigo === 'ERROR' || codigo === 'EXPIRED') {
+          throw new ErroInstagram({
+            status: 400,
+            mensagem: `Container ${containerId} terminou com ${codigo}${ultimo.status ? `: ${ocultar(ultimo.status, token)}` : ''}`,
+          });
+        }
+        await esperar(intervaloMs);
+      }
+      throw new ErroInstagram({ status: 0, mensagem: `Container ${containerId} não ficou pronto a tempo (último estado: ${ultimo?.status_code || 'desconhecido'}).` });
+    },
+
+    async publicar(creationId) {
+      const id = await resolverUserId();
+      const r = await chamar('POST', `${base}/${id}/media_publish`, { params: { creation_id: creationId } });
+      return r.id;
+    },
+
+    /** Renova o token de longa duração (a API exige o token na query string). */
+    async renovarToken() {
+      const r = await chamar('GET', `${HOST}/refresh_access_token`, {
+        params: { grant_type: 'ig_refresh_token', access_token: token },
+        comHeader: false,
+      });
+      return { access_token: r.access_token, expires_in: r.expires_in };
+    },
+  };
+}

@@ -1,7 +1,7 @@
 {
   "name": "vite-react-typescript-starter",
   "private": true,
-  "version": "1.4.7",
+  "version": "1.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,13 +12,16 @@
     "caderno:coletar": "node scripts/caderno/coletar.mjs"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@upstash/redis": "^1.41.1",
     "@vercel/schedules": "^0.0.3",
     "framer-motion": "^12.23.12",
+    "jpeg-js": "^0.4.4",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-intersection-observer": "^9.16.0"
+    "react-intersection-observer": "^9.16.0",
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",

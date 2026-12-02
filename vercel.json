@@ -14,6 +14,10 @@
   "functions": {
     "api/caderno/agendador.js": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
+    "api/caderno/ig/[arquivo].js": {
+      "includeFiles": "api/_assets/fontes/**",
+      "memory": 1024
     }
   },
   "schedules": {
