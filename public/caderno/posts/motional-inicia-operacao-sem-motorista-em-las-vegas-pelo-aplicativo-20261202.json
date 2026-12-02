@@ -1,0 +1,70 @@
+{
+  "versao": 1,
+  "slug": "motional-inicia-operacao-sem-motorista-em-las-vegas-pelo-aplicativo-20261202",
+  "titulo": "Motional inicia operação sem motorista em Las Vegas pelo aplicativo Uber",
+  "subtitulo": "Frota de veículos Hyundai Ioniq 5 passa a atender passageiros em áreas específicas de Las Vegas de forma totalmente autônoma.",
+  "resumo": "A empresa Motional lança seu serviço de robotáxis totalmente autônomos em Las Vegas por meio da plataforma Uber, após uma reformulação em sua tecnologia de inteligência artificial.",
+  "categoria": "ia",
+  "tags": [
+    "robotaxi",
+    "motional",
+    "uber",
+    "las vegas",
+    "veiculos autonomos"
+  ],
+  "publicadoEm": "2026-12-02T13:57:11.591Z",
+  "atualizadoEm": "2026-12-02T13:57:11.591Z",
+  "tempoLeitura": 3,
+  "palavras": 423,
+  "pontosChave": [
+    "Veículos Hyundai Ioniq 5 operam sem motorista humano em Las Vegas.",
+    "Serviço foi integrado diretamente à plataforma da Uber.",
+    "Passageiros podem escolher entre carros autônomos e motoristas humanos.",
+    "Motional passou por reestruturação e adotou abordagem focada em inteligência artificial."
+  ],
+  "secoes": [
+    {
+      "titulo": "Expansão da autonomia urbana",
+      "paragrafos": [
+        "A cidade de Las Vegas passa a contar com uma nova opção de transporte autônomo com a chegada dos robotáxis da Motional à plataforma da Uber. Os veículos utilizados são modelos Hyundai Ioniq 5 equipados com tecnologia de condução autônoma, que passam a operar sem motoristas humanos na direção após um período inicial de testes com supervisão que teve início em março.",
+        "Os passageiros que solicitarem viagens nas categorias UberX, Uber Electric, Uber Comfort ou Uber Comfort Electric dentro da área de atendimento estipulada poderão ser direcionados a um robotaxi sem custo adicional. O sistema permite que o usuário aceite o veículo autônomo ou opte por um motorista humano, além de disponibilizar a preferência por veículos autônomos nas configurações do aplicativo."
+      ]
+    },
+    {
+      "titulo": "Tecnologia e reestruturação",
+      "paragrafos": [
+        "O lançamento comercial representa a conclusão de uma mudança estratégica iniciada pela Motional há mais de dois anos, quando a empresa decidiu paralisar os planos anteriores para reformular seu sistema de direção autônoma com foco em inteligência artificial. Com apoio financeiro contínuo do Grupo Hyundai Motor, a companhia substituiu abordagens baseadas em regras por um modelo de inteligência artificial unificado.",
+        "De acordo com a liderança da empresa, a meta é integrar o serviço à rotina diária dos passageiros por meio de aplicativos populares, dispensando a necessidade de cadastros em listas de espera ou downloads de softwares exclusivos. Os veículos oferecem telas internas com controles de temperatura, opções de entretenimento e suporte multilíngue em inglês, espanhol, francês e coreano."
+      ]
+    },
+    {
+      "titulo": "Cenário de mercado em Nevada",
+      "paragrafos": [
+        "A operação em Las Vegas insere a Motional em um mercado competitivo de mobilidade autônoma. A região já conta com a presença de outras empresas do setor, como a Zoox, cujos veículos autônomos também foram integrados recentemente ao aplicativo da Uber, tornando a cidade o primeiro local nos Estados Unidos a oferecer dois parceiros autônomos distintos na mesma plataforma.",
+        "Autoridades de transporte de Nevada aprovaram licenças comerciais que contemplam múltiplos operadores na região do Condado de Clark. Embora as permissões oficiais prevejam margens amplas para a expansão de frotas nos próximos meses, o início das operações ocorre de forma gradual, com pontos específicos de embarque e desembarque na faixa principal de Las Vegas e centros comerciais locais."
+      ]
+    }
+  ],
+  "porQueImporta": "A chegada de robotáxis totalmente autônomos a plataformas de grande escala como a Uber sinaliza o avanço prático da inteligência artificial aplicada ao transporte urbano. Para o setor de tecnologia e mobilidade, a integração em aplicativos de uso cotidiano demonstra que soluções autônomas deixam de ser restritas a testes fechados para disputar espaço no mercado de transporte de passageiros, exigindo adaptações na infraestrutura e nas expectativas regulatórias.",
+  "fontes": [
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas",
+      "titulo": "You can now hail a robotaxi through Uber in Las Vegas",
+      "publicadoEm": "2026-12-02T13:00:22.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+      "titulo": "Motional goes driverless in Las Vegas",
+      "publicadoEm": "2026-12-02T13:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-02T13:57:11.591Z"
+  }
+}
