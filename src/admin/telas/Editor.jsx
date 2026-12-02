@@ -5,8 +5,8 @@ import { validarDocumento } from '../../cms/validar.js';
 import { useAcoes } from '../acoes.js';
 import { useDocumento, useSessao } from '../Contexto.jsx';
 import FormularioCampo, { CampoProvider } from '../FormularioCampo.jsx';
-import { errosSob, rotulosSecoes } from '../logica.js';
-import { Botao, Mensagem, Modal, Pagina, Selo } from '../ui.jsx';
+import { errosSob, formatarData, rotulosSecoes } from '../logica.js';
+import { Botao, Mensagem, Modal, Pagina } from '../ui.jsx';
 import { BibliotecaMidia } from './Midia.jsx';
 
 const MAX_MENSAGEM = 300;
@@ -105,14 +105,10 @@ export default function Editor({ secaoId }) {
       descricao={secao.descricao}
       migalhas={[{ rotulo: grupo?.rotulo || 'Conteúdo', href: `#/${secao.grupo}` }]}
     >
-      <div className="adm-selos adm-selos--editor">
-        {naoSalva && <Selo tipo="aviso">Alterações não salvas</Selo>}
-        {difereDoPublicado && !naoSalva && <Selo tipo="info">Rascunho diferente do site</Selo>}
-        {!difereDoPublicado && !naoSalva && <Selo tipo="ok">Igual ao que está no ar</Selo>}
-      </div>
-
       {!podeEditar && <Mensagem tipo="aviso"><p>Seu papel só permite visualizar o conteúdo.</p></Mensagem>}
 
+      {/* Duas colunas como na edição de nós do Drupal: campos à esquerda, publicação à direita.
+          No celular a coluna de publicação vem depois dos campos. */}
       <form className="adm-editor" ref={formRef} onSubmit={salvar} noValidate>
         <CampoProvider value={ctx}>
           <fieldset className="adm-editor-campos" disabled={!podeEditar || doc.ocupado}>
@@ -129,46 +125,61 @@ export default function Editor({ secaoId }) {
           </fieldset>
         </CampoProvider>
 
-        {podeEditar && (
-          <div className="adm-barra-acoes">
-            <div className="adm-barra-mensagem">
-              <label htmlFor="adm-mensagem-revisao" className="adm-rotulo">
-                Mensagem de revisão <span className="adm-opcional">(opcional)</span>
-              </label>
-              <input
-                id="adm-mensagem-revisao"
-                className="adm-entrada"
-                type="text"
-                maxLength={MAX_MENSAGEM}
-                placeholder="O que mudou e por quê"
-                autoComplete="off"
-                value={mensagem}
-                onChange={(e) => setMensagem(e.target.value)}
-              />
-            </div>
-            <div className="adm-botoes adm-botoes--barra">
-              <Botao className="adm-botao adm-botao--primario" carregando={doc.ocupado} type="submit">
-                <Save size={16} aria-hidden="true" /> Salvar rascunho
-              </Botao>
-              <Botao className="adm-botao adm-botao--secundario" onClick={previa} disabled={doc.ocupado}>
-                <Eye size={16} aria-hidden="true" /> Pré-visualizar
-              </Botao>
-              {podePublicar && (
-                <Botao className="adm-botao adm-botao--destaque" onClick={publicar} disabled={doc.ocupado || !podePublicarAgora}>
-                  <Rocket size={16} aria-hidden="true" /> Publicar
+        <aside className="adm-editor-lateral" aria-label="Publicação">
+          <section className="adm-publicacao">
+            <h2 className="adm-rotulo-caps">Publicação</h2>
+            <p className="adm-publicacao-estado">
+              {naoSalva && <><span className="adm-ponto adm-ponto--aviso" aria-hidden="true" /> Alterações não salvas</>}
+              {difereDoPublicado && !naoSalva && <><span className="adm-ponto adm-ponto--info" aria-hidden="true" /> Rascunho diferente do site</>}
+              {!difereDoPublicado && !naoSalva && <><span className="adm-ponto adm-ponto--ok" aria-hidden="true" /> Igual ao que está no ar</>}
+            </p>
+            <dl className="adm-publicacao-meta">
+              <div><dt>No ar</dt><dd>{doc.publicado ? formatarData(doc.publicado.publicadoEm) : 'conteúdo original'}</dd></div>
+              {doc.temRascunho && <div><dt>Rascunho</dt><dd>{doc.atualizadoPor || '—'}, {formatarData(doc.atualizadoEm)}</dd></div>}
+            </dl>
+
+            {podeEditar && (
+              <>
+                <div className="adm-campo">
+                  <label htmlFor="adm-mensagem-revisao" className="adm-rotulo">
+                    Mensagem de revisão <span className="adm-opcional">(opcional)</span>
+                  </label>
+                  <textarea
+                    id="adm-mensagem-revisao"
+                    className="adm-entrada adm-entrada--curta"
+                    rows={2}
+                    maxLength={MAX_MENSAGEM}
+                    placeholder="O que mudou e por quê"
+                    autoComplete="off"
+                    value={mensagem}
+                    onChange={(e) => setMensagem(e.target.value)}
+                  />
+                </div>
+                <div className="adm-publicacao-botoes">
+                  <Botao className="adm-botao adm-botao--primario" carregando={doc.ocupado} type="submit">
+                    <Save size={16} aria-hidden="true" /> Salvar rascunho
+                  </Botao>
+                  <Botao className="adm-botao adm-botao--secundario" onClick={previa} disabled={doc.ocupado}>
+                    <Eye size={16} aria-hidden="true" /> Pré-visualizar
+                  </Botao>
+                  {podePublicar && (
+                    <Botao className="adm-botao adm-botao--destaque" onClick={publicar} disabled={doc.ocupado || !podePublicarAgora}>
+                      <Rocket size={16} aria-hidden="true" /> Publicar
+                    </Botao>
+                  )}
+                </div>
+                <Botao
+                  className="adm-botao adm-botao--texto adm-botao--pequeno"
+                  onClick={restaurar}
+                  disabled={doc.ocupado || !doc.docPublicado || (!difereDoPublicado && !naoSalva)}
+                  title="Desfaz as alterações desta seção e volta ao texto que está no ar"
+                >
+                  <RotateCcw size={15} aria-hidden="true" /> Restaurar ao publicado
                 </Botao>
-              )}
-              <Botao
-                className="adm-botao adm-botao--texto"
-                onClick={restaurar}
-                disabled={doc.ocupado || !doc.docPublicado || !difereDoPublicado && !naoSalva}
-                title="Desfaz as alterações desta seção e volta ao texto que está no ar"
-              >
-                <RotateCcw size={16} aria-hidden="true" /> Restaurar seção ao publicado
-              </Botao>
-            </div>
-          </div>
-        )}
+              </>
+            )}
+          </section>
+        </aside>
       </form>
 
       <Modal aberto={Boolean(seletor)} onFechar={() => setSeletor(null)} titulo="Escolher imagem da biblioteca" largo>
