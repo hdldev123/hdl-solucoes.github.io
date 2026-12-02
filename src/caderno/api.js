@@ -115,8 +115,19 @@ export function marcarDenuncia(id) {
 
 /* ---------- Newsletter ---------- */
 
-export const assinarNewsletter = ({ email, site = '', tempo = 0 }) =>
-  chamar('newsletter', { metodo: 'POST', corpo: { email, acao: 'assinar', site, tempo } });
+export const assinarNewsletter = ({ email, site = '', tempo = 0, preferencias }) =>
+  chamar('newsletter', { metodo: 'POST', corpo: { email, acao: 'assinar', site, tempo, preferencias } });
 
 export const cancelarNewsletter = ({ email, site = '', tempo = 0 }) =>
   chamar('newsletter', { metodo: 'POST', corpo: { email, acao: 'cancelar', site, tempo } });
+
+export const pedirLinkPreferencias = ({ email, site = '', tempo = 0 }) =>
+  chamar('newsletter', { metodo: 'POST', corpo: { email, acao: 'preferencias', site, tempo } });
+
+/** Resposta: { email, inscrito, preferencias }. 401 = link inválido; 410 = expirado. */
+export const lerPreferencias = (t) =>
+  chamar(`newsletter-preferencias?t=${encodeURIComponent(t)}`);
+
+/** acao: 'salvar' | 'pausar' | 'retomar' | 'cancelar' | 'desinteresse'. */
+export const salvarPreferencias = ({ t, acao, preferencias }) =>
+  chamar('newsletter-preferencias', { metodo: 'POST', corpo: { t, acao, preferencias } });

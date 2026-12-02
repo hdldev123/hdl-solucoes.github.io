@@ -1,7 +1,8 @@
 import { criarHandler } from '../_lib/http.js';
 import { criarBrevo, urlSite } from '../_lib/brevo.js';
 import { gerarToken } from '../_lib/token.js';
-import { emailConfirmarInscricao, emailConfirmarCancelamento } from '../_lib/emails-newsletter.js';
+import { emailConfirmarInscricao, emailConfirmarCancelamento, emailLinkPreferencias } from '../_lib/emails-newsletter.js';
+import { normalizarPreferencias, NIVEL_PADRAO } from '../../src/caderno/relevancia.js';
 
 const MENSAGEM = 'Se o endereço for válido, você receberá um e-mail para confirmar.';
 const RE_EMAIL = /^[^\s@<>"',;:()[\]\\]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
@@ -23,7 +24,7 @@ const neutro = () => ({ status: 200, corpo: { ok: true, mensagem: MENSAGEM } });
 export async function processar({ corpo, agora, deps = {} }) {
   const email = normalizarEmail(corpo.email);
   if (!email) return { status: 400, corpo: { erro: 'Informe um e-mail válido.' } };
-  if (corpo.acao !== 'assinar' && corpo.acao !== 'cancelar') {
+  if (!['assinar', 'cancelar', 'preferencias'].includes(corpo.acao)) {
     return { status: 400, corpo: { erro: 'Ação inválida.' } };
   }
   // Honeypot preenchido ou envio rápido demais: resposta neutra, sem enviar nada.
@@ -32,9 +33,20 @@ export async function processar({ corpo, agora, deps = {} }) {
   const brevo = deps.brevo || (brevoPadrao ||= criarBrevo());
   if (!brevo.configurado) return { status: 503, corpo: { erro: 'Newsletter indisponível no momento.' } };
 
-  const token = gerarToken({ email, acao: corpo.acao, agora });
-  const link = `${urlSite()}/api/caderno/newsletter-confirmar?t=${encodeURIComponent(token)}`;
-  const msg = corpo.acao === 'assinar' ? emailConfirmarInscricao({ link }) : emailConfirmarCancelamento({ link });
+  let dados;
+  if (corpo.acao === 'assinar') {
+    const p = corpo.preferencias && typeof corpo.preferencias === 'object' ? corpo.preferencias : {};
+    const prefs = normalizarPreferencias(p, { nivelPadrao: NIVEL_PADRAO });
+    dados = { p: { n: prefs.nivel, a: prefs.assuntos.join(','), m: prefs.mensal ? 1 : 0 } };
+  }
+  const token = gerarToken({ email, acao: corpo.acao, agora, dados });
+  let msg;
+  if (corpo.acao === 'preferencias') {
+    msg = emailLinkPreferencias({ link: `${urlSite()}/caderno/?newsletter=preferencias&t=${encodeURIComponent(token)}` });
+  } else {
+    const link = `${urlSite()}/api/caderno/newsletter-confirmar?t=${encodeURIComponent(token)}`;
+    msg = corpo.acao === 'assinar' ? emailConfirmarInscricao({ link }) : emailConfirmarCancelamento({ link });
+  }
   try {
     await brevo.enviarTransacional({ para: email, assunto: msg.assunto, html: msg.html, texto: msg.texto, tags: ['newsletter-confirmacao'] });
   } catch (e) {

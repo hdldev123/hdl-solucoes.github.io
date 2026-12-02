@@ -230,6 +230,7 @@ function ArtigoConteudo({ post, indice }) {
               className="ouvir-inline"
               disabled={!leitor.suportado}
               aria-pressed={leitor.estado !== 'parado'}
+              aria-busy={leitor.carregando}
               onClick={() => (leitor.estado !== 'parado' ? leitor.parar() : leitor.tocar())}
             >
               <Headphones size={17} aria-hidden="true" />

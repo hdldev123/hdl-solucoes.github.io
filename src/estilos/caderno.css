@@ -1392,6 +1392,21 @@
   from { opacity: 0; transform: translateY(12px); }
 }
 
+.player-carregando {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.player-aviso {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
 .player-info {
   display: grid;
   flex: 1 1 140px;
