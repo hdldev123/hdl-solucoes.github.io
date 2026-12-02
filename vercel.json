@@ -1,9 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/caderno/:path*", "destination": "/index.html" }
+    { "source": "/caderno/:path*", "destination": "/index.html" },
+    { "source": "/admin", "has": [{ "type": "query", "key": "acesso" }], "destination": "/api/cms/porta" },
+    { "source": "/admin/:path*", "has": [{ "type": "query", "key": "acesso" }], "destination": "/api/cms/porta" },
+    { "source": "/admin", "has": [{ "type": "cookie", "key": "hdl_porta" }], "destination": "/index.html" },
+    { "source": "/admin/:path*", "has": [{ "type": "cookie", "key": "hdl_porta" }], "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
     {
       "source": "/caderno/(.*).json",
       "headers": [

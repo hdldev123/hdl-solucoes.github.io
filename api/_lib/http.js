@@ -43,7 +43,7 @@ export function gerarIpHash(ip, env = process.env) {
   return createHash('sha256').update(ip + sal).digest('hex');
 }
 
-class ErroHttp extends Error {
+export class ErroHttp extends Error {
   constructor(status, mensagem) {
     super(mensagem);
     this.status = status;
@@ -51,7 +51,7 @@ class ErroHttp extends Error {
 }
 
 // Vercel já parseia req.body; tratamos string, objeto, Buffer ou ausente (stream).
-export async function lerCorpo(req) {
+export async function lerCorpo(req, limite = LIMITE_CORPO) {
   let b = req.body;
   if (b === undefined || b === null) {
     if (typeof req.on !== 'function') return {};
@@ -59,21 +59,21 @@ export async function lerCorpo(req) {
     let total = 0;
     for await (const p of req) {
       total += p.length;
-      if (total > LIMITE_CORPO) throw new ErroHttp(413, 'Requisição grande demais.');
+      if (total > limite) throw new ErroHttp(413, 'Requisição grande demais.');
       partes.push(p);
     }
     b = Buffer.concat(partes).toString('utf8');
   }
   if (Buffer.isBuffer(b)) b = b.toString('utf8');
   if (typeof b === 'string') {
-    if (Buffer.byteLength(b) > LIMITE_CORPO) throw new ErroHttp(413, 'Requisição grande demais.');
+    if (Buffer.byteLength(b) > limite) throw new ErroHttp(413, 'Requisição grande demais.');
     if (!b.trim()) return {};
     try {
       b = JSON.parse(b);
     } catch {
       throw new ErroHttp(400, 'Corpo da requisição inválido.');
     }
-  } else if (Buffer.byteLength(JSON.stringify(b) ?? '') > LIMITE_CORPO) {
+  } else if (Buffer.byteLength(JSON.stringify(b) ?? '') > limite) {
     throw new ErroHttp(413, 'Requisição grande demais.');
   }
   if (!b || typeof b !== 'object' || Array.isArray(b)) throw new ErroHttp(400, 'Corpo da requisição inválido.');

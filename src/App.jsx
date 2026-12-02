@@ -1,17 +1,33 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   BookOpen,
   Briefcase,
   CheckCircle,
+  Cloud,
   Code2,
+  Cpu,
+  Database,
+  GraduationCap,
+  Globe,
+  Heart,
+  Layers,
+  Leaf,
   Mail,
   Map,
+  Rocket,
+  Shield,
+  ShoppingCart,
   Smartphone,
-  X,
+  Stethoscope,
+  Truck,
+  Users,
   Utensils,
   Wind,
+  X,
+  Zap,
 } from 'lucide-react';
 import logoClaro from './assets/logo-hdl-claro.webp';
 import logoEscuro from './assets/logo-hdl-escuro.webp';
@@ -20,75 +36,21 @@ import routesArtwork from './assets/recurso-grafico-rotas.webp';
 import SeletorTema from './SeletorTema.jsx';
 import { useTema } from './tema.js';
 import { dataRelativa, rotuloCategoria, urlDoPost, slugDaUrl, useIndice } from './caderno/dados.js';
+import { useConteudo } from './cms/useConteudo.js';
 import './estilos/global.css';
+import './estilos/cms-site.css';
 
 const Newsletter = lazy(() => import('./caderno/Newsletter.jsx'));
 const CadernoLista = lazy(() => import('./caderno/CadernoLista.jsx'));
 const CadernoArtigo = lazy(() => import('./caderno/CadernoArtigo.jsx'));
+const Painel = lazy(() => import('./admin/Painel.jsx'));
 
-const projects = [
-  {
-    name: 'Minha Gestão Financeira',
-    description:
-      'Receitas, despesas e objetivos financeiros organizados em uma experiência simples de acompanhar.',
-    icon: Smartphone,
-    visual: 'mobile',
-    status: 'Web + mobile',
-  },
-  {
-    name: 'Respire',
-    description:
-      'Meditação e exercícios respiratórios com a técnica 4-7-8 para alívio rápido da ansiedade e relaxamento.',
-    icon: Wind,
-    visual: 'breathe',
-    status: 'App mobile',
-  },
-  {
-    name: 'Rota Luz de Minas',
-    description:
-      'Rotas e pontos de atendimento organizados para apoiar decisões em campo.',
-    icon: Map,
-    visual: 'routes',
-    status: 'App mobile',
-    actions: [
-      {
-        href: 'https://rotaluzdeminas.vercel.app/',
-        label: 'Ver produto',
-        variant: 'primary',
-      },
-      {
-        type: 'support',
-        label: 'Precisando de suporte?',
-        variant: 'secondary',
-      },
-    ],
-  },
-  {
-    name: 'Rangô',
-    description:
-      'Gestão completa para fábrica de salgados com pedidos via WhatsApp, IA de negócios e logística inteligente.',
-    icon: Utensils,
-    visual: 'food',
-    status: 'Web + WhatsApp',
-  },
-];
-
-const supportLinks = [
-  {
-    label: 'Resetar senha',
-    description: 'Recuperação de acesso para usuários do aplicativo. Solicite o link de alteração de senha pelo aplicativo.',
-  },
-  {
-    href: '/rotaluzdeminas/exclusao-conta/',
-    label: 'Exclusão de conta',
-    description: 'Solicitação pública de remoção de conta e dados do produto.',
-  },
-  {
-    href: '/rotaluzdeminas/politica-privacidade/',
-    label: 'Política de privacidade',
-    description: 'Como os dados pessoais são tratados no Rota Luz de Minas.',
-  },
-];
+// Nome (ICONES do esquema do CMS) -> componente do lucide-react.
+const ICONES_LUCIDE = {
+  Smartphone, Wind, Map, Utensils, Code2, Briefcase, BookOpen, Mail, Globe, Shield, Database,
+  Cpu, Rocket, Users, Layers, Zap, Heart, Cloud, BarChart3, ShoppingCart, Truck, Stethoscope,
+  GraduationCap, Leaf,
+};
 
 const supportRoutePages = {
   '/rotaluzdeminas/reset-password/': {
@@ -110,6 +72,10 @@ function normalizePathname(pathname) {
     return '/';
   }
 
+  if (pathname === '/admin') {
+    return '/admin/';
+  }
+
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
 }
 
@@ -123,7 +89,18 @@ function SupportRouteFrame({ src, title }) {
   );
 }
 
-function ProjectVisual({ type }) {
+function ProjectVisual({ type, imagem }) {
+  if (type === 'imagem') {
+    // Sem imagem definida, cai num mockup neutro (sem quebrar o layout do cartão).
+    return imagem ? (
+      <div className="mockup mockup-imagem">
+        <img src={imagem} alt="" loading="lazy" />
+      </div>
+    ) : (
+      <div className="mockup mockup-imagem mockup-imagem-vazio" aria-hidden="true" />
+    );
+  }
+
   if (type === 'mobile') {
     return (
       <div className="mockup mockup-mobile" aria-hidden="true">
@@ -169,7 +146,7 @@ function ProjectVisual({ type }) {
   );
 }
 
-function BrevoContactForm({ isReady }) {
+function BrevoContactForm({ isReady, titulo, texto }) {
   const formRef = useRef(null);
   const recaptchaRef = useRef(null);
   const widgetIdRef = useRef(null);
@@ -294,12 +271,12 @@ function BrevoContactForm({ isReady }) {
             </div>
 
             <div className="sib-form-block sib-form-block-title">
-              <p>Fale com a HDL</p>
+              <p>{titulo}</p>
             </div>
 
             <div className="sib-form-block sib-form-block-copy">
               <div className="sib-text-form-block">
-                <p>Conte-nos sobre sua ideia e entraremos em contato em breve.</p>
+                <p>{texto}</p>
               </div>
             </div>
 
@@ -396,7 +373,98 @@ function PaginaCarregando() {
   return <div className="pagina-carregando" role="status" aria-label="Carregando" />;
 }
 
+// Texto com "\n" vira <br /> (campos textoLongo do CMS).
+function ComQuebras({ texto }) {
+  const linhas = String(texto ?? '').split('\n');
+  return linhas.map((linha, indice) => (
+    <Fragment key={indice}>
+      {indice > 0 ? <br /> : null}
+      {linha}
+    </Fragment>
+  ));
+}
+
+// Só usa o href quando for uma string não vazia.
+const hrefValido = (href) => (typeof href === 'string' && href.trim() ? href : undefined);
+
+const montarMailto = (email, assunto) =>
+  `mailto:${email}${assunto ? `?subject=${encodeURIComponent(assunto)}` : ''}`;
+
+// Exibe o e-mail com quebra de linha permitida logo após o "@".
+function EmailComQuebra({ email }) {
+  const [usuario, ...resto] = String(email ?? '').split('@');
+  if (!resto.length) return email;
+  return <>{usuario}@<wbr />{resto.join('@')}</>;
+}
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function PaginaManutencao({ site, manutencao }) {
+  const tema = useTema();
+
+  return (
+    <div className="site-shell manutencao-shell">
+      <div className="manutencao-tema"><SeletorTema {...tema} /></div>
+      <main className="manutencao" id="conteudo">
+        <img className="brand-logo brand-logo-light" src={logoClaro} alt={site.nome} width="600" height="358" />
+        <img className="brand-logo brand-logo-dark" src={logoEscuro} alt={site.nome} width="600" height="358" />
+        <h1><ComQuebras texto={manutencao.titulo} /></h1>
+        <p><ComQuebras texto={manutencao.mensagem} /></p>
+        {site.emailContato ? (
+          <a className="manutencao-email" href={montarMailto(site.emailContato)}>
+            <span><EmailComQuebra email={site.emailContato} /></span> <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        ) : null}
+      </main>
+    </div>
+  );
+}
+
+function FaixaPrevia({ manutencaoAtiva }) {
+  return (
+    <div className="faixa-previa" role="status">
+      <span>
+        Pré-visualização do rascunho — não publicado.
+        {manutencaoAtiva ? ' O modo de manutenção está ativo e será exibido no site publicado.' : ''}
+      </span>
+      <a href="/admin/">Voltar ao painel</a>
+    </div>
+  );
+}
+
 function HomePage() {
+  const { conteudo, pronto, previa } = useConteudo();
+  const { site, manutencao } = conteudo;
+
+  // Título e descrição da aba vêm do CMS (só na home).
+  useEffect(() => {
+    if (!pronto) return;
+    if (site.tituloAba) document.title = site.tituloAba;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && site.descricaoMeta) meta.setAttribute('content', site.descricaoMeta);
+  }, [pronto, site.tituloAba, site.descricaoMeta]);
+
+  if (!pronto) {
+    return <PaginaCarregando />;
+  }
+
+  if (manutencao.ativo && !previa) {
+    return <PaginaManutencao site={site} manutencao={manutencao} />;
+  }
+
+  return (
+    <>
+      {previa ? <FaixaPrevia manutencaoAtiva={manutencao.ativo} /> : null}
+      <HomeConteudo conteudo={conteudo} />
+    </>
+  );
+}
+
+function HomeConteudo({ conteudo }) {
+  const {
+    site, menu, avisoGlobal, modalContato, suporte,
+    hero, valor, projetos, processo, sobre, caderno, vagas, contato,
+  } = conteudo;
   const tema = useTema();
   const { posts: postsRecentes, estado: estadoCaderno } = useCadernoRecentes();
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -458,29 +526,44 @@ function HomePage() {
     };
   }, [isContactModalOpen, isSupportModalOpen]);
 
+  const emailContato = site.emailContato;
+  const mostrarAviso = avisoGlobal.ativo && avisoGlobal.texto;
+
   return (
     <div className="site-shell">
+      {mostrarAviso ? (
+        <div className={`aviso-global aviso-global-${avisoGlobal.tom === 'alerta' ? 'alerta' : 'info'}`} role="status">
+          <span>{avisoGlobal.texto}</span>
+          {hrefValido(avisoGlobal.link) && avisoGlobal.rotuloLink ? (
+            <a
+              href={avisoGlobal.link}
+              {...(avisoGlobal.link.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              {avisoGlobal.rotuloLink} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="HDL Soluções, início">
-          <img className="brand-logo brand-logo-light" src={logoClaro} alt="HDL Soluções" width="600" height="358" />
-          <img className="brand-logo brand-logo-dark" src={logoEscuro} alt="HDL Soluções" width="600" height="358" />
+        <a className="brand" href="#inicio" aria-label={`${site.nome}, início`}>
+          <img className="brand-logo brand-logo-light" src={logoClaro} alt={site.nome} width="600" height="358" />
+          <img className="brand-logo brand-logo-dark" src={logoEscuro} alt={site.nome} width="600" height="358" />
         </a>
 
         <nav className="site-nav" aria-label="Navegação principal">
-          <a href="#projetos">Projetos</a>
-          <a href="#processo">Como fazemos</a>
-          <a href="#sobre">Quem somos</a>
-          <a href="/caderno/">Caderno</a>
-          <a href="#vagas">Vagas</a>
+          {menu.itens.map((item, indice) => (
+            <a href={hrefValido(item.href)} key={`${item.rotulo}-${indice}`}>{item.rotulo}</a>
+          ))}
         </nav>
 
         <div className="header-actions">
           <SeletorTema {...tema} />
 
           <button className="header-contact" type="button" onClick={() => setIsContactModalOpen(true)}>
-            <span>Fale com a HDL</span> <ArrowUpRight size={16} aria-hidden="true" />
+            <span>{modalContato.kicker}</span> <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -488,19 +571,20 @@ function HomePage() {
       <main id="conteudo">
         <section className="hero" id="inicio">
           <div className="hero-copy">
-            <span className="eyebrow"><i /> Software que chega ao mundo real</span>
-            <h1>Produtos digitais claros, úteis e prontos para rodar.</h1>
-            <p>
-              A HDL transforma problemas de negócio em experiências web e mobile,
-              da primeira decisão ao produto em operação.
-            </p>
+            <span className="eyebrow"><i /> {hero.eyebrow}</span>
+            <h1><ComQuebras texto={hero.titulo} /></h1>
+            <p>{hero.texto}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projetos">
-                Ver projetos <ArrowRight size={18} aria-hidden="true" />
-              </a>
-              <a className="text-link" href="mailto:suportehdlsolucoes@hdlsolucoes.dev.br?subject=Quero%20conversar%20com%20a%20HDL">
-                Tenho uma ideia <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+              {hero.ctaPrimarioRotulo ? (
+                <a className="button button-primary" href={hrefValido(hero.ctaPrimarioHref)}>
+                  {hero.ctaPrimarioRotulo} <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              ) : null}
+              {hero.ctaSecundarioRotulo ? (
+                <a className="text-link" href={hrefValido(hero.ctaSecundarioHref)}>
+                  {hero.ctaSecundarioRotulo} <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -510,230 +594,221 @@ function HomePage() {
             </div>
             <div className="signal-card">
               <div className="signal-card-header">
-                <span><i /> produto em operação</span>
+                <span><i /> {hero.cardRotulo}</span>
                 <Code2 size={20} aria-hidden="true" />
               </div>
               <div className="signal-main">
-                <span>Ideia validada</span>
-                <strong>Produto<br />entregue.</strong>
+                <span>{hero.cardLinha}</span>
+                <strong><ComQuebras texto={hero.cardTitulo} /></strong>
               </div>
               <div className="signal-progress"><i /></div>
               <div className="signal-footer">
-                <span><CheckCircle size={16} /> Estratégia</span>
-                <span><CheckCircle size={16} /> Design</span>
-                <span><CheckCircle size={16} /> Código</span>
+                {hero.cardEtapas.map((etapa, indice) => (
+                  <span key={`${etapa}-${indice}`}><CheckCircle size={16} /> {etapa}</span>
+                ))}
               </div>
             </div>
             <div className="hero-stamp">
-              <span>HDL</span>
-              <small>pensar · construir · evoluir</small>
+              <span>{hero.seloTitulo}</span>
+              <small>{hero.seloSubtitulo}</small>
             </div>
           </div>
         </section>
 
-        <section className="value-section" aria-labelledby="value-title">
-          <div className="value-intro">
-            <span className="eyebrow eyebrow-light">O que isso significa para você</span>
-            <h2 id="value-title">Capacidade completa para colocar uma boa ideia em movimento.</h2>
-            <p>
-              Você não contrata apenas código. A HDL conecta visão de negócio,
-              experiência e engenharia para entregar algo que as pessoas consigam usar.
-            </p>
-          </div>
-          <div className="value-grid">
-            <article>
-              <span>01</span>
-              <strong>Produtos reais</strong>
-              <p>Software pensado para ser usado, medido e evoluído, não apenas apresentado.</p>
-            </article>
-            <article>
-              <span>02</span>
-              <strong>Web + mobile</strong>
-              <p>Experiências consistentes no navegador e no bolso de quem usa.</p>
-            </article>
-            <article>
-              <span>03</span>
-              <strong>Do escopo à evolução</strong>
-              <p>Estratégia, design, código, publicação e melhoria contínua no mesmo fluxo.</p>
-            </article>
-            <article>
-              <span>04</span>
-              <strong>Time próximo</strong>
-              <p>Contato direto com quem decide e constrói, sem ruído entre você e a entrega.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="section projects" id="projetos">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Projetos selecionados</span>
-              <h2>O trabalho fala primeiro.</h2>
+        {valor.visivel !== false ? (
+          <section className="value-section" aria-labelledby="value-title">
+            <div className="value-intro">
+              <span className="eyebrow eyebrow-light">{valor.eyebrow}</span>
+              <h2 id="value-title"><ComQuebras texto={valor.titulo} /></h2>
+              <p>{valor.texto}</p>
             </div>
-            <p>
-              Produtos criados para contextos diferentes, com a mesma atenção ao
-              que precisa funcionar de verdade.
-            </p>
-          </div>
+            <div className="value-grid">
+              {valor.itens.map((item, indice) => (
+                <article key={`${item.titulo}-${indice}`}>
+                  <span>{pad2(indice + 1)}</span>
+                  <strong>{item.titulo}</strong>
+                  <p>{item.texto}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
-          <div className="content-notice" role="note">
-            Nomes, textos e acessos abaixo são provisórios e aguardam validação da equipe.
-          </div>
+        {projetos.visivel !== false ? (
+          <section className="section projects" id="projetos">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">{projetos.eyebrow}</span>
+                <h2>{projetos.titulo}</h2>
+              </div>
+              <p>{projetos.texto}</p>
+            </div>
 
-          <div className="projects-grid">
-            {projects.map(({ name, description, icon: Icon, visual, status, actions }, index) => (
-              <article className={`project-card project-card-${visual}`} key={name}>
-                <div className="project-meta">
-                  <span className="project-number">0{index + 1}</span>
-                  <span className="project-status">{status}</span>
-                </div>
-                <ProjectVisual type={visual} />
-                <div className="project-copy">
-                  <span className="project-icon"><Icon size={18} aria-hidden="true" /></span>
-                  <div>
-                    <h3>{name}</h3>
-                    <p>{description}</p>
+            {projetos.aviso ? (
+              <div className="content-notice" role="note">{projetos.aviso}</div>
+            ) : null}
+
+            <div className="projects-grid">
+              {projetos.itens.map((projeto, index) => {
+                const Icone = ICONES_LUCIDE[projeto.icone] || Code2;
+                const acoes = projeto.acoes ?? [];
+                return (
+                  <article className={`project-card project-card-${projeto.visual}`} key={`${projeto.nome}-${index}`}>
+                    <div className="project-meta">
+                      <span className="project-number">{pad2(index + 1)}</span>
+                      <span className="project-status">{projeto.status}</span>
+                    </div>
+                    <ProjectVisual type={projeto.visual} imagem={projeto.imagem} />
+                    <div className="project-copy">
+                      <span className="project-icon"><Icone size={18} aria-hidden="true" /></span>
+                      <div>
+                        <h3>{projeto.nome}</h3>
+                        <p>{projeto.descricao}</p>
+                      </div>
+                    </div>
+                    {acoes.length ? (
+                      <div className="project-actions">
+                        {acoes.map(({ href, rotulo, variante, tipo }, i) => (
+                          tipo === 'suporte' ? (
+                            <button
+                              key={`${rotulo}-${i}`}
+                              className={`project-card-action project-card-action-${variante}`}
+                              type="button"
+                              onClick={() => setIsSupportModalOpen(true)}
+                            >
+                              <span>{rotulo}</span>
+                              <ArrowUpRight size={14} aria-hidden="true" />
+                            </button>
+                          ) : (
+                            <a
+                              key={`${rotulo}-${i}`}
+                              className={`project-card-action project-card-action-${variante}`}
+                              href={hrefValido(href)}
+                              {...(hrefValido(href)?.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                            >
+                              <span>{rotulo}</span>
+                              <ArrowUpRight size={14} aria-hidden="true" />
+                            </a>
+                          )
+                        ))}
+                      </div>
+                    ) : projeto.textoSemAcoes ? (
+                      <span className="project-access">{projeto.textoSemAcoes}</span>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
+
+        {processo.visivel !== false ? (
+          <section className="section process" id="processo">
+            <div className="process-intro">
+              <span className="eyebrow eyebrow-light">{processo.eyebrow}</span>
+              <h2><ComQuebras texto={processo.titulo} /></h2>
+              <p>{processo.texto}</p>
+            </div>
+            <ol className="process-list">
+              {processo.passos.map((passo, indice) => (
+                <li key={`${passo.titulo}-${indice}`}>
+                  <span>{pad2(indice + 1)}</span>
+                  <div><strong>{passo.titulo}</strong><p>{passo.texto}</p></div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
+        {sobre.visivel !== false ? (
+          <section className="section about" id="sobre">
+            <div className="about-story">
+              <div>
+                <span className="eyebrow">{sobre.eyebrow}</span>
+                <h2><ComQuebras texto={sobre.titulo} /></h2>
+              </div>
+              <div className="about-copy">
+                {sobre.paragrafos.map((paragrafo, indice) => (
+                  <p key={indice}><ComQuebras texto={paragrafo} /></p>
+                ))}
+                {sobre.destaques.length ? (
+                  <div className="about-signature">
+                    {sobre.destaques.map((destaque, indice) => <span key={`${destaque}-${indice}`}>{destaque}</span>)}
                   </div>
-                </div>
-                {actions?.length ? (
-                  <div className="project-actions">
-                    {actions.map(({ href, label, variant, type }) => (
-                      type === 'support' ? (
-                        <button
-                          key={label}
-                          className={`project-card-action project-card-action-${variant}`}
-                          type="button"
-                          onClick={() => setIsSupportModalOpen(true)}
-                        >
-                          <span>{label}</span>
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </button>
-                      ) : (
-                        <a
-                          key={label}
-                          className={`project-card-action project-card-action-${variant}`}
-                          href={href}
-                          {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                        >
-                          <span>{label}</span>
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      )
-                    ))}
-                  </div>
-                ) : (
-                  <span className="project-access">Acesso em validação</span>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section process" id="processo">
-          <div className="process-intro">
-            <span className="eyebrow eyebrow-light">Como fazemos</span>
-            <h2>Menos cerimônia.<br />Mais produto.</h2>
-            <p>
-              Entramos no problema, priorizamos o essencial e construímos em ciclos
-              curtos, com decisões visíveis do início ao pós-lançamento.
-            </p>
-          </div>
-          <ol className="process-list">
-            <li><span>01</span><div><strong>Entender</strong><p>Objetivo, contexto e medida de sucesso.</p></div></li>
-            <li><span>02</span><div><strong>Resolver</strong><p>Experiência, tecnologia e entrega lado a lado.</p></div></li>
-            <li><span>03</span><div><strong>Evoluir</strong><p>Produto no ar, aprendizado e próximo ciclo.</p></div></li>
-          </ol>
-        </section>
-
-        <section className="section about" id="sobre">
-          <div className="about-story">
-            <div>
-              <span className="eyebrow">Quem somos</span>
-              <h2>Tecnologia feita por gente que entende o peso da entrega.</h2>
-            </div>
-            <div className="about-copy">
-              <p>
-                Somos cinco desenvolvedores full-stack com experiência em energia,
-                finanças e infraestrutura. Reunimos diferentes especialidades para
-                resolver problemas de negócio sem separar estratégia de execução.
-              </p>
-              <p>
-                Na HDL, quem participa da conversa também participa da construção.
-                Isso mantém as decisões claras, o projeto próximo e a tecnologia a
-                serviço do que realmente precisa funcionar.
-              </p>
-              <div className="about-signature">
-                <span>5 especialistas</span>
-                <span>Web · Mobile · Infra</span>
-                <span>Uma equipe, ponta a ponta</span>
+                ) : null}
               </div>
             </div>
-          </div>
+          </section>
+        ) : null}
 
-        </section>
+        {caderno.visivel !== false ? (
+          <section className="section journal" id="blog">
+            <div className="section-heading journal-heading">
+              <div>
+                <span className="eyebrow"><BookOpen size={15} /> {caderno.eyebrow}</span>
+                <h2>{caderno.titulo}</h2>
+              </div>
+              <div className="journal-side">
+                <span className="coming-label">{caderno.rotuloAtualizacao}</span>
+                <a className="text-link" href="/caderno/">{caderno.rotuloLink} <ArrowRight size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <div className="notes-grid">
+              {postsRecentes.length ? postsRecentes.map((post) => (
+                <a className="note-card note-card-link" href={urlDoPost(post.slug)} key={post.slug}>
+                  <span>{rotuloCategoria(post.categoria)} · {dataRelativa(post.publicadoEm)}</span>
+                  <h3>{post.titulo}</h3>
+                  <small>Ler notícia <ArrowUpRight size={13} aria-hidden="true" /></small>
+                </a>
+              )) : [0, 1, 2].map((n) => (
+                <article className="note-card" key={n} aria-hidden={n > 0 ? 'true' : undefined}>
+                  <span>{estadoCaderno === 'carregando' ? 'Carregando…' : 'Caderno HDL'}</span>
+                  <h3>{estadoCaderno === 'carregando' ? ' ' : 'Primeiras notícias a caminho'}</h3>
+                  <small>{estadoCaderno === 'carregando' ? ' ' : caderno.rotuloAtualizacao}</small>
+                </article>
+              ))}
+            </div>
+            <Suspense fallback={null}><Newsletter variante="compacta" /></Suspense>
+          </section>
+        ) : null}
 
-        <section className="section journal" id="blog">
-          <div className="section-heading journal-heading">
+        {vagas.visivel !== false ? (
+          <section className="careers" id="vagas">
+            <div className="careers-icon"><Briefcase size={25} aria-hidden="true" /></div>
             <div>
-              <span className="eyebrow"><BookOpen size={15} /> Caderno HDL</span>
-              <h2>Ideias para construir melhor.</h2>
+              <span className="eyebrow eyebrow-light">{vagas.eyebrow}</span>
+              <h2>{vagas.titulo}</h2>
             </div>
-            <div className="journal-side">
-              <span className="coming-label">Atualizado a cada 4h</span>
-              <a className="text-link" href="/caderno/">Ver Caderno completo <ArrowRight size={16} aria-hidden="true" /></a>
-            </div>
-          </div>
-          <div className="notes-grid">
-            {postsRecentes.length ? postsRecentes.map((post) => (
-              <a className="note-card note-card-link" href={urlDoPost(post.slug)} key={post.slug}>
-                <span>{rotuloCategoria(post.categoria)} · {dataRelativa(post.publicadoEm)}</span>
-                <h3>{post.titulo}</h3>
-                <small>Ler notícia <ArrowUpRight size={13} aria-hidden="true" /></small>
-              </a>
-            )) : [0, 1, 2].map((n) => (
-              <article className="note-card" key={n} aria-hidden={n > 0 ? 'true' : undefined}>
-                <span>{estadoCaderno === 'carregando' ? 'Carregando…' : 'Caderno HDL'}</span>
-                <h3>{estadoCaderno === 'carregando' ? ' ' : 'Primeiras notícias a caminho'}</h3>
-                <small>{estadoCaderno === 'carregando' ? ' ' : 'Atualizado a cada 4h'}</small>
-              </article>
-            ))}
-          </div>
-          <Suspense fallback={null}><Newsletter variante="compacta" /></Suspense>
-        </section>
-
-        <section className="careers" id="vagas">
-          <div className="careers-icon"><Briefcase size={25} aria-hidden="true" /></div>
-          <div>
-            <span className="eyebrow eyebrow-light">Trabalhe com a gente</span>
-            <h2>Gosta de transformar problemas em produto?</h2>
-          </div>
-          <a href="mailto:suportehdlsolucoes@hdlsolucoes.dev.br?subject=Quero%20trabalhar%20com%20a%20HDL">
-            Apresente-se <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        </section>
-
-        <section className="contact" id="contato">
-          <div className="contact-kicker"><Mail size={18} /> Um canal direto, sem etapas desnecessárias.</div>
-          <h2>Tem um problema que merece uma boa solução?</h2>
-          <p>Abra o formulário e deixe seu e-mail para contato ou fale direto com o time da HDL.</p>
-          <div className="contact-actions">
-            <button className="contact-cta" type="button" onClick={() => setIsContactModalOpen(true)}>
-              Abrir formulário <ArrowUpRight size={22} aria-hidden="true" />
-            </button>
-            <a className="contact-email" href="mailto:suportehdlsolucoes@hdlsolucoes.dev.br?subject=Novo%20projeto%20com%20a%20HDL">
-              <span>suportehdlsolucoes@<wbr />hdlsolucoes.dev.br</span> <ArrowUpRight size={30} aria-hidden="true" />
+            <a href={montarMailto(emailContato, vagas.emailAssunto)}>
+              {vagas.rotuloBotao} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-          </div>
-        </section>
+          </section>
+        ) : null}
+
+        {contato.visivel !== false ? (
+          <section className="contact" id="contato">
+            <div className="contact-kicker"><Mail size={18} /> {contato.kicker}</div>
+            <h2>{contato.titulo}</h2>
+            <p>{contato.texto}</p>
+            <div className="contact-actions">
+              <button className="contact-cta" type="button" onClick={() => setIsContactModalOpen(true)}>
+                {contato.rotuloBotao} <ArrowUpRight size={22} aria-hidden="true" />
+              </button>
+              <a className="contact-email" href={montarMailto(emailContato, contato.emailAssunto)}>
+                <span><EmailComQuebra email={emailContato} /></span> <ArrowUpRight size={30} aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+        ) : null}
       </main>
 
       <footer className="site-footer">
         <a className="brand brand-footer" href="#inicio" aria-label="Voltar ao início">
-          <img className="brand-logo brand-logo-light" src={logoClaro} alt="HDL Soluções" width="600" height="358" />
-          <img className="brand-logo brand-logo-dark" src={logoEscuro} alt="HDL Soluções" width="600" height="358" />
+          <img className="brand-logo brand-logo-light" src={logoClaro} alt={site.nome} width="600" height="358" />
+          <img className="brand-logo brand-logo-dark" src={logoEscuro} alt={site.nome} width="600" height="358" />
         </a>
-        <p>Produtos digitais pensados para funcionar.</p>
-        <span>© {new Date().getFullYear()} HDL Soluções</span>
+        <p>{site.fraseRodape}</p>
+        <span>© {new Date().getFullYear()} {site.nome}</span>
       </footer>
 
       <div
@@ -751,9 +826,9 @@ function HomePage() {
         >
           <div className="contact-modal-head">
             <div>
-              <span className="contact-modal-kicker">Fale com a HDL</span>
-              <h2 id="contact-modal-title">Vamos entender o seu projeto.</h2>
-              <p>Preencha o formulário para deixarmos o retorno no seu melhor e-mail.</p>
+              <span className="contact-modal-kicker">{modalContato.kicker}</span>
+              <h2 id="contact-modal-title">{modalContato.titulo}</h2>
+              <p><ComQuebras texto={modalContato.texto} /></p>
             </div>
             <button
               className="contact-modal-close"
@@ -766,11 +841,15 @@ function HomePage() {
           </div>
 
           <div className="contact-modal-frame">
-            <BrevoContactForm isReady={isBrevoReady} />
+            <BrevoContactForm
+              isReady={isBrevoReady}
+              titulo={modalContato.tituloFormulario}
+              texto={modalContato.textoFormulario}
+            />
           </div>
 
-          <a className="contact-modal-email" href="mailto:suportehdlsolucoes@hdlsolucoes.dev.br?subject=Novo%20projeto%20com%20a%20HDL">
-            <span>Ou fale direto: suportehdlsolucoes@<wbr />hdlsolucoes.dev.br</span> <ArrowUpRight size={18} aria-hidden="true" />
+          <a className="contact-modal-email" href={montarMailto(emailContato, contato.emailAssunto)}>
+            <span>Ou fale direto: <EmailComQuebra email={emailContato} /></span> <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </section>
       </div>
@@ -790,16 +869,14 @@ function HomePage() {
         >
           <div className="contact-modal-head support-modal-head">
             <div>
-              <span className="contact-modal-kicker">Rota Luz de Minas</span>
-              <h2 id="support-modal-title">Suporte e páginas públicas do produto.</h2>
-              <p>
-                Escolha abaixo a página que deseja abrir no domínio oficial da HDL Soluções.
-              </p>
+              <span className="contact-modal-kicker">{suporte.kicker}</span>
+              <h2 id="support-modal-title">{suporte.titulo}</h2>
+              <p><ComQuebras texto={suporte.texto} /></p>
             </div>
             <button
               className="contact-modal-close"
               type="button"
-              aria-label="Fechar suporte do Rota Luz de Minas"
+              aria-label={`Fechar suporte${suporte.kicker ? ` do ${suporte.kicker}` : ''}`}
               onClick={() => setIsSupportModalOpen(false)}
             >
               <X size={18} aria-hidden="true" />
@@ -807,23 +884,23 @@ function HomePage() {
           </div>
 
           <div className="support-link-list">
-            {supportLinks.map(({ href, label, description }) => {
-              if (!href) {
+            {suporte.links.map(({ href, rotulo, descricao }, indice) => {
+              if (!hrefValido(href)) {
                 return (
-                  <div key={label} className="support-link-card" role="note">
+                  <div key={`${rotulo}-${indice}`} className="support-link-card" role="note">
                     <div>
-                      <strong>{label}</strong>
-                      <p>{description}</p>
+                      <strong>{rotulo}</strong>
+                      <p>{descricao}</p>
                     </div>
                   </div>
                 );
               }
 
               return (
-                <a key={href} className="support-link-card" href={href}>
+                <a key={`${href}-${indice}`} className="support-link-card" href={href}>
                   <div>
-                    <strong>{label}</strong>
-                    <p>{description}</p>
+                    <strong>{rotulo}</strong>
+                    <p>{descricao}</p>
                   </div>
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
@@ -844,6 +921,10 @@ function App() {
   }
 
   const pathname = normalizePathname(window.location.pathname);
+
+  if (pathname.startsWith('/admin/')) {
+    return <Suspense fallback={<PaginaCarregando />}><Painel /></Suspense>;
+  }
 
   if (pathname === '/caderno/') {
     return <Suspense fallback={<PaginaCarregando />}><CadernoLista /></Suspense>;

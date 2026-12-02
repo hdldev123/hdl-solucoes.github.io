@@ -156,6 +156,10 @@
 
 .caderno-filtros {
   display: grid;
+  /* minmax(0, 1fr): sem isso a coluna implícita "auto" cresce até a largura mínima do
+     conteúdo da busca (select + input intrínseco) e estoura a tela no celular. */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 16px;
   margin-bottom: 32px;
   padding: 20px 0;
@@ -167,6 +171,8 @@
 
 .busca {
   position: relative;
+  width: 100%;
+  min-width: 0;
   max-width: 720px;
 }
 
@@ -254,7 +260,8 @@
 }
 
 .busca-campo input {
-  flex: 1;
+  flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   min-height: 46px;
   padding: 0;
