@@ -896,7 +896,8 @@
 .selo-ia-detalhe {
   margin-top: 10px;
   padding: 14px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink-soft);
   font-size: 14px;
@@ -908,7 +909,6 @@
   margin-bottom: 36px;
   padding: 22px 24px;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -1867,7 +1867,7 @@
   .selo-ia-detalhe {
     display: block !important;
     margin: 0;
-    border-left: 2px solid #000;
+    border: 1px solid #888;
     background: none;
     font-size: 9pt;
   }
@@ -1879,7 +1879,6 @@
   .pontos-chave,
   .por-que-importa {
     border: 1px solid #888;
-    border-left-width: 4px;
     background: #fff;
     color: #000;
     break-inside: avoid;
