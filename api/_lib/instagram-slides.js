@@ -198,7 +198,9 @@ function gerar(categoria, slug) {
   };
 }
 
-function svgArte(categoria, slug) {
+// comPixels: os "pixels" decorativos só aparecem na capa; nos demais slides o texto ocupa o
+// centro e eles ficariam por cima das letras.
+function svgArte(categoria, slug, comPixels = true) {
   const L = LARGURA;
   const A = ALTURA;
   const Icone = ICONES_CATEGORIA[categoria] || Newspaper;
@@ -233,17 +235,17 @@ function svgArte(categoria, slug) {
     <circle cx="${g.arco.cx}" cy="${g.arco.cy}" r="${g.arco.raio * 0.72}" fill="none" stroke="${corArco}" stroke-opacity="0.18" stroke-width="1.6" stroke-dasharray="5 12"/>
     ${g.ondas.map((o) => `<path d="${o.d}" fill="none" stroke="${corTraco}" stroke-opacity="${o.opac}" stroke-width="${o.largura}"/>`).join('')}
     ${icone}
-    ${g.pixels.filter((p) => p.y < 560 || p.y > 1260).map((p) => `${p.duplo ? `<rect x="${p.x - 14}" y="${p.y - 14}" width="26" height="26" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2.4"/>` : ''}<rect x="${p.x}" y="${p.y}" width="26" height="26" fill="${p.ambar ? AMBAR : '#fff'}" fill-opacity="${p.ambar ? 0.95 : 0.8}"/>`).join('')}`;
+    ${(comPixels ? g.pixels : []).filter((p) => p.y < 560 || p.y > 1260).map((p) => `${p.duplo ? `<rect x="${p.x - 14}" y="${p.y - 14}" width="26" height="26" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2.4"/>` : ''}<rect x="${p.x}" y="${p.y}" width="26" height="26" fill="${p.ambar ? AMBAR : '#fff'}" fill-opacity="${p.ambar ? 0.95 : 0.8}"/>`).join('')}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}"><defs>${defs}</defs>${corpo}</svg>`;
 }
 
 const cacheArte = new Map();
-function artePng(post) {
-  const chave = `${post?.categoria}:${post?.slug}`;
+function artePng(post, capa) {
+  const chave = `${post?.categoria}:${post?.slug}:${capa ? 'capa' : 'interno'}`;
   if (!cacheArte.has(chave)) {
     if (cacheArte.size >= 8) cacheArte.clear();
-    const png = new Resvg(svgArte(post?.categoria, post?.slug || ''), { fitTo: { mode: 'width', value: LARGURA } }).render().asPng();
+    const png = new Resvg(svgArte(post?.categoria, post?.slug || '', capa), { fitTo: { mode: 'width', value: LARGURA } }).render().asPng();
     cacheArte.set(chave, `data:image/png;base64,${Buffer.from(png).toString('base64')}`);
   }
   return cacheArte.get(chave);
@@ -420,7 +422,7 @@ function vnodeSlide(post, s, n, total) {
     {
       type: 'img',
       props: {
-        src: artePng(post), width: LARGURA, height: ALTURA, style: { position: 'absolute', left: 0, top: 0 },
+        src: artePng(post, capa), width: LARGURA, height: ALTURA, style: { position: 'absolute', left: 0, top: 0 },
       },
     },
     div({

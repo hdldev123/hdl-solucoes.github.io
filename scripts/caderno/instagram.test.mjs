@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  lerArgs, selecionarCandidatos, montarLegenda, montarHashtags, executarInstagram,
+  lerArgs, selecionarCandidatos, montarLegenda, montarHashtags, executarInstagram, deployPronto,
 } from './instagram.mjs';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 
@@ -289,4 +289,12 @@ test('cliente da API: chamadas, header e espera até FINISHED', async () => {
   assert.ok(urls.at(-1)[0].includes('refresh_access_token'));
   estados = ['ERROR'];
   await assert.rejects(ig.aguardarContainer('99', { esperar: async () => {} }), /ERROR/);
+});
+
+test('deployPronto: fallback do SPA (200 com HTML) não conta como deploy pronto', async () => {
+  const fetchFn = async (url) => ({
+    status: 200,
+    headers: { get: () => (String(url).endsWith('.jpg') ? 'image/jpeg' : 'text/html; charset=utf-8') },
+  });
+  assert.equal(await deployPronto('https://site.test', 'noticia-20261201', fetchFn), false);
 });

@@ -140,7 +140,9 @@ export async function deployPronto(site, slug, fetchFn = fetch) {
   try {
     const json = await fetchFn(`${site}/caderno/posts/${slug}.json`, { signal: AbortSignal.timeout(15000) });
     json.body?.cancel?.().catch?.(() => {});
-    if (json.status !== 200) return false;
+    // Antes do deploy, o rewrite "/caderno/:path*" responde 200 com o index.html: exige JSON.
+    const tipoJson = json.headers?.get?.('content-type') || '';
+    if (json.status !== 200 || !/json/i.test(tipoJson)) return false;
     const slide = await fetchFn(`${site}/api/caderno/ig/${slug}.1.jpg`, { signal: AbortSignal.timeout(30000) });
     slide.body?.cancel?.().catch?.(() => {});
     const tipo = slide.headers?.get?.('content-type') || '';

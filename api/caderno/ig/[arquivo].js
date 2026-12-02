@@ -33,6 +33,9 @@ export async function processar({ arquivo, fetchFn = fetch, env = process.env })
     });
     if (resposta.status === 404) return texto(404, 'Notícia não encontrada.');
     if (!resposta.ok) throw new Error(`Falha ao buscar o post (${resposta.status})`);
+    // O rewrite "/caderno/:path*" do vercel.json devolve o index.html (200) para JSON inexistente.
+    const tipo = resposta.headers?.get?.('content-type') || 'application/json';
+    if (!/json/i.test(tipo)) return texto(404, 'Notícia não encontrada.');
     const post = await resposta.json();
     if (n > contarSlides(post)) return texto(404, 'Slide não encontrado.');
 

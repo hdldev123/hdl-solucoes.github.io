@@ -112,3 +112,12 @@ test('endpoint: 200 com JPEG e cache longo', async () => {
   assert.equal(r.corpo[0], 0xFF);
   assert.equal(r.corpo[1], 0xD8);
 });
+
+test('endpoint: fallback do SPA (200 com HTML) é tratado como notícia inexistente', async () => {
+  const fetchFn = async () => ({
+    ok: true, status: 200, headers: { get: () => 'text/html; charset=utf-8' }, json: async () => { throw new Error('não é JSON'); },
+  });
+  const r = await processar({ arquivo: 'nao-existe-20261201.1.jpg', fetchFn, env });
+  assert.equal(r.status, 404);
+  assert.equal(r.headers['Cache-Control'], 'no-store');
+});
