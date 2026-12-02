@@ -12,6 +12,7 @@
     "caderno:coletar": "node scripts/caderno/coletar.mjs"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@resvg/resvg-js": "^2.6.2",
     "@upstash/redis": "^1.41.1",
     "@vercel/schedules": "^0.0.3",

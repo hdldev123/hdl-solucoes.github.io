@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
-import { Pause, Play, SkipBack, SkipForward, Square } from 'lucide-react';
+import { Loader2, Pause, Play, SkipBack, SkipForward, Square } from 'lucide-react';
 import { VELOCIDADES } from './useLeitorVoz.js';
 
 export default function PlayerVoz({ leitor }) {
   const {
     estado, indice, total, itemAtual, velocidade, vozes, vozUri,
     tocar, pausar, parar, anterior, proximo, alterarVelocidade, alterarVoz,
+    carregando, modo, caiuNoNavegador,
   } = leitor;
 
   const ativo = estado !== 'parado';
@@ -33,7 +34,9 @@ export default function PlayerVoz({ leitor }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [ativo, parar]);
 
-  const status = estado === 'falando'
+  const status = estado === 'falando' && carregando
+    ? 'Preparando áudio'
+    : estado === 'falando'
     ? `Lendo parágrafo ${indice + 1} de ${total}`
     : estado === 'pausado'
       ? `Leitura pausada no parágrafo ${indice + 1} de ${total}`
@@ -46,6 +49,11 @@ export default function PlayerVoz({ leitor }) {
         <section className="player-voz" aria-label="Leitura em voz alta">
           <div className="player-info">
             <strong>{estado === 'pausado' ? 'Pausado' : 'Ouvindo'}</strong>
+            {carregando && estado === 'falando' ? (
+              <span className="player-carregando">
+                <Loader2 size={13} className="girar" aria-hidden="true" /> Preparando áudio…
+              </span>
+            ) : null}
             <span className="player-progresso">{indice + 1} de {total}</span>
             <div
               className="player-barra"
@@ -87,7 +95,7 @@ export default function PlayerVoz({ leitor }) {
                 {VELOCIDADES.map((v) => <option key={v} value={v}>{String(v).replace('.', ',')}x</option>)}
               </select>
             </label>
-            {vozes.length > 1 ? (
+            {modo === 'navegador' && vozes.length > 1 ? (
               <label>
                 <span className="sr-only">Voz</span>
                 <select value={vozUri} onChange={(e) => alterarVoz(e.target.value)} aria-label="Voz">
@@ -96,6 +104,9 @@ export default function PlayerVoz({ leitor }) {
               </label>
             ) : null}
           </div>
+          {modo === 'navegador' && caiuNoNavegador ? (
+            <p className="player-aviso">Voz do navegador (a voz natural não está disponível agora).</p>
+          ) : null}
         </section>
       ) : null}
     </>

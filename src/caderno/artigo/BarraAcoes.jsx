@@ -164,6 +164,7 @@ export default function BarraAcoes({
           className={`acao acao-ouvir${ouvindo ? ' acao-ouvir-ativo' : ''}`}
           disabled={!leitor.suportado}
           aria-pressed={ouvindo}
+          aria-busy={leitor.carregando}
           aria-label={ouvindo ? 'Parar leitura em voz alta' : 'Ouvir notícia'}
           data-tip={ouvindo ? 'Parar leitura' : 'Ouvir notícia'}
           title={leitor.suportado ? undefined : 'Seu navegador não oferece leitura em voz alta.'}
