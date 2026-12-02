@@ -1,8 +1,78 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-02T18:08:52.096Z",
-  "proximaAtualizacao": "2026-12-02T22:23:00.000Z",
+  "atualizadoEm": "2026-12-02T22:05:52.620Z",
+  "proximaAtualizacao": "2026-12-03T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "openai-expande-acesso-aos-agentes-dots-e-amplia-parceria-com-a-20261202",
+      "titulo": "OpenAI expande acesso aos agentes Dots e amplia parceria com a Salesforce",
+      "subtitulo": "Novas ferramentas de inteligência artificial autônoma chegam a mais assinantes do ChatGPT e ganham integração profunda com fluxos corporativos e aplicativos móveis.",
+      "resumo": "A OpenAI anunciou a expansão dos agentes autônomos Dots para assinantes do ChatGPT Plus, usuários corporativos e países europeus, além de reforçar uma ampla parceria com a Salesforce para integrar fluxos de trabalho empresariais.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "dots",
+        "salesforce",
+        "inteligencia artificial"
+      ],
+      "publicadoEm": "2026-12-02T22:05:52.620Z",
+      "tempoLeitura": 3,
+      "destaque": 19.49,
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/02/inteligencia-artificial/openai-libera-agentes-pessoais-do-chatgpt-para-mais-assinantes-veja-novidades"
+        }
+      ],
+      "chave": [
+        "openai",
+        "dots",
+        "chatgpt",
+        "plus",
+        "rolls",
+        "agent",
+        "brings",
+        "personal",
+        "agents",
+        "users",
+        "20",
+        "month",
+        "tier",
+        "libera",
+        "agentes",
+        "pessoais",
+        "assinantes",
+        "veja",
+        "novidades",
+        "salesforce",
+        "expand",
+        "partnership",
+        "bring",
+        "workflows"
+      ],
+      "entidades": [
+        "openai",
+        "dots",
+        "chatgpt",
+        "plus",
+        "salesforce"
+      ],
+      "urls": [
+        "https://openai.com/index/expanding-our-salesforce-partnership",
+        "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
+        "https://olhardigital.com.br/2026/12/02/inteligencia-artificial/openai-libera-agentes-pessoais-do-chatgpt-para-mais-assinantes-veja-novidades",
+        "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier"
+      ]
+    },
     {
       "slug": "retrospectivas-de-2026-do-youtube-e-youtube-music-chegam-com-foco-em-20261202",
       "titulo": "Retrospectivas de 2026 do YouTube e YouTube Music chegam com foco em inteligência artificial",
