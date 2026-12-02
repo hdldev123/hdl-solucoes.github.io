@@ -1,0 +1,67 @@
+// Slides JPEG do carrossel do Instagram, servidos por URL pública:
+//   /api/caderno/ig/{slug}.{n}.jpg   (n = 1..9, 1-based)
+// O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
+import { renderizarSlide, contarSlides } from '../../_lib/instagram-slides.js';
+
+const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9])\.jpg$/;
+const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
+const TIMEOUT_MS = 8000;
+
+function urlSite(env) {
+  const base = env.SITE_URL
+    || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : SITE_PADRAO);
+  return String(base).replace(/\/+$/, '');
+}
+
+const texto = (status, mensagem) => ({
+  status,
+  headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+  corpo: mensagem,
+});
+
+/** Lógica pura (testável): resolve o nome do arquivo em { status, headers, corpo }. */
+export async function processar({ arquivo, fetchFn = fetch, env = process.env }) {
+  const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
+  if (!m) return texto(400, 'Nome de arquivo inválido.');
+  const [, slug, nTexto] = m;
+  const n = Number(nTexto);
+
+  try {
+    const resposta = await fetchFn(`${urlSite(env)}/caderno/posts/${slug}.json`, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (resposta.status === 404) return texto(404, 'Notícia não encontrada.');
+    if (!resposta.ok) throw new Error(`Falha ao buscar o post (${resposta.status})`);
+    const post = await resposta.json();
+    if (n > contarSlides(post)) return texto(404, 'Slide não encontrado.');
+
+    const corpo = await renderizarSlide(post, n);
+    return {
+      status: 200,
+      headers: {
+        'Content-Type': 'image/jpeg',
+        'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable',
+      },
+      corpo,
+    };
+  } catch (erro) {
+    console.error('[caderno/ig] erro ao gerar slide:', erro);
+    return texto(500, 'Erro ao gerar o slide.');
+  }
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.statusCode = 405;
+    res.setHeader('Allow', 'GET, HEAD');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end('Método não permitido.');
+    return;
+  }
+  const { status, headers, corpo } = await processar({ arquivo: req.query?.arquivo });
+  res.statusCode = status;
+  for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+  res.setHeader('Content-Length', Buffer.byteLength(corpo));
+  res.end(req.method === 'HEAD' ? undefined : corpo);
+}

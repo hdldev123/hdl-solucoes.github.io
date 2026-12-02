@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import jpeg from 'jpeg-js';
+import {
+  LARGURA, ALTURA, descreverSlides, contarSlides, renderizarSlide,
+} from '../_lib/instagram-slides.js';
+import { processar } from '../caderno/ig/[arquivo].js';
+
+const DIR_POSTS = new URL('../../public/caderno/posts/', import.meta.url);
+
+async function postReal() {
+  const arquivos = (await readdir(DIR_POSTS)).filter((f) => f.endsWith('.json')).sort();
+  return JSON.parse(await readFile(new URL(arquivos[0], DIR_POSTS), 'utf8'));
+}
+
+const base = { slug: 'teste-20261201', titulo: 'Título', subtitulo: 'Sub', categoria: 'ia', resumo: 'Resumo do post.' };
+
+test('4 pontos-chave geram 4 slides: capa, 2 de pontos e CTA', () => {
+  const slides = descreverSlides({ ...base, pontosChave: ['a', 'b', 'c', 'd', 'e'] });
+  assert.deepEqual(slides.map((s) => s.tipo), ['capa', 'pontos', 'pontos', 'cta']);
+  assert.deepEqual(slides[1].pontos, ['a', 'b']);
+  assert.deepEqual(slides[2].pontos, ['c', 'd']);
+  assert.equal(contarSlides({ ...base, pontosChave: ['a', 'b', 'c', 'd'] }), 4);
+});
+
+test('1 ou 2 pontos-chave geram 3 slides', () => {
+  assert.equal(contarSlides({ ...base, pontosChave: ['a'] }), 3);
+  assert.equal(contarSlides({ ...base, pontosChave: ['a', 'b'] }), 3);
+});
+
+test('sem pontos-chave usa o resumo em "Em resumo"', () => {
+  const slides = descreverSlides({ ...base, pontosChave: [] });
+  assert.equal(slides.length, 3);
+  assert.equal(slides[1].titulo, 'Em resumo');
+  assert.deepEqual(slides[1].pontos, ['Resumo do post.']);
+  assert.equal(descreverSlides({ ...base }).length, 3);
+});
+
+test('caracteres fora do subset das fontes são removidos', () => {
+  const [capa] = descreverSlides({ ...base, titulo: 'IA → futuro 🚀 “aspas” — ok', pontosChave: [] });
+  assert.equal(capa.titulo, 'IA futuro “aspas” — ok');
+});
+
+test('renderizarSlide gera JPEG 1080x1350 para todos os slides de um post real', async () => {
+  const post = await postReal();
+  const total = contarSlides(post);
+  assert.ok(total >= 3 && total <= 4);
+  for (let n = 1; n <= total; n += 1) {
+    const buf = await renderizarSlide(post, n);
+    assert.ok(Buffer.isBuffer(buf));
+    assert.equal(buf[0], 0xFF);
+    assert.equal(buf[1], 0xD8);
+    const img = jpeg.decode(buf);
+    assert.equal(img.width, LARGURA);
+    assert.equal(img.height, ALTURA);
+  }
+});
+
+test('renderizarSlide lança RangeError fora do intervalo', async () => {
+  const post = await postReal();
+  await assert.rejects(renderizarSlide(post, 0), RangeError);
+  await assert.rejects(renderizarSlide(post, contarSlides(post) + 1), RangeError);
+});
+
+/* ---------- endpoint ---------- */
+
+const env = { SITE_URL: 'https://exemplo.test/' };
+const respostaJson = (obj, status = 200) => ({ ok: status < 400, status, json: async () => obj });
+
+test('endpoint: nome inválido retorna 400', async () => {
+  const fetchFn = async () => { throw new Error('não deveria buscar'); };
+  for (const arquivo of ['x.jpg', 'a-b.0.jpg', 'A-b.1.jpg', 'a-b.10.jpg', 'a--b.1.jpg', 'a-b.1.png', undefined]) {
+    const r = await processar({ arquivo, fetchFn, env });
+    assert.equal(r.status, 400, String(arquivo));
+    assert.equal(r.headers['Cache-Control'], 'no-store');
+  }
+});
+
+test('endpoint: post inexistente retorna 404 e usa SITE_URL sem barra final', async () => {
+  let url;
+  const fetchFn = async (u) => { url = u; return respostaJson({}, 404); };
+  const r = await processar({ arquivo: 'nao-existe-20261201.1.jpg', fetchFn, env });
+  assert.equal(r.status, 404);
+  assert.equal(url, 'https://exemplo.test/caderno/posts/nao-existe-20261201.json');
+});
+
+test('endpoint: n acima do total de slides retorna 404', async () => {
+  const post = { ...base, pontosChave: ['a'] };
+  const r = await processar({ arquivo: 'teste-20261201.4.jpg', fetchFn: async () => respostaJson(post), env });
+  assert.equal(r.status, 404);
+});
+
+test('endpoint: erro inesperado retorna 500 sem vazar detalhes', async () => {
+  const original = console.error;
+  console.error = () => {};
+  try {
+    const r = await processar({ arquivo: 'teste-20261201.1.jpg', fetchFn: async () => { throw new Error('segredo'); }, env });
+    assert.equal(r.status, 500);
+    assert.ok(!String(r.corpo).includes('segredo'));
+  } finally {
+    console.error = original;
+  }
+});
+
+test('endpoint: 200 com JPEG e cache longo', async () => {
+  const post = await postReal();
+  const r = await processar({ arquivo: `${post.slug}.2.jpg`, fetchFn: async () => respostaJson(post), env });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Content-Type'], 'image/jpeg');
+  assert.equal(r.headers['Cache-Control'], 'public, max-age=86400, s-maxage=31536000, immutable');
+  assert.equal(r.corpo[0], 0xFF);
+  assert.equal(r.corpo[1], 0xD8);
+});
