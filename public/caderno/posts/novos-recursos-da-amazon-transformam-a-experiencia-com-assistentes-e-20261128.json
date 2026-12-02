@@ -1,0 +1,69 @@
+{
+  "versao": 1,
+  "slug": "novos-recursos-da-amazon-transformam-a-experiencia-com-assistentes-e-20261128",
+  "titulo": "Novos recursos da Amazon transformam a experiência com assistentes e telas inteligentes",
+  "subtitulo": "Atualizações da linha Echo Show e o lançamento do Alexa Photo Frame trazem inteligência artificial e novas opções para gerenciar fotos, automações e a casa conectada",
+  "resumo": "A Amazon amplia suas apostas em hardware e inteligência artificial com o lançamento do Alexa Photo Frame e novos recursos para a linha Echo Show, incluindo mapas tridimensionais, rotinas por presença e melhorias na galeria de conversas.",
+  "categoria": "ia",
+  "tags": [
+    "amazon",
+    "alexa",
+    "inteligencia artificial",
+    "smart home",
+    "echo show"
+  ],
+  "publicadoEm": "2026-11-28T17:08:17.082Z",
+  "atualizadoEm": "2026-11-28T17:08:17.082Z",
+  "tempoLeitura": 3,
+  "palavras": 423,
+  "pontosChave": [
+    "O Alexa Photo Frame é um porta-retratos digital dedicado focado em exibir fotografias sem anúncios.",
+    "A inteligência artificial Alexa+ organiza conversas em cartões temáticos e aprimora interações visuais.",
+    "Modelos da linha Echo Show ganham recursos avançados de monitoramento residencial e mapas de dispositivos."
+  ],
+  "secoes": [
+    {
+      "titulo": "O novo porta-retratos digital da Amazon",
+      "paragrafos": [
+        "A Amazon introduziu no mercado o Alexa Photo Frame, um dispositivo concebido exclusivamente para funcionar como um porta-retratos inteligente, distanciando-se do formato tradicional multifuncional dos aparelhos Echo Show. O equipamento aposta em uma tela antirreflexo de proporção adequada e utiliza recursos de inteligência artificial para selecionar e exibir automaticamente as melhores imagens do usuário sem exibir anúncios na tela principal.",
+        "O funcionamento do dispositivo depende da plataforma Amazon Photos, o que exige o uso do armazenamento em nuvem da empresa para importar bibliotecas de fotos. Entre as funções integradas, o aparelho conta com alto-falante compatível com comandos de voz da assistente, permitindo que os usuários façam perguntas sobre as imagens exibidas e recuperem memórias específicas do passado por meio de interações simples."
+      ]
+    },
+    {
+      "titulo": "Recursos avançados para a linha Echo Show",
+      "paragrafos": [
+        "Enquanto os novos dispositivos chegam ao mercado, proprietários de modelos anteriores da linha Echo Show também recebem atualizações importantes focadas na automação residencial. Entre os destaques está o recurso de mapeamento de ambientes, que organiza dispositivos conectados como lâmpadas e câmeras em plantas baixas interativas, facilitando o controle de equipamentos por toda a residência.",
+        "Outro avanço relevante envolve as rotinas acionadas por presença física. Utilizando sensores e perfis de identificação visual, os aparelhos conseguem reconhecer quando uma pessoa entra no cômodo para executar ações personalizadas, como acender luzes específicas e relatar a previsão do tempo. A empresa reforça que o processamento para detecção de presença ocorre localmente no próprio aparelho, sem envio de imagens ou vídeos para a nuvem."
+      ]
+    },
+    {
+      "titulo": "Novidades em inteligência artificial e integração",
+      "paragrafos": [
+        "A introdução do assistente atualizado com inteligência artificial generativa traz mudanças na forma como os usuários interagem com as respostas dos dispositivos. As conversas realizadas com a assistente agora geram cartões organizados por tópicos em uma galeria específica, permitindo que listas de compras e comparações de produtos fiquem acessíveis para consulta posterior tanto nas telas inteligentes quanto em aplicativos móveis.",
+        "Além disso, as opções de monitoramento residencial permitem utilizar a câmera integrada das telas para checar imagens ao vivo e integrar sistemas de segurança compatíveis. No entanto, a exigência de assinaturas pagas para aproveitar todas as capacidades avançadas de inteligência artificial e a exibição de conteúdos patrocinados em alguns modelos continuam sendo pontos de atenção para os consumidores."
+      ]
+    }
+  ],
+  "porQueImporta": "As novidades apresentadas pela Amazon impactam diretamente o ecossistema de casas inteligentes e o mercado de dispositivos conectados no Brasil e no exterior. Para desenvolvedores e usuários, a expansão de recursos baseados em inteligência artificial generativa e a integração entre telas e aplicativos móveis sinalizam uma tendência contínua de automação residencial mais intuitiva e centralizada, exigindo atenção às novas opções de assinatura e privacidade.",
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review",
+      "titulo": "The Alexa Photo Frame is the Echo Show without the bits you hate",
+      "publicadoEm": "2026-11-28T14:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook",
+      "titulo": "5 cool Amazon Echo Show features you shouldn't overlook",
+      "publicadoEm": "2026-11-28T16:30:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-11-28T17:08:17.082Z"
+  }
+}

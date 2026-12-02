@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "google-atualiza-o-android-com-criador-de-videos-transcricao-de-sinais-20261201",
+  "titulo": "Google atualiza o Android com criador de vídeos, transcrição de sinais e novos recursos",
+  "subtitulo": "Pacote de novidades expande o compartilhamento por aproximação, integra o Gemini ao Android Auto e reforça a acessibilidade no sistema operacional.",
+  "resumo": "O pacote de atualizações de dezembro do Android traz novas ferramentas de edição inteligente de vídeo no Google Fotos, suporte ampliado à tradução de língua de sinais em texto, expansão do recurso de envio por aproximação e novas funções do Gemini em veículos e dispositivos móveis.",
+  "categoria": "mobile",
+  "tags": [
+    "android",
+    "google",
+    "google fotos",
+    "acessibilidade",
+    "inteligencia artificial",
+    "smartphones"
+  ],
+  "publicadoEm": "2026-12-01T22:05:11.672Z",
+  "atualizadoEm": "2026-12-01T22:05:11.672Z",
+  "tempoLeitura": 4,
+  "palavras": 616,
+  "pontosChave": [
+    "Google Fotos ganha ferramenta de criação rápida de vídeos com sincronização automática de batida e modelos estilizados.",
+    "Tradução de Língua de Sinais Americana (ASL) para texto via Gboard chega a novos dispositivos de marcas parceiras com Android 17.",
+    "Tecnologia de transferência por aproximação passa a funcionar no Google Fotos e em aparelhos de marcas como Xiaomi, Oppo e Motorola.",
+    "Gemini ganha integração com o Android Auto para gerenciar mensagens e agenda, além de auxiliar pais no Family Link.",
+    "Atualização introduz transmissão de áudio via Bluetooth Auracast e reforços de segurança na Proteção Avançada."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O Google oficializou um pacote abrangente de novidades para o ecossistema Android, combinando recursos da atualização de dezembro e melhorias voltadas ao Android 17. As adições contemplam desde a facilitação na montagem de materiais visuais no Google Fotos até avanços expressivos em acessibilidade, integração de assistentes em automóveis e transferências mais ágeis entre aparelhos de diferentes fabricantes.",
+        "A distribuição das novidades começou de forma gradual para telefones, tablets e sistemas veiculares compatíveis. As melhorias buscam integrar recursos impulsionados por inteligência artificial ao cotidiano, simplificando tarefas mecânicas como organizar lembranças em vídeo, revisar compromissos no trânsito ou interagir diretamente com dispositivos próximos."
+      ]
+    },
+    {
+      "titulo": "Criação prática de vídeos e ampliação do compartilhamento",
+      "paragrafos": [
+        "No aplicativo Google Fotos, o novo criador de vídeos foi projetado para transformar gravações arquivadas na biblioteca em produções coesas sem exigir experiência técnica em edição. O usuário acessa a opção dentro da aba de criação, insere uma descrição em texto do projeto desejado e a aplicação localiza automaticamente os arquivos pertinentes para a montagem.",
+        "A funcionalidade disponibiliza modelos prontos com filtros, tipografias e trilhas sonoras. Um mecanismo inteligente ajusta os cortes no ritmo exato do áudio selecionado, recalculando a transição caso a canção seja trocada. O recurso também permite editar lembranças geradas automaticamente, dando liberdade para reordenar sequências, personalizar títulos e trocar a música de fundo.",
+        "Simultaneamente, a função de compartilhamento por toque físico entre dois aparelhos foi estendida ao Google Fotos e a novas marcas. Originalmente restrito à família Pixel, o envio por aproximação passa a ser compatível com linhas como Xiaomi 17 e 18 Pro, Oppo Find X10 e Motorola Signature 27, com previsão de chegada aos modelos da Samsung. O método permite transferir fotos, gravações e contatos de maneira direta."
+      ]
+    },
+    {
+      "titulo": "Acessibilidade reforçada e controle de periféricos",
+      "paragrafos": [
+        "A tecnologia de conversão de gestos da Língua de Sinais Americana (ASL) em texto em tempo real, anunciada inicialmente com exclusividade para o Pixel 11, expande seu alcance por meio do teclado Gboard. A ferramenta aproveita a câmera frontal para capturar sinais executados com uma ou duas mãos, incluindo soletração, passando a operar em celulares selecionados da Motorola, Samsung e Pixel com processamento do Gemini Intelligence e Android 17.",
+        "Para usuários de aparelhos auditivos, o sistema adicionou controles de gerenciamento acessíveis a partir da tela de bloqueio e comandos de voz acionados pelo assistente inteligente. Além disso, uma prévia do recurso de transmissão por voz utiliza o protocolo Bluetooth Auracast, permitindo que o microfone do smartphone ou de um fone com fio emita áudio para receptores e fones próximos, com auxílio de inteligência artificial embarcada para gerar legendas e traduções simultâneas."
+      ]
+    },
+    {
+      "titulo": "Gemini no volante, gestão familiar e privacidade",
+      "paragrafos": [
+        "O ecossistema automotivo recebeu incrementos com a presença do Gemini no Android Auto em regiões onde os dois serviços estão ativos. O assistente agora analisa a caixa de entrada de e-mails, gera resumos de conversas extensas, marca mensagens prioritárias com estrela e reagenda compromissos do calendário por ordens de voz sem que o condutor precise desviar a atenção da estrada.",
+        "Na administração doméstica, o Family Link incorpora um assistente conversacional inteligente projetado para auxiliar pais no gerenciamento de tempo de tela e configurações protetivas. Nas opções de sistema, a seção Family Hub centraliza o acompanhamento de localização, assinaturas ativas, espaço compartilhado no Google One e chaves seguras.",
+        "Por fim, a proteção digital foi aprimorada com filtros aprimorados contra golpes e maior flexibilidade no modo de Proteção Avançada, que agora conta com ajuste para bloquear a reconexão automática em redes sem fio não protegidas e a possibilidade de pausar momentaneamente seus escudos por até três horas."
+      ]
+    }
+  ],
+  "porQueImporta": "A expansão de funcionalidades antes exclusivas da linha própria do Google para ecossistemas de terceiros reforça a interoperabilidade no mercado de smartphones Android, permitindo que usuários e profissionais compartilhem arquivos e utilizem recursos de inteligência artificial sem ficarem restritos a uma única fabricante de hardware.",
+  "fontes": [
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker",
+      "titulo": "Create polished videos out of your everyday clips in Google Photos.",
+      "publicadoEm": "2026-12-01T19:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl",
+      "titulo": "Android’s December update can tap to share Google Photos and turn ASL into text",
+      "publicadoEm": "2026-12-01T19:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices",
+      "titulo": "December's Android Drop brings Tap to Share and ASL transcription to more devices",
+      "publicadoEm": "2026-12-01T19:08:38.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-01T22:05:11.672Z"
+  }
+}

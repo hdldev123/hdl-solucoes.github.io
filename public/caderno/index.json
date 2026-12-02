@@ -1,8 +1,1053 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-11-27T17:04:42.694Z",
-  "proximaAtualizacao": "2026-11-27T21:23:00.000Z",
+  "atualizadoEm": "2026-12-01T22:05:11.672Z",
+  "proximaAtualizacao": "2026-12-02T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "google-atualiza-o-android-com-criador-de-videos-transcricao-de-sinais-20261201",
+      "titulo": "Google atualiza o Android com criador de vídeos, transcrição de sinais e novos recursos",
+      "subtitulo": "Pacote de novidades expande o compartilhamento por aproximação, integra o Gemini ao Android Auto e reforça a acessibilidade no sistema operacional.",
+      "resumo": "O pacote de atualizações de dezembro do Android traz novas ferramentas de edição inteligente de vídeo no Google Fotos, suporte ampliado à tradução de língua de sinais em texto, expansão do recurso de envio por aproximação e novas funções do Gemini em veículos e dispositivos móveis.",
+      "categoria": "mobile",
+      "tags": [
+        "android",
+        "google",
+        "google fotos",
+        "acessibilidade",
+        "inteligencia artificial",
+        "smartphones"
+      ],
+      "publicadoEm": "2026-12-01T22:05:11.672Z",
+      "tempoLeitura": 4,
+      "destaque": 15.56,
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices"
+        }
+      ],
+      "chave": [
+        "android",
+        "december",
+        "tap",
+        "share",
+        "google",
+        "photos",
+        "asl",
+        "update",
+        "turn",
+        "text",
+        "drop",
+        "brings",
+        "transcription",
+        "devices",
+        "create",
+        "polished",
+        "videos",
+        "everyday",
+        "clips"
+      ],
+      "entidades": [
+        "google",
+        "photos",
+        "asl",
+        "android",
+        "drop",
+        "tap",
+        "share"
+      ],
+      "urls": [
+        "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker",
+        "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl",
+        "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices"
+      ]
+    },
+    {
+      "slug": "google-corrige-falha-no-authenticator-que-bloqueava-iphones-20261201",
+      "titulo": "Google corrige falha no Authenticator que bloqueava iPhones",
+      "subtitulo": "Atualização na versão 5.2.2 gerava falhas de encerramento repentino em aparelhos com iOS 27, impedindo o acesso a códigos de verificação em duas etapas.",
+      "resumo": "Uma falha na versão 5.2.2 do Google Authenticator causou o travamento do aplicativo em iPhones com iOS 27, impedindo o acesso a códigos de autenticação em duas etapas. O Google suspendeu a distribuição e lançou rapidamente a versão 5.2.3 para resolver o problema.",
+      "categoria": "seguranca",
+      "tags": [
+        "google authenticator",
+        "ios 27",
+        "segurança",
+        "iphone",
+        "aplicativos"
+      ],
+      "publicadoEm": "2026-12-01T18:06:58.065Z",
+      "tempoLeitura": 3,
+      "destaque": 14.73,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
+        }
+      ],
+      "chave": [
+        "google",
+        "authenticator",
+        "bug",
+        "iphone",
+        "users",
+        "accounts",
+        "fixes",
+        "locked",
+        "update",
+        "locks",
+        "ios",
+        "27",
+        "impede",
+        "acesso",
+        "codigos"
+      ],
+      "entidades": [
+        "authenticator",
+        "iphone",
+        "google",
+        "ios",
+        "iphones"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts",
+        "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone",
+        "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
+      ]
+    },
+    {
+      "slug": "governos-alertam-para-onda-de-ataques-ciberneticos-impulsionados-por-20261201",
+      "titulo": "Governos alertam para onda de ataques cibernéticos impulsionados por inteligência artificial",
+      "subtitulo": "Autoridades no Canadá e no Reino Unido relatam incidentes digitais recentes que levaram à suspensão temporária de portais públicos e sistemas essenciais.",
+      "resumo": "Governos do Canadá e do Reino Unido adotam medidas preventivas e suspendem portais públicos após detectarem ataques cibernéticos sofisticados que utilizam ferramentas de inteligência artificial para acelerar invasões e explorar vulnerabilidades.",
+      "categoria": "seguranca",
+      "tags": [
+        "seguranca",
+        "inteligencia artificial",
+        "governo",
+        "ciberseguranca",
+        "vulnerabilidades"
+      ],
+      "publicadoEm": "2026-12-01T13:04:49.728Z",
+      "tempoLeitura": 2,
+      "destaque": 11.95,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
+        }
+      ],
+      "chave": [
+        "canada",
+        "warns",
+        "some",
+        "public",
+        "websites",
+        "go",
+        "offline",
+        "ai",
+        "cyber",
+        "threats",
+        "detecting",
+        "enabled",
+        "attack"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
+      ]
+    },
+    {
+      "slug": "pesquisa-da-anthropic-descarta-que-inteligencia-artificial-tenha-20261201",
+      "titulo": "Pesquisa da Anthropic descarta que Inteligência Artificial tenha quebrado a criptografia atual",
+      "subtitulo": "Especulações sobre vulnerabilidades graves em sistemas de segurança espalharam-se na internet, mas novos documentos teóricos mostram que os riscos imediatos não se confirmam",
+      "resumo": "Especulações recentes de que modelos de inteligência artificial teriam quebrado a criptografia moderna foram desmentidas após a divulgação de trabalhos teóricos pela Anthropic sobre criptografia baseada em redes reticulares.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligência artificial",
+        "criptografia",
+        "anthropic",
+        "segurança da informação",
+        "computação quântica"
+      ],
+      "publicadoEm": "2026-12-01T09:04:42.456Z",
+      "tempoLeitura": 2,
+      "destaque": 9.29,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+        }
+      ],
+      "chave": [
+        "ai",
+        "hasn",
+        "broken",
+        "encryption",
+        "anthropic",
+        "current",
+        "standards",
+        "phew",
+        "thrown",
+        "world",
+        "chaos"
+      ],
+      "entidades": [
+        "anthropic",
+        "inteligencia",
+        "artificial"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+        "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+      ]
+    },
+    {
+      "slug": "tentativas-de-rodar-gta-6-no-android-e-pc-geram-riscos-e-testes-20261130",
+      "titulo": "Tentativas de rodar GTA 6 no Android e PC geram riscos e testes extremos",
+      "subtitulo": "Enquanto a comunidade tenta portar o jogo para computadores e celulares com resultados limitados, criminosos aproveitam a alta expectativa para aplicar golpes cibernéticos.",
+      "resumo": "Enquanto entusiastas testam portar GTA 6 para PC e celulares com ferramentas improvisadas, empresas de segurança alertam sobre golpes virtuais usando o jogo como isca para roubar dados.",
+      "categoria": "seguranca",
+      "tags": [
+        "games",
+        "seguranca",
+        "hardware",
+        "golpes",
+        "pc"
+      ],
+      "publicadoEm": "2026-12-01T01:04:44.545Z",
+      "tempoLeitura": 2,
+      "destaque": 9.31,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/gta-6-no-android-teste-com-emulador-de-pc-quase-faz-tablet-derreter"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/gta-6-no-pc-projeto-scarlettport-avanca-com-amd-fsr-3-e-salta-ate-71-em-fps"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/gta-6-para-pc-vira-isca-para-golpes-que-roubam-senhas-e-dados"
+        }
+      ],
+      "chave": [
+        "gta",
+        "pc",
+        "vira",
+        "isca",
+        "golpes",
+        "roubam",
+        "senhas",
+        "dados",
+        "android",
+        "teste",
+        "emulador",
+        "quase",
+        "faz",
+        "tablet",
+        "derreter",
+        "projeto",
+        "scarlettport",
+        "avanca",
+        "amd",
+        "fsr",
+        "salta",
+        "71",
+        "fps"
+      ],
+      "entidades": [
+        "gta",
+        "pc",
+        "android",
+        "teste",
+        "scarlettport",
+        "amd",
+        "fsr",
+        "fps"
+      ],
+      "urls": [
+        "https://canaltech.com.br/games/gta-6-no-android-teste-com-emulador-de-pc-quase-faz-tablet-derreter",
+        "https://canaltech.com.br/games/gta-6-no-pc-projeto-scarlettport-avanca-com-amd-fsr-3-e-salta-ate-71-em-fps",
+        "https://tecnoblog.net/noticias/gta-6-para-pc-vira-isca-para-golpes-que-roubam-senhas-e-dados"
+      ]
+    },
+    {
+      "slug": "lucasfilm-divulga-o-primeiro-trailer-de-star-wars-starfighter-20261130",
+      "titulo": "Lucasfilm divulga o primeiro trailer de Star Wars Starfighter estrelado por Ryan Gosling",
+      "subtitulo": "Novo filme da franquia espacial tem estreia prevista para maio de 2027 e inaugura uma era inédita na cronologia dos cinemas",
+      "resumo": "A Lucasfilm revelou o primeiro trailer oficial de Star Wars Starfighter, longa estrelado por Ryan Gosling e dirigido por Shawn Levy. A produção estreia em maio de 2027.",
+      "categoria": "negocios",
+      "tags": [
+        "star wars",
+        "cinema",
+        "lucasfilm",
+        "ryan gosling",
+        "ficcao cientifica"
+      ],
+      "publicadoEm": "2026-11-30T21:05:06.520Z",
+      "tempoLeitura": 2,
+      "destaque": 23.8,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1046815/star-wars-starfighter-trailer-ryan-gosling"
+        }
+      ],
+      "chave": [
+        "star",
+        "wars",
+        "starfighter",
+        "trailer",
+        "finally",
+        "ryan",
+        "gosling",
+        "first",
+        "kicks",
+        "off",
+        "entirely",
+        "era",
+        "teaser",
+        "here",
+        "mysterious",
+        "ganha",
+        "primeiro",
+        "sabre",
+        "luz",
+        "video",
+        "inedito",
+        "mostra",
+        "orca",
+        "ambicioso"
+      ],
+      "entidades": [
+        "wars",
+        "starfighter",
+        "star",
+        "ryan",
+        "gosling",
+        "orca",
+        "ea"
+      ],
+      "urls": [
+        "https://arstechnica.com/culture/2026/11/the-star-wars-starfighter-teaser-is-finally-here",
+        "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz",
+        "https://www.theverge.com/entertainment/1046815/star-wars-starfighter-trailer-ryan-gosling",
+        "https://canaltech.com.br/games/video-inedito-mostra-star-wars-orca-o-ambicioso-mundo-aberto-cancelado-pela-ea",
+        "https://www.engadget.com/2331213/we-finally-have-a-trailer-for-the-mysterious-star-wars-starfighter",
+        "https://olhardigital.com.br/2026/11/30/cinema-e-streaming/ryan-gosling-e-um-fora-da-lei-em-novo-filme-de-star-wars-veja-o-trailer"
+      ]
+    },
+    {
+      "slug": "ataque-cibernetico-ao-departamento-de-trabalho-e-pensoes-do-reino-20261130",
+      "titulo": "Ataque cibernético ao Departamento de Trabalho e Pensões do Reino Unido foi impulsionado por inteligência artificial",
+      "subtitulo": "Plataformas de pensões e benefícios online foram desligadas preventivamente após incidente grave relatado pelo primeiro-ministro Andy Burnham",
+      "resumo": "Um ataque cibernético direcionado ao Departamento de Trabalho e Pensões do Reino Unido interrompeu sistemas online de pensões e benefícios por vários dias, sendo apontado pelo primeiro-ministro Andy Burnham como uma ação facilitada por inteligência artificial.",
+      "categoria": "seguranca",
+      "tags": [
+        "seguranca",
+        "inteligencia artificial",
+        "governo",
+        "ciberseguranca",
+        "reino unido"
+      ],
+      "publicadoEm": "2026-11-30T17:04:49.319Z",
+      "tempoLeitura": 2,
+      "destaque": 11.99,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm0evxd9x850o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham"
+        }
+      ],
+      "chave": [
+        "dwp",
+        "ai",
+        "burnham",
+        "cyber",
+        "attack",
+        "likely",
+        "carried",
+        "using",
+        "hack",
+        "enabled",
+        "andy",
+        "tells",
+        "mps"
+      ],
+      "entidades": [
+        "dwp",
+        "burnham",
+        "andy",
+        "mps",
+        "departamento",
+        "trabalho",
+        "pensoes",
+        "reino",
+        "unido"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm0evxd9x850o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham"
+      ]
+    },
+    {
+      "slug": "jensen-huang-enfrenta-o-congresso-dos-estados-unidos-em-meio-a-20261130",
+      "titulo": "Jensen Huang enfrenta o Congresso dos Estados Unidos em meio a investigações de segurança",
+      "subtitulo": "O executivo-chefe da Nvidia deve prestar depoimento em sessões fechadas e públicas para esclarecer laços comerciais e questões de governança",
+      "resumo": "O cofundador e executivo-chefe da Nvidia, Jensen Huang, se prepara para depor perante o Congresso dos Estados Unidos.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "inteligencia artificial",
+        "seguranca nacional",
+        "congresso dos estados unidos"
+      ],
+      "publicadoEm": "2026-11-30T13:05:49.563Z",
+      "tempoLeitura": 3,
+      "destaque": 10.58,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "congress",
+        "scheduled",
+        "testify",
+        "week",
+        "three",
+        "questions",
+        "facing",
+        "nvidia",
+        "appears"
+      ],
+      "entidades": [
+        "huang",
+        "congress",
+        "nvidia",
+        "jensen",
+        "congresso",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+      ]
+    },
+    {
+      "slug": "atores-britanicos-exigem-leis-contra-uso-nao-autorizado-de-20261130",
+      "titulo": "Atores britânicos exigem leis contra uso não autorizado de inteligência artificial em deepfakes",
+      "subtitulo": "Nomes consagrados do cinema pedem ao governo a criação de direitos de personalidade para barrar cópias digitais maliciosas e proteger a imagem de artistas e do público.",
+      "resumo": "Grandes nomes do cinema britânico assinam carta aberta organizada pelo sindicato Equity exigindo regulamentação contra deepfakes de inteligência artificial. A iniciativa busca instituir direitos de personalidade para proteger voz, aparência e trejeitos contra abusos.",
+      "categoria": "ia",
+      "tags": [
+        "inteligencia artificial",
+        "deepfake",
+        "direitos autorais",
+        "cinema",
+        "regulamentacao"
+      ],
+      "publicadoEm": "2026-11-30T09:07:09.272Z",
+      "tempoLeitura": 2,
+      "destaque": 5.84,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes"
+        }
+      ],
+      "chave": [
+        "blanchett",
+        "winslet",
+        "mckellen",
+        "call",
+        "action",
+        "against",
+        "malicious",
+        "ai",
+        "deepfakes"
+      ],
+      "entidades": [
+        "winslet",
+        "mckellen"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes"
+      ]
+    },
+    {
+      "slug": "startup-indiana-astrobase-capta-75-milhoes-de-dolares-para-20261129",
+      "titulo": "Startup indiana Astrobase capta 75 milhões de dólares para desenvolver foguetes reutilizáveis",
+      "subtitulo": "Com foco em arquitetura inspirada na SpaceX, empresa pretende realizar seu primeiro lançamento orbital em 2029",
+      "resumo": "A startup indiana Astrobase levantou 75 milhões de dólares em uma rodada Série A liderada pela Peak XV Partners para desenvolver foguetes reutilizáveis de porte médio e motores criogênicos avançados.",
+      "categoria": "ciencia",
+      "tags": [
+        "foguetes",
+        "espacial",
+        "startup",
+        "india",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-30T00:10:46.310Z",
+      "tempoLeitura": 3,
+      "destaque": 4.99,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets"
+        }
+      ],
+      "chave": [
+        "india",
+        "astrobase",
+        "raises",
+        "75m",
+        "build",
+        "spacex-style",
+        "reusable",
+        "rockets"
+      ],
+      "entidades": [
+        "astrobase",
+        "75m",
+        "spacex-style"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets"
+      ]
+    },
+    {
+      "slug": "meta-aposta-no-muse-seu-novo-assistente-de-inteligencia-artificial-20261129",
+      "titulo": "Meta aposta no Muse, seu novo assistente de inteligência artificial baseado em agentes",
+      "subtitulo": "Ferramenta lançada pela Meta promete gerenciar tarefas e rotinas em segundo plano, mas enfrenta desafios operacionais e alertas rigorosos de órgãos reguladores",
+      "resumo": "A Meta lançou o Muse, um assistente de inteligência artificial em formato de agente que executa tarefas complexas em segundo plano, acumulando milhões de downloads e parcerias comerciais, mas gerando debates sobre privacidade e eficácia.",
+      "categoria": "ia",
+      "tags": [
+        "ia",
+        "meta",
+        "muse",
+        "tecnologia",
+        "regulacao"
+      ],
+      "publicadoEm": "2026-11-29T20:04:48.583Z",
+      "tempoLeitura": 3,
+      "destaque": 9.94,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/inovacao/noticia/2026/11/29/minha-semana-usando-o-muse-a-grande-aposta-da-meta-na-corrida-de-ia-util-mas-atrapalhado.ghtml"
+        }
+      ],
+      "chave": [
+        "muse",
+        "meta",
+        "ve",
+        "joined",
+        "mafia",
+        "ai",
+        "assistant",
+        "basically",
+        "protection",
+        "racket",
+        "emily",
+        "bell",
+        "minha",
+        "semana",
+        "usando",
+        "grande",
+        "aposta",
+        "corrida",
+        "ia",
+        "util",
+        "atrapalhado"
+      ],
+      "entidades": [
+        "muse",
+        "meta",
+        "emily",
+        "bell",
+        "util"
+      ],
+      "urls": [
+        "https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket",
+        "https://g1.globo.com/inovacao/noticia/2026/11/29/minha-semana-usando-o-muse-a-grande-aposta-da-meta-na-corrida-de-ia-util-mas-atrapalhado.ghtml"
+      ]
+    },
+    {
+      "slug": "o-impacto-cultural-e-os-desafios-de-grand-theft-auto-vi-entre-20261129",
+      "titulo": "O Impacto Cultural e os Desafios de Grand Theft Auto VI entre Jogadores Mais Velhos",
+      "subtitulo": "Enquanto o novo jogo da Rockstar quebra recordes de bilheteria e atrai veteranos nostálgicos, adultos enfrentam falta de tempo e dilemas morais na recriação de Vice City.",
+      "resumo": "O lançamento de Grand Theft Auto VI gerou uma onda de nostalgia e engajamento global, movimentando bilhões e esgotando consoles.",
+      "categoria": "negocios",
+      "tags": [
+        "gta vi",
+        "games",
+        "cultura",
+        "tecnologia",
+        "entretenimento"
+      ],
+      "publicadoEm": "2026-11-29T16:04:41.948Z",
+      "tempoLeitura": 3,
+      "destaque": 10.69,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests"
+        }
+      ],
+      "chave": [
+        "gta",
+        "vi",
+        "instagram",
+        "clone",
+        "time",
+        "waster",
+        "worth",
+        "human",
+        "me",
+        "feels",
+        "bad",
+        "over-40s",
+        "gamers",
+        "struggling",
+        "enjoy",
+        "world",
+        "crime"
+      ],
+      "entidades": [
+        "gta",
+        "vi",
+        "instagram",
+        "over-40s",
+        "impacto",
+        "cultural",
+        "desafios",
+        "grand",
+        "theft",
+        "auto",
+        "jogadores",
+        "velhos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime",
+        "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests"
+      ]
+    },
+    {
+      "slug": "a-ascensao-dos-bilionarios-da-inteligencia-artificial-e-as-incertezas-20261129",
+      "titulo": "A ascensão dos bilionários da inteligência artificial e as incertezas econômicas do setor",
+      "subtitulo": "Oferta pública de ações de empresas de inteligência artificial consolida nova plutocracia tecnológica, mas analistas apontam riscos e dúvidas sobre a real lucratividade e o impacto na produtividade global.",
+      "resumo": "A recente abertura de capital de empresas de inteligência artificial gerou fortunas bilionárias para seus fundadores, mas o mercado financeiro ainda debate quem realmente lucrará com a tecnologia diante da adoção corporativa lenta e de incertezas econômicas.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "economia",
+        "mercado financeiro",
+        "produtividade",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-29T12:08:35.591Z",
+      "tempoLeitura": 2,
+      "destaque": 5.84,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality"
+        }
+      ],
+      "chave": [
+        "reap",
+        "riches",
+        "ai",
+        "gilded",
+        "age"
+      ],
+      "entidades": [
+        "gilded",
+        "age"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality"
+      ]
+    },
+    {
+      "slug": "o-fenomeno-do-consumismo-em-aplicativos-de-segunda-mao-20261129",
+      "titulo": "O Fenômeno do Consumismo em Aplicativos de Segunda Mão",
+      "subtitulo": "Especialistas discutem os impactos psicológicos do hábito de buscar pechinchas e gastar em plataformas online durante a madrugada",
+      "resumo": "O crescimento dos aplicativos de comércio de itens usados levanta debates sobre compulsão, algoritmos de recompensa e o impacto psicológico do hábito de buscar pechinchas online a qualquer hora.",
+      "categoria": "negocios",
+      "tags": [
+        "consumo",
+        "tecnologia",
+        "comportamento",
+        "aplicativos"
+      ],
+      "publicadoEm": "2026-11-29T07:41:34.115Z",
+      "tempoLeitura": 3,
+      "destaque": 5.76,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted"
+        }
+      ],
+      "chave": [
+        "bargain",
+        "hunting",
+        "4.30am",
+        "hiding",
+        "post",
+        "family",
+        "am",
+        "addicted",
+        "vinted"
+      ],
+      "entidades": [
+        "4.30am",
+        "vinted",
+        "fenomeno",
+        "consumismo",
+        "aplicativos",
+        "mao"
+      ],
+      "urls": [
+        "https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted"
+      ]
+    },
+    {
+      "slug": "especialistas-apontam-que-modelos-de-ia-podem-ter-quebrado-barreiras-20261128",
+      "titulo": "Especialistas apontam que modelos de IA podem ter quebrado barreiras na criptografia mundial",
+      "subtitulo": "Cientistas e matemáticos alertam que descobertas recentes de laboratórios de inteligência artificial podem impactar a segurança de bancos e governos em breve",
+      "resumo": "Pesquisadores apontam que laboratórios de inteligência artificial podem ter feito descobertas revolucionárias ligadas à criptografia.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligência artificial",
+        "criptografia",
+        "segurança",
+        "bancos",
+        "governos"
+      ],
+      "publicadoEm": "2026-11-28T22:12:45.099Z",
+      "tempoLeitura": 3,
+      "destaque": 5.48,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
+        }
+      ],
+      "chave": [
+        "ai",
+        "labs",
+        "sitting",
+        "bombshell",
+        "revelations",
+        "cause",
+        "global",
+        "chaos",
+        "experts",
+        "believe"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
+      ]
+    },
+    {
+      "slug": "novos-recursos-da-amazon-transformam-a-experiencia-com-assistentes-e-20261128",
+      "titulo": "Novos recursos da Amazon transformam a experiência com assistentes e telas inteligentes",
+      "subtitulo": "Atualizações da linha Echo Show e o lançamento do Alexa Photo Frame trazem inteligência artificial e novas opções para gerenciar fotos, automações e a casa conectada",
+      "resumo": "A Amazon amplia suas apostas em hardware e inteligência artificial com o lançamento do Alexa Photo Frame e novos recursos para a linha Echo Show, incluindo mapas tridimensionais, rotinas por presença e melhorias na galeria de conversas.",
+      "categoria": "ia",
+      "tags": [
+        "amazon",
+        "alexa",
+        "inteligencia artificial",
+        "smart home",
+        "echo show"
+      ],
+      "publicadoEm": "2026-11-28T17:08:17.082Z",
+      "tempoLeitura": 3,
+      "destaque": 8.91,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook"
+        }
+      ],
+      "chave": [
+        "echo",
+        "show",
+        "alexa",
+        "photo",
+        "frame",
+        "without",
+        "bits",
+        "hate",
+        "cool",
+        "amazon",
+        "features",
+        "shouldn",
+        "overlook"
+      ],
+      "entidades": [
+        "alexa",
+        "photo",
+        "frame",
+        "echo",
+        "show",
+        "amazon"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review",
+        "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook"
+      ]
+    },
+    {
+      "slug": "incidente-cibernetico-forca-governo-a-tirar-do-ar-sistemas-de-pensoes-20261128",
+      "titulo": "Incidente cibernético força governo a tirar do ar sistemas de pensões e benefícios",
+      "subtitulo": "Departamento de Trabalho e Pensões do Reino Unido interrompe portais online de forma preventiva após alerta de segurança digital",
+      "resumo": "Serviços online de pensões e benefícios do governo britânico foram tirados do ar após um incidente cibernético, gerando preocupações sobre a segurança de sistemas legados e impactos para os cidadãos.",
+      "categoria": "seguranca",
+      "tags": [
+        "seguranca",
+        "ciberseguranca",
+        "governo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-28T13:06:43.973Z",
+      "tempoLeitura": 2,
+      "destaque": 5.99,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "pensions",
+        "benefits",
+        "services",
+        "still",
+        "cyber",
+        "incident"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "robos-de-inteligencia-artificial-geram-caos-e-forcam-restaurantes-20261128",
+      "titulo": "Robôs de inteligência artificial geram caos e forçam restaurantes britânicos a voltarem ao telefone",
+      "subtitulo": "Com a chegada do assistente Muse, da Meta, ao Reino Unido, estabelecimentos enfrentam enxurradas de reservas automatizadas e optam por métodos tradicionais para manter o controle",
+      "resumo": "O lançamento do assistente de inteligência artificial Muse, desenvolvido pela Meta, está provocando transtornos no setor de restaurantes no Reino Unido. Sistemas automatizados realizam reservas em massa, levando proprietários a abandonarem plataformas online e resgatarem o atendimento telefônico.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "meta",
+        "muse",
+        "restaurantes",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-11-28T09:11:11.448Z",
+      "tempoLeitura": 3,
+      "destaque": 5.84,
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse"
+        }
+      ],
+      "chave": [
+        "told",
+        "never",
+        "call",
+        "me",
+        "again",
+        "ai",
+        "bots",
+        "wreak",
+        "havoc",
+        "uk",
+        "restaurant",
+        "bookings"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse"
+      ]
+    },
+    {
+      "slug": "openai-testa-integracao-profunda-do-chatgpt-com-funcoes-nativas-do-20261127",
+      "titulo": "OpenAI testa integração profunda do ChatGPT com funções nativas do Android",
+      "subtitulo": "Novas linhas de código revelam que o aplicativo do ChatGPT poderá realizar ligações, ler SMS, controlar mídia e interpretar dados da tela no sistema operacional.",
+      "resumo": "Análise de código da versão recente do aplicativo do ChatGPT para Android aponta que a OpenAI planeja expandir o acesso a funções básicas do sistema, aproximando a ferramenta de recursos do Gemini.",
+      "categoria": "ia",
+      "tags": [
+        "chatgpt",
+        "android",
+        "openai",
+        "gemini",
+        "inteligencia artificial"
+      ],
+      "publicadoEm": "2026-11-28T01:06:40.739Z",
+      "tempoLeitura": 3,
+      "destaque": 9.18,
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/chatgpt-quer-assumir-ligacoes-e-outras-funcoes-basicas-no-android"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/chatgpt-quer-tomar-vaga-do-gemini-no-android-fazendo-ligacoes-e-lendo-a-tela"
+        }
+      ],
+      "chave": [
+        "chatgpt",
+        "quer",
+        "ligacoes",
+        "android",
+        "assumir",
+        "outras",
+        "funcoes",
+        "basicas",
+        "tomar",
+        "vaga",
+        "gemini",
+        "fazendo",
+        "lendo",
+        "tela"
+      ],
+      "entidades": [
+        "chatgpt",
+        "android",
+        "gemini",
+        "openai"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/chatgpt-quer-assumir-ligacoes-e-outras-funcoes-basicas-no-android",
+        "https://canaltech.com.br/inteligencia-artificial/chatgpt-quer-tomar-vaga-do-gemini-no-android-fazendo-ligacoes-e-lendo-a-tela"
+      ]
+    },
+    {
+      "slug": "openai-processa-apple-por-roubo-de-segredos-comerciais-e-pressao-20261127",
+      "titulo": "OpenAI processa Apple por roubo de segredos comerciais e pressão sobre fornecedores",
+      "subtitulo": "Contraofensiva jurídica intensifica a disputa entre as companhias pelo desenvolvimento de novos dispositivos com inteligência artificial.",
+      "resumo": "A OpenAI abriu um processo contra a Apple em tribunal federal, acusando a empresa de roubar segredos industriais, coagir fornecedores conjuntos e adotar práticas predatórias de contratação para blindar o mercado de hardware.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "apple",
+        "inteligencia artificial",
+        "hardware",
+        "disputa judicial"
+      ],
+      "publicadoEm": "2026-11-27T21:05:31.221Z",
+      "tempoLeitura": 3,
+      "destaque": 12.89,
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/11/27/open-ai-apple-ia-segredo-processo.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/11/27/pro/openai-contra-ataca-e-acusa-apple-de-roubar-segredos-comerciais"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2329747/openai-countersues-apple-and-accuses-it-of-stealing-trade-secrets"
+        }
+      ],
+      "chave": [
+        "openai",
+        "apple",
+        "acusa",
+        "roubar",
+        "segredos",
+        "comerciais",
+        "countersues",
+        "accuses",
+        "stealing",
+        "trade",
+        "secrets",
+        "contra-ataca",
+        "processa",
+        "empresa",
+        "bloquear",
+        "fornecedores"
+      ],
+      "entidades": [
+        "openai",
+        "apple"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/11/27/open-ai-apple-ia-segredo-processo.ghtml",
+        "https://olhardigital.com.br/2026/11/27/pro/openai-contra-ataca-e-acusa-apple-de-roubar-segredos-comerciais",
+        "https://www.engadget.com/2329747/openai-countersues-apple-and-accuses-it-of-stealing-trade-secrets"
+      ]
+    },
     {
       "slug": "plataforma-de-computacao-em-nuvem-da-forca-aerea-dos-estados-unidos-20261127",
       "titulo": "Plataforma de computação em nuvem da Força Aérea dos Estados Unidos sofre invasão cibernética",

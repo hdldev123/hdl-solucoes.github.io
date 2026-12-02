@@ -1,0 +1,68 @@
+{
+  "versao": 1,
+  "slug": "jensen-huang-enfrenta-o-congresso-dos-estados-unidos-em-meio-a-20261130",
+  "titulo": "Jensen Huang enfrenta o Congresso dos Estados Unidos em meio a investigações de segurança",
+  "subtitulo": "O executivo-chefe da Nvidia deve prestar depoimento em sessões fechadas e públicas para esclarecer laços comerciais e questões de governança",
+  "resumo": "O cofundador e executivo-chefe da Nvidia, Jensen Huang, se prepara para depor perante o Congresso dos Estados Unidos.",
+  "categoria": "negocios",
+  "tags": [
+    "nvidia",
+    "jensen huang",
+    "inteligencia artificial",
+    "seguranca nacional",
+    "congresso dos estados unidos"
+  ],
+  "publicadoEm": "2026-11-30T13:05:49.563Z",
+  "atualizadoEm": "2026-11-30T13:05:49.563Z",
+  "tempoLeitura": 3,
+  "palavras": 408,
+  "pontosChave": [
+    "Jensen Huang prestará depoimento em sessões fechadas e em uma audiência pública no Senado.",
+    "Investigações focam na relação com Alice Huang e no risco de desvio de chips para a China.",
+    "O conselho da Nvidia sofre pressões e escrutínio após a rápida demissão e retorno do executivo."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O executivo-chefe da Nvidia, Jensen Huang, tem compromissos marcados para depor perante o Congresso dos Estados Unidos nesta semana. A agenda inclui uma sessão privada com membros de três comitês da Câmara e um depoimento fechado de Tim Teter, conselheiro geral da Nvidia. Na quinta-feira, Huang enfrentará ainda uma audiência pública perante o Comitê Bancário do Senado."
+      ]
+    },
+    {
+      "titulo": "Segurança nacional e o mercado asiático",
+      "paragrafos": [
+        "O principal foco dos legisladores americanos envolve as preocupações de segurança nacional associadas à relação de Huang com Alice Huang, apontada como suposta espiã da China, embora Pequim negue as acusações. Ela era dirigente da Megaspeed, empresa sediada em Singapura e uma das maiores compradoras de chips da Nvidia no Sudeste Asiático. O governo dos Estados Unidos impõe restrições à exportação de semicondutores avançados para Pequim desde 2022 para evitar o fortalecimento militar e tecnológico rival.",
+        "Os parlamentares pretendem questionar o executivo sobre o início e a duração desse contato e se havia conhecimento de que a Megaspeed poderia estar canalizando componentes de alta potência por meio de rotas alternativas para burlar as sanções vigentes. Investigadores federais, incluindo o FBI, mantêm apurações em andamento sobre o caso, enquanto o conselho da Nvidia e o próprio presidente Donald Trump afirmam que a segurança nacional não foi comprometida."
+      ]
+    },
+    {
+      "titulo": "Governança corporativa e sucessão",
+      "paragrafos": [
+        "Outro tema sensível no horizonte do executivo diz respeito aos escândalos internos que antecederam sua breve saída e retorno ao cargo em novembro. Huang admitiu ter cometido erros graves e passou a realizar terapia diária, após revelações sobre um relacionamento com uma executiva subordinada diretamente a ele, Kimberly Powell. Críticos questionam a mensagem transmitida a funcionários sobre mérito e cultura organizacional, além da falta de clareza sobre medidas disciplinares adotadas pela companhia.",
+        "A reversão rápida da decisão de afastar o cofundador evidenciou a forte centralização de poder na Nvidia, onde centenas de funcionários respondem diretamente a ele. Parlamentares e observadores do mercado apontam que a ausência de um plano claro de sucessão e a aparente influência política na reintegração colocam em dúvida os mecanismos de supervisção e governança da fabricante de chips."
+      ]
+    }
+  ],
+  "porQueImporta": "A sabatina de Jensen Huang no Congresso dos Estados Unidos ilustra como a geopolítica dos semicondutores e a conformidade com restrições comerciais afetam diretamente os líderes das maiores empresas de tecnologia do mundo. Para o mercado corporativo e desenvolvedores no Brasil e no exterior, o rigor regulatório e as investigações sobre a cadeia de suprimentos de inteligência artificial podem remodelar a disponibilidade de hardware avançado e as regras globais de governança e compliance.",
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
+      "publicadoEm": "2026-11-30T10:17:10.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+      "titulo": "Jensen Huang scheduled to testify before Congress this week",
+      "publicadoEm": "2026-11-29T21:43:48.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-11-30T13:05:49.563Z"
+  }
+}
