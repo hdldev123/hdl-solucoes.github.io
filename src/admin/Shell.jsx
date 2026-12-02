@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ChevronDown, ExternalLink, LogOut, Menu, Monitor, Moon, Sun, User, X,
+  ExternalLink, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
 } from 'lucide-react';
 import { PAPEIS } from '../cms/permissoes.js';
 import { useTema, themeOptions } from '../tema.js';
+import logoClaro from '../assets/logo-hdl-claro.webp';
 import logoEscuro from '../assets/logo-hdl-escuro.webp';
 import { useDocumento, useMensagens, useSessao } from './Contexto.jsx';
 import { parseHash, rotulosSecoes } from './logica.js';
 import { Carregando, Mensagem, Pagina } from './ui.jsx';
+import { SECOES_POR_ID } from '../cms/esquema.js';
 import Inicio from './telas/Inicio.jsx';
 import ListaSecoes from './telas/ListaSecoes.jsx';
 import Editor from './telas/Editor.jsx';
@@ -18,6 +20,7 @@ import Registro from './telas/Registro.jsx';
 import Conta from './telas/Conta.jsx';
 
 const MSG_SAIR = 'Há alterações não salvas nesta seção. Elas continuam neste navegador enquanto o painel estiver aberto, mas ainda não estão no rascunho. Sair mesmo assim?';
+const MQ_GAVETA = '(max-width: 1023.98px)';
 
 /** Roteamento por hash, com confirmação ao sair do editor com alterações não salvas. */
 function useRota(precisaConfirmar) {
@@ -45,17 +48,24 @@ function useRota(precisaConfirmar) {
   return parseHash(hash);
 }
 
-function grupoAtivo(rota, secaoGrupo) {
+/** Item da navegação lateral que fica ativo para a rota atual. */
+function itemAtivo(rota) {
   switch (rota.nome) {
     case 'inicio': return 'inicio';
     case 'conteudo': case 'estrutura': case 'configuracao': return rota.nome;
-    case 'editar': return secaoGrupo || 'conteudo';
-    case 'revisoes': case 'revisao': return 'relatorios';
-    case 'registro': return 'relatorios';
+    case 'editar': return SECOES_POR_ID[rota.param]?.grupo || 'conteudo';
+    case 'revisoes': case 'revisao': return 'revisoes';
+    case 'registro': return 'registro';
     case 'midia': return 'midia';
     case 'pessoas': return 'pessoas';
+    case 'conta': return 'conta';
     default: return '';
   }
+}
+
+function iniciais(nome = '') {
+  const partes = nome.trim().split(/\s+/).filter(Boolean);
+  return ((partes[0]?.[0] || '') + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase() || '?';
 }
 
 function BotaoTema() {
@@ -65,12 +75,12 @@ function BotaoTema() {
   return (
     <button
       type="button"
-      className="adm-topo-botao"
+      className="adm-lateral-botao"
       onClick={() => setTheme(proximo.value)}
-      title={`Tema: ${activeTheme.label}. Clique para alternar para ${proximo.label}.`}
+      aria-label={`Tema: ${activeTheme.label}. Alternar para ${proximo.label}`}
+      title={`Tema: ${activeTheme.label}`}
     >
-      <Icone size={16} aria-hidden="true" />
-      <span className="adm-topo-botao-texto">Tema: {activeTheme.label}</span>
+      <Icone size={17} aria-hidden="true" />
     </button>
   );
 }
@@ -93,12 +103,57 @@ function NaoEncontrada() {
   );
 }
 
+/** Situação do conteúdo, sempre visível na barra superior. */
+function SituacaoConteudo() {
+  const doc = useDocumento();
+  const { pode } = useSessao();
+  if (doc.status !== 'pronto') return null;
+  if (doc.sujo) {
+    return (
+      <div className="adm-situacao-topo adm-situacao-topo--sujo" role="status">
+        <span className="adm-ponto" aria-hidden="true" />
+        <span className="adm-situacao-texto">
+          Não salvo: <strong>{rotulosSecoes(doc.naoSalvas).join(', ')}</strong>
+        </span>
+        {pode('conteudo.editar') && (
+          <button
+            type="button"
+            className="adm-botao adm-botao--pequeno adm-botao--primario"
+            disabled={doc.ocupado}
+            onClick={async () => {
+              const r = await doc.salvar('');
+              if (!r.ok) window.location.hash = `#/editar/${doc.naoSalvas[0]}`;
+            }}
+          >
+            Salvar rascunho
+          </button>
+        )}
+      </div>
+    );
+  }
+  if (doc.temRascunho) {
+    return (
+      <a className="adm-situacao-topo adm-situacao-topo--rascunho" href="#/">
+        <span className="adm-ponto" aria-hidden="true" />
+        <span className="adm-situacao-texto">Rascunho aguardando publicação</span>
+      </a>
+    );
+  }
+  return (
+    <span className="adm-situacao-topo adm-situacao-topo--ok">
+      <span className="adm-ponto" aria-hidden="true" />
+      <span className="adm-situacao-texto">Tudo publicado</span>
+    </span>
+  );
+}
+
 export default function Shell() {
   const { usuario, pode, sair } = useSessao();
   const doc = useDocumento();
   const { limpar } = useMensagens();
   const [menuAberto, setMenuAberto] = useState(false);
-  const relatoriosRef = useRef(null);
+  const lateralRef = useRef(null);
+  const botaoMenuRef = useRef(null);
 
   const precisaConfirmar = useCallback((de, para) => {
     if (de.nome !== 'editar' || (para.nome === 'editar' && para.param === de.param)) return false;
@@ -107,22 +162,50 @@ export default function Shell() {
 
   const rota = useRota(precisaConfirmar);
 
+  // Trocar de página fecha a gaveta e limpa as mensagens.
   useEffect(() => {
     limpar();
     setMenuAberto(false);
-    relatoriosRef.current?.removeAttribute('open');
   }, [rota.nome, rota.param, limpar]);
 
-  const ativo = grupoAtivo(rota);
-  const papel = PAPEIS[usuario.papel]?.rotulo || usuario.papel;
-  const link = (id, href, rotulo) => (
-    <li key={id}>
-      <a href={href} className="adm-nav-link" aria-current={ativo === id ? 'page' : undefined}>{rotulo}</a>
-    </li>
-  );
+  // Gaveta (celular/tablet): Esc fecha, trava a rolagem do fundo e leva o foco para dentro.
+  useEffect(() => {
+    if (!menuAberto) return undefined;
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    lateralRef.current?.querySelector('a, button')?.focus();
+    const aoTeclar = (e) => {
+      if (e.key === 'Escape') {
+        setMenuAberto(false);
+        botaoMenuRef.current?.focus();
+      }
+    };
+    // Se a tela crescer até o layout de desktop, a gaveta deixa de existir.
+    const mq = window.matchMedia(MQ_GAVETA);
+    const aoMudarTela = () => { if (!mq.matches) setMenuAberto(false); };
+    window.addEventListener('keydown', aoTeclar);
+    mq.addEventListener('change', aoMudarTela);
+    return () => {
+      document.body.style.overflow = anterior;
+      window.removeEventListener('keydown', aoTeclar);
+      mq.removeEventListener('change', aoMudarTela);
+    };
+  }, [menuAberto]);
 
+  const ativo = itemAtivo(rota);
+  const papel = PAPEIS[usuario.papel]?.rotulo || usuario.papel;
   const podeRevisoes = pode('revisoes.ver');
   const podeRegistro = pode('registro.ver');
+  const podePessoas = pode('usuarios.gerenciar');
+
+  const item = (id, href, rotulo, Icone) => (
+    <li key={id}>
+      <a href={href} className="adm-nav-link" aria-current={ativo === id ? 'page' : undefined}>
+        <Icone size={18} aria-hidden="true" />
+        <span>{rotulo}</span>
+      </a>
+    </li>
+  );
 
   let tela;
   const precisaDoc = ['inicio', 'conteudo', 'estrutura', 'configuracao', 'editar'].includes(rota.nome);
@@ -147,7 +230,7 @@ export default function Shell() {
       case 'revisoes': tela = podeRevisoes ? <Revisoes /> : <SemPermissao />; break;
       case 'revisao': tela = podeRevisoes ? <RevisaoDetalhe id={rota.param} /> : <SemPermissao />; break;
       case 'midia': tela = <Midia />; break;
-      case 'pessoas': tela = pode('usuarios.gerenciar') ? <Pessoas /> : <SemPermissao />; break;
+      case 'pessoas': tela = podePessoas ? <Pessoas /> : <SemPermissao />; break;
       case 'registro': tela = podeRegistro ? <Registro /> : <SemPermissao />; break;
       case 'conta': tela = <Conta />; break;
       default: tela = <NaoEncontrada />;
@@ -155,90 +238,108 @@ export default function Shell() {
   }
 
   return (
-    <div className="adm-raiz">
+    <div className={menuAberto ? 'adm-raiz adm-raiz--gaveta' : 'adm-raiz'}>
       <a className="adm-pular" href="#adm-conteudo" onClick={(e) => { e.preventDefault(); document.getElementById('adm-conteudo')?.focus(); }}>
         Pular para o conteúdo
       </a>
-      <header className="adm-topo">
-        <div className="adm-topo-interno">
-          <a href="#/" className="adm-marca" aria-label="HDL Soluções, painel administrativo">
+
+      <aside
+        id="adm-lateral"
+        ref={lateralRef}
+        className={menuAberto ? 'adm-lateral adm-lateral--aberta' : 'adm-lateral'}
+        aria-label="Menu do painel"
+      >
+        <div className="adm-lateral-topo">
+          <a href="#/" className="adm-marca" aria-label="HDL Soluções, painel de conteúdo">
             <img src={logoEscuro} alt="" width="600" height="358" />
-            <span>Gerenciar</span>
+            <span>CMS</span>
           </a>
           <button
             type="button"
-            className="adm-topo-botao adm-menu-botao"
-            aria-expanded={menuAberto}
-            aria-controls="adm-menu"
-            onClick={() => setMenuAberto((v) => !v)}
+            className="adm-lateral-botao adm-lateral-fechar"
+            onClick={() => { setMenuAberto(false); botaoMenuRef.current?.focus(); }}
+            aria-label="Fechar menu"
           >
-            {menuAberto ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-            <span>Menu</span>
+            <X size={18} aria-hidden="true" />
           </button>
-          <div id="adm-menu" className={menuAberto ? 'adm-menu adm-menu--aberto' : 'adm-menu'}>
-            <nav aria-label="Gerenciar">
-              <ul className="adm-nav">
-                {link('inicio', '#/', 'Painel')}
-                {link('conteudo', '#/conteudo', 'Conteúdo')}
-                {link('estrutura', '#/estrutura', 'Estrutura')}
-                {link('configuracao', '#/configuracao', 'Configuração')}
-                {link('midia', '#/midia', 'Mídia')}
-                {pode('usuarios.gerenciar') && link('pessoas', '#/pessoas', 'Pessoas')}
-                {(podeRevisoes || podeRegistro) && (
-                  <li>
-                    <details className="adm-submenu" ref={relatoriosRef}>
-                      <summary className="adm-nav-link" data-ativo={ativo === 'relatorios' ? 'true' : undefined}>
-                        Relatórios <ChevronDown size={14} aria-hidden="true" />
-                      </summary>
-                      <ul className="adm-submenu-lista">
-                        {podeRevisoes && <li><a href="#/revisoes" aria-current={rota.nome === 'revisoes' || rota.nome === 'revisao' ? 'page' : undefined}>Revisões</a></li>}
-                        {podeRegistro && <li><a href="#/registro" aria-current={rota.nome === 'registro' ? 'page' : undefined}>Registro de atividades</a></li>}
-                      </ul>
-                    </details>
-                  </li>
-                )}
+        </div>
+
+        <nav className="adm-nav" aria-label="Gerenciar">
+          <p className="adm-nav-grupo" id="adm-nav-conteudo">Conteúdo</p>
+          <ul aria-labelledby="adm-nav-conteudo">
+            {item('inicio', '#/', 'Painel', LayoutDashboard)}
+            {item('conteudo', '#/conteudo', 'Página inicial', FileText)}
+            {item('estrutura', '#/estrutura', 'Estrutura', Layers)}
+            {item('configuracao', '#/configuracao', 'Configuração', Settings2)}
+            {item('midia', '#/midia', 'Mídia', Image)}
+          </ul>
+          {(podeRevisoes || podeRegistro) && (
+            <>
+              <p className="adm-nav-grupo" id="adm-nav-relatorios">Relatórios</p>
+              <ul aria-labelledby="adm-nav-relatorios">
+                {podeRevisoes && item('revisoes', '#/revisoes', 'Revisões', History)}
+                {podeRegistro && item('registro', '#/registro', 'Registro de atividades', ScrollText)}
               </ul>
-            </nav>
-            <div className="adm-usuario">
-              <a className="adm-topo-botao" href="/" target="_blank" rel="noopener noreferrer">
-                <ExternalLink size={16} aria-hidden="true" /> Ver site<span className="adm-sr"> (abre em nova aba)</span>
-              </a>
-              <BotaoTema />
-              <a className="adm-topo-botao" href="#/conta" aria-current={rota.nome === 'conta' ? 'page' : undefined} title="Minha conta">
-                <User size={16} aria-hidden="true" />
-                <span className="adm-usuario-nome">{usuario.nome}<small>{papel}</small></span>
-                <span className="adm-sr">Minha conta</span>
-              </a>
-              <button type="button" className="adm-topo-botao" onClick={sair}>
-                <LogOut size={16} aria-hidden="true" /> Sair
-              </button>
-            </div>
+            </>
+          )}
+          {podePessoas && (
+            <>
+              <p className="adm-nav-grupo" id="adm-nav-admin">Administração</p>
+              <ul aria-labelledby="adm-nav-admin">
+                {item('pessoas', '#/pessoas', 'Pessoas', Users)}
+              </ul>
+            </>
+          )}
+        </nav>
+
+        <div className="adm-lateral-rodape">
+          <a className="adm-conta" href="#/conta" aria-current={ativo === 'conta' ? 'page' : undefined}>
+            <span className="adm-avatar" aria-hidden="true">{iniciais(usuario.nome)}</span>
+            <span className="adm-conta-texto">
+              <strong>{usuario.nome}</strong>
+              <small>{papel} · Minha conta</small>
+            </span>
+          </a>
+          <div className="adm-lateral-acoes">
+            <a className="adm-lateral-botao" href="/" target="_blank" rel="noopener noreferrer" title="Ver site">
+              <ExternalLink size={17} aria-hidden="true" />
+              <span className="adm-sr">Ver site (abre em nova aba)</span>
+            </a>
+            <BotaoTema />
+            <button type="button" className="adm-lateral-botao" onClick={sair} title="Sair">
+              <LogOut size={17} aria-hidden="true" />
+              <span className="adm-sr">Sair</span>
+            </button>
           </div>
         </div>
-      </header>
+      </aside>
 
-      {doc.sujo && (
-        <div className="adm-faixa-sujo" role="status">
-          <span>
-            <strong>Alterações não salvas</strong> em {rotulosSecoes(doc.naoSalvas).join(', ')}.
-          </span>
-          {pode('conteudo.editar') && (
-            <button
-              type="button"
-              className="adm-botao adm-botao--pequeno adm-botao--primario"
-              disabled={doc.ocupado}
-              onClick={async () => {
-                const r = await doc.salvar('');
-                if (!r.ok) window.location.hash = `#/editar/${doc.naoSalvas[0]}`;
-              }}
-            >
-              Salvar rascunho
-            </button>
-          )}
-        </div>
-      )}
+      {menuAberto && <div className="adm-veu" aria-hidden="true" onClick={() => setMenuAberto(false)} />}
 
-      <main className="adm-principal" id="adm-conteudo" tabIndex={-1}>{tela}</main>
+      <div className="adm-area">
+        <header className="adm-barra">
+          <button
+            type="button"
+            ref={botaoMenuRef}
+            className="adm-barra-menu"
+            aria-expanded={menuAberto}
+            aria-controls="adm-lateral"
+            onClick={() => setMenuAberto(true)}
+          >
+            <Menu size={20} aria-hidden="true" />
+            <span className="adm-sr">Abrir menu</span>
+          </button>
+          <a href="#/" className="adm-barra-marca" aria-label="HDL Soluções, painel de conteúdo">
+            <img className="adm-logo-claro" src={logoClaro} alt="" width="600" height="358" />
+            <img className="adm-logo-escuro" src={logoEscuro} alt="" width="600" height="358" />
+          </a>
+          <div className="adm-barra-direita">
+            <SituacaoConteudo />
+          </div>
+        </header>
+
+        <main className="adm-principal" id="adm-conteudo" tabIndex={-1}>{tela}</main>
+      </div>
     </div>
   );
 }
