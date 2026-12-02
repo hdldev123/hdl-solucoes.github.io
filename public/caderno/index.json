@@ -1,8 +1,55 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-02T09:05:01.684Z",
-  "proximaAtualizacao": "2026-12-02T13:23:00.000Z",
+  "atualizadoEm": "2026-12-02T13:57:11.591Z",
+  "proximaAtualizacao": "2026-12-02T18:23:00.000Z",
   "posts": [
+    {
+      "slug": "motional-inicia-operacao-sem-motorista-em-las-vegas-pelo-aplicativo-20261202",
+      "titulo": "Motional inicia operação sem motorista em Las Vegas pelo aplicativo Uber",
+      "subtitulo": "Frota de veículos Hyundai Ioniq 5 passa a atender passageiros em áreas específicas de Las Vegas de forma totalmente autônoma.",
+      "resumo": "A empresa Motional lança seu serviço de robotáxis totalmente autônomos em Las Vegas por meio da plataforma Uber, após uma reformulação em sua tecnologia de inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "robotaxi",
+        "motional",
+        "uber",
+        "las vegas",
+        "veiculos autonomos"
+      ],
+      "publicadoEm": "2026-12-02T13:57:11.591Z",
+      "tempoLeitura": 3,
+      "destaque": 10.86,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+        }
+      ],
+      "chave": [
+        "las",
+        "vegas",
+        "hail",
+        "robotaxi",
+        "through",
+        "uber",
+        "motional",
+        "goes",
+        "driverless"
+      ],
+      "entidades": [
+        "uber",
+        "las",
+        "vegas"
+      ],
+      "urls": [
+        "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas",
+        "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+      ]
+    },
     {
       "slug": "google-enfrenta-processo-de-pais-e-pressao-politica-nos-estados-20261202",
       "titulo": "Google enfrenta processo de pais e pressão política nos Estados Unidos por causa de inteligência artificial",
