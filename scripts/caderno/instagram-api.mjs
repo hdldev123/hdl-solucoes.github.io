@@ -1,6 +1,11 @@
-// Cliente mínimo da "Instagram API with Instagram Login" (host graph.instagram.com).
-// Publica carrosséis: cria os itens (imagens), o container do carrossel e publica.
-const HOST = 'https://graph.instagram.com';
+// Cliente mínimo da API do Instagram para publicar carrosséis: cria os itens (imagens), o
+// container do carrossel e publica. Dois modos:
+// - 'unificado' (padrão): "Instagram API with Unified Login" (host graph.facebook.com, v27.0,
+//   token de usuário do sistema que não expira; o ID da conta vem de /me/assigned_instagram_accounts).
+// - 'instagram': "Instagram API with Instagram Login" (host graph.instagram.com, v24.0,
+//   token de 60 dias renovado com refresh_access_token). Mantido para apps antigos.
+const HOSTS = { unificado: 'https://graph.facebook.com', instagram: 'https://graph.instagram.com' };
+const VERSOES = { unificado: 'v27.0', instagram: 'v24.0' };
 const TIMEOUT_MS = 30000;
 
 export class ErroInstagram extends Error {
@@ -21,8 +26,10 @@ function ocultar(texto, token) {
   return saida;
 }
 
-export function criarInstagram({ token, userId, versao = 'v24.0', fetchFn = fetch } = {}) {
-  const base = `${HOST}/${versao}`;
+export function criarInstagram({ token, userId, versao, modo = 'unificado', fetchFn = fetch } = {}) {
+  const unificado = modo !== 'instagram';
+  const host = unificado ? HOSTS.unificado : HOSTS.instagram;
+  const base = `${host}/${versao || (unificado ? VERSOES.unificado : VERSOES.instagram)}`;
   let idUsuario = userId || '';
 
   async function chamar(metodo, url, { params = {}, comHeader = true } = {}) {
@@ -57,13 +64,21 @@ export function criarInstagram({ token, userId, versao = 'v24.0', fetchFn = fetc
   }
 
   async function obterUsuario() {
-    return chamar('GET', `${base}/me`, { params: { fields: 'user_id,username' } });
+    if (!unificado) return chamar('GET', `${base}/me`, { params: { fields: 'user_id,username' } });
+    const r = await chamar('GET', `${base}/me/assigned_instagram_accounts`, { params: { fields: 'id,username' } });
+    const conta = r?.data?.[0];
+    if (!conta) {
+      throw new ErroInstagram({
+        mensagem: 'Nenhuma conta do Instagram atribuída ao token. Confira os ativos (conta do Instagram) da configuração do login unificado no painel da Meta.',
+      });
+    }
+    return conta;
   }
 
   async function resolverUserId() {
     if (!idUsuario) {
       const u = await obterUsuario();
-      idUsuario = String(u.user_id || u.id || '');
+      idUsuario = String((unificado ? u.id : u.user_id || u.id) || '');
       if (!idUsuario) throw new ErroInstagram({ mensagem: 'Não foi possível descobrir o ID do usuário do Instagram.' });
     }
     return idUsuario;
@@ -113,9 +128,12 @@ export function criarInstagram({ token, userId, versao = 'v24.0', fetchFn = fetc
       return r.id;
     },
 
-    /** Renova o token de longa duração (a API exige o token na query string). */
+    /** Renova o token de longa duração (só no modo 'instagram'; a API exige o token na query string). */
     async renovarToken() {
-      const r = await chamar('GET', `${HOST}/refresh_access_token`, {
+      if (unificado) {
+        throw new ErroInstagram({ mensagem: 'O modo unificado não usa renovação: o token de usuário do sistema não expira. Se for revogado, gere outro no painel da Meta.' });
+      }
+      const r = await chamar('GET', `${host}/refresh_access_token`, {
         params: { grant_type: 'ig_refresh_token', access_token: token },
         comHeader: false,
       });
