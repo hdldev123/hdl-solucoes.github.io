@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { RefreshCw, Search, X } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
+import BuscaCategoria from './BuscaCategoria.jsx';
 import CadernoLayout from './CadernoLayout.jsx';
 import CartaoPost from './CartaoPost.jsx';
 import { buscarResumo } from './api.js';
@@ -114,7 +115,19 @@ export default function CadernoLista() {
     setFiltros({ categoria: 'todas', q: '' });
   };
 
-  const categoriasComPosts = Object.keys(CATEGORIAS).filter((id) => contagens[id]);
+  // Aplica busca e categoria de uma vez (sugestão escolhida ou Enter), sem esperar o debounce.
+  const aplicarBusca = ({ busca: texto, categoria }) => {
+    setBusca(texto);
+    setFiltros({ categoria, q: texto.trim() });
+    setVisiveis(POR_PAGINA);
+  };
+
+  const opcoesCategoria = useMemo(
+    () => Object.keys(CATEGORIAS)
+      .filter((id) => contagens[id] || id === filtros.categoria)
+      .map((id) => ({ id, rotulo: CATEGORIAS[id], total: contagens[id] || 0 })),
+    [contagens, filtros.categoria],
+  );
 
   return (
     <CadernoLayout>
@@ -163,51 +176,16 @@ export default function CadernoLista() {
         {estado === 'ok' && posts.length > 0 ? (
           <>
             <div className="caderno-filtros">
-              <form
-                className="busca"
-                role="search"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <label className="sr-only" htmlFor="busca-caderno">Buscar no Caderno</label>
-                <Search size={18} aria-hidden="true" />
-                <input
-                  id="busca-caderno"
-                  type="search"
-                  name="q"
-                  autoComplete="off"
-                  spellCheck="false"
-                  placeholder="Buscar por título, resumo ou tag…"
-                  value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
-                />
-                {busca ? (
-                  <button type="button" className="busca-limpar" aria-label="Limpar busca" onClick={() => setBusca('')}>
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                ) : null}
-              </form>
-
-              <div className="chips" role="group" aria-label="Filtrar por categoria">
-                <button
-                  type="button"
-                  className="chip"
-                  aria-pressed={filtros.categoria === 'todas'}
-                  onClick={() => escolherCategoria('todas')}
-                >
-                  Todas <span>{posts.length}</span>
-                </button>
-                {categoriasComPosts.map((id) => (
-                  <button
-                    type="button"
-                    className="chip"
-                    key={id}
-                    aria-pressed={filtros.categoria === id}
-                    onClick={() => escolherCategoria(id)}
-                  >
-                    {CATEGORIAS[id]} <span>{contagens[id]}</span>
-                  </button>
-                ))}
-              </div>
+              <BuscaCategoria
+                categorias={opcoesCategoria}
+                posts={posts}
+                total={posts.length}
+                busca={busca}
+                categoria={filtros.categoria === 'todas' ? null : filtros.categoria}
+                aoDigitar={setBusca}
+                aoEscolherCategoria={escolherCategoria}
+                aoAplicar={aplicarBusca}
+              />
             </div>
 
             <p className="sr-only" role="status" aria-live="polite">
