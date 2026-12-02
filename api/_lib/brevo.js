@@ -3,6 +3,16 @@ const BASE = 'https://api.brevo.com/v3';
 export const NOME_LISTA = 'Caderno HDL — Newsletter';
 const NOME_PASTA = 'Caderno HDL';
 
+// Atributos de contato usados pelas preferências da newsletter (nome -> tipo no Brevo).
+export const ATRIBUTOS = {
+  CADERNO_NIVEL: 'float',
+  CADERNO_ASSUNTOS: 'text',
+  CADERNO_MENSAL: 'text',
+  CADERNO_PAUSA_ATE: 'text',
+  CADERNO_DESINTERESSE: 'text',
+  CADERNO_ULTIMO_ENVIO: 'text',
+};
+
 export class ErroBrevo extends Error {
   constructor(status, code, message) {
     super(message);
@@ -24,6 +34,7 @@ export function urlSite(env = process.env) {
 
 export function criarBrevo({ apiKey = process.env.BREVO_API_KEY, fetch = globalThis.fetch, env = process.env } = {}) {
   let listaCache = null;
+  let atributosGarantidos = null;
 
   function limpar(txt) {
     let t = String(txt ?? '');
@@ -81,11 +92,96 @@ export function criarBrevo({ apiKey = process.env.BREVO_API_KEY, fetch = globalT
     return (listaCache = nova.id);
   }
 
+  async function atualizarContato(email, atributos) {
+    await chamar('PUT', `/contacts/${encodeURIComponent(email)}`, { attributes: atributos });
+  }
+
+  const ehNaoEncontrado = (e) => e instanceof ErroBrevo && (e.status === 404 || e.code === 'document_not_found');
+
   return {
     configurado: Boolean(apiKey),
     obterListaNewsletter,
-    async adicionarContato(email, listId) {
-      await chamar('POST', '/contacts', { email, listIds: [listId], updateEnabled: true, emailBlacklisted: false });
+    // Cria os atributos CADERNO_* no Brevo (uma vez por instância). Qualquer 400 = "já existe".
+    garantirAtributos() {
+      atributosGarantidos ||= (async () => {
+        for (const [nome, type] of Object.entries(ATRIBUTOS)) {
+          try {
+            await chamar('POST', `/contacts/attributes/normal/${nome}`, { type });
+          } catch (e) {
+            if (!(e instanceof ErroBrevo && e.status === 400)) throw e;
+          }
+        }
+      })().catch((e) => {
+        atributosGarantidos = null; // permite tentar de novo na próxima chamada
+        throw e;
+      });
+      return atributosGarantidos;
+    },
+    async adicionarContato(email, listId, atributos) {
+      const corpo = { email, listIds: [listId], updateEnabled: true, emailBlacklisted: false };
+      if (atributos) corpo.attributes = atributos;
+      await chamar('POST', '/contacts', corpo);
+    },
+    async obterContato(email) {
+      try {
+        const r = await chamar('GET', `/contacts/${encodeURIComponent(email)}`);
+        return { email, atributos: r.attributes || {}, listIds: r.listIds || [], bloqueado: Boolean(r.emailBlacklisted) };
+      } catch (e) {
+        if (ehNaoEncontrado(e)) return null;
+        throw e;
+      }
+    },
+    atualizarContato,
+    // Todos os contatos da lista (exceto bloqueados), paginando de 500 em 500.
+    async listarContatosDaLista(listId) {
+      const saida = [];
+      for (let offset = 0; ; offset += 500) {
+        const r = await chamar('GET', `/contacts/lists/${listId}/contacts?limit=500&offset=${offset}`);
+        const contatos = r.contacts || [];
+        for (const c of contatos) {
+          if (!c.emailBlacklisted) saida.push({ email: c.email, atributos: c.attributes || {} });
+        }
+        if (contatos.length < 500) break;
+      }
+      return saida;
+    },
+    // Atualiza atributos de vários contatos (blocos de 100). Se o endpoint em lote não existir, vai um a um.
+    async atualizarContatosEmLote(lista) {
+      let emLote = true;
+      for (let i = 0; i < lista.length; i += 100) {
+        const bloco = lista.slice(i, i + 100);
+        if (emLote) {
+          try {
+            await chamar('POST', '/contacts/batch', { contacts: bloco.map((c) => ({ email: c.email, attributes: c.atributos })) });
+            continue;
+          } catch (e) {
+            if (!(e instanceof ErroBrevo && e.status === 404)) throw e;
+            emLote = false;
+          }
+        }
+        for (const c of bloco) await atualizarContato(c.email, c.atributos);
+      }
+    },
+    // Envio em lote: um HTML com placeholders {{ params.NOME }} e `params` por destinatário.
+    // `aoEnviarBloco(emails)` (opcional): chamado após cada bloco de até 1000 aceito pelo Brevo.
+    async enviarLote({ assunto, html, texto, versoes, tags, headers, aoEnviarBloco }) {
+      const ids = [];
+      for (let i = 0; i < versoes.length; i += 1000) {
+        const bloco = versoes.slice(i, i + 1000);
+        const corpo = {
+          sender: remetente(env),
+          subject: assunto,
+          htmlContent: html,
+          messageVersions: bloco.map((v) => ({ to: [{ email: v.para }], params: v.params })),
+        };
+        if (texto) corpo.textContent = texto;
+        if (tags) corpo.tags = tags;
+        if (headers) corpo.headers = headers;
+        const r = await chamar('POST', '/smtp/email', corpo);
+        ids.push(r.messageIds ?? r.messageId);
+        if (aoEnviarBloco) await aoEnviarBloco(bloco.map((v) => v.para));
+      }
+      return ids;
     },
     async removerContato(email, listId) {
       try {
