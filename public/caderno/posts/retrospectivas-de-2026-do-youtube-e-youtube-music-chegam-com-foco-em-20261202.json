@@ -1,0 +1,76 @@
+{
+  "versao": 1,
+  "slug": "retrospectivas-de-2026-do-youtube-e-youtube-music-chegam-com-foco-em-20261202",
+  "titulo": "Retrospectivas de 2026 do YouTube e YouTube Music chegam com foco em inteligência artificial",
+  "subtitulo": "Google lança os resumos anuais de consumo de vídeo e áudio utilizando inteligência artificial generativa para criar narrativas personalizadas",
+  "resumo": "O YouTube e o YouTube Music liberaram as retrospectivas de 2026 para usuários de todo o mundo, incluindo o Brasil. A novidade deste ano utiliza inteligência artificial generativa para analisar dados de visualização e audição individual, gerando estatísticas detalhadas e compartilháveis.",
+  "categoria": "ia",
+  "tags": [
+    "youtube",
+    "youtube music",
+    "inteligencia artificial",
+    "retrospectiva",
+    "streaming"
+  ],
+  "publicadoEm": "2026-12-02T18:08:52.096Z",
+  "atualizadoEm": "2026-12-02T18:08:52.096Z",
+  "tempoLeitura": 3,
+  "palavras": 407,
+  "pontosChave": [
+    "Retrospectivas de 2026 do YouTube e YouTube Music já estão disponíveis no Brasil.",
+    "Ferramentas utilizam inteligência artificial generativa para criar narrativas com base no histórico.",
+    "Usuários precisam atender a requisitos mínimos de tempo de uso para receber o resumo anual."
+  ],
+  "secoes": [
+    {
+      "titulo": "Novidades na retrospectiva de áudio e vídeo",
+      "paragrafos": [
+        "A plataforma do Google disponibilizou oficialmente as suas retrospectivas anuais para o público global. O recurso do YouTube Music reúne dados sobre as faixas, os álbuns, os artistas e os podcasts mais ouvidos ao longo do ano, gerando também uma playlist personalizada que pode ser salva na biblioteca do aplicativo. Em paralelo, a versão principal do YouTube resume os canais e vídeos mais assistidos pelos usuários.",
+        "Ambas as experiências estão acessíveis no Brasil sem a exigência de uma assinatura Premium. No YouTube Music, os interessados podem conferir as estatísticas diretamente pelo aplicativo para dispositivos móveis Android e iOS, tocando na foto de perfil e selecionando a opção dedicada, ou por meio de um banner exibido na tela inicial."
+      ]
+    },
+    {
+      "titulo": "Uso de inteligência artificial generativa",
+      "paragrafos": [
+        "Para a edição de 2026, os desenvolvedores confiaram fortemente em modelos de linguagem avançados para processar grandes volumes de dados e identificar padrões no histórico de exibição de cada pessoa. A tecnologia permitiu criar resumos narrativos que agrupam os hábitos dos usuários em fases temáticas sazonais, contextualizando tendências de forma precisa.",
+        "A equipe de design e os gerentes de produto explicaram que a IA generativa ajuda a transformar estatísticas frias em histórias visuais voltadas para o compartilhamento em redes sociais. Testes com grupos beta foram realizados previamente para garantir que os resumos mantivessem a precisão e evitassem a exposição de conteúdos muito sensíveis do histórico."
+      ]
+    },
+    {
+      "titulo": "Requisitos e critérios de elegibilidade",
+      "paragrafos": [
+        "Para ter acesso à retrospectiva musical, os usuários precisam cumprir algumas regras estabelecidas pelo Google. É necessário ter ouvido pelo menos dez horas de música nas plataformas do YouTube entre o primeiro dia do ano e meados de novembro. No caso dos podcasts, a exigência mínima é de duas horas de consumo no mesmo período.",
+        "Além disso, o histórico de reprodução precisa estar ativado, o que significa que contas configuradas com exclusão automática de atividades podem ficar de fora do recurso. O compartilhamento das estatísticas geradas pode ser feito por meio de botões dedicados que salvam as imagens na galeria ou enviam links diretamente para amigos."
+      ]
+    }
+  ],
+  "porQueImporta": "A adoção massiva de inteligência artificial generativa para personalizar retrospectivas anuais demonstra como grandes plataformas de tecnologia estão transformando dados brutos de navegação em experiências interativas e de apelo social. Para desenvolvedores, empresas e usuários no Brasil, a iniciativa evidencia a tendência contínua de entregar relatórios hiperpersonalizados que estimulam o engajamento e o compartilhamento em redes sociais, ao mesmo tempo em que levantam debates importantes sobre privacidade e a preservação de históricos de consumo ao longo dos anos.",
+  "fontes": [
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/products-and-platforms/products/youtube/youtube-recap-2026",
+      "titulo": "Look back at your year with YouTube Recap",
+      "publicadoEm": "2026-12-01T17:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/apps/youtube-music-recap-veja-como-acessar-sua-retrospectiva-de-2026",
+      "titulo": "YouTube Music Recap: veja como acessar sua retrospectiva de 2026",
+      "publicadoEm": "2026-12-02T13:28:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Wired",
+      "url": "https://www.wired.com/story/youtube-year-end-recaps-generative-ai",
+      "titulo": "YouTube Used AI to Make Your Year-End Recap Extremely Personal",
+      "publicadoEm": "2026-12-01T14:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-02T18:08:52.096Z"
+  }
+}

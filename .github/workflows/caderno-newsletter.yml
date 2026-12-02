@@ -1,9 +1,9 @@
-name: Caderno HDL — resumo diário por e-mail
+name: Caderno HDL — resumo por e-mail
 
 on:
   schedule:
     # 10:03-12:33 UTC = 07h03-09h33 de Brasília (UTC-3): 6 tentativas, pois o GitHub pode descartar
-    # execuções agendadas. A idempotência (campanha do dia já enviada) garante 1 envio por dia.
+    # execuções agendadas. A idempotência (CADERNO_ULTIMO_ENVIO de cada assinante) garante no máximo 1 e-mail por dia.
     - cron: '3,33 10-12 * * *'
   workflow_dispatch:
     inputs:
@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       forcar:
-        description: 'Ignorar a checagem de campanha já enviada hoje'
+        description: 'Ignorar a checagem de e-mail já enviado hoje para cada assinante'
         type: boolean
         default: false
 
@@ -39,9 +39,10 @@ jobs:
 
       - run: npm ci
 
-      - name: Enviar resumo diário
+      - name: Enviar resumos
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          CADERNO_SALT: ${{ secrets.CADERNO_SALT }}
           CADERNO_REMETENTE_EMAIL: ${{ vars.CADERNO_REMETENTE_EMAIL }}
           BREVO_LISTA_ID: ${{ vars.BREVO_LISTA_ID }}
           SITE_URL: ${{ vars.SITE_URL }}

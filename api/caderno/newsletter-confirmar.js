@@ -1,6 +1,7 @@
 import { criarHandler } from '../_lib/http.js';
 import { criarBrevo } from '../_lib/brevo.js';
-import { lerToken } from '../_lib/token.js';
+import { gerarToken, lerToken } from '../_lib/token.js';
+import { normalizarPreferencias, paraAtributos, NIVEL_PADRAO } from '../../src/caderno/relevancia.js';
 
 const DESTINO = '/caderno/?newsletter=';
 let brevoPadrao;
@@ -10,13 +11,23 @@ export async function processar({ query, agora, deps = {} }) {
   if (!t) return { location: `${DESTINO}erro` };
   if (t.expirado) return { location: `${DESTINO}expirada` };
 
+  // Só 'assinar' e 'cancelar' são válidos aqui (token de preferências/desinteresse não cancela).
+  if (t.acao !== 'assinar' && t.acao !== 'cancelar') return { location: `${DESTINO}erro` };
+
   const brevo = deps.brevo || (brevoPadrao ||= criarBrevo());
   if (!brevo.configurado) return { location: `${DESTINO}erro` };
   try {
     const listId = await brevo.obterListaNewsletter();
     if (t.acao === 'assinar') {
-      await brevo.adicionarContato(t.email, listId);
-      return { location: `${DESTINO}confirmada` };
+      await brevo.garantirAtributos();
+      const p = t.dados?.p || {};
+      const prefs = normalizarPreferencias(
+        { nivel: p.n, assuntos: p.a, mensal: p.m === undefined ? undefined : p.m === 1 },
+        { nivelPadrao: NIVEL_PADRAO },
+      );
+      await brevo.adicionarContato(t.email, listId, paraAtributos(prefs));
+      const tp = gerarToken({ email: t.email, acao: 'preferencias', agora });
+      return { location: `${DESTINO}confirmada&t=${encodeURIComponent(tp)}` };
     }
     await brevo.removerContato(t.email, listId);
     return { location: `${DESTINO}cancelada` };

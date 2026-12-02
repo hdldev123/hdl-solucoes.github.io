@@ -64,7 +64,7 @@ const corpoOk = { email: 'Ana@Exemplo.com ', acao: 'assinar', site: '', tempo: 5
 // ---------- token ----------
 test('token: gera e lê', () => {
   const t = gerarToken({ email: 'a@b.co', acao: 'assinar', agora: 1000 });
-  assert.deepEqual(lerToken(t, 2000), { email: 'a@b.co', acao: 'assinar' });
+  assert.deepEqual(lerToken(t, 2000), { email: 'a@b.co', acao: 'assinar', dados: {} });
 });
 test('token: adulterado retorna null', () => {
   const t = gerarToken({ email: 'a@b.co', acao: 'assinar', agora: 1000 });
@@ -138,7 +138,7 @@ test('POST: assinar envia transacional com link e token válido', async () => {
   const m = c.corpo.htmlContent.match(/https:\/\/site\.test\/api\/caderno\/newsletter-confirmar\?t=([^"&]+)/);
   assert.ok(m, 'link com token no html');
   assert.ok(c.corpo.textContent.includes('newsletter-confirmar?t='));
-  assert.deepEqual(lerToken(decodeURIComponent(m[1])), { email: 'ana@exemplo.com', acao: 'assinar' });
+  assert.deepEqual(lerToken(decodeURIComponent(m[1])), { email: 'ana@exemplo.com', acao: 'assinar', dados: { p: { n: 50, a: 'ia,seguranca,desenvolvimento,nuvem,hardware,mobile,negocios,ciencia', m: 1 } } });
 });
 test('POST: cancelar usa assunto próprio e resposta é igual à de assinar', async () => {
   const { f, brevo } = brevoCom({ 'POST /smtp/email': { status: 201, json: { messageId: 'm' } } });
@@ -181,9 +181,10 @@ test('confirmar assinatura: POST /contacts com listIds e 302 confirmada', async 
   const { f, brevo } = brevoCom({ 'POST /contacts': { status: 201, json: { id: 1 } } }, { BREVO_LISTA_ID: '42' });
   const res = await confirmar(gerarToken({ email: 'ana@exemplo.com', acao: 'assinar' }), brevo);
   assert.equal(res.statusCode, 302);
-  assert.equal(res.headers.location, '/caderno/?newsletter=confirmada');
+  assert.match(res.headers.location, /^\/caderno\/\?newsletter=confirmada&t=/);
   const c = f.chamadas.find((x) => x.chave === 'POST /contacts');
-  assert.deepEqual(c.corpo, { email: 'ana@exemplo.com', listIds: [42], updateEnabled: true, emailBlacklisted: false });
+  assert.deepEqual(c.corpo, { email: 'ana@exemplo.com', listIds: [42], updateEnabled: true, emailBlacklisted: false, attributes: c.corpo.attributes });
+  assert.equal(c.corpo.attributes.CADERNO_NIVEL, 50);
 });
 test('confirmar cancelamento: remove da lista e 302 cancelada', async () => {
   const { f, brevo } = brevoCom({ 'POST /contacts/lists/42/contacts/remove': { status: 201 } }, { BREVO_LISTA_ID: '42' });
