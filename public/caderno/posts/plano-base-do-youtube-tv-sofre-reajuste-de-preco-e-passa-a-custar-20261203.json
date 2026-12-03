@@ -1,0 +1,76 @@
+{
+  "versao": 1,
+  "slug": "plano-base-do-youtube-tv-sofre-reajuste-de-preco-e-passa-a-custar-20261203",
+  "titulo": "Plano base do YouTube TV sofre reajuste de preço e passa a custar quase noventa dólares",
+  "subtitulo": "A plataforma de streaming pertencente ao Google anunciou um aumento de sete dólares na mensalidade do seu pacote mais abrangente, citando o encarecimento de conteúdos e novos investimentos.",
+  "resumo": "O YouTube TV aumentou o preço do plano base em sete dólares, elevando o valor mensal para 89,99 dólares. A empresa argumenta que o reajuste cobre o custo de conteúdos e melhorias na plataforma, enquanto pacotes específicos por gênero permanecem sem alteração.",
+  "categoria": "negocios",
+  "tags": [
+    "streaming",
+    "youtube",
+    "tecnologia",
+    "mercado"
+  ],
+  "publicadoEm": "2026-12-03T21:04:59.164Z",
+  "atualizadoEm": "2026-12-03T21:04:59.164Z",
+  "tempoLeitura": 2,
+  "palavras": 391,
+  "pontosChave": [
+    "Plano base do YouTube TV sobe de 82,99 para 89,99 dólares por mês.",
+    "Aumento de sete dólares foi justificado pelo encarecimento de conteúdos e investimentos na plataforma.",
+    "Pacotes focados em gêneros específicos continuam com os valores inalterados.",
+    "Último reajuste na modalidade padrão havia ocorrido há exatamente dois anos."
+  ],
+  "secoes": [
+    {
+      "titulo": "Novo reajuste na mensalidade padrão",
+      "paragrafos": [
+        "O serviço de transmissão de televisão pela internet do Google confirmou uma mudança importante em sua tabela de valores. A mensalidade do plano base do YouTube TV passou por um acréscimo de sete dólares, elevando o custo de 82,99 dólares para 89,99 dólares mensais. A modificação afeta tanto os novos assinantes que ingressam na plataforma quanto os usuários antigos, que já vêm sendo notificados a respeito da alteração financeira.",
+        "Historicamente, a assinatura da plataforma passou por diversas transformações desde o seu lançamento no mercado. Quando estreou no formato comercial no passado, a modalidade padrão era comercializada por um valor substancialmente inferior. O reajuste mais recente anterior a este havia ocorrido exatamente dois anos atrás, quando a tarifa subiu de 72,99 para 82,99 dólares, demonstrando uma tendência contínua de encarecimento ao longo dos anos."
+      ]
+    },
+    {
+      "titulo": "Justificativa da empresa e planos alternativos",
+      "paragrafos": [
+        "De acordo com posicionamento oficial divulgado por representantes da empresa, a decisão de atualizar a tabela de preços está diretamente relacionada às despesas operacionais do serviço. Conforme a declaração fornecida à imprensa, o reajuste serve para apoiar os custos crescentes de conteúdo e viabilizar investimentos contínuos na confiabilidade e nas funcionalidades do sistema.",
+        "A companhia destacou que os pacotes alternativos baseados em gêneros específicos, introduzidos recentemente, não sofreram qualquer alteração em seus custos. O pacote voltado para esportes e notícias continua sendo ofertado por um valor mensal inferior ao plano completo, enquanto a opção focada exclusivamente em entretenimento mantém uma tarifa ainda mais econômica para os consumidores."
+      ]
+    },
+    {
+      "titulo": "Impacto para os assinantes e opções de migração",
+      "paragrafos": [
+        "Com o encarecimento do pacote mais abrangente, que inclui mais de uma centena de canais e suporte para múltiplos perfis em uma mesma residência, os assinantes ganham um incentivo financeiro para reavaliar seus hábitos de consumo. A empresa reforçou que os usuários têm total liberdade para migrar para planos mais baratos a qualquer momento, caso prefiram reduzir os gastos mensais.",
+        "As alternativas segmentadas podem se tornar escolhas mais atraentes para quem deseja economizar e não consome toda a grade de programação oferecida no plano padrão. Planos focados em nichos específicos mantêm preços que variam conforme o conteúdo contratado, servindo como uma alternativa flexível dentro do ecossistema de streaming."
+      ]
+    }
+  ],
+  "porQueImporta": "Mudanças nos preços de grandes serviços internacionais de streaming ajudam a ilustrar a pressão inflacionária contínua sobre a indústria de mídia e entretenimento digital, refletindo os custos crescentes de licenciamento de conteúdo e infraestrutura tecnológica que eventualmente influenciam o mercado global de assinaturas.",
+  "fontes": [
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7",
+      "titulo": "YouTube TV’s base plan price is increasing by $7",
+      "publicadoEm": "2026-12-03T19:10:41.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase",
+      "titulo": "YouTube TV’s base plan now costs $89.99 per month after a price hike",
+      "publicadoEm": "2026-12-03T16:45:45.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike",
+      "titulo": "YouTube TV's base plan now costs $90 per month after the latest price hike",
+      "publicadoEm": "2026-12-03T17:53:29.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-03T21:04:59.164Z"
+  }
+}

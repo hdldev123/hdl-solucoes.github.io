@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-03T16:40:18.254Z",
-  "proximaAtualizacao": "2026-12-03T20:23:00.000Z",
+  "atualizadoEm": "2026-12-03T21:04:59.164Z",
+  "proximaAtualizacao": "2026-12-04T01:23:00.000Z",
   "posts": [
+    {
+      "slug": "plano-base-do-youtube-tv-sofre-reajuste-de-preco-e-passa-a-custar-20261203",
+      "titulo": "Plano base do YouTube TV sofre reajuste de preço e passa a custar quase noventa dólares",
+      "subtitulo": "A plataforma de streaming pertencente ao Google anunciou um aumento de sete dólares na mensalidade do seu pacote mais abrangente, citando o encarecimento de conteúdos e novos investimentos.",
+      "resumo": "O YouTube TV aumentou o preço do plano base em sete dólares, elevando o valor mensal para 89,99 dólares. A empresa argumenta que o reajuste cobre o custo de conteúdos e melhorias na plataforma, enquanto pacotes específicos por gênero permanecem sem alteração.",
+      "categoria": "negocios",
+      "tags": [
+        "streaming",
+        "youtube",
+        "tecnologia",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-03T21:04:59.164Z",
+      "tempoLeitura": 2,
+      "destaque": 13.72,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike"
+        }
+      ],
+      "chave": [
+        "youtube",
+        "tv",
+        "base",
+        "plan",
+        "price",
+        "costs",
+        "month",
+        "hike",
+        "89.99",
+        "increasing",
+        "90",
+        "latest"
+      ],
+      "entidades": [
+        "youtube",
+        "tv",
+        "89.99"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7",
+        "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase",
+        "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike"
+      ]
+    },
     {
       "slug": "ceo-da-nvidia-presta-esclarecimentos-ao-congresso-dos-eua-20261203",
       "titulo": "CEO da Nvidia presta esclarecimentos ao Congresso dos EUA",
