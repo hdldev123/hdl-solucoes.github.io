@@ -1,0 +1,75 @@
+{
+  "versao": 1,
+  "slug": "ceo-da-nvidia-presta-esclarecimentos-ao-congresso-dos-eua-20261203",
+  "titulo": "CEO da Nvidia presta esclarecimentos ao Congresso dos EUA",
+  "subtitulo": "Jensen Huang enfrenta comissões legislativas em meio a investigações sobre desvio de chips de inteligência artificial e relações pessoais",
+  "resumo": "O executivo-chefe da Nvidia, Jensen Huang, responde a questionamentos no Congresso dos Estados Unidos sobre o controle de exportação de chips avançados e escândalos de espionagem envolvendo sua vida pessoal.",
+  "categoria": "ia",
+  "tags": [
+    "nvidia",
+    "inteligencia artificial",
+    "seguranca nacional",
+    "congresso"
+  ],
+  "publicadoEm": "2026-12-03T16:40:18.254Z",
+  "atualizadoEm": "2026-12-03T16:40:18.254Z",
+  "tempoLeitura": 3,
+  "palavras": 438,
+  "pontosChave": [
+    "Jensen Huang depõe no Congresso americano sobre desvio de chips para a China",
+    "Deputados apontam contradições entre os testemunhos de Huang e do advogado-geral da Nvidia",
+    "A Casa Branca e o governo dos EUA acompanham o caso de perto"
+  ],
+  "secoes": [
+    {
+      "titulo": "Audiência e Contradições",
+      "paragrafos": [
+        "O diretor-executivo da Nvidia, Jensen Huang, compareceu perante comissões do Congresso norte-americano para prestar esclarecimentos em audiências públicas e fechadas. Os parlamentares investigam como chips computacionais de alta performance da empresa acabaram sendo direcionados para o mercado chinês, violando restrições comerciais impostas pelos Estados Unidos desde o ano de 2022.",
+        "Durante as oitivas, membros do legislativo apontaram divergências significativas entre as declarações prestadas por Huang e o depoimento do principal advogado da companhia, Tim Teter. Representantes do comitê responsável afirmaram publicamente que o executivo-chefe recorreu diversas vezes a respostas evasivas, alegando não se lembrar de fatos cruciais, enquanto o conselheiro jurídico demonstrou maior domínio sobre a rede de clientes e distribuidores da corporação."
+      ]
+    },
+    {
+      "titulo": "Relações Pessoais e Segurança Nacional",
+      "paragrafos": [
+        "As investigações no Capitólio também abordam o relacionamento mantido por Huang com Alice Huang, executiva de uma empresa baseada em Singapura apontada por agências de inteligência norte-americanas como suspeita de atuar em operações de espionagem para a China. O CEO admitiu o envolvimento afetivo e reconheceu que dispositivos eletrônicos pessoais contendo informações sensíveis da Nvidia ficaram desmonitorados na presença dela pelo menos uma vez.",
+        "Parlamentares questionaram o executivo sobre o momento em que tomou conhecimento das suspeitas em torno da executiva e criticaram a falta de rigor na proteção de dados estratégicos. Em sua defesa prévia, o diretor-executivo negou ter repassado informações confidenciais a terceiros e pediu desculpas por erros em sua conduta pessoal que geraram turbulências na administração da companhia tecnológica."
+      ]
+    },
+    {
+      "titulo": "Intervenção Política e Conformidade",
+      "paragrafos": [
+        "O retorno recente de Huang ao cargo de liderança da Nvidia, após um breve afastamento determinado pelo conselho de administração da empresa, contou com apoio explícito do governo federal dos Estados Unidos. Membros do Congresso destacaram ligações e contatos telefônicos vindos da Casa Branca em favor da reintegração do executivo ao posto corporativo máximo, gerando debates sobre a influência política no setor de tecnologia avançada.",
+        "Em resposta às pressões regulatórias e comerciais, a fabricante de semicondutores anunciou a ampliação de seus programas de conformidade em controle de exportações. A empresa criou novos cargos voltados à inteligência global e à segurança nacional para monitorar rigorosamente a venda e a destinação de seus produtos em escala internacional, buscando resguardar a liderança tecnológica norte-americana no setor de inteligência artificial."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso envolvendo a Nvidia evidencia como as restrições geopolíticas e o controle de exportação de semicondutores avançados afetam diretamente gigantes da tecnologia e cadeias globais de suprimento. Para empresas, desenvolvedores e o ecossistema tecnológico no Brasil, o endurecimento das regras de conformidade e o escrutínio sobre o destino de chips de inteligência artificial podem alterar a disponibilidade de hardware de ponta e modificar prazos e custos para projetos de computação de alto desempenho e inteligência artificial.",
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "titulo": "What we've learned and what we still don't know as Jensen Huang appears for public hearing",
+      "publicadoEm": "2026-12-03T09:48:56.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang",
+      "titulo": "US lawmakers say Nvidia’s top lawyer ‘absolutely’ contradicted Huang in closed-door testimony",
+      "publicadoEm": "2026-12-03T01:38:26.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss",
+      "titulo": "Republicans say Huang was evasive in testimony and had 'wilful blindness' in China spy scandal",
+      "publicadoEm": "2026-12-02T16:12:07.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-03T16:40:18.254Z"
+  }
+}

@@ -1,8 +1,95 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-03T13:04:41.412Z",
-  "proximaAtualizacao": "2026-12-03T17:23:00.000Z",
+  "atualizadoEm": "2026-12-03T16:40:18.254Z",
+  "proximaAtualizacao": "2026-12-03T20:23:00.000Z",
   "posts": [
+    {
+      "slug": "ceo-da-nvidia-presta-esclarecimentos-ao-congresso-dos-eua-20261203",
+      "titulo": "CEO da Nvidia presta esclarecimentos ao Congresso dos EUA",
+      "subtitulo": "Jensen Huang enfrenta comissões legislativas em meio a investigações sobre desvio de chips de inteligência artificial e relações pessoais",
+      "resumo": "O executivo-chefe da Nvidia, Jensen Huang, responde a questionamentos no Congresso dos Estados Unidos sobre o controle de exportação de chips avançados e escândalos de espionagem envolvendo sua vida pessoal.",
+      "categoria": "ia",
+      "tags": [
+        "nvidia",
+        "inteligencia artificial",
+        "seguranca nacional",
+        "congresso"
+      ],
+      "publicadoEm": "2026-12-03T16:40:18.254Z",
+      "tempoLeitura": 3,
+      "destaque": 30.87,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "nvidia",
+        "huang",
+        "jensen",
+        "china",
+        "testimony",
+        "ceo",
+        "chips",
+        "trump",
+        "us",
+        "lawmakers",
+        "lawyer",
+        "absolutely",
+        "contradicted",
+        "hearing",
+        "warren",
+        "tears",
+        "chip",
+        "sales",
+        "ties",
+        "congress",
+        "isn",
+        "going",
+        "done",
+        "anytime"
+      ],
+      "entidades": [
+        "nvidia",
+        "huang",
+        "china",
+        "trump",
+        "isn’t",
+        "going",
+        "done",
+        "jensen",
+        "anytime",
+        "soon",
+        "live",
+        "senate",
+        "kimmel",
+        "melania",
+        "senado",
+        "eua",
+        "congresso"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang",
+        "https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/culture/2026/dec/02/jimmy-kimmel-recap-trump-jensen-huang",
+        "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+        "https://g1.globo.com/mundo/noticia/2026/12/03/em-depoimento-ao-senado-ceo-da-nvidia-vai-dizer-que-empresa-nao-vendeu-chips-a-clientes-que-poderiam-desvia-los-para-a-china.ghtml",
+        "https://www.wired.com/story/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anytime-soon",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/02/ceo-da-nvidia-admitiu-desvio-de-chips-para-a-china-diz-congressista-dos-eua.ghtml",
+        "https://www.engadget.com/2334570/us-lawmakers-say-nvidia-lawyer-absolutely-contradicted-jensen-huangs-testimony",
+        "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog"
+      ]
+    },
     {
       "slug": "iphone-duo-enfrenta-problemas-de-dobradica-e-escassez-de-pecas-20261203",
       "titulo": "iPhone Duo enfrenta problemas de dobradiça e escassez de peças",
