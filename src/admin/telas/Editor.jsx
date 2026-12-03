@@ -28,13 +28,23 @@ export default function Editor({ secaoId }) {
 
   const valor = doc.editado?.[secaoId];
 
+  // Campos de outras seções exibidos aqui (ex.: e-mail de contato em "Contato"). Valor num lugar só.
+  const vinculados = useMemo(() => (secao?.vinculados || [])
+    .map((v) => ({ ...v, campo: SECOES_POR_ID[v.secao]?.campos.find((c) => c.chave === v.chave) }))
+    .filter((v) => v.campo), [secao]);
+  const caminhosVinculados = useMemo(() => vinculados.map((v) => `${v.secao}.${v.chave}`), [vinculados]);
+  const daTela = useCallback((erros) => [
+    ...errosSob(erros, secaoId),
+    ...(erros || []).filter((e) => caminhosVinculados.includes(e.caminho)),
+  ], [secaoId, caminhosVinculados]);
+
   const errosCliente = useMemo(() => {
     if (!secao || !doc.editado) return [];
-    return errosSob(validarDocumento(doc.editado).erros, secaoId);
-  }, [secao, secaoId, doc.editado]);
+    return daTela(validarDocumento(doc.editado).erros);
+  }, [secao, doc.editado, daTela]);
 
   const errosVisiveis = useMemo(() => {
-    const servidor = errosSob(doc.errosServidor, secaoId);
+    const servidor = daTela(doc.errosServidor);
     const todos = [...(mostrarErros ? errosCliente : []), ...servidor];
     const vistos = new Set();
     return todos.filter((e) => {
@@ -43,7 +53,7 @@ export default function Editor({ secaoId }) {
       vistos.add(k);
       return true;
     });
-  }, [errosCliente, doc.errosServidor, mostrarErros, secaoId]);
+  }, [errosCliente, doc.errosServidor, mostrarErros, daTela]);
 
   const abrirBiblioteca = useCallback((aoEscolher) => setSeletor({ aoEscolher }), []);
   const ctx = useMemo(
@@ -113,6 +123,24 @@ export default function Editor({ secaoId }) {
         <CampoProvider value={ctx}>
           <fieldset className="adm-editor-campos" disabled={!podeEditar || doc.ocupado}>
             <legend className="adm-sr">Campos de {secao.rotulo}</legend>
+            {vinculados.length > 0 && (
+              <div className="adm-vinculados">
+                <p className="adm-rotulo-caps">Compartilhado com todo o site</p>
+                {vinculados.map((v) => (
+                  <FormularioCampo
+                    key={`${v.secao}.${v.chave}`}
+                    campo={v.campo}
+                    caminho={`${v.secao}.${v.chave}`}
+                    valor={doc.editado?.[v.secao]?.[v.chave]}
+                    onChange={(x) => doc.editarSecao(v.secao, { ...doc.editado?.[v.secao], [v.chave]: x })}
+                  />
+                ))}
+                <p className="adm-ajuda">
+                  Alterar aqui muda em todos os lugares onde ele aparece. Também fica em{' '}
+                  <a href={`#/editar/${vinculados[0].secao}`}>{SECOES_POR_ID[vinculados[0].secao]?.rotulo}</a>.
+                </p>
+              </div>
+            )}
             {secao.campos.map((campo) => (
               <FormularioCampo
                 key={campo.chave}

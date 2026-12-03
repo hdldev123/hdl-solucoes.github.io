@@ -69,7 +69,8 @@ export async function carregarConteudoPublicado() {
       window.__hdlCms = null;
     }
     if (!dados) {
-      const resposta = await buscarComTimeout('/api/cms/publico', { headers: { Accept: 'application/json' } });
+      // no-cache: revalida sempre; nunca usa uma cópia velha do cache HTTP do navegador.
+      const resposta = await buscarComTimeout('/api/cms/publico', { cache: 'no-cache', headers: { Accept: 'application/json' } });
       dados = resposta && resposta.ok ? await resposta.json() : null;
     }
     if (!dados || typeof dados !== 'object' || !dados.documento) return null;
@@ -82,6 +83,7 @@ export async function carregarConteudoPublicado() {
 /** Rascunho para a prévia. Devolve { documento } ou null (sem sessão/porta, erro ou rede). */
 async function carregarRascunho() {
   const resposta = await buscarComTimeout('/api/cms/rascunho', {
+    cache: 'no-store',
     credentials: 'same-origin',
     headers: { Accept: 'application/json' },
   });

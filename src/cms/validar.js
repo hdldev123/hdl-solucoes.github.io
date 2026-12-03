@@ -9,6 +9,7 @@
 // href/src com esquema perigoso (javascript:, data:, vbscript:), então links e imagens passam
 // por lista de permissão.
 import { SECOES, PADRAO, valorVazio } from './esquema.js';
+import { comExemplos } from './tokens.js';
 
 const MAX_LINK = 500;
 const MAX_TEXTO_PADRAO = 2000;
@@ -87,7 +88,8 @@ function normalizarCampo(campo, entrada, padrao, estrito, caminho, erros) {
         if (campo.obrigatorio) return falhar(`${rotuloDe(campo)} é obrigatório.`);
         return '';
       }
-      if (!linkSeguro(s)) return falhar(`${rotuloDe(campo)}: use #âncora, /caminho, https://, mailto: ou tel:.`);
+      // Marcadores ({email}) são validados com um valor de exemplo; o site troca pelo real.
+      if (!linkSeguro(comExemplos(s))) return falhar(`${rotuloDe(campo)}: use #âncora, /caminho, https://, mailto: ou tel:.`);
       return s;
     }
     case 'email': {

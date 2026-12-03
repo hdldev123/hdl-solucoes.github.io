@@ -56,7 +56,7 @@ function descreve(...ids) {
   return v || undefined;
 }
 
-const DICAS_LINK = 'Formatos aceitos: #âncora, /caminho, https://…, mailto: ou tel:.';
+const DICAS_LINK = 'Formatos aceitos: #âncora, /caminho, https://…, mailto: ou tel:. Use {email} para o e-mail de contato do site.';
 
 /** Renderiza um campo do esquema (recursivo para listas). */
 export default function FormularioCampo({ campo, valor, onChange, caminho }) {
