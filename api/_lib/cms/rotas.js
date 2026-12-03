@@ -36,6 +36,18 @@ const JANELA_FALHAS_TOTP = 24 * 60 * 60;
 const chaveFalhasTotp = (email) => `cms:totp-falhas:${email}`;
 const blobPadrao = () => import('@vercel/blob');
 
+// Cache da rota pública em duas camadas:
+// - navegador: sempre revalida (sem stale-while-revalidate, senão quem acabou de publicar vê a
+//   versão antiga até um segundo carregamento);
+// - CDN da Vercel (Vercel-CDN-Cache-Control, não chega ao navegador): cache curto + resposta de
+//   reserva enquanto revalida, para o site seguir rápido e no ar mesmo se o Redis oscilar.
+function cabecalhosPublico(segundosCdn) {
+  return {
+    'Cache-Control': 'public, max-age=0, must-revalidate',
+    'Vercel-CDN-Cache-Control': `max-age=${segundosCdn}, stale-while-revalidate=86400`,
+  };
+}
+
 const hash = (s) => createHash('sha256').update(String(s)).digest();
 function iguais(a, b) {
   return timingSafeEqual(hash(a), hash(b));
@@ -58,7 +70,7 @@ async function procPublico({ redis }) {
   return {
     status: 200,
     corpo,
-    extras: { 'Cache-Control': `public, max-age=0, s-maxage=${noAr ? 30 : 10}, stale-while-revalidate=86400` },
+    extras: cabecalhosPublico(noAr ? 30 : 10),
   };
 }
 
@@ -378,7 +390,7 @@ export function criarHandlerCms(deps = {}) {
       const redis = deps.redis !== undefined ? deps.redis : obterRedis(env);
       if (!redis) {
         if (cfg.publica) {
-          return responder(res, 200, (await procPublico({ redis: null })).corpo, { 'Cache-Control': 'public, max-age=0, s-maxage=10, stale-while-revalidate=86400' });
+          return responder(res, 200, (await procPublico({ redis: null })).corpo, cabecalhosPublico(10));
         }
         return responder(res, 503, { erro: 'CMS indisponível no momento.' }, sem);
       }
