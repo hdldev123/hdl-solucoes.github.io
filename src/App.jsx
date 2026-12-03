@@ -1,4 +1,4 @@
-import { Fragment, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -37,6 +37,7 @@ import SeletorTema from './SeletorTema.jsx';
 import { useTema } from './tema.js';
 import { dataRelativa, rotuloCategoria, urlDoPost, slugDaUrl, useIndice } from './caderno/dados.js';
 import { useConteudo } from './cms/useConteudo.js';
+import { resolverTokens } from './cms/tokens.js';
 import './estilos/global.css';
 import './estilos/cms-site.css';
 
@@ -433,7 +434,9 @@ function FaixaPrevia({ manutencaoAtiva }) {
 }
 
 function HomePage() {
-  const { conteudo, pronto, previa } = useConteudo();
+  const { conteudo: bruto, pronto, previa } = useConteudo();
+  // Marcadores como {email} viram o valor real (Configuração › Informações do site).
+  const conteudo = useMemo(() => resolverTokens(bruto), [bruto]);
   const { site, manutencao } = conteudo;
 
   // Título e descrição da aba vêm do CMS (só na home).
