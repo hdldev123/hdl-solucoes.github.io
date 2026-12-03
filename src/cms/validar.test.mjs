@@ -104,3 +104,38 @@ test('secoesAlteradas aponta só o que mudou', () => {
   depois.hero.titulo = 'Novo';
   assert.deepEqual(secoesAlteradas(PADRAO, depois), ['hero']);
 });
+
+test('marcador {email}: links com o marcador são válidos e o site troca pelo e-mail de contato', async () => {
+  const { resolverTokens } = await import('./tokens.js');
+  const doc = copia(PADRAO);
+  doc.site.emailContato = 'contatohdlsolucoes@hdlsolucoes.dev.br';
+  doc.avisoGlobal.link = 'mailto:{email}?subject=Oi';
+  doc.contato.texto = 'Escreva para {email} quando quiser.';
+  const r = validarDocumento(doc);
+  assert.deepEqual(r.erros, []);
+  const site = resolverTokens(r.documento);
+  assert.equal(site.hero.ctaSecundarioHref, 'mailto:contatohdlsolucoes@hdlsolucoes.dev.br?subject=Quero%20conversar%20com%20a%20HDL');
+  assert.match(site.manutencao.mensagem, /pelo e-mail contatohdlsolucoes@hdlsolucoes\.dev\.br\./);
+  assert.equal(site.avisoGlobal.link, 'mailto:contatohdlsolucoes@hdlsolucoes.dev.br?subject=Oi');
+  assert.equal(site.contato.texto, 'Escreva para contatohdlsolucoes@hdlsolucoes.dev.br quando quiser.');
+  assert.equal(site.site.emailContato, 'contatohdlsolucoes@hdlsolucoes.dev.br');
+  assert.equal(r.documento.hero.ctaSecundarioHref.includes('{email}'), true, 'o documento salvo guarda o marcador');
+  // Marcador não abre brecha para esquemas perigosos.
+  doc.avisoGlobal.link = 'javascript:{email}';
+  assert.equal(validarDocumento(doc).ok, false);
+});
+
+test('nenhum e-mail fica escrito por extenso no conteúdo padrão (tudo deriva de site.emailContato)', () => {
+  const semOrigem = copia(PADRAO);
+  delete semOrigem.site.emailContato;
+  assert.equal(JSON.stringify(semOrigem).includes('@hdlsolucoes.dev.br'), false);
+});
+
+test('seções com campos vinculados apontam para campos que existem', () => {
+  for (const s of SECOES) {
+    for (const v of s.vinculados || []) {
+      assert.ok(SECOES_POR_ID[v.secao]?.campos.some((c) => c.chave === v.chave), `${s.id} -> ${v.secao}.${v.chave}`);
+    }
+  }
+  assert.deepEqual(SECOES.filter((s) => s.vinculados).map((s) => s.id).sort(), ['contato', 'manutencao', 'modalContato', 'vagas']);
+});

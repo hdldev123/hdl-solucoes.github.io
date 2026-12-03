@@ -17,7 +17,7 @@
       // que a requisição corra em paralelo ao download do bundle.
       try {
         if (location.pathname === '/' && !/[?&]cms-previa=1/.test(location.search)) {
-          window.__hdlCms = fetch('/api/cms/publico', { headers: { Accept: 'application/json' } })
+          window.__hdlCms = fetch('/api/cms/publico', { cache: 'no-cache', headers: { Accept: 'application/json' } })
             .then((r) => (r.ok ? r.json() : null))
             .catch(() => null);
         }

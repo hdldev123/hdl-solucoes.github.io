@@ -148,14 +148,15 @@ test('senha: gera e confere hash scrypt no formato esperado', async () => {
   assert.equal(await conferirSenha('x', 'lixo'), false);
 });
 
-test('publico: sem Redis devolve o padrão com s-maxage=10', async () => {
+test('publico: sem Redis devolve o padrão com cache de CDN de 10 s', async () => {
   const handler = criarHandlerCms({ redis: null, env: {} });
   const res = resFalso();
   await handler(reqFalso({ rota: 'publico' }), res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.corpo.revisao, null);
   assert.equal(res.corpo.documento.site.nome, PADRAO.site.nome);
-  assert.match(res.headers['cache-control'], /s-maxage=10/);
+  assert.equal(res.headers['cache-control'], 'public, max-age=0, must-revalidate');
+  assert.match(res.headers['vercel-cdn-cache-control'], /^max-age=10,/);
 });
 
 test('publico: com conteúdo publicado usa s-maxage=30 e mescla com o padrão', async () => {
@@ -167,7 +168,10 @@ test('publico: com conteúdo publicado usa s-maxage=30 e mescla com o padrão', 
   assert.equal(r.statusCode, 200);
   assert.equal(r.corpo.documento.site.tituloAba, 'Título novo');
   assert.equal(r.corpo.revisao, p.corpo.revisao);
-  assert.equal(r.headers['cache-control'], 'public, max-age=0, s-maxage=30, stale-while-revalidate=86400');
+  // Navegador sempre revalida (sem servir versão velha); só o CDN usa cache curto + reserva.
+  assert.equal(r.headers['cache-control'], 'public, max-age=0, must-revalidate');
+  assert.equal(r.headers['vercel-cdn-cache-control'], 'max-age=30, stale-while-revalidate=86400');
+  assert.ok(!/stale-while-revalidate/.test(r.headers['cache-control']));
   assert.equal(r.headers['x-robots-tag'], undefined);
 });
 

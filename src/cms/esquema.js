@@ -18,6 +18,10 @@
 //   imagem      URL https:// (ou caminho "/...") de uma imagem; vazio = usar a padrão
 //   listaTexto  lista de textos curtos (maxItens, max por item)
 //   lista       lista de itens com `campos` próprios (minItens, maxItens, rotuloItem)
+//
+// `vinculados` (opcional): campos de OUTRA seção que também aparecem no editor desta, para editar
+// no lugar onde a pessoa procura (ex.: o e-mail de contato dentro de "Contato"). O valor continua
+// num lugar só. Marcadores como {email} podem ser usados em textos e links (ver src/cms/tokens.js).
 
 export const VERSAO_ESQUEMA = 1;
 
@@ -58,7 +62,10 @@ export const SECOES = [
       { chave: 'nome', rotulo: 'Nome do site', tipo: 'texto', max: 80, obrigatorio: true },
       { chave: 'tituloAba', rotulo: 'Título da aba do navegador', tipo: 'texto', max: 120, obrigatorio: true },
       { chave: 'descricaoMeta', rotulo: 'Descrição para buscadores (meta description)', tipo: 'textoLongo', max: 300, ajuda: 'Até ~160 caracteres aparecem no Google.' },
-      { chave: 'emailContato', rotulo: 'E-mail de contato', tipo: 'email', obrigatorio: true },
+      {
+        chave: 'emailContato', rotulo: 'E-mail de contato (usado em todo o site)', tipo: 'email', obrigatorio: true,
+        ajuda: 'Aparece no Contato, na janela "Fale com a HDL", em "Trabalhe com a gente", na manutenção e em todo texto ou link com {email}.',
+      },
       { chave: 'fraseRodape', rotulo: 'Frase do rodapé', tipo: 'texto', max: 160 },
     ],
   },
@@ -70,8 +77,9 @@ export const SECOES = [
     campos: [
       { chave: 'ativo', rotulo: 'Ativar modo de manutenção', tipo: 'booleano' },
       { chave: 'titulo', rotulo: 'Título', tipo: 'texto', max: 120 },
-      { chave: 'mensagem', rotulo: 'Mensagem', tipo: 'textoLongo', max: 600 },
+      { chave: 'mensagem', rotulo: 'Mensagem', tipo: 'textoLongo', max: 600, ajuda: 'Escreva {email} para usar o e-mail de contato do site.' },
     ],
+    vinculados: [{ secao: 'site', chave: 'emailContato' }],
   },
 
   /* ---------------- Estrutura ---------------- */
@@ -118,6 +126,7 @@ export const SECOES = [
       { chave: 'tituloFormulario', rotulo: 'Título do formulário', tipo: 'texto', max: 60 },
       { chave: 'textoFormulario', rotulo: 'Texto do formulário', tipo: 'texto', max: 200 },
     ],
+    vinculados: [{ secao: 'site', chave: 'emailContato' }],
   },
   {
     id: 'suporte',
@@ -152,7 +161,7 @@ export const SECOES = [
       { chave: 'ctaPrimarioRotulo', rotulo: 'Botão principal: texto', tipo: 'texto', max: 40 },
       { chave: 'ctaPrimarioHref', rotulo: 'Botão principal: destino', tipo: 'link' },
       { chave: 'ctaSecundarioRotulo', rotulo: 'Link secundário: texto', tipo: 'texto', max: 40 },
-      { chave: 'ctaSecundarioHref', rotulo: 'Link secundário: destino', tipo: 'link' },
+      { chave: 'ctaSecundarioHref', rotulo: 'Link secundário: destino', tipo: 'link', ajuda: 'Ex.: mailto:{email}?subject=Oi. Escreva {email} para usar o e-mail de contato do site.' },
       { chave: 'cardRotulo', rotulo: 'Cartão: etiqueta', tipo: 'texto', max: 40 },
       { chave: 'cardLinha', rotulo: 'Cartão: linha de apoio', tipo: 'texto', max: 40 },
       { chave: 'cardTitulo', rotulo: 'Cartão: título', tipo: 'textoLongo', max: 60 },
@@ -277,6 +286,7 @@ export const SECOES = [
       { chave: 'rotuloBotao', rotulo: 'Texto do botão', tipo: 'texto', max: 40 },
       { chave: 'emailAssunto', rotulo: 'Assunto do e-mail', tipo: 'texto', max: 80 },
     ],
+    vinculados: [{ secao: 'site', chave: 'emailContato' }],
   },
   {
     id: 'contato',
@@ -291,6 +301,7 @@ export const SECOES = [
       { chave: 'rotuloBotao', rotulo: 'Texto do botão', tipo: 'texto', max: 40 },
       { chave: 'emailAssunto', rotulo: 'Assunto do e-mail', tipo: 'texto', max: 80 },
     ],
+    vinculados: [{ secao: 'site', chave: 'emailContato' }],
   },
 ];
 
@@ -309,7 +320,7 @@ export const PADRAO = {
   manutencao: {
     ativo: false,
     titulo: 'Voltamos em instantes',
-    mensagem: 'Estamos fazendo uma manutenção programada. Enquanto isso, fale com a gente pelo e-mail suportehdlsolucoes@hdlsolucoes.dev.br.',
+    mensagem: 'Estamos fazendo uma manutenção programada. Enquanto isso, fale com a gente pelo e-mail {email}.',
   },
   menu: {
     itens: [
@@ -357,7 +368,7 @@ export const PADRAO = {
     ctaPrimarioRotulo: 'Ver projetos',
     ctaPrimarioHref: '#projetos',
     ctaSecundarioRotulo: 'Tenho uma ideia',
-    ctaSecundarioHref: 'mailto:suportehdlsolucoes@hdlsolucoes.dev.br?subject=Quero%20conversar%20com%20a%20HDL',
+    ctaSecundarioHref: 'mailto:{email}?subject=Quero%20conversar%20com%20a%20HDL',
     cardRotulo: 'produto em operação',
     cardLinha: 'Ideia validada',
     cardTitulo: 'Produto\nentregue.',

@@ -557,6 +557,16 @@
 .adm-publicacao > .adm-botao--texto { justify-self: start; margin-left: -12px; }
 .adm-publicacao textarea.adm-entrada--curta { min-height: 64px; }
 
+/* Campos de outra seção editados aqui (ex.: e-mail de contato dentro de "Contato"). */
+.adm-vinculados {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--adm-borda-forte);
+  border-radius: 8px;
+  background: var(--adm-zebra);
+}
+
 /* ---------- Mensagens (status / aviso / erro) ---------- */
 
 .adm-mensagens { display: grid; gap: 10px; }
