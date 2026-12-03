@@ -1,8 +1,73 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-03T09:05:19.981Z",
-  "proximaAtualizacao": "2026-12-03T13:23:00.000Z",
+  "atualizadoEm": "2026-12-03T13:04:41.412Z",
+  "proximaAtualizacao": "2026-12-03T17:23:00.000Z",
   "posts": [
+    {
+      "slug": "iphone-duo-enfrenta-problemas-de-dobradica-e-escassez-de-pecas-20261203",
+      "titulo": "iPhone Duo enfrenta problemas de dobradiça e escassez de peças",
+      "subtitulo": "Primeiro celular dobrável da Apple chega ao mercado com relatos de bolhas na tela, falhas estruturais e falta de componentes para reparo nas lojas",
+      "resumo": "O lançamento do iPhone Duo, primeiro smartphone dobrável da Apple, tem sido marcado por desafios técnicos, incluindo trincos na tela interna, bolhas na região da dobradiça e desalinhamento do chassi. Além disso, lojas enfrentam escassez de peças de reposição para atendimento aos clientes.",
+      "categoria": "hardware",
+      "tags": [
+        "apple",
+        "iphone duo",
+        "celular dobravel",
+        "hardware",
+        "samsung"
+      ],
+      "publicadoEm": "2026-12-03T13:04:41.412Z",
+      "tempoLeitura": 2,
+      "destaque": 12.9,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8"
+        }
+      ],
+      "chave": [
+        "iphone",
+        "duo",
+        "hinge",
+        "issues",
+        "apple",
+        "rocky",
+        "rollout",
+        "continues",
+        "screen",
+        "shortage",
+        "retail",
+        "stores",
+        "ameaca",
+        "dominio",
+        "samsung",
+        "encosta",
+        "vendas",
+        "galaxy",
+        "fold"
+      ],
+      "entidades": [
+        "iphone",
+        "duo",
+        "samsung",
+        "galaxy",
+        "z",
+        "fold"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+        "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores",
+        "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8"
+      ]
+    },
     {
       "slug": "google-apresenta-gemini-4-live-e-gemini-4-live-translate-com-foco-em-20261203",
       "titulo": "Google apresenta Gemini 4 Live e Gemini 4 Live Translate com foco em velocidade e voz",
