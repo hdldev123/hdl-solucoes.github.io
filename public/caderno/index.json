@@ -1,8 +1,55 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-02T22:05:52.620Z",
-  "proximaAtualizacao": "2026-12-03T09:23:00.000Z",
+  "atualizadoEm": "2026-12-03T09:05:19.981Z",
+  "proximaAtualizacao": "2026-12-03T13:23:00.000Z",
   "posts": [
+    {
+      "slug": "google-apresenta-gemini-4-live-e-gemini-4-live-translate-com-foco-em-20261203",
+      "titulo": "Google apresenta Gemini 4 Live e Gemini 4 Live Translate com foco em velocidade e voz",
+      "subtitulo": "Novos modelos reduzem a latência em interações de áudio em tempo real e introduzem mais de duas mil vozes predefinidas para desenvolvedores.",
+      "resumo": "A Google anunciou o lançamento do Gemini 4 Live e do Gemini 4 Live Translate, trazendo reduções expressivas de latência, suporte a mais de setenta idiomas, novos recursos visuais proativos e ferramentas avançadas para desenvolvedores.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligencia artificial",
+        "traducao",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-03T09:05:19.981Z",
+      "tempoLeitura": 2,
+      "destaque": 10.94,
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "live",
+        "translate",
+        "google",
+        "reveals",
+        "major",
+        "speed",
+        "boost",
+        "introducing"
+      ],
+      "entidades": [
+        "gemini",
+        "live",
+        "translate"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate",
+        "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost"
+      ]
+    },
     {
       "slug": "openai-expande-acesso-aos-agentes-dots-e-amplia-parceria-com-a-20261202",
       "titulo": "OpenAI expande acesso aos agentes Dots e amplia parceria com a Salesforce",
