@@ -8,9 +8,12 @@ type Props = {
   aoToken: (token: string) => void;
   aoFalhaDeRede: () => void;
   aoCancelar: () => void;
+  /** Textos próprios de outro jogo; sem eles valem os do Disco de Ouro. */
+  titulo?: string;
+  texto?: string;
 };
 
-export default function Verificacao({ aoToken, aoFalhaDeRede, aoCancelar }: Props) {
+export default function Verificacao({ aoToken, aoFalhaDeRede, aoCancelar, titulo: tituloDoJogo, texto }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const titulo = useFocoAoMudar<HTMLHeadingElement>(true);
   const [falhou, setFalhou] = useState(false);
@@ -52,8 +55,8 @@ export default function Verificacao({ aoToken, aoFalhaDeRede, aoCancelar }: Prop
   return (
     <div className="ddo-sobreposicao">
       <div className="ddo-dialogo ddo-dialogo-estreito" role="dialog" aria-modal="true" aria-labelledby="ddo-verif-titulo">
-        <h2 id="ddo-verif-titulo" ref={titulo} tabIndex={-1}>{TEXTOS.verificacao.titulo}</h2>
-        <p>{TEXTOS.verificacao.texto}</p>
+        <h2 id="ddo-verif-titulo" ref={titulo} tabIndex={-1}>{tituloDoJogo ?? TEXTOS.verificacao.titulo}</h2>
+        <p>{texto ?? TEXTOS.verificacao.texto}</p>
         <div ref={caixa} className="ddo-turnstile" />
         {falhou && (
           <p className="ddo-aviso ddo-aviso-alerta" role="alert">

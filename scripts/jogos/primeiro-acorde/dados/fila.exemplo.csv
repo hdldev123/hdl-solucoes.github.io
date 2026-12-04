@@ -1,0 +1,4 @@
+dia,origem,titulo,artista,ano,idioma,estilo,deezer_id,inicio,anotacao,d1_titulo,d1_artista,d1_ano,d2_titulo,d2_artista,d2_ano,d3_titulo,d3_artista,d3_ano,fonte,revisado,nota
+1,br,Envolver,Anitta,2021,es,latina,1539306892,0,,Tusa,"KAROL G, Nicki Minaj",2019,Hawái,Maluma,2020,Bichota,KAROL G,2020,https://www.billboard.com/charts/year-end/,nao,Exemplo público (fila de exemplo do plano)
+2,int,Blinding Lights,The Weeknd,2019,en,pop,908604612,0,,Levitating,Dua Lipa,2020,Watermelon Sugar,Harry Styles,2019,Don't Start Now,Dua Lipa,2019,https://www.billboard.com/charts/year-end/,nao,Exemplo público (fila de exemplo do plano)
+3,int,Shape of You,Ed Sheeran,2017,en,pop,139470659,0,,Closer,"The Chainsmokers, Halsey",2016,Something Just Like This,"The Chainsmokers, Coldplay",2017,Perfect,Ed Sheeran,2017,https://www.billboard.com/charts/year-end/,nao,Exemplo público (fila de exemplo do plano)

@@ -17,7 +17,7 @@ test('gera um index.html em cada rota dos jogos, com o título da página', asyn
       assert.match(html, /<div id="root"><\/div>/, rota);
       assert.ok(html.includes(`<title>${titulo.replace(/&/g, '&amp;')}</title>`), rota);
     }
-    assert.deepEqual(PAGINAS_JOGOS.map((p) => p.rota), ['/jogos/', '/jogos/disco-de-ouro/', '/jogos/disco-de-ouro/mata-mata/']);
+    assert.deepEqual(PAGINAS_JOGOS.map((p) => p.rota), ['/jogos/', '/jogos/disco-de-ouro/', '/jogos/disco-de-ouro/mata-mata/', '/jogos/primeiro-acorde/']);
   } finally {
     await rm(dist, { recursive: true, force: true });
   }
