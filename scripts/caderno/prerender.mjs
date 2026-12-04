@@ -92,7 +92,26 @@ function removerTagsExistentes(html) {
 
 const LINK_RSS = '<link rel="alternate" type="application/rss+xml" title="Caderno HDL" href="/caderno/feed.xml" />';
 
-function blocoOgComum({ site, titulo, descricao, url, tipo }) {
+/**
+ * Imagem de compartilhamento: a foto da matéria-fonte (campo `imagem` do post), se houver;
+ * senão a arte fixa do Caderno.
+ */
+export function imagemCompartilhamento(post, site) {
+  const url = post?.imagem?.url;
+  if (typeof url === 'string' && /^https:\/\//i.test(url)) {
+    return {
+      url,
+      largura: Number(post.imagem.largura) || null,
+      altura: Number(post.imagem.altura) || null,
+      alt: post.imagem.fonte ? `${post.titulo} (foto: ${post.imagem.fonte})` : post.titulo,
+    };
+  }
+  return {
+    url: urlImagem(site), largura: 1200, altura: 630, alt: OG_ALT,
+  };
+}
+
+function blocoOgComum({ site, titulo, descricao, url, tipo, imagem = imagemCompartilhamento(null, site) }) {
   return [
     meta('property', 'og:type', tipo),
     meta('property', 'og:site_name', NOME_SITE),
@@ -100,14 +119,16 @@ function blocoOgComum({ site, titulo, descricao, url, tipo }) {
     meta('property', 'og:title', titulo),
     meta('property', 'og:description', descricao),
     meta('property', 'og:url', url),
-    meta('property', 'og:image', urlImagem(site)),
-    meta('property', 'og:image:width', '1200'),
-    meta('property', 'og:image:height', '630'),
-    meta('property', 'og:image:alt', OG_ALT),
+    meta('property', 'og:image', imagem.url),
+    ...(imagem.largura && imagem.altura ? [
+      meta('property', 'og:image:width', String(imagem.largura)),
+      meta('property', 'og:image:height', String(imagem.altura)),
+    ] : []),
+    meta('property', 'og:image:alt', imagem.alt),
     meta('name', 'twitter:card', 'summary_large_image'),
     meta('name', 'twitter:title', titulo),
     meta('name', 'twitter:description', descricao),
-    meta('name', 'twitter:image', urlImagem(site)),
+    meta('name', 'twitter:image', imagem.url),
   ];
 }
 
@@ -126,7 +147,7 @@ export function montarJsonLd(post, site) {
     keywords: (post.tags || []).join(', '),
     wordCount: post.palavras,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: [urlImagem(site)],
+    image: [...new Set([imagemCompartilhamento(post, site).url, urlImagem(site)])],
     publisher: {
       '@type': 'Organization',
       name: NOME_SITE,
@@ -148,7 +169,9 @@ export function montarHeadPost(post, site) {
     meta('name', 'description', post.resumo),
     `<link rel="canonical" href="${escapar(url)}" />`,
     LINK_RSS,
-    ...blocoOgComum({ site, titulo: post.titulo, descricao: post.resumo, url, tipo: 'article' }),
+    ...blocoOgComum({
+      site, titulo: post.titulo, descricao: post.resumo, url, tipo: 'article', imagem: imagemCompartilhamento(post, site),
+    }),
   ];
   if (publicado) linhas.push(meta('property', 'article:published_time', publicado));
   if (modificado) linhas.push(meta('property', 'article:modified_time', modificado));

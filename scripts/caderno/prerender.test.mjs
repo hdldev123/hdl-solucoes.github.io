@@ -11,6 +11,7 @@ import {
   gerarRss,
   gerarSitemap,
   prerender,
+  imagemCompartilhamento,
 } from './prerender.mjs';
 
 const SITE = 'https://exemplo.test';
@@ -165,4 +166,24 @@ test('índice vazio ou ausente ainda gera lista, sitemap e robots; robots existe
   assert.equal(r2.posts, 0);
   assert.match(await fs.readFile(path.join(ausente.dist, 'robots.txt'), 'utf8'), /Disallow: \/privado/);
   await fs.rm(ausente.dir, { recursive: true, force: true });
+});
+
+test('post com foto usa a foto da matéria-fonte no og:image, twitter:image e JSON-LD', () => {
+  const foto = { url: 'https://img.fonte.test/foto.jpg', largura: 1600, altura: 900, fonte: 'Fonte Teste' };
+  const html = montarPaginaPost(TEMPLATE, post({ imagem: foto }), SITE);
+  assert.match(html, /property="og:image" content="https:\/\/img\.fonte\.test\/foto\.jpg"/);
+  assert.match(html, /property="og:image:width" content="1600"/);
+  assert.match(html, /property="og:image:height" content="900"/);
+  assert.match(html, /property="og:image:alt" content="[^"]*foto: Fonte Teste\)"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/img\.fonte\.test\/foto\.jpg"/);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(ld.image, ['https://img.fonte.test/foto.jpg', 'https://exemplo.test/caderno/og-caderno.png']);
+});
+
+test('imagemCompartilhamento: sem foto (ou foto sem https) cai na arte fixa; sem dimensões, omite width/height', () => {
+  assert.equal(imagemCompartilhamento({ titulo: 'x' }, SITE).url, 'https://exemplo.test/caderno/og-caderno.png');
+  assert.equal(imagemCompartilhamento({ titulo: 'x', imagem: { url: 'http://inseguro.test/a.jpg' } }, SITE).url, 'https://exemplo.test/caderno/og-caderno.png');
+  const html = montarPaginaPost(TEMPLATE, post({ imagem: { url: 'https://img.fonte.test/b.png' } }), SITE);
+  assert.match(html, /property="og:image" content="https:\/\/img\.fonte\.test\/b\.png"/);
+  assert.doesNotMatch(html, /og:image:width/);
 });

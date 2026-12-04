@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ChevronRight, Clock, Headphones, Minus, Plus, RefreshCw, Sparkles } from 'lucide-react';
 import CadernoLayout from './CadernoLayout.jsx';
-import CapaGerada from './CapaGerada.jsx';
+import CapaPost from './CapaPost.jsx';
 import CartaoPost from './CartaoPost.jsx';
 import BarraAcoes from './artigo/BarraAcoes.jsx';
 import Comentarios from './artigo/Comentarios.jsx';
@@ -238,7 +238,7 @@ function ArtigoConteudo({ post, indice }) {
             </button>
           </header>
 
-          <CapaGerada categoria={post.categoria} slug={post.slug} palavra={post.tags?.[0]} variante="hero" />
+          <CapaPost post={post} variante="hero" />
 
           <SeloIA />
 
