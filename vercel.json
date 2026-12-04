@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/caderno/:path*", "destination": "/index.html" },
+    { "source": "/jogos", "destination": "/index.html" },
+    { "source": "/jogos/:path*", "destination": "/index.html" },
     { "source": "/admin", "has": [{ "type": "query", "key": "acesso" }], "destination": "/api/cms/porta" },
     { "source": "/admin/", "has": [{ "type": "query", "key": "acesso" }], "destination": "/api/cms/porta" },
     { "source": "/admin/:path*", "has": [{ "type": "query", "key": "acesso" }], "destination": "/api/cms/porta" },
@@ -33,6 +35,12 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
+    },
+    {
+      "source": "/jogos/disco-de-ouro/(.*).json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ],
   "functions": {
@@ -43,6 +51,9 @@
     "api/caderno/ig/[arquivo].js": {
       "includeFiles": "api/_assets/fontes/**",
       "memory": 1024
+    },
+    "api/jogos/[rota].js": {
+      "includeFiles": "public/jogos/disco-de-ouro/catalogo.v1.json"
     }
   },
   "schedules": {

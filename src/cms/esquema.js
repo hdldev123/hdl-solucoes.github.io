@@ -329,6 +329,7 @@ export const PADRAO = {
       { rotulo: 'Quem somos', href: '#sobre' },
       { rotulo: 'Caderno', href: '/caderno/' },
       { rotulo: 'Vagas', href: '#vagas' },
+      { rotulo: 'Jogos', href: '/jogos/' },
     ],
   },
   avisoGlobal: { ativo: false, tom: 'info', texto: '', rotuloLink: '', link: '' },

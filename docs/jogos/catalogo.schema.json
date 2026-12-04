@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hdl-solucoes.github.io/jogos/disco-de-ouro/catalogo.schema.json",
+  "title": "Catálogo do Disco de Ouro (C1, versão 1)",
+  "description": "Gerado por scripts/jogos/disco-de-ouro/catalogo.mjs. A validação de verdade está em src/jogos/disco-de-ouro/contrato.js (validarCatalogo), que também confere ano do id = chave do ano, ids únicos e música repetida.",
+  "type": "object",
+  "required": ["versao", "jogo", "edicao", "geradoEm", "anos"],
+  "properties": {
+    "versao": { "const": 1 },
+    "jogo": { "const": "disco-de-ouro" },
+    "edicao": { "const": "todos-os-generos" },
+    "geradoEm": { "type": "string", "format": "date-time" },
+    "rascunho": { "type": "boolean", "description": "true quando gerado com --rascunho; a API recusa votos em produção" },
+    "anos": {
+      "type": "object",
+      "propertyNames": { "pattern": "^(19[7-9][0-9]|20[01][0-9]|202[0-6])$" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 10,
+        "maxItems": 10,
+        "items": { "$ref": "#/$defs/musica" }
+      }
+    }
+  },
+  "$defs": {
+    "musica": {
+      "type": "object",
+      "required": ["id", "titulo", "artista", "genero", "audio", "capa"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^song-(19[7-9][0-9]|20[0-2][0-9])-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "artista": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "genero": {
+          "enum": ["mpb", "samba", "bossa-nova", "rock", "pop", "soul", "sertanejo", "forro", "axe", "pagode", "funk", "rap", "trap", "gospel", "brega", "reggae", "eletronica", "outros"]
+        },
+        "audio": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["fonte", "deezerId", "inicio", "duracao"],
+              "properties": {
+                "fonte": { "const": "deezer" },
+                "deezerId": { "type": "integer", "minimum": 1 },
+                "inicio": { "type": "integer", "minimum": 0, "maximum": 25 },
+                "duracao": { "type": "integer", "minimum": 5, "maximum": 30, "description": "inicio + duracao <= 30" }
+              }
+            }
+          ]
+        },
+        "capa": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^https://(?:cdn-images|e-cdns-images)\\.dzcdn\\.net/images/cover/[0-9a-f]{32}/\\d{2,4}x\\d{2,4}-[0-9a-z-]+\\.(?:jpg|png)$" }
+          ]
+        }
+      }
+    }
+  }
+}
