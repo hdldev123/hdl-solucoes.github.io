@@ -22,6 +22,8 @@ import {
   chaveConfere, gerarPorta, cookiePorta,
 } from './porta.js';
 import { lerJson } from './registro.js';
+import { salvarConfig } from '../caderno/agenda.js';
+import { montarPainelAgenda } from './agendamentos.js';
 
 const LIMITE_JSON = 256 * 1024;
 const REGRAS_ENTRAR = [{ janela: 900, max: 10 }];
@@ -275,6 +277,33 @@ async function procMidiaRemover({ redis, corpo, usuario, ipHash, agora, env, blo
   return ok({ ok: true });
 }
 
+async function procAgendaGet({ redis, env, agora, fetch }) {
+  return ok(await montarPainelAgenda({ redis, env, agora, fetch }));
+}
+
+const hh = (h) => `${String(h).padStart(2, '0')}h`;
+const rotuloIntervalo = (n) => String(n).replace('.', ',');
+
+function resumoAgenda({ coleta: c, instagram: i }) {
+  const coleta = c.ativa
+    ? `Coleta ${hh(c.horaInicio)}–${hh(c.horaFim)} a cada ${rotuloIntervalo(c.intervaloHoras)}h, até ${c.maxPorRodada}/rodada`
+    : 'Coleta desligada';
+  const insta = i.ativo ? `Instagram ligado ${hh(i.horaInicio)}–${hh(i.horaFim)}` : 'Instagram desligado';
+  return `${coleta}; ${insta}`;
+}
+
+async function procAgendaPost({ redis, corpo, usuario, ipHash, agora }) {
+  let config;
+  try {
+    config = await salvarConfig(redis, corpo.config, { quem: usuario.email, agora });
+  } catch (e) {
+    if (Array.isArray(e?.erros)) return { status: 422, corpo: { erro: 'A configuração tem campos inválidos.', erros: e.erros } };
+    throw e;
+  }
+  await registrar(redis, { quem: usuario.email, acao: 'agenda-salvar', detalhe: resumoAgenda(config), ipHash }, agora);
+  return ok({ config });
+}
+
 /**
  * Tabela de rotas.
  * - permissao: string (exige sessão + permissão) | 'logado' (só sessão) | null (sem sessão obrigatória)
@@ -310,6 +339,10 @@ export const ROTAS = {
     { metodo: 'POST', permissao: 'midia.enviar', binario: true, processar: procMidiaPost },
   ],
   'midia-remover': { metodo: 'POST', permissao: 'midia.remover', processar: procMidiaRemover },
+  agenda: [
+    { metodo: 'GET', permissao: 'logado', processar: procAgendaGet },
+    { metodo: 'POST', permissao: 'agenda.editar', processar: procAgendaPost },
+  ],
 };
 
 const dos = (v) => (Array.isArray(v) ? v : [v]);
@@ -448,7 +481,7 @@ export function criarHandlerCms(deps = {}) {
       }
 
       const corpo = req.method === 'POST' && !cfg.binario ? await lerCorpo(req, LIMITE_JSON) : {};
-      const r = await cfg.processar({ redis, req, corpo, query: lerQuery(req), usuario, sessaoHash, ipHash, agora, env, blob });
+      const r = await cfg.processar({ redis, req, corpo, query: lerQuery(req), usuario, sessaoHash, ipHash, agora, env, blob, fetch: deps.fetch });
       return responder(res, r.status, r.corpo, { ...sem, ...r.extras });
     } catch (e) {
       if (e instanceof ErroHttp) return responder(res, e.status, { erro: e.message }, sem);

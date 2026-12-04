@@ -1160,3 +1160,43 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
   .adm-item-corpo { padding: 14px 12px 12px; }
   .adm-tabela th, .adm-tabela td { padding: 10px; }
 }
+
+/* ---------- Agendamentos do Caderno ---------- */
+
+.adm-agenda { display: grid; gap: 28px; }
+.adm-agenda-destaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.adm-agenda-destaque-titulo { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--adm-suave); }
+.adm-agenda-destaque-hora { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.adm-agenda-destaque-off { font-size: 1.1rem; font-weight: 600; color: var(--adm-mudo); }
+.adm-agenda-secao { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-family: var(--font-display, system-ui, sans-serif); font-size: 1.15rem; font-weight: 600; }
+.adm-agenda-dias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.adm-agenda-dia { font-size: 0.95rem; font-weight: 700; }
+.adm-agenda-lista { display: grid; gap: 8px; list-style: none; padding: 0; }
+.adm-agenda-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.adm-agenda-lista time { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.adm-agenda-form { display: grid; gap: 16px; }
+.adm-agenda-grupo { min-width: 0; margin: 0; display: grid; gap: 14px; }
+.adm-agenda-grupo > * + * { margin-top: 0; }
+.adm-agenda-grupo legend { padding: 0 6px; }
+.adm-agenda-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.adm-agenda-previa p + p { margin-top: 6px; }
+.adm-agenda-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.adm-agenda-ok { color: var(--adm-ok-tx); font-weight: 600; }
+.adm-agenda-grupo:disabled { opacity: 0.85; }
+
+@media (max-width: 640px) {
+  .adm-agenda-acoes .adm-botao { flex: 1 1 100%; }
+}
+
+/* Link "Ver no GitHub" com o ícone na mesma linha. */
+.adm-agenda-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Itens da grade da tela não podem esticar a coluna (tabelas largas rolam dentro do contêiner). */
+.adm-agenda > *,
+.adm-agenda section,
+.adm-agenda-form > * { min-width: 0; }

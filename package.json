@@ -1,7 +1,7 @@
 {
   "name": "vite-react-typescript-starter",
   "private": true,
-  "version": "1.13.0",
+  "version": "1.15.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,8 @@
     "caderno:coletar": "node scripts/caderno/coletar.mjs",
     "caderno:imagens": "node scripts/caderno/imagem.mjs --backfill",
     "instagram:post": "node scripts/instagram/marca.mjs",
-    "jogos:catalogo": "node scripts/jogos/disco-de-ouro/catalogo.mjs"
+    "jogos:catalogo": "node scripts/jogos/disco-de-ouro/catalogo.mjs",
+    "jogos:primeiro-acorde": "node --env-file-if-exists=.env.local scripts/jogos/primeiro-acorde/fila.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

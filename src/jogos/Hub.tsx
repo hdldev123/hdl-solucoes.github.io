@@ -1,5 +1,5 @@
 // /jogos/: lista os minigames do registro (C8).
-import { ArrowRight, Disc3 } from 'lucide-react';
+import { ArrowRight, AudioLines, Disc3 } from 'lucide-react';
 import { JOGOS } from './registro.js';
 import { TEXTOS } from './disco-de-ouro/textos.js';
 
@@ -14,7 +14,7 @@ export default function Hub() {
       <ul className="jogos-lista">
         {JOGOS.map((jogo) => (
           <li key={jogo.slug} className={`jogos-cartao${jogo.status === 'em-breve' ? ' jogos-cartao-em-breve' : ''}`}>
-            <span className="jogos-cartao-icone" aria-hidden="true"><Disc3 size={34} /></span>
+            <span className="jogos-cartao-icone" aria-hidden="true">{jogo.slug === 'primeiro-acorde' ? <AudioLines size={34} /> : <Disc3 size={34} />}</span>
             <h2>{jogo.titulo}</h2>
             <p>{jogo.resumo}</p>
             {jogo.status === 'disponivel' ? (

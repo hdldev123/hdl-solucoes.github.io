@@ -11,7 +11,9 @@ import { candidatosDasFontes, resolverImagem } from './imagem.mjs';
 import { ErroRodada, modeloPadrao, redigir, validarConfig } from './redigir.mjs';
 import { validar, MOTIVO_SEM_ACENTO } from './validar.mjs';
 import { repararMojibakeProfundo } from './texto.mjs';
-import { lerIndex, proximaAtualizacao, publicarPost, INTERVALO_MIN_MS } from './publicar.mjs';
+import { lerIndex, proximaAtualizacao, publicarPost, escreverJsonAtomico, resumoAgenda, INTERVALO_MIN_MS } from './publicar.mjs';
+import { obterRedis } from '../../api/_lib/redis.js';
+import { lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 
 export { INTERVALO_MIN_MS };
 
@@ -28,27 +30,54 @@ export function lerArgs(argv, env = process.env) {
   return args;
 }
 
-function formatarDuracao(ms) {
-  const min = Math.max(0, Math.floor(ms / 60000));
-  return `${Math.floor(min / 60)}h ${min % 60}min`;
+/**
+ * "Agendada" = cron do próprio GitHub (schedule) OU disparo do agendador da Vercel
+ * (workflow_dispatch com CADERNO_AGENDADO=true).
+ */
+export function execucaoAgendada(env = process.env) {
+  return env.GITHUB_EVENT_NAME === 'schedule' || env.CADERNO_AGENDADO === 'true';
 }
 
 /**
- * Portão de ritmo: em execução agendada, pula a rodada se a última notícia é recente demais.
- * "Agendada" = cron do próprio GitHub (schedule) OU disparo do agendador da Vercel
- * (workflow_dispatch com CADERNO_AGENDADO=true). Execuções manuais ignoram o portão.
+ * Portão de ritmo: em execução agendada, pula a rodada se a coleta está desativada no CMS, fora da
+ * janela de horário ou se a última notícia é recente demais (agenda do CMS; sem config, o padrão).
+ * `CADERNO_INTERVALO_MIN_HORAS` sobrescreve o intervalo. Execuções manuais ignoram o portão.
  * @returns { pular, mensagem }
  */
-export function portaoDeRitmo(posts, { env = process.env, agora = new Date() } = {}) {
-  const agendada = env.GITHUB_EVENT_NAME === 'schedule' || env.CADERNO_AGENDADO === 'true';
-  if (!agendada) return { pular: false, mensagem: '' };
+export function portaoDeRitmo(posts, { env = process.env, agora = new Date(), config } = {}) {
+  if (!execucaoAgendada(env)) return { pular: false, mensagem: '' };
+  let cfg = config ?? normalizarConfig(null);
   const horas = Number(env.CADERNO_INTERVALO_MIN_HORAS);
-  const minimoMs = Number.isFinite(horas) && horas > 0 ? horas * 3600000 : INTERVALO_MIN_MS;
-  const ultima = Date.parse(posts?.[0]?.publicadoEm);
-  if (!Number.isFinite(ultima)) return { pular: false, mensagem: '' };
-  const idade = agora.getTime() - ultima;
-  if (idade >= minimoMs) return { pular: false, mensagem: '' };
-  return { pular: true, mensagem: `Rodada pulada: última notícia publicada há ${formatarDuracao(idade)} (mínimo ${formatarDuracao(minimoMs)}).` };
+  if (Number.isFinite(horas) && horas > 0) cfg = { ...cfg, coleta: { ...cfg.coleta, intervaloHoras: horas } };
+  const { pode, motivo } = podeColetar(cfg, { agora, ultimaPublicacao: posts?.[0]?.publicadoEm });
+  if (pode) return { pular: false, mensagem: '' };
+  return { pular: true, mensagem: `Rodada pulada: ${motivo}` };
+}
+
+/** Máximo de notícias da rodada: agendada usa o CMS; manual usa o `--max` dos argumentos. */
+export function maximoDaRodada(args, config, env = process.env) {
+  return execucaoAgendada(env) ? (config ?? normalizarConfig(null)).coleta.maxPorRodada : args.max;
+}
+
+// Lê a agenda do CMS (Redis). Sem Redis ou com erro, vale o padrão.
+async function carregarAgenda(env = process.env) {
+  const redis = obterRedis(env);
+  const config = await lerConfig(redis);
+  if (!redis) console.log('Agenda: padrão (Redis não configurado).');
+  else if (config.meta) console.log(`Agenda: CMS (atualizada por ${config.meta.atualizadoPor || 'desconhecido'} em ${config.meta.atualizadoEm || 'data desconhecida'}).`);
+  else console.log('Agenda: padrão.');
+  return config;
+}
+
+// Rodada pulada: mantém `proximaAtualizacao` e o resumo da agenda do site em dia com o CMS.
+async function atualizarProximaNoIndice(index, config, agora) {
+  const prox = proximaAtualizacao(agora, index.posts[0]?.publicadoEm, config);
+  const agenda = resumoAgenda(config);
+  if ((index.proximaAtualizacao ?? null) === prox && JSON.stringify(index.agenda ?? null) === JSON.stringify(agenda)) return;
+  index.proximaAtualizacao = prox;
+  index.agenda = agenda;
+  await escreverJsonAtomico(path.join(RAIZ, 'index.json'), index);
+  console.log(`Próxima atualização no índice: ${prox}`);
 }
 
 function resumoDaRodada(linhas) {
@@ -86,10 +115,17 @@ async function main() {
     return 0;
   }
 
+  const config = await carregarAgenda();
+  const maxRodada = maximoDaRodada(args, config);
   const index = await lerIndex(RAIZ);
-  const portao = portaoDeRitmo(index.posts);
+  const portao = portaoDeRitmo(index.posts, { config });
   if (portao.pular) {
     console.log(portao.mensagem);
+    try {
+      await atualizarProximaNoIndice(index, config, new Date());
+    } catch (e) {
+      console.warn(`Não foi possível atualizar a próxima atualização no índice: ${e.message}`);
+    }
     const arq = process.env.GITHUB_STEP_SUMMARY;
     if (arq) {
       try {
@@ -115,13 +151,13 @@ async function main() {
       const fontes = [...new Set(c.itens.map((it) => it.fonteNome))].join(', ');
       console.log(`${String(i + 1).padStart(2)}. [${c.score.toFixed(2)}] (${c.nFontes} fonte(s)) ${c.titulo}\n      ${fontes}`);
     });
-    console.log(`\nPróxima atualização prevista: ${proximaAtualizacao(new Date(), index.posts[0]?.publicadoEm)}`);
+    console.log(`\nPróxima atualização prevista: ${proximaAtualizacao(new Date(), index.posts[0]?.publicadoEm, config)}`);
     return 0;
   }
 
   const publicados = [];
   // No máximo 3 chamadas de IA por rodada, para não queimar a cota diária gratuita.
-  const maxTentativas = Math.min(args.max * 3, MAX_CHAMADAS_IA);
+  const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
   let posts = index.posts;
   const estado = { modelo: modeloPadrao() };
@@ -129,7 +165,7 @@ async function main() {
   try {
     validarConfig();
     for (const cluster of candidatos) {
-      if (publicados.length >= args.max || tentativas >= maxTentativas) break;
+      if (publicados.length >= maxRodada || tentativas >= maxTentativas) break;
       if (jaPublicado(cluster, posts)) continue; // pode ter se tornado duplicado durante a rodada
       tentativas++;
       console.log(`\n[${tentativas}/${maxTentativas}] Cluster: ${cluster.titulo} (score ${cluster.score})`);
@@ -198,6 +234,7 @@ async function main() {
         entidades: [...new Set([...(cluster.entidades || []), ...entidadesDoTitulo(v.post.titulo)])],
         urls: cluster.urls,
         imagem,
+        config,
       });
       posts = res.indice.posts;
       publicados.push({ titulo: v.post.titulo, categoria: v.post.categoria, fontes: [...new Set(itensUsados.map((i) => i.fonteNome))].join(', ') });

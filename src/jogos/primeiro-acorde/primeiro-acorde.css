@@ -1,0 +1,500 @@
+/* ==========================================================
+   primeiro-acorde.css — telas do Primeiro Acorde (/jogos/primeiro-acorde/)
+   Classes pa-*; usa os tokens do site e as classes de jogos.css. Celular primeiro (360 px sem rolagem lateral).
+   ========================================================== */
+
+.pa-jogo,
+.pa-fim,
+.pa-sem-desafio {
+  --pa-acertou: #1b7a3a;
+  --pa-acertou-fundo: rgba(27, 122, 58, 0.14);
+  --pa-errou: #b42318;
+  --pa-errou-fundo: rgba(180, 35, 24, 0.12);
+  --pa-pulou: #4b5568;
+  --pa-pulou-fundo: rgba(75, 85, 104, 0.14);
+
+  display: grid;
+  gap: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='dark'] .pa-jogo,
+:root[data-theme='dark'] .pa-fim,
+:root[data-theme='dark'] .pa-sem-desafio {
+  --pa-acertou: #4ade80;
+  --pa-acertou-fundo: rgba(74, 222, 128, 0.16);
+  --pa-errou: #ff8a80;
+  --pa-errou-fundo: rgba(255, 138, 128, 0.16);
+  --pa-pulou: #aeb6c5;
+  --pa-pulou-fundo: rgba(174, 182, 197, 0.16);
+}
+
+.pa-cabeca {
+  margin-bottom: 0;
+}
+
+.pa-cabeca h1,
+.pa-sem-desafio h1 {
+  font-size: clamp(30px, 8vw, 48px);
+}
+
+.pa-cabeca h1:focus,
+.pa-sem-desafio h1:focus,
+.pa-resultado h2:focus {
+  outline: none;
+}
+
+.pa-data {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* ---------- Trilha das etapas ---------- */
+
+.pa-trilha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-etapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pa-etapa-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.pa-etapa-atual {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 2px var(--accent);
+  color: var(--ink);
+}
+
+.pa-etapa-errou {
+  border-color: var(--pa-errou);
+  background: var(--pa-errou-fundo);
+  color: var(--pa-errou);
+}
+
+.pa-etapa-pulou {
+  border-color: var(--pa-pulou);
+  background: var(--pa-pulou-fundo);
+  color: var(--pa-pulou);
+}
+
+.pa-etapa-acertou {
+  border-color: var(--pa-acertou);
+  background: var(--pa-acertou-fundo);
+  color: var(--pa-acertou);
+}
+
+/* ---------- Trecho ---------- */
+
+.pa-trecho {
+  display: grid;
+  gap: 14px;
+}
+
+.pa-barra {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pa-barra-liberada {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.55;
+  transition: width 240ms var(--ease);
+}
+
+.pa-barra-progresso {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--accent-strong);
+  opacity: 1;
+}
+
+.pa-barra-marca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--bg);
+}
+
+.pa-trecho-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.pa-ouvir {
+  flex: 1 1 200px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pa-volume {
+  margin-left: 0;
+}
+
+.pa-status {
+  min-height: 1.6em;
+  margin: 0;
+}
+
+/* ---------- Opções ---------- */
+
+.pa-pergunta {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.pa-opcoes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pa-opcao:hover:not(:disabled),
+.pa-opcao:focus-visible {
+  border-color: var(--ink);
+  background: var(--surface-2, var(--surface));
+}
+
+.pa-opcao:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pa-opcao-titulo {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.pa-opcao-artista {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.pa-opcao:disabled,
+.pa-opcao[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.pa-pular[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pa-opcao-descartada {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+.pa-opcao-descartada .pa-opcao-titulo,
+.pa-opcao-descartada .pa-opcao-artista {
+  text-decoration: line-through;
+}
+
+.pa-pular-linha {
+  margin: 0;
+}
+
+.pa-pular {
+  gap: 8px;
+}
+
+.pa-como-jogar {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.pa-como-jogar summary {
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pa-como-jogar ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+.pa-erro {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 680px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--pa-errou, #b42318);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2, var(--surface));
+}
+
+/* ---------- Fim ---------- */
+
+.pa-resultado h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 7vw, 36px);
+  line-height: 1.15;
+}
+
+.pa-resultado-acertou {
+  color: var(--pa-acertou);
+}
+
+.pa-resultado-errou {
+  color: var(--ink);
+}
+
+.pa-quadradinhos {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-quadrado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+}
+
+.pa-quadrado-a {
+  border-color: var(--pa-acertou);
+  background: var(--pa-acertou-fundo);
+  color: var(--pa-acertou);
+}
+
+.pa-quadrado-e {
+  border-color: var(--pa-errou);
+  background: var(--pa-errou-fundo);
+  color: var(--pa-errou);
+}
+
+.pa-quadrado-p {
+  border-color: var(--pa-pulou);
+  background: var(--pa-pulou-fundo);
+  color: var(--pa-pulou);
+}
+
+.pa-revelacao {
+  display: grid;
+  gap: 16px;
+}
+
+.pa-capa {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--surface-2, var(--line));
+  object-fit: cover;
+}
+
+.pa-revelacao-texto {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.pa-revelacao-texto h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.pa-revelacao-artista {
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.pa-comunidade h3,
+.pa-sequencia h3 {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.pa-grafico {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-grafico-linha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.pa-grafico-nome {
+  font-weight: 700;
+}
+
+.pa-voce {
+  color: var(--accent-text);
+}
+
+.pa-grafico-valor {
+  text-align: right;
+}
+
+.pa-grafico-pessoas {
+  color: var(--ink-muted);
+}
+
+.pa-grafico-trilho {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pa-grafico-barra {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pa-acertou);
+}
+
+.pa-grafico-x .pa-grafico-barra {
+  background: var(--pa-pulou);
+}
+
+.pa-grafico-minha .pa-grafico-barra {
+  background: var(--accent-strong);
+}
+
+.pa-sequencia-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pa-sequencia-lista > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.pa-sequencia-lista dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pa-sequencia-lista dt {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.pa-compartilhar {
+  margin: 0;
+}
+
+.pa-proximo {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.pa-proximo time {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .pa-revelacao {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+  }
+}
+
+/* Tela de toque: o volume é o do aparelho (e o iOS ignora o volume da página). */
+@media (pointer: coarse) {
+  .pa-volume {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-barra-liberada {
+    transition: none;
+  }
+}

@@ -3,13 +3,15 @@ name: Caderno HDL — coleta de notícias
 on:
   # O relógio principal é o agendador da Vercel (api/caderno/agendador.js + "schedules" no
   # vercel.json), que dispara este workflow via workflow_dispatch com agendado=true de hora
-  # em hora, das 06h às 22h de Brasília. O cron abaixo fica só como reserva, porque o GitHub
-  # pode atrasar ou descartar execuções agendadas (em 25-26/11/2026 não disparou nenhuma).
-  # Disparos duplicados são inofensivos: o ritmo mínimo entre notícias (3h30) é controlado
-  # por scripts/caderno/coletar.mjs e o "concurrency" abaixo serializa as rodadas.
+  # em hora. A janela de horário, o intervalo mínimo entre notícias e o máximo por rodada vêm
+  # do CMS (tela Agendamentos, guardados no Redis); sem configuração valem 06h-22h de Brasília,
+  # 1 notícia a cada 3h30. O cron abaixo fica só como reserva, porque o GitHub pode atrasar ou
+  # descartar execuções agendadas (em 25-26/11/2026 não disparou nenhuma).
+  # Disparos duplicados são inofensivos: janela e intervalo são conferidos por
+  # scripts/caderno/coletar.mjs e o "concurrency" abaixo serializa as rodadas.
   schedule:
-    # UTC 09-23 = 06h-20h BRT; UTC 00 e 01 = 21h e 22h BRT.
-    - cron: '23 0,1,9-23 * * *'
+    # Toda hora, no minuto 23; a coleta pula as rodadas fora da janela configurada.
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       agendado:
@@ -57,6 +59,9 @@ jobs:
           MAX_NOTICIAS: ${{ inputs.max || 1 }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           CADERNO_AGENDADO: ${{ inputs.agendado && 'true' || 'false' }}
+          # Agenda configurada no CMS (Agendamentos)
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             node scripts/caderno/coletar.mjs --max="$MAX_NOTICIAS" --dry-run

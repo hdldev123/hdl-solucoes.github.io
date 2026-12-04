@@ -67,7 +67,7 @@ Em Settings > Secrets and variables > Actions:
 
 ## 6. Ligar
 
-1. Mude a variável `INSTAGRAM_ATIVO` para `true`.
+1. Mude a variável `INSTAGRAM_ATIVO` para `true` (chave-mestra). No CMS, tela **Agendamentos**, deixe o Instagram ligado e ajuste a janela de horário (padrão 06h às 22h de Brasília). As duas chaves precisam estar ligadas.
 2. A partir da próxima coleta bem-sucedida, a notícia é publicada. Também dá para rodar o
    workflow manualmente (sem dry-run) com um `slug`.
 3. Com `INSTAGRAM_ATIVO` diferente de `true`, o workflow só registra no resumo o que seria
@@ -76,7 +76,12 @@ Em Settings > Secrets and variables > Actions:
 
 ## Como pausar
 
-Defina `INSTAGRAM_ATIVO=false`. Nada é publicado e nenhuma chamada à API é feita.
+Duas opções, e basta uma delas:
+
+- Na tela **Agendamentos** do CMS, desligue o Instagram (ou estreite a janela de horário). A mudança vale já na próxima rodada, sem mexer no GitHub.
+- Defina `INSTAGRAM_ATIVO=false` (chave-mestra). Nada é publicado e nenhuma chamada à API é feita.
+
+Para publicar, as duas precisam estar ligadas: `INSTAGRAM_ATIVO=true` e o Instagram ligado no CMS, dentro da janela.
 
 ## Token revogado
 

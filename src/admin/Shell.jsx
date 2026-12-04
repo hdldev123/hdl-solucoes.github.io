@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ExternalLink, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
+  CalendarClock, ExternalLink, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
 } from 'lucide-react';
 import { PAPEIS } from '../cms/permissoes.js';
 import { useTema, themeOptions } from '../tema.js';
@@ -17,6 +17,7 @@ import Revisoes, { RevisaoDetalhe } from './telas/Revisoes.jsx';
 import Midia from './telas/Midia.jsx';
 import Pessoas from './telas/Pessoas.jsx';
 import Registro from './telas/Registro.jsx';
+import Agendamentos from './telas/Agendamentos.jsx';
 import Conta from './telas/Conta.jsx';
 
 const MSG_SAIR = 'Há alterações não salvas nesta seção. Elas continuam neste navegador enquanto o painel estiver aberto, mas ainda não estão no rascunho. Sair mesmo assim?';
@@ -57,6 +58,7 @@ function itemAtivo(rota) {
     case 'revisoes': case 'revisao': return 'revisoes';
     case 'registro': return 'registro';
     case 'midia': return 'midia';
+    case 'agendamentos': return 'agendamentos';
     case 'pessoas': return 'pessoas';
     case 'conta': return 'conta';
     default: return '';
@@ -232,6 +234,7 @@ export default function Shell() {
       case 'midia': tela = <Midia />; break;
       case 'pessoas': tela = podePessoas ? <Pessoas /> : <SemPermissao />; break;
       case 'registro': tela = podeRegistro ? <Registro /> : <SemPermissao />; break;
+      case 'agendamentos': tela = <Agendamentos />; break;
       case 'conta': tela = <Conta />; break;
       default: tela = <NaoEncontrada />;
     }
@@ -273,15 +276,12 @@ export default function Shell() {
             {item('configuracao', '#/configuracao', 'Configuração', Settings2)}
             {item('midia', '#/midia', 'Mídia', Image)}
           </ul>
-          {(podeRevisoes || podeRegistro) && (
-            <>
-              <p className="adm-nav-grupo" id="adm-nav-relatorios">Relatórios</p>
-              <ul aria-labelledby="adm-nav-relatorios">
-                {podeRevisoes && item('revisoes', '#/revisoes', 'Revisões', History)}
-                {podeRegistro && item('registro', '#/registro', 'Registro de atividades', ScrollText)}
-              </ul>
-            </>
-          )}
+          <p className="adm-nav-grupo" id="adm-nav-relatorios">Relatórios</p>
+          <ul aria-labelledby="adm-nav-relatorios">
+            {item('agendamentos', '#/agendamentos', 'Agendamentos', CalendarClock)}
+            {podeRevisoes && item('revisoes', '#/revisoes', 'Revisões', History)}
+            {podeRegistro && item('registro', '#/registro', 'Registro de atividades', ScrollText)}
+          </ul>
           {podePessoas && (
             <>
               <p className="adm-nav-grupo" id="adm-nav-admin">Administração</p>

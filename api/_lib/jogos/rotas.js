@@ -4,8 +4,10 @@ import { ErroHttp, extrairIp, gerarIpHash, lerCorpo, responder } from '../http.j
 import { obterRedis } from '../redis.js';
 import { verificarLimite } from '../limite.js';
 import { JOGO } from '../../../src/jogos/disco-de-ouro/contrato.js';
+import { JOGO as JOGO_PA } from '../../../src/jogos/primeiro-acorde/contrato.js';
 import { carregarCatalogoServidor, prepararCatalogo } from './catalogo.js';
 import { ROTAS_DISCO_DE_OURO } from './disco-de-ouro.js';
+import { ROTAS_PRIMEIRO_ACORDE } from './primeiro-acorde/rotas.js';
 import { criarChaves, lerSid, prefixoDoAmbiente, segredoDaSessao } from './sessao.js';
 
 // Limites por pessoa: pela sessão (cookie assinado, que só nasce depois do Turnstile) ou, sem sessão, pelo IP.
@@ -17,6 +19,11 @@ export const LIMITES_JOGOS = {
   'jogos-sessao': [{ janela: 60, max: 60 }],
   'jogos-leitura': [{ janela: 60, max: 120 }],
   'jogos-mata-mata': [{ janela: 3600, max: 10 }],
+  // Primeiro Acorde (PA-D8): uma partida tem no máximo 4 jogadas por dia.
+  'jogos-palpite': [
+    { janela: 600, max: 30 },
+    { janela: 86400, max: 100 },
+  ],
 };
 
 // Sem sessão (pessoa nova), o limite é do IP inteiro. Voto sem sessão é só o primeiro de cada pessoa (com Turnstile):
@@ -31,6 +38,11 @@ export const LIMITES_SEM_SESSAO_JOGOS = {
   'jogos-sessao': [{ janela: 60, max: 300 }],
   'jogos-leitura': [{ janela: 60, max: 600 }],
   'jogos-mata-mata': [{ janela: 3600, max: 10 }],
+  // Sem sessão, só chega a primeira jogada de cada pessoa (com Turnstile).
+  'jogos-palpite': [
+    { janela: 600, max: 120 },
+    { janela: 86400, max: 1500 },
+  ],
 };
 
 // Teto por IP (com ou sem sessão), só contra abuso: muitas pessoas reais dividem o mesmo IP (CGNAT do celular,
@@ -43,9 +55,13 @@ export const TETO_POR_IP_JOGOS = {
   'jogos-sessao': [{ janela: 60, max: 1200 }],
   'jogos-leitura': [{ janela: 60, max: 2400 }],
   'jogos-mata-mata': [{ janela: 3600, max: 200 }],
+  'jogos-palpite': [
+    { janela: 600, max: 2400 },
+    { janela: 86400, max: 30000 },
+  ],
 };
 
-const JOGOS = { [JOGO]: ROTAS_DISCO_DE_OURO };
+const JOGOS = { [JOGO]: ROTAS_DISCO_DE_OURO, [JOGO_PA]: ROTAS_PRIMEIRO_ACORDE };
 
 // A rota vem só do caminho, nunca de ?rota=… (mesma regra do CMS e do Caderno).
 export function nomeDaRota(req) {
@@ -95,14 +111,16 @@ function enviar(res, { status, corpo, headers = {} }) {
 const falha = (res, status, erro, codigo, headers) => responder(res, status, { erro, codigo }, headers);
 
 /**
- * deps (testes): { redis, env, agora, fetchFn, catalogo } — catalogo é o JSON cru, preparado aqui.
+ * deps (testes): { redis, env, agora, fetchFn, catalogo, filaPrimeiroAcorde } — catalogo é o JSON cru, preparado aqui;
+ * filaPrimeiroAcorde é um ModuloFila (como fila.gerada.js), processado por prepararFila a cada requisição, sem cache.
  */
 export function criarHandlerJogos(deps = {}) {
   const catTeste = deps.catalogo !== undefined ? prepararCatalogo(deps.catalogo, deps.env) : undefined;
   return async function handlerJogos(req, res) {
+    let rotasDoJogo = null;
     try {
       const query = lerQuery(req);
-      const rotasDoJogo = Object.hasOwn(JOGOS, query.jogo) ? JOGOS[query.jogo] : null;
+      rotasDoJogo = Object.hasOwn(JOGOS, query.jogo) ? JOGOS[query.jogo] : null;
       const nome = nomeDaRota(req);
       if (!rotasDoJogo) {
         if (!nome) return falha(res, 404, 'Rota não encontrada.');
@@ -149,18 +167,27 @@ export function criarHandlerJogos(deps = {}) {
         return falha(res, 429, 'Muitas tentativas. Tente de novo em instantes.', 'limite', { 'Retry-After': String(lim.retryAfter) });
       }
 
-      const cat = catTeste !== undefined ? catTeste : carregarCatalogoServidor(env);
-      if (!cat) return falha(res, 503, 'O catálogo do jogo está indisponível.', 'catalogo_indisponivel');
+      // O catálogo é só do Disco de Ouro: o Primeiro Acorde funciona mesmo com ele quebrado.
+      let cat = null;
+      if (rotasDoJogo === ROTAS_DISCO_DE_OURO) {
+        cat = catTeste !== undefined ? catTeste : carregarCatalogoServidor(env);
+        if (!cat) return falha(res, 503, 'O catálogo do jogo está indisponível.', 'catalogo_indisponivel');
+      }
 
       const corpo = req.method === 'POST' ? await lerCorpo(req) : {};
       const ctx = {
         req, redis, env, query, corpo, ip, ipHash, agora, cat, segredo, chaves: criarChaves(prefixo),
         sid,
         fetchFn: deps.fetchFn || fetch,
+        deps,
       };
       return enviar(res, await cfg.processar(ctx));
     } catch (erro) {
-      if (erro instanceof ErroHttp) return falha(res, erro.status, erro.message);
+      if (erro instanceof ErroHttp) {
+        // Corpo que não é um JSON de objeto: no Primeiro Acorde, o mesmo código de qualquer corpo inválido.
+        const codigo = erro.status === 400 && rotasDoJogo === ROTAS_PRIMEIRO_ACORDE ? 'corpo_invalido' : undefined;
+        return falha(res, erro.status, erro.message, codigo);
+      }
       console.error('[jogos]', erro);
       return falha(res, 500, 'Algo deu errado. Tente de novo.');
     }
