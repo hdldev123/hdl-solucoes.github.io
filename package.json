@@ -1,11 +1,11 @@
 {
   "name": "vite-react-typescript-starter",
   "private": true,
-  "version": "1.10.0",
+  "version": "1.10.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/caderno/prerender.mjs",
+    "build": "vite build && node scripts/caderno/prerender.mjs && node scripts/jogos/paginas.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test",

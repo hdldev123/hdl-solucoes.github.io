@@ -1,0 +1,76 @@
+{
+  "versao": 1,
+  "slug": "iphone-duo-enfrenta-problemas-de-dobradica-e-escassez-de-pecas-20261203",
+  "titulo": "iPhone Duo enfrenta problemas de dobradiça e escassez de peças",
+  "subtitulo": "Primeiro celular dobrável da Apple chega ao mercado com relatos de bolhas na tela, falhas estruturais e falta de componentes para reparo nas lojas",
+  "resumo": "O lançamento do iPhone Duo, primeiro smartphone dobrável da Apple, tem sido marcado por desafios técnicos, incluindo trincos na tela interna, bolhas na região da dobradiça e desalinhamento do chassi. Além disso, lojas enfrentam escassez de peças de reposição para atendimento aos clientes.",
+  "categoria": "hardware",
+  "tags": [
+    "apple",
+    "iphone duo",
+    "celular dobravel",
+    "hardware",
+    "samsung"
+  ],
+  "publicadoEm": "2026-12-03T13:04:41.412Z",
+  "atualizadoEm": "2026-12-03T13:04:41.412Z",
+  "tempoLeitura": 2,
+  "palavras": 378,
+  "pontosChave": [
+    "Compradores relataram trincos na tela interna e bolhas perto da dobradiça do iPhone Duo.",
+    "Lojas físicas enfrentam escassez temporária de peças de reposição para os reparos.",
+    "Aparelho tem preço inicial de 1.999 dólares e liderança da Samsung segue sob pressão."
+  ],
+  "secoes": [
+    {
+      "titulo": "Falhas no hardware e problemas na dobradiça",
+      "paragrafos": [
+        "O lançamento do iPhone Duo, o primeiro celular dobrável da Apple comercializado a partir de 1.999 dólares, tem enfrentado percalços estruturais desde a chegada às lojas. Primeiros compradores notaram rachaduras na tela interna associadas a falhas na dobradiça do dispositivo, o que levou a empresa a reconhecer a falha e recomendar a substituição das unidades afetadas.",
+        "Além das rachaduras, usuários apontaram outros defeitos por meio de reportagens recentes, como o surgimento de bolhas ou saliências vindas da área da dobradiça por baixo do visor. Também foram registradas ocorrências de gabinetes soltos ou desalinhados, enquanto a fabricante iniciou os serviços de conserto em suas unidades de atendimento."
+      ]
+    },
+    {
+      "titulo": "Escassez de peças e reações nas lojas",
+      "paragrafos": [
+        "A transição da política de troca de aparelhos inteiros para a realização de reparos diretos gerou gargalos na rede de atendimento. Com a chegada constante de clientes com telas quebradas, os estabelecimentos varejistas passaram a lidar com a falta de componentes adequados para a substituição imediata.",
+        "Um memorando interno distribuído aos funcionários indicou que as opções oferecidas aos consumidores incluem a entrega de um novo dispositivo, a encomenda de peças ou a orientação para aguardar a normalização. O mesmo comunicado aponta que o problema de suprimento de peças deve ser solucionado em breve."
+      ]
+    },
+    {
+      "titulo": "Desempenho de mercado e concorrência",
+      "paragrafos": [
+        "Apesar dos contratempos técnicos e da recepção cercada de controvérsias devido ao alto custo, o iPhone Duo mantém forte presença comercial. Dados de pesquisas de mercado indicam que o modelo reduziu a diferença de vendas em relação aos principais concorrentes da categoria, como os aparelhos da linha Galaxy Z Fold da Samsung, após as primeiras semanas de comercialização.",
+        "O desempenho inicial do dispositivo da Apple pode ter sido influenciado por uma disponibilidade global limitada no lançamento, fator que provocou prazos de entrega estendidos para o ano seguinte logo nos primeiros dias de pré-venda, embora a situação dos estoques no site oficial tenha começado a apresentar melhorias graduais."
+      ]
+    }
+  ],
+  "porQueImporta": "A entrada da Apple no mercado de dobráveis com o iPhone Duo impulsiona a concorrência no setor de dispositivos de alto padrão e força a cadeia de suprimentos a lidar com desafios complexos de engenharia e suporte técnico. Para o mercado brasileiro e global, a evolução desse tipo de tecnologia e a resposta da fabricante aos defeitos iniciais servem de parâmetro para a durabilidade e a maturidade dos novos formatos de smartphones.",
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+      "titulo": "The iPhone Duo might have more hinge issues",
+      "publicadoEm": "2026-12-02T23:04:30.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores",
+      "titulo": "Apple’s rocky iPhone Duo rollout continues with screen shortage at retail stores",
+      "publicadoEm": "2026-12-02T22:44:41.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8",
+      "titulo": "iPhone Duo ameaça domínio da Samsung e encosta nas vendas do Galaxy Z Fold 8",
+      "publicadoEm": "2026-12-02T11:06:59.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-03T13:04:41.412Z"
+  }
+}

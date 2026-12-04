@@ -1,8 +1,261 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-02T22:05:52.620Z",
-  "proximaAtualizacao": "2026-12-03T09:23:00.000Z",
+  "atualizadoEm": "2026-12-03T21:04:59.164Z",
+  "proximaAtualizacao": "2026-12-04T01:23:00.000Z",
   "posts": [
+    {
+      "slug": "plano-base-do-youtube-tv-sofre-reajuste-de-preco-e-passa-a-custar-20261203",
+      "titulo": "Plano base do YouTube TV sofre reajuste de preço e passa a custar quase noventa dólares",
+      "subtitulo": "A plataforma de streaming pertencente ao Google anunciou um aumento de sete dólares na mensalidade do seu pacote mais abrangente, citando o encarecimento de conteúdos e novos investimentos.",
+      "resumo": "O YouTube TV aumentou o preço do plano base em sete dólares, elevando o valor mensal para 89,99 dólares. A empresa argumenta que o reajuste cobre o custo de conteúdos e melhorias na plataforma, enquanto pacotes específicos por gênero permanecem sem alteração.",
+      "categoria": "negocios",
+      "tags": [
+        "streaming",
+        "youtube",
+        "tecnologia",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-03T21:04:59.164Z",
+      "tempoLeitura": 2,
+      "destaque": 13.72,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike"
+        }
+      ],
+      "chave": [
+        "youtube",
+        "tv",
+        "base",
+        "plan",
+        "price",
+        "costs",
+        "month",
+        "hike",
+        "89.99",
+        "increasing",
+        "90",
+        "latest"
+      ],
+      "entidades": [
+        "youtube",
+        "tv",
+        "89.99"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7",
+        "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase",
+        "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike"
+      ]
+    },
+    {
+      "slug": "ceo-da-nvidia-presta-esclarecimentos-ao-congresso-dos-eua-20261203",
+      "titulo": "CEO da Nvidia presta esclarecimentos ao Congresso dos EUA",
+      "subtitulo": "Jensen Huang enfrenta comissões legislativas em meio a investigações sobre desvio de chips de inteligência artificial e relações pessoais",
+      "resumo": "O executivo-chefe da Nvidia, Jensen Huang, responde a questionamentos no Congresso dos Estados Unidos sobre o controle de exportação de chips avançados e escândalos de espionagem envolvendo sua vida pessoal.",
+      "categoria": "ia",
+      "tags": [
+        "nvidia",
+        "inteligencia artificial",
+        "seguranca nacional",
+        "congresso"
+      ],
+      "publicadoEm": "2026-12-03T16:40:18.254Z",
+      "tempoLeitura": 3,
+      "destaque": 30.87,
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "nvidia",
+        "huang",
+        "jensen",
+        "china",
+        "testimony",
+        "ceo",
+        "chips",
+        "trump",
+        "us",
+        "lawmakers",
+        "lawyer",
+        "absolutely",
+        "contradicted",
+        "hearing",
+        "warren",
+        "tears",
+        "chip",
+        "sales",
+        "ties",
+        "congress",
+        "isn",
+        "going",
+        "done",
+        "anytime"
+      ],
+      "entidades": [
+        "nvidia",
+        "huang",
+        "china",
+        "trump",
+        "isn’t",
+        "going",
+        "done",
+        "jensen",
+        "anytime",
+        "soon",
+        "live",
+        "senate",
+        "kimmel",
+        "melania",
+        "senado",
+        "eua",
+        "congresso"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang",
+        "https://www.bbc.co.uk/news/articles/ckjrej1x8zdno?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/culture/2026/dec/02/jimmy-kimmel-recap-trump-jensen-huang",
+        "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+        "https://g1.globo.com/mundo/noticia/2026/12/03/em-depoimento-ao-senado-ceo-da-nvidia-vai-dizer-que-empresa-nao-vendeu-chips-a-clientes-que-poderiam-desvia-los-para-a-china.ghtml",
+        "https://www.wired.com/story/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anytime-soon",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/02/ceo-da-nvidia-admitiu-desvio-de-chips-para-a-china-diz-congressista-dos-eua.ghtml",
+        "https://www.engadget.com/2334570/us-lawmakers-say-nvidia-lawyer-absolutely-contradicted-jensen-huangs-testimony",
+        "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog"
+      ]
+    },
+    {
+      "slug": "iphone-duo-enfrenta-problemas-de-dobradica-e-escassez-de-pecas-20261203",
+      "titulo": "iPhone Duo enfrenta problemas de dobradiça e escassez de peças",
+      "subtitulo": "Primeiro celular dobrável da Apple chega ao mercado com relatos de bolhas na tela, falhas estruturais e falta de componentes para reparo nas lojas",
+      "resumo": "O lançamento do iPhone Duo, primeiro smartphone dobrável da Apple, tem sido marcado por desafios técnicos, incluindo trincos na tela interna, bolhas na região da dobradiça e desalinhamento do chassi. Além disso, lojas enfrentam escassez de peças de reposição para atendimento aos clientes.",
+      "categoria": "hardware",
+      "tags": [
+        "apple",
+        "iphone duo",
+        "celular dobravel",
+        "hardware",
+        "samsung"
+      ],
+      "publicadoEm": "2026-12-03T13:04:41.412Z",
+      "tempoLeitura": 2,
+      "destaque": 12.9,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8"
+        }
+      ],
+      "chave": [
+        "iphone",
+        "duo",
+        "hinge",
+        "issues",
+        "apple",
+        "rocky",
+        "rollout",
+        "continues",
+        "screen",
+        "shortage",
+        "retail",
+        "stores",
+        "ameaca",
+        "dominio",
+        "samsung",
+        "encosta",
+        "vendas",
+        "galaxy",
+        "fold"
+      ],
+      "entidades": [
+        "iphone",
+        "duo",
+        "samsung",
+        "galaxy",
+        "z",
+        "fold"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+        "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores",
+        "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8"
+      ]
+    },
+    {
+      "slug": "google-apresenta-gemini-4-live-e-gemini-4-live-translate-com-foco-em-20261203",
+      "titulo": "Google apresenta Gemini 4 Live e Gemini 4 Live Translate com foco em velocidade e voz",
+      "subtitulo": "Novos modelos reduzem a latência em interações de áudio em tempo real e introduzem mais de duas mil vozes predefinidas para desenvolvedores.",
+      "resumo": "A Google anunciou o lançamento do Gemini 4 Live e do Gemini 4 Live Translate, trazendo reduções expressivas de latência, suporte a mais de setenta idiomas, novos recursos visuais proativos e ferramentas avançadas para desenvolvedores.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligencia artificial",
+        "traducao",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-03T09:05:19.981Z",
+      "tempoLeitura": 2,
+      "destaque": 10.94,
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "live",
+        "translate",
+        "google",
+        "reveals",
+        "major",
+        "speed",
+        "boost",
+        "introducing"
+      ],
+      "entidades": [
+        "gemini",
+        "live",
+        "translate"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate",
+        "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost"
+      ]
+    },
     {
       "slug": "openai-expande-acesso-aos-agentes-dots-e-amplia-parceria-com-a-20261202",
       "titulo": "OpenAI expande acesso aos agentes Dots e amplia parceria com a Salesforce",
