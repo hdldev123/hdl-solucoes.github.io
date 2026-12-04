@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-03T21:04:59.164Z",
-  "proximaAtualizacao": "2026-12-04T01:23:00.000Z",
+  "atualizadoEm": "2026-12-04T01:07:41.751Z",
+  "proximaAtualizacao": "2026-12-04T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "nsa-acelera-transicao-para-criptografia-pos-quantica-diante-de-20261203",
+      "titulo": "NSA acelera transição para criptografia pós-quântica diante de avanços em IA",
+      "subtitulo": "Agência norte-americana reforça urgência na adoção do padrão CNSA 2.0, citando novos riscos trazidos por pesquisas em inteligência artificial e computação quântica.",
+      "resumo": "A NSA emitiu um novo alerta para que organizações acelerem a adoção da criptografia pós-quântica, impulsionada não apenas por computadores quânticos, mas também por avanços recentes em análise criptográfica assistida por inteligência artificial.",
+      "categoria": "seguranca",
+      "tags": [
+        "criptografia",
+        "seguranca",
+        "inteligencia artificial",
+        "nsa",
+        "ciberseguranca"
+      ],
+      "publicadoEm": "2026-12-04T01:07:41.751Z",
+      "tempoLeitura": 3,
+      "destaque": 10.65,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+        }
+      ],
+      "chave": [
+        "nsa",
+        "post-quantum",
+        "cryptography",
+        "six",
+        "steps",
+        "prepare",
+        "pushes",
+        "quantum",
+        "computers",
+        "cause"
+      ],
+      "entidades": [
+        "nsa"
+      ],
+      "urls": [
+        "https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography",
+        "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+      ]
+    },
     {
       "slug": "plano-base-do-youtube-tv-sofre-reajuste-de-preco-e-passa-a-custar-20261203",
       "titulo": "Plano base do YouTube TV sofre reajuste de preço e passa a custar quase noventa dólares",
