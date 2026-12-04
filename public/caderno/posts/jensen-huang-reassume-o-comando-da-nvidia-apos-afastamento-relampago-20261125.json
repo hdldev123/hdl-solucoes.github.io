@@ -56,6 +56,13 @@
     }
   ],
   "porQueImporta": "A Nvidia é a principal fornecedora do hardware essencial para o avanço dos modelos modernos de inteligência artificial adotados em escala global, incluindo corporações, data centers e desenvolvedores no Brasil. A fragilidade na governança corporativa evidenciada pelo episódio e o risco de novas sanções ou audiências governamentais afetam diretamente a previsibilidade da cadeia global de suprimentos de chips gráficos, influenciando os custos de infraestrutura em nuvem e a expansão de serviços inteligentes no país.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/bde3/live/fa4083e0-e8b6-11f1-9e64-bddd508b9881.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

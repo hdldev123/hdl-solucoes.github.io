@@ -32,3 +32,6 @@ docs/*
 
 # Saídas de verificação no navegador (Playwright MCP): podem conter URLs com segredos
 .playwright-mcp/
+
+# Slides gerados localmente pelo npm run instagram:post
+instagram-posts/

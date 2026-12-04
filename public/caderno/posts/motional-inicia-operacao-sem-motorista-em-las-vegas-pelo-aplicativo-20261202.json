@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A chegada de robotáxis totalmente autônomos a plataformas de grande escala como a Uber sinaliza o avanço prático da inteligência artificial aplicada ao transporte urbano. Para o setor de tecnologia e mobilidade, a integração em aplicativos de uso cotidiano demonstra que soluções autônomas deixam de ser restritas a testes fechados para disputar espaço no mercado de transporte de passageiros, exigindo adaptações na infraestrutura e nas expectativas regulatórias.",
+  "imagem": {
+    "url": "https://techcrunch.com/wp-content/uploads/2026/12/motional-las-vegas.jpg?resize=1200,800",
+    "largura": 1200,
+    "altura": 800,
+    "tipo": "image/jpeg",
+    "fonte": "TechCrunch"
+  },
   "fontes": [
     {
       "nome": "Ars Technica",

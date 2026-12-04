@@ -47,6 +47,13 @@
     }
   ],
   "porQueImporta": "Para empresas e desenvolvedores no Brasil, o avanço na urgência da criptografia pós-quântica demonstra que a obsolescência de algoritmos tradicionais de chave pública pode ocorrer mais rápido do que o esperado devido ao suporte de inteligência artificial. Isso significa que equipes de tecnologia devem antecipar inventários de ativos criptográficos, auditar certificados digitais e planejar migrações para padrões resistentes a ataques quânticos e analíticos, blindando dados corporativos contra riscos futuros.",
+  "imagem": {
+    "url": "https://image.theregister.com/226933.jpg?imageId=226933&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
   "fontes": [
     {
       "nome": "Ars Technica",

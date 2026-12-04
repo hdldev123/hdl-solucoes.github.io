@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O conflito entre assistentes de inteligência artificial e o setor de serviços no Reino Unido demonstra os desafios práticos da automação em larga escala para empresas tradicionais. Para desenvolvedores e companhias de tecnologia, o episódio evidencia a necessidade de criar mecanismos transparentes de integração que evitem a sobrecarga de sistemas e respeitem os limites operacionais dos prestadores de serviços, enquanto empresas comerciais reavaliam a dependência de plataformas totalmente automatizadas.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/8bc6323ce50cd4f0f889dd06738199072098a24d/530_0_5223_4180/2000.jpg",
+    "largura": 2000,
+    "altura": 1601,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

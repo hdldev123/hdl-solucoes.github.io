@@ -1,0 +1,8 @@
+{
+  "categoria": "hdl",
+  "slides": [
+    { "tipo": "capa", "titulo": "Somos a *HDL.*", "texto": "Transformando desafios em soluções digitais, da estratégia à operação." },
+    { "tipo": "lista", "titulo": "O que nos *move*", "itens": ["Planejamento inteligente", "Desenvolvimento sob medida", "Resultados reais"] },
+    { "tipo": "cta", "titulo": "Tire sua ideia *do papel.*", "texto": "Desenvolva com quem entende de tecnologia.", "botao": "Vamos conversar" }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "vite-react-typescript-starter",
   "private": true,
-  "version": "1.10.2",
+  "version": "1.11.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "caderno:coletar": "node scripts/caderno/coletar.mjs",
+    "caderno:imagens": "node scripts/caderno/imagem.mjs --backfill",
+    "instagram:post": "node scripts/instagram/marca.mjs",
     "jogos:catalogo": "node scripts/jogos/disco-de-ouro/catalogo.mjs"
   },
   "dependencies": {

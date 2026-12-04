@@ -44,6 +44,13 @@
     }
   ],
   "porQueImporta": "O caso envolvendo a Nvidia evidencia como as restrições geopolíticas e o controle de exportação de semicondutores avançados afetam diretamente gigantes da tecnologia e cadeias globais de suprimento. Para empresas, desenvolvedores e o ecossistema tecnológico no Brasil, o endurecimento das regras de conformidade e o escrutínio sobre o destino de chips de inteligência artificial podem alterar a disponibilidade de hardware de ponta e modificar prazos e custos para projetos de computação de alto desempenho e inteligência artificial.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8c87/live/b8397c30-ef60-11f1-86a9-4990d1e92fdd.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

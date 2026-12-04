@@ -1,0 +1,8 @@
+{
+  "categoria": "servicos",
+  "slides": [
+    { "tipo": "capa", "titulo": "Estratégia & *código.*", "texto": "Do primeiro esboço ao app publicado, com o mesmo time do começo ao fim.", "botao": "Conheça os serviços" },
+    { "tipo": "lista", "titulo": "Como *trabalhamos*", "itens": ["Descoberta: entendemos o problema antes da solução", "Produto: web e mobile sob medida", "Operação: suporte e evolução contínua"] },
+    { "tipo": "cta", "titulo": "Vamos *conversar?*", "texto": "Conte o seu desafio. A gente responde rápido.", "botao": "Link na bio" }
+  ]
+}

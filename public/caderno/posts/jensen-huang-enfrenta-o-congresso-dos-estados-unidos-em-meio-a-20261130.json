@@ -44,6 +44,13 @@
     }
   ],
   "porQueImporta": "A sabatina de Jensen Huang no Congresso dos Estados Unidos ilustra como a geopolítica dos semicondutores e a conformidade com restrições comerciais afetam diretamente os líderes das maiores empresas de tecnologia do mundo. Para o mercado corporativo e desenvolvedores no Brasil e no exterior, o rigor regulatório e as investigações sobre a cadeia de suprimentos de inteligência artificial podem remodelar a disponibilidade de hardware avançado e as regras globais de governança e compliance.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/faf2/live/3afcf8f0-ed2b-11f1-9d8e-95de2b0bfcb5.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

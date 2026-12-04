@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A chegada dos agentes autônomos a uma base maior de usuários e a profunda integração com plataformas corporativas como a Salesforce marcam uma mudança na forma como empresas e profissionais utilizam a inteligência artificial. No Brasil e no mundo, ferramentas capazes de executar tarefas de forma autônoma e gerenciar dados de sistemas externos prometem otimizar processos operacionais, exigindo contudo atenção redobrada das equipes de TI e administração quanto aos limites de uso e à segurança dos dados.",
+  "imagem": {
+    "url": "https://images.ctfassets.net/kftzwdyauwt9/17cVvR9c9ngp0cAHLQkWQW/51d77b4b54aca84dcbc0e8b4f41c111d/openai-salesforce-partnership-social.png?w=1600&h=900&fit=fill",
+    "largura": 1600,
+    "altura": 900,
+    "tipo": "image/png",
+    "fonte": "OpenAI"
+  },
   "fontes": [
     {
       "nome": "OpenAI",

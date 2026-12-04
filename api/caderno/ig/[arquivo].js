@@ -1,7 +1,10 @@
 // Slides JPEG do carrossel do Instagram, servidos por URL pública:
 //   /api/caderno/ig/{slug}.{n}.jpg   (n = 1..9, 1-based)
 // O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
-import { renderizarSlide, contarSlides } from '../../_lib/instagram-slides.js';
+import { renderizarSlide, contarSlides, carregarFotoPost } from '../../_lib/instagram-slides.js';
+
+export const CACHE_LONGO = 'public, max-age=86400, s-maxage=31536000, immutable';
+export const CACHE_CURTO = 'public, max-age=60, s-maxage=300';
 
 const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9])\.jpg$/;
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
@@ -20,7 +23,9 @@ const texto = (status, mensagem) => ({
 });
 
 /** Lógica pura (testável): resolve o nome do arquivo em { status, headers, corpo }. */
-export async function processar({ arquivo, fetchFn = fetch, env = process.env }) {
+export async function processar({
+  arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env,
+}) {
   const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
   if (!m) return texto(400, 'Nome de arquivo inválido.');
   const [, slug, nTexto] = m;
@@ -37,14 +42,21 @@ export async function processar({ arquivo, fetchFn = fetch, env = process.env })
     const tipo = resposta.headers?.get?.('content-type') || 'application/json';
     if (!/json/i.test(tipo)) return texto(404, 'Notícia não encontrada.');
     const post = await resposta.json();
-    if (n > contarSlides(post)) return texto(404, 'Slide não encontrado.');
+    const total = contarSlides(post);
+    if (n > total) return texto(404, 'Slide não encontrado.');
 
-    const corpo = await renderizarSlide(post, n);
+    // Foto da notícia (campo `imagem`). Se o post tem foto mas ela falhou agora, o slide sai sem
+    // foto com cache curto, para a próxima requisição tentar de novo em vez de fixar por 1 ano.
+    // O último slide (CTA escuro) não usa foto.
+    const { foto, falhou } = n < total
+      ? await carregarFotoPost(post, { fetchFn: fetchFoto })
+      : { foto: null, falhou: false };
+    const corpo = await renderizarSlide(post, n, { foto });
     return {
       status: 200,
       headers: {
         'Content-Type': 'image/jpeg',
-        'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable',
+        'Cache-Control': falhou ? CACHE_CURTO : CACHE_LONGO,
       },
       corpo,
     };

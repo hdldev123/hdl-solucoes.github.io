@@ -1,0 +1,7 @@
+{
+  "categoria": "numeros",
+  "slides": [
+    { "tipo": "numero", "numero": "00", "titulo": "Troque pelo *número real.*", "texto": "Explique em uma frase o que esse número mede e de onde ele vem." },
+    { "tipo": "cta", "titulo": "Resultado se *mede.*", "texto": "Acompanhe a HDL para ver os próximos.", "botao": "Seguir" }
+  ]
+}

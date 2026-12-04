@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O lançamento de Star Wars Starfighter representa o esforço contínuo da Lucasfilm em renovar suas propriedades intelectuais nos cinemas, apostando em elencos de alto calibre comercial e em novos marcos cronológicos para engajar tanto o público tradicional quanto novas gerações de espectadores na indústria do entretenimento.",
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/KIT-FF-000541-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+    "largura": 1200,
+    "altura": 627,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
   "fontes": [
     {
       "nome": "Ars Technica",

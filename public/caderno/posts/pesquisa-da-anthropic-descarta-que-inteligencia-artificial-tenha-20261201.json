@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "Para empresas e desenvolvedores no Brasil, o episódio serve como um lembrete prático sobre a urgência de planejar a migração para padrões de criptografia pós-quântica. Mesmo que o avanço atual da inteligência artificial não represente um risco imediato aos sistemas em uso, a evolução contínua da tecnologia exige atenção redobrada à segurança de infraestruturas críticas e dados confidenciais.",
+  "imagem": {
+    "url": "https://image.theregister.com/5313569.jpg?imageId=5313569&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
   "fontes": [
     {
       "nome": "The Register",

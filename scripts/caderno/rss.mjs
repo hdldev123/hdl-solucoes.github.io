@@ -72,6 +72,20 @@ function dataIso(v) {
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
+/** Imagem declarada no próprio item RSS (media:content, media:thumbnail ou enclosure image/*). */
+export function imagemDoItemRss(i) {
+  const cands = [...arr(i['media:content']), ...arr(i['media:thumbnail']), ...arr(i.enclosure)];
+  for (const c of cands) {
+    const url = c?.['@_url'];
+    if (!url) continue;
+    const tipo = String(c['@_type'] || '');
+    const medium = String(c['@_medium'] || '');
+    const ehImagem = tipo ? tipo.startsWith('image/') : medium === 'image' || /\.(jpe?g|png)(\?|$)/i.test(url);
+    if (ehImagem) return String(url).trim();
+  }
+  return null;
+}
+
 /** Faz o parse de um XML RSS/Atom e devolve itens normalizados (sem filtro de domínio). */
 export function parseFeed(xml, fonte) {
   const parser = new XMLParser({
@@ -111,6 +125,7 @@ export function parseFeed(xml, fonte) {
     }
     const url = canonizarUrl(link);
     if (!titulo || !url) continue;
+    const imagemRss = tipo === 'rss' ? imagemDoItemRss(i) : null;
     if (!resumo && conteudo) resumo = conteudo.slice(0, 500);
     itens.push({
       fonteId: fonte.id,
@@ -121,6 +136,7 @@ export function parseFeed(xml, fonte) {
       conteudo: conteudo.slice(0, 20000),
       publicadoEm: data,
       idioma: fonte.idioma,
+      ...(imagemRss ? { imagemRss } : {}),
     });
   }
   return itens;

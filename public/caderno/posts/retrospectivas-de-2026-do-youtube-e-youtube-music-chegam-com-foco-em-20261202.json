@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "A adoção massiva de inteligência artificial generativa para personalizar retrospectivas anuais demonstra como grandes plataformas de tecnologia estão transformando dados brutos de navegação em experiências interativas e de apelo social. Para desenvolvedores, empresas e usuários no Brasil, a iniciativa evidencia a tendência contínua de entregar relatórios hiperpersonalizados que estimulam o engajamento e o compartilhamento em redes sociais, ao mesmo tempo em que levantam debates importantes sobre privacidade e a preservação de históricos de consumo ao longo dos anos.",
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Cover_-_Screens_Only_-_White_-_no_lines.max-1440x810.png",
+    "largura": 1440,
+    "altura": 810,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
   "fontes": [
     {
       "nome": "Google Blog",

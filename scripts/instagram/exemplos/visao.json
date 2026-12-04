@@ -1,0 +1,8 @@
+{
+  "categoria": "visao",
+  "slides": [
+    { "tipo": "capa", "titulo": "Open source: por que ele *move o futuro?*", "texto": "Entenda o impacto do código aberto no mundo da tecnologia." },
+    { "tipo": "lista", "titulo": "O que a gente *acredita*", "itens": ["Primeira ideia", "Segunda ideia", "Terceira ideia"] },
+    { "tipo": "cta", "titulo": "E você, o que *pensa?*", "texto": "Conta pra gente nos comentários." }
+  ]
+}

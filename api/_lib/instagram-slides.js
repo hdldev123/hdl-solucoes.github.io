@@ -1,56 +1,33 @@
 // Slides do carrossel do Instagram para cada notícia do Caderno HDL.
 //
-// Identidade visual do perfil @hdlsolucoes (fundo creme, Inter, laranja de destaque).
-// Pipeline: layout satori (SVG) → resvg (RGBA) → JPEG (jpeg-js). O Instagram só aceita JPEG
-// por URL pública.
-import { readFile } from 'node:fs/promises';
-import satori from 'satori';
-import { Resvg } from '@resvg/resvg-js';
-import jpeg from 'jpeg-js';
+// Identidade do Caderno: fundo creme, selo laranja "CADERNO HDL" em todos os slides, foto da
+// notícia na capa (campo `imagem` do post, vinda da matéria-fonte) e a cor da editoria no chip,
+// na palavra de destaque e nos números. Sem foto, a capa usa o layout tipográfico.
+// O slide final é escuro, para fechar o carrossel com contraste.
+// Pipeline: layout satori (SVG) → resvg (RGBA) → JPEG. O Instagram só aceita JPEG por URL pública.
+import {
+  LARGURA, ALTURA, MARGEM, CORES, editoria, limpar, caixaAlta, baixarFoto,
+  div, fotoCobrindo, gradiente, logo, selo, chip, rotulo, rodape, manchete, partesUltimaPalavra,
+  renderizarJpeg,
+} from './instagram-base.js';
 
-export const LARGURA = 1080;
-export const ALTURA = 1350;
+export { LARGURA, ALTURA };
 
-const MARGEM = 88;
-const CREME = '#F5F1E8';
-const TINTA = '#0C0902';
-const LARANJA = '#E19F36';
-const CINZA = '#7E7A70';
-const FILETE = '#CFC9BC';
-
-// Mesmos rótulos de src/caderno (dados.js usa import.meta.env, não roda em Node).
-const CATEGORIAS = {
-  ia: 'Inteligência Artificial',
-  seguranca: 'Segurança',
-  desenvolvimento: 'Desenvolvimento',
-  nuvem: 'Nuvem & Infra',
-  hardware: 'Hardware',
-  mobile: 'Mobile',
-  negocios: 'Negócios & Startups',
-  ciencia: 'Ciência & Espaço',
-};
-
-const rotuloCategoria = (id) => CATEGORIAS[id] || 'Tecnologia';
-
-/* ---------- Texto ---------- */
-
-// As fontes embutidas são só o subset latin: troca por espaço tudo que ficar fora de
-// U+0020-007E, U+00A0-00FF, pontuação geral U+2010-2027/2030-205E, € e ™.
-function limpar(texto) {
-  return String(texto ?? '')
-    .replace(/[^ -~ -ÿ‐-‧‰-⁞€™]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const LINHA_RODAPE = 'Caderno HDL · notícias de tecnologia';
+const ALTURA_FOTO = 760;
 
 /** Descreve (sem renderizar) os slides do carrossel: capa, 1-2 de pontos e CTA. */
 export function descreverSlides(post) {
+  const ed = editoria(post?.categoria);
+  const urlFoto = typeof post?.imagem?.url === 'string' ? post.imagem.url : null;
   const slides = [{
     tipo: 'capa',
     categoria: post?.categoria,
-    rotulo: limpar(rotuloCategoria(post?.categoria)),
+    rotulo: limpar(ed.rotulo),
     titulo: limpar(post?.titulo),
     subtitulo: limpar(post?.subtitulo),
+    foto: urlFoto,
+    credito: urlFoto ? limpar(post?.imagem?.fonte) : '',
   }];
 
   const pontos = (Array.isArray(post?.pontosChave) ? post.pontosChave : [])
@@ -83,227 +60,230 @@ export function contarSlides(post) {
   return descreverSlides(post).length;
 }
 
-/* ---------- Fontes ---------- */
+/**
+ * Baixa a foto da capa do post (JPEG/PNG). Devolve { foto, falhou }: `falhou` indica que o post
+ * tinha imagem mas ela não pôde ser usada (o endpoint encurta o cache nesse caso).
+ */
+export async function carregarFotoPost(post, { fetchFn = fetch } = {}) {
+  const url = post?.imagem?.url;
+  if (!url) return { foto: null, falhou: false };
+  const foto = await baixarFoto(url, { fetchFn });
+  return { foto, falhou: !foto };
+}
 
-let fontesCache = null;
-function carregarFontes() {
-  if (!fontesCache) {
-    const ler = (nome) => readFile(new URL(`../_assets/fontes/${nome}`, import.meta.url));
-    const pesos = [400, 600, 700, 800];
-    fontesCache = Promise.all(pesos.map((p) => ler(`inter-latin-${p}-normal.woff`)))
-      .then((dados) => dados.map((data, i) => ({
-        name: 'Inter', data, weight: pesos[i], style: 'normal',
-      })))
-      .catch((erro) => {
-        fontesCache = null;
-        throw erro;
-      });
+/* ---------- Peças do Caderno ---------- */
+
+const seloCaderno = () => selo('Caderno HDL', { fundo: CORES.laranja, cor: CORES.tinta });
+
+function tamanhoTitulo(texto, comFoto) {
+  const n = texto.length;
+  if (comFoto) {
+    if (n <= 45) return 78;
+    if (n <= 70) return 66;
+    if (n <= 95) return 58;
+    return 50;
   }
-  return fontesCache;
-}
-
-/* ---------- Layout (vnodes do satori) ---------- */
-
-const div = (style, ...filhos) => ({
-  type: 'div',
-  props: { style: { display: 'flex', ...style }, children: filhos.length <= 1 ? filhos[0] : filhos },
-});
-
-const caixaAlta = (t) => t.toLocaleUpperCase('pt-BR');
-
-// Rótulo: quadradinho laranja + texto em caixa alta com espaçamento largo.
-function rotulo(texto) {
-  return div(
-    { alignItems: 'center' },
-    div({
-      width: 14, height: 14, backgroundColor: LARANJA, marginRight: 18,
-    }),
-    div({
-      fontFamily: 'Inter', fontWeight: 700, fontSize: 22, letterSpacing: '0.3em', color: TINTA,
-    }, caixaAlta(texto)),
-  );
-}
-
-// Logo "escadinha": colunas de 1, 2, 3 e 3 quadrados pretos alinhadas pela base, com um
-// quadrado laranja acima da 4ª coluna (4 linhas no total).
-function logo() {
-  const q = 22;
-  const vao = 5;
-  const colunas = [1, 2, 3, 4];
-  const linhas = Math.max(...colunas);
-  const quadrados = [];
-  colunas.forEach((qtd, c) => {
-    for (let i = 0; i < qtd; i += 1) {
-      quadrados.push(div({
-        position: 'absolute',
-        left: c * (q + vao),
-        top: (linhas - 1 - i) * (q + vao),
-        width: q,
-        height: q,
-        backgroundColor: c === colunas.length - 1 && i === qtd - 1 ? LARANJA : TINTA,
-      }));
-    }
-  });
-  return div({
-    position: 'absolute',
-    right: MARGEM,
-    top: 80,
-    width: colunas.length * q + (colunas.length - 1) * vao,
-    height: linhas * q + (linhas - 1) * vao,
-  }, ...quadrados);
-}
-
-function topo() {
-  return [
-    div({ position: 'absolute', left: MARGEM, top: 80 }, rotulo('Caderno HDL')),
-    logo(),
-  ];
-}
-
-function rodape(indicador) {
-  return div(
-    {
-      position: 'absolute', left: MARGEM, right: MARGEM, bottom: 80, justifyContent: 'space-between', alignItems: 'flex-end',
-    },
-    div(
-      { flexDirection: 'column' },
-      div({
-        width: 240, height: 2, backgroundColor: FILETE, marginBottom: 26,
-      }),
-      div({
-        fontFamily: 'Inter', fontWeight: 700, fontSize: 28, color: TINTA,
-      }, '@hdlsolucoes'),
-      div({
-        fontFamily: 'Inter', fontWeight: 400, fontSize: 22, color: CINZA, marginTop: 8,
-      }, 'Caderno HDL · notícias de tecnologia'),
-    ),
-    indicador ? div({
-      fontFamily: 'Inter', fontWeight: 600, fontSize: 28, color: CINZA,
-    }, indicador) : null,
-  );
-}
-
-// Separa o título em palavras: a última (com ponto final) vai em laranja.
-function partesTitulo(titulo) {
-  const palavras = caixaAlta(titulo).split(' ').filter(Boolean);
-  if (palavras.length === 0) return [];
-  const ultima = palavras.pop();
-  const fecha = /[.?!…]$/.test(ultima) ? ultima : `${ultima}.`;
-  return [...palavras.map((texto) => ({ texto })), { texto: fecha, destaque: true }];
-}
-
-// Uma div por palavra, com flex-wrap, para colorir só o trecho de destaque.
-function manchete(partes, tam) {
-  return div(
-    { flexWrap: 'wrap', columnGap: Math.round(tam * 0.26) },
-    ...partes.map((p) => div({
-      fontFamily: 'Inter',
-      fontWeight: 800,
-      fontSize: tam,
-      lineHeight: 1.06,
-      letterSpacing: '-0.02em',
-      color: p.destaque ? LARANJA : TINTA,
-    }, p.texto)),
-  );
-}
-
-function tamanhoTitulo(texto) {
-  if (texto.length <= 45) return 92;
-  if (texto.length <= 70) return 78;
-  if (texto.length <= 95) return 66;
+  if (n <= 45) return 92;
+  if (n <= 70) return 78;
+  if (n <= 95) return 66;
   return 56;
 }
 
-const apoio = (texto) => div({
-  fontFamily: 'Inter', fontWeight: 400, fontSize: 34, lineHeight: 1.35, color: CINZA, marginTop: 40, maxWidth: 918,
+const apoio = (texto, cor, tamanho = 34) => div({
+  fontFamily: 'Inter', fontWeight: 400, fontSize: tamanho, lineHeight: 1.35, color: cor, marginTop: 36, maxWidth: 920,
 }, texto);
 
-function blocoPrincipal(...filhos) {
-  return div(
-    {
-      position: 'absolute', left: MARGEM, right: MARGEM, top: 220, bottom: 300, flexDirection: 'column', justifyContent: 'center',
-    },
-    ...filhos.filter(Boolean),
-  );
-}
+const rodapeClaro = (indicador, corIndicador) => rodape({
+  linha: LINHA_RODAPE,
+  indicador,
+  corTexto: CORES.tinta,
+  corApoio: CORES.cinza,
+  corFilete: CORES.filete,
+  corIndicador,
+});
 
-function layoutCapa(s) {
+// Crédito da foto no creme, logo abaixo da foto, alinhado à direita.
+const credito = (fonte, top) => (fonte ? div({
+  position: 'absolute', right: MARGEM, top, fontFamily: 'Inter', fontWeight: 600, fontSize: 20, color: CORES.cinza,
+}, `Foto: ${fonte}`) : null);
+
+// Topo dos slides internos: com foto, uma faixa da foto com selo e logo por cima; sem foto, a
+// faixa fina da editoria. O crédito da foto fica só na capa.
+const ALTURA_FAIXA = 340;
+function topoInterno(foto, cor) {
+  if (!foto) {
+    return [
+      div({
+        position: 'absolute', left: 0, top: 0, width: LARGURA, height: 16, backgroundColor: cor,
+      }),
+      div({ position: 'absolute', left: MARGEM, top: 80 }, seloCaderno()),
+      logo({ posicao: { right: MARGEM, top: 80 } }),
+    ];
+  }
   return [
-    ...topo(),
-    blocoPrincipal(
-      div({ marginBottom: 44 }, rotulo(s.rotulo)),
-      manchete(partesTitulo(s.titulo), tamanhoTitulo(s.titulo)),
-      s.subtitulo ? apoio(s.subtitulo) : null,
-    ),
-    rodape('Deslize ›'),
+    fotoCobrindo(foto, {
+      left: 0, top: 0, width: LARGURA, height: ALTURA_FAIXA,
+    }),
+    gradiente({
+      left: 0, top: 0, width: LARGURA, height: ALTURA_FAIXA,
+    }, 'rgba(0,0,0,0.6)', 'rgba(0,0,0,0.15)'),
+    div({
+      position: 'absolute', left: 0, top: ALTURA_FAIXA, width: LARGURA, height: 12, backgroundColor: cor,
+    }),
+    div({ position: 'absolute', left: MARGEM, top: 72 }, seloCaderno()),
+    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 70 } }),
   ];
 }
 
-function layoutPontos(s, n, total) {
+/* ---------- Layouts ---------- */
+
+// Capa com foto: foto sangrada no topo, selo e logo sobre ela, chip da editoria na divisa com o
+// creme e a manchete embaixo.
+function layoutCapaComFoto(s, foto) {
+  const ed = editoria(s.categoria);
+  return [
+    fotoCobrindo(foto, {
+      left: 0, top: 0, width: LARGURA, height: ALTURA_FOTO,
+    }),
+    gradiente({
+      left: 0, top: 0, width: LARGURA, height: 300,
+    }, 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0)'),
+    gradiente({
+      left: 0, top: ALTURA_FOTO - 220, width: LARGURA, height: 220,
+    }, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.5)'),
+    div({ position: 'absolute', left: MARGEM, top: 72 }, seloCaderno()),
+    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 70 } }),
+    credito(s.credito, ALTURA_FOTO + 18),
+    div(
+      { position: 'absolute', left: MARGEM, top: ALTURA_FOTO - 33 },
+      chip(s.rotulo, { fundo: ed.cor, cor: ed.textoChip }),
+    ),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: ALTURA_FOTO + 70, bottom: 190, flexDirection: 'column', justifyContent: 'center',
+      },
+      manchete(partesUltimaPalavra(s.titulo), {
+        tamanho: tamanhoTitulo(s.titulo, true), cor: CORES.tinta, corDestaque: ed.cor,
+      }),
+    ),
+    rodapeClaro('Deslize ›', ed.cor),
+  ];
+}
+
+// Capa sem foto: tipográfica, com faixa da editoria no topo.
+function layoutCapaSemFoto(s) {
+  const ed = editoria(s.categoria);
+  return [
+    div({
+      position: 'absolute', left: 0, top: 0, width: LARGURA, height: 16, backgroundColor: ed.cor,
+    }),
+    div({ position: 'absolute', left: MARGEM, top: 80 }, seloCaderno()),
+    logo({ posicao: { right: MARGEM, top: 80 } }),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: 230, bottom: 280, flexDirection: 'column', justifyContent: 'center',
+      },
+      div({ marginBottom: 48 }, chip(s.rotulo, { fundo: ed.cor, cor: ed.textoChip })),
+      manchete(partesUltimaPalavra(s.titulo), {
+        tamanho: tamanhoTitulo(s.titulo, false), cor: CORES.tinta, corDestaque: ed.cor,
+      }),
+      s.subtitulo ? apoio(s.subtitulo, CORES.cinza) : null,
+    ),
+    rodapeClaro('Deslize ›', ed.cor),
+  ];
+}
+
+function layoutPontos(s, n, total, { categoria, foto }) {
+  const ed = editoria(categoria);
   const maxChars = Math.max(...s.pontos.map((p) => p.length));
   const fonte = maxChars > 150 ? 36 : 40;
   const linhas = s.numerar ? 6 : 12;
   return [
-    ...topo(),
-    blocoPrincipal(
-      div({ marginBottom: 20 }, rotulo(s.numerar ? 'Pontos-chave' : 'Em resumo')),
+    ...topoInterno(foto, ed.cor),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: foto ? ALTURA_FAIXA + 60 : 230, bottom: foto ? 220 : 280, flexDirection: 'column', justifyContent: 'center',
+      },
+      div({ marginBottom: 20 }, rotulo(s.numerar ? 'Pontos-chave' : 'Em resumo', { cor: CORES.tinta, corQuadrado: ed.cor })),
       ...s.pontos.map((p, i) => div(
         {
           alignItems: 'flex-start',
           paddingTop: 44,
           paddingBottom: s.numerar ? 44 : 0,
-          borderTop: `2px solid ${FILETE}`,
+          borderTop: `2px solid ${CORES.filete}`,
           marginTop: i === 0 ? 20 : 0,
         },
         s.numerar ? div({
-          fontFamily: 'Inter', fontWeight: 800, fontSize: 72, letterSpacing: '-0.02em', color: LARANJA, width: 150, flexShrink: 0, lineHeight: 1,
+          fontFamily: 'Inter', fontWeight: 800, fontSize: 72, letterSpacing: '-0.02em', color: ed.cor, width: 150, flexShrink: 0, lineHeight: 1,
         }, String(s.inicio + i).padStart(2, '0')) : null,
         div({
-          fontFamily: 'Inter', fontWeight: 600, fontSize: fonte, lineHeight: 1.3, color: TINTA, flexGrow: 1, flexShrink: 1, lineClamp: linhas,
+          fontFamily: 'Inter', fontWeight: 600, fontSize: fonte, lineHeight: 1.3, color: CORES.tinta, flexGrow: 1, flexShrink: 1, lineClamp: linhas,
         }, p),
       )),
     ),
-    rodape(`${n}/${total}`),
+    rodapeClaro(`${n}/${total}`, CORES.cinza),
   ];
 }
 
+// Fechamento escuro: contraste com os slides creme e chamada para a bio.
 function layoutCta(s) {
   const palavras = (texto, destaque) => caixaAlta(texto).split(' ').filter(Boolean).map((t) => ({ texto: t, destaque }));
   return [
-    ...topo(),
-    blocoPrincipal(
-      div({ marginBottom: 44 }, rotulo('Continue lendo')),
-      manchete([...palavras(s.titulo, false), ...palavras(s.destaque, true)], 92),
-      apoio(s.newsletter),
+    div({ position: 'absolute', left: MARGEM, top: 80 }, seloCaderno()),
+    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 80 } }),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: 230, bottom: 280, flexDirection: 'column', justifyContent: 'center',
+      },
+      div({ marginBottom: 44 }, rotulo('Continue lendo', { cor: CORES.claroSuave, corQuadrado: CORES.laranja })),
+      manchete([...palavras(s.titulo, false), ...palavras(s.destaque, true)], {
+        tamanho: 92, cor: CORES.creme, corDestaque: CORES.laranja,
+      }),
+      apoio(s.newsletter, CORES.claroSuave),
     ),
-    rodape(null),
+    rodape({
+      linha: LINHA_RODAPE,
+      corTexto: CORES.creme,
+      corApoio: CORES.claroSuave,
+      corFilete: CORES.escuroFilete,
+    }),
   ];
 }
 
-function vnodeSlide(s, n, total) {
+function vnodeSlide(s, n, total, contexto) {
+  const { foto } = contexto;
   let conteudo;
-  if (s.tipo === 'capa') conteudo = layoutCapa(s);
-  else if (s.tipo === 'pontos') conteudo = layoutPontos(s, n, total);
-  else conteudo = layoutCta(s);
+  let fundo = CORES.creme;
+  if (s.tipo === 'capa') conteudo = foto ? layoutCapaComFoto(s, foto) : layoutCapaSemFoto(s);
+  else if (s.tipo === 'pontos') conteudo = layoutPontos(s, n, total, contexto);
+  else {
+    conteudo = layoutCta(s);
+    fundo = CORES.escuro;
+  }
   return div(
     {
-      position: 'relative', width: LARGURA, height: ALTURA, backgroundColor: CREME, overflow: 'hidden',
+      position: 'relative', width: LARGURA, height: ALTURA, backgroundColor: fundo, overflow: 'hidden',
     },
-    ...conteudo.filter(Boolean),
+    ...conteudo,
   );
 }
 
-/** Renderiza o slide `n` (1-based) como JPEG 1080x1350. */
-export async function renderizarSlide(post, n) {
+/**
+ * Renderiza o slide `n` (1-based) como JPEG 1080x1350.
+ * `opcoes.foto`: Buffer JPEG/PNG da capa, ou null para forçar o layout sem foto. Se omitido e o
+ * post tiver `imagem.url`, a foto é baixada aqui (`opcoes.fetchFn`).
+ */
+export async function renderizarSlide(post, n, opcoes = {}) {
   const slides = descreverSlides(post);
   if (!Number.isInteger(n) || n < 1 || n > slides.length) {
     throw new RangeError(`Slide ${n} fora do intervalo (1-${slides.length})`);
   }
-  const fontes = await carregarFontes();
-  const svg = await satori(vnodeSlide(slides[n - 1], n, slides.length), {
-    width: LARGURA, height: ALTURA, fonts: fontes,
-  });
-  const img = new Resvg(svg, { fitTo: { mode: 'width', value: LARGURA } }).render();
-  const jpg = jpeg.encode({ data: img.pixels, width: img.width, height: img.height }, 88);
-  return Buffer.from(jpg.data);
+  const slide = slides[n - 1];
+  const usaFoto = slide.tipo !== 'cta';
+  let { foto } = opcoes;
+  if (usaFoto && foto === undefined) ({ foto } = await carregarFotoPost(post, opcoes));
+  return renderizarJpeg(vnodeSlide(slide, n, slides.length, {
+    foto: usaFoto ? foto : null,
+    categoria: post?.categoria,
+  }));
 }
