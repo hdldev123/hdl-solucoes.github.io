@@ -5,7 +5,7 @@ import jpeg from 'jpeg-js';
 import {
   LARGURA, ALTURA, descreverSlides, contarSlides, renderizarSlide,
 } from '../_lib/instagram-slides.js';
-import { processar } from '../caderno/ig/[arquivo].js';
+import { processar, CACHE_LONGO, CACHE_CURTO } from '../caderno/ig/[arquivo].js';
 
 const DIR_POSTS = new URL('../../public/caderno/posts/', import.meta.url);
 
@@ -47,7 +47,7 @@ test('renderizarSlide gera JPEG 1080x1350 para todos os slides de um post real',
   const total = contarSlides(post);
   assert.ok(total >= 3 && total <= 4);
   for (let n = 1; n <= total; n += 1) {
-    const buf = await renderizarSlide(post, n);
+    const buf = await renderizarSlide(post, n, { foto: null });
     assert.ok(Buffer.isBuffer(buf));
     assert.equal(buf[0], 0xFF);
     assert.equal(buf[1], 0xD8);
@@ -59,13 +59,14 @@ test('renderizarSlide gera JPEG 1080x1350 para todos os slides de um post real',
 
 test('renderizarSlide lança RangeError fora do intervalo', async () => {
   const post = await postReal();
-  await assert.rejects(renderizarSlide(post, 0), RangeError);
-  await assert.rejects(renderizarSlide(post, contarSlides(post) + 1), RangeError);
+  await assert.rejects(renderizarSlide(post, 0, { foto: null }), RangeError);
+  await assert.rejects(renderizarSlide(post, contarSlides(post) + 1, { foto: null }), RangeError);
 });
 
 /* ---------- endpoint ---------- */
 
 const env = { SITE_URL: 'https://exemplo.test/' };
+const semRede = async () => { throw new Error('não deveria baixar foto'); };
 const respostaJson = (obj, status = 200) => ({ ok: status < 400, status, json: async () => obj });
 
 test('endpoint: nome inválido retorna 400', async () => {
@@ -105,10 +106,12 @@ test('endpoint: erro inesperado retorna 500 sem vazar detalhes', async () => {
 
 test('endpoint: 200 com JPEG e cache longo', async () => {
   const post = await postReal();
-  const r = await processar({ arquivo: `${post.slug}.2.jpg`, fetchFn: async () => respostaJson(post), env });
+  const r = await processar({
+    arquivo: `${post.slug}.2.jpg`, fetchFn: async () => respostaJson({ ...post, imagem: undefined }), fetchFoto: semRede, env,
+  });
   assert.equal(r.status, 200);
   assert.equal(r.headers['Content-Type'], 'image/jpeg');
-  assert.equal(r.headers['Cache-Control'], 'public, max-age=86400, s-maxage=31536000, immutable');
+  assert.equal(r.headers['Cache-Control'], CACHE_LONGO);
   assert.equal(r.corpo[0], 0xFF);
   assert.equal(r.corpo[1], 0xD8);
 });
@@ -120,4 +123,85 @@ test('endpoint: fallback do SPA (200 com HTML) é tratado como notícia inexiste
   const r = await processar({ arquivo: 'nao-existe-20261201.1.jpg', fetchFn, env });
   assert.equal(r.status, 404);
   assert.equal(r.headers['Cache-Control'], 'no-store');
+});
+
+/* ---------- foto da notícia ---------- */
+
+// JPEG sintético (gradiente) para os testes não dependerem de rede.
+function jpegFalso(largura = 1200, altura = 800) {
+  const data = Buffer.alloc(largura * altura * 4);
+  for (let i = 0; i < largura * altura; i += 1) {
+    data[i * 4] = (i % largura) % 256;
+    data[i * 4 + 1] = 120;
+    data[i * 4 + 2] = Math.floor(i / largura) % 256;
+    data[i * 4 + 3] = 255;
+  }
+  return Buffer.from(jpeg.encode({ data, width: largura, height: altura }, 80).data);
+}
+
+const respostaFoto = (buf, tipo = 'image/jpeg') => ({
+  ok: true,
+  status: 200,
+  headers: { get: (h) => (h.toLowerCase() === 'content-type' ? tipo : String(buf.length)) },
+  arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length),
+});
+
+const comFoto = {
+  ...base,
+  categoria: 'hardware',
+  pontosChave: ['a', 'b'],
+  imagem: { url: 'https://img.exemplo.test/foto.jpg', fonte: 'Exemplo', largura: 1200, altura: 800 },
+};
+
+test('capa leva URL e crédito da foto; sem imagem, sem crédito', () => {
+  const [capa] = descreverSlides(comFoto);
+  assert.equal(capa.foto, 'https://img.exemplo.test/foto.jpg');
+  assert.equal(capa.credito, 'Exemplo');
+  const [semFoto] = descreverSlides(base);
+  assert.equal(semFoto.foto, null);
+  assert.equal(semFoto.credito, '');
+});
+
+test('renderizarSlide baixa a foto da capa e dos pontos, mas não do CTA', async () => {
+  const foto = jpegFalso();
+  const pedidas = [];
+  const fetchFn = async (url) => { pedidas.push(url); return respostaFoto(foto); };
+  for (let n = 1; n <= 3; n += 1) {
+    const img = jpeg.decode(await renderizarSlide(comFoto, n, { fetchFn }));
+    assert.equal(img.width, LARGURA);
+    assert.equal(img.height, ALTURA);
+  }
+  assert.deepEqual(pedidas, [comFoto.imagem.url, comFoto.imagem.url]);
+});
+
+test('foto em formato não suportado (WebP) cai no layout sem foto', async () => {
+  const webp = Buffer.from('RIFF\0\0\0\0WEBPVP8 ', 'binary');
+  const buf = await renderizarSlide(comFoto, 1, { fetchFn: async () => respostaFoto(webp, 'image/webp') });
+  assert.equal(buf[0], 0xFF);
+  assert.equal(buf[1], 0xD8);
+});
+
+test('endpoint: foto ok mantém cache longo', async () => {
+  const r = await processar({
+    arquivo: 'teste-20261201.1.jpg', fetchFn: async () => respostaJson(comFoto), fetchFoto: async () => respostaFoto(jpegFalso()), env,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Cache-Control'], CACHE_LONGO);
+});
+
+test('endpoint: foto que falha gera slide sem foto com cache curto', async () => {
+  const r = await processar({
+    arquivo: 'teste-20261201.1.jpg', fetchFn: async () => respostaJson(comFoto), fetchFoto: async () => ({ ok: false, status: 403 }), env,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Content-Type'], 'image/jpeg');
+  assert.equal(r.headers['Cache-Control'], CACHE_CURTO);
+});
+
+test('endpoint: slide final (CTA) não baixa foto', async () => {
+  const r = await processar({
+    arquivo: 'teste-20261201.3.jpg', fetchFn: async () => respostaJson(comFoto), fetchFoto: semRede, env,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Cache-Control'], CACHE_LONGO);
 });
