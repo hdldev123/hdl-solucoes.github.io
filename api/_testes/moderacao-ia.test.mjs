@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { criarHandler } from '../_lib/http.js';
 import { revisarComIa } from '../_lib/moderacao-ia.js';
 import { rota as rotaComentarios } from '../caderno/comentarios.js';
-import { rota as rotaInteracoes } from '../caderno/interacoes.js';
+import { rota as rotaInteracoes } from '../_lib/caderno/interacoes.js';
 
 const SLUG = 'noticia-de-teste-20261125';
 const V1 = '11111111-1111-4111-8111-111111111111';

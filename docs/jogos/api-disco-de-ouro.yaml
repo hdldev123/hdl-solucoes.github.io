@@ -1,0 +1,190 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — Disco de Ouro (C2)
+  version: 1.0.0
+  description: |
+    Função única api/jogos/[rota].js. Toda rota exige ?jogo=disco-de-ouro.
+    Erros: { "erro": "mensagem em português", "codigo": "<código>" }.
+    POST exige Content-Type application/json; escrita com Origin de outro host recebe 403.
+    Sessão anônima pelo cookie hdl_jogos (HttpOnly, Secure, SameSite=Lax, Path=/api/jogos, 180 dias), criado no
+    primeiro voto e renovado a cada voto. Parâmetro de query fora da lista da rota: 400 parametro_invalido.
+    Fora de produção, os dados ficam em chaves próprias do Redis (jogos-<ambiente>:…).
+servers:
+  - url: /api/jogos
+components:
+  parameters:
+    jogo:
+      name: jogo
+      in: query
+      required: true
+      schema: { const: disco-de-ouro }
+  headers:
+    SetCookie:
+      description: hdl_jogos=<sid>.<hmac>; emitido em todo voto aceito (cria a sessão no primeiro e renova o prazo nos outros)
+      schema: { type: string }
+    RetryAfter:
+      schema: { type: integer }
+  schemas:
+    Erro:
+      type: object
+      required: [erro]
+      properties:
+        erro: { type: string }
+        codigo:
+          enum: [jogo_invalido, ano_invalido, opcao_invalida, sem_voto, verificacao_necessaria, verificacao_falhou,
+                 id_invalido, campeao_sem_voto, catalogo_indisponivel, parametro_invalido, participantes_invalido, limite, indisponivel]
+    Opcao:
+      type: object
+      required: [id, votos, percentual]
+      properties:
+        id: { type: string, example: song-1970-azul-da-cor-do-mar }
+        votos: { type: integer, minimum: 0 }
+        percentual: { type: number, description: uma casa decimal, example: 33.3 }
+  responses:
+    Erro:
+      description: Erro
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+    Limite:
+      description: Limite excedido (codigo limite) — da sessão, ou do IP sem sessão, ou o teto do IP
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+paths:
+  /sessao:
+    get:
+      summary: Lê a sessão; sem cookie, devolve vazia e não cria nada
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      responses:
+        '200':
+          description: Sessão
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [escolhas, anoParaContinuar, verificado]
+                properties:
+                  escolhas:
+                    type: object
+                    additionalProperties: { type: string }
+                    example: { '1970': song-1970-azul-da-cor-do-mar }
+                  anoParaContinuar: { type: [integer, 'null'], description: primeiro ano do catálogo sem voto }
+                  verificado: { type: boolean, description: a sessão já passou pelo Turnstile }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503': { $ref: '#/components/responses/Erro' }
+  /votos:
+    post:
+      summary: Registra ou troca o voto do ano (um por sessão por ano)
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ano, musicaId]
+              properties:
+                ano: { type: integer, minimum: 1970, maximum: 2026 }
+                musicaId: { type: string }
+                turnstile: { type: string, description: token do Cloudflare Turnstile; obrigatório enquanto a sessão não é verificada }
+      responses:
+        '200':
+          description: Contagens ao vivo das 10 opções do ano, na ordem do catálogo
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ano, total, opcoes]
+                properties:
+                  ano: { type: integer }
+                  total: { type: integer }
+                  opcoes: { type: array, items: { $ref: '#/components/schemas/Opcao' }, minItems: 10, maxItems: 10 }
+        '400': { $ref: '#/components/responses/Erro' }
+        '403': { $ref: '#/components/responses/Erro' }
+        '415': { $ref: '#/components/responses/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503': { $ref: '#/components/responses/Erro' }
+    delete:
+      summary: Retira o voto do ano
+      parameters:
+        - { $ref: '#/components/parameters/jogo' }
+        - { name: ano, in: query, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: Voto retirado }
+        '400': { $ref: '#/components/responses/Erro' }
+        '404': { $ref: '#/components/responses/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+  /rankings:
+    get:
+      summary: Ranking de todos os anos (cache de CDN de até 60 s)
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      responses:
+        '200':
+          description: Top 7 + 3 por ano, ordenados por votos
+          headers:
+            Cache-Control: { schema: { const: 'public, s-maxage=30, stale-while-revalidate=30' } }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  atualizadoEm: { type: string, format: date-time }
+                  anos:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ano: { type: integer }
+                        total: { type: integer }
+                        top: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/Opcao' } }
+                        resto: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/Opcao' } }
+        '429': { $ref: '#/components/responses/Limite' }
+  /mata-mata:
+    post:
+      summary: Registra a campeã da sessão (uma por sessão; trocar move o ponto da anterior para a nova)
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, campeaoId, participantes]
+              properties:
+                id: { type: string, format: uuid, description: UUID v4 do mata-mata }
+                campeaoId: { type: string, description: precisa ser o voto da sessão no ano dessa música }
+                participantes: { type: integer, minimum: 2, description: 'não pode passar do número de votos da sessão' }
+      responses:
+        '201': { description: 'Registrada: { "registrado": true }' }
+        '200': { description: 'Já era a campeã da sessão: { "registrado": false, "motivo": "ja_registrada" }' }
+        '400': { $ref: '#/components/responses/Erro' }
+        '422': { $ref: '#/components/responses/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+    get:
+      summary: Ranking de campeãs (cache de CDN de até 60 s)
+      parameters:
+        - { $ref: '#/components/parameters/jogo' }
+        - { name: limite, in: query, schema: { enum: [10, 50, 100], default: 50 } }
+      responses:
+        '200':
+          description: Campeãs mais vitoriosas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  atualizadoEm: { type: string, format: date-time }
+                  total: { type: integer, description: sessões com campeã registrada }
+                  itens:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        vitorias: { type: integer }
+                        percentual: { type: number }

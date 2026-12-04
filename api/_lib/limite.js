@@ -1,5 +1,6 @@
 // Rate limit por janela fixa (INCR + EXPIRE).
-// Chave: caderno:rl:{acao}:{ipHash}:{janelaSeg}:{indiceDaJanela}
+// Chave: {prefixo}:rl:{acao}:{quem}:{janelaSeg}:{indiceDaJanela} (prefixo padrão: caderno; os jogos usam jogos).
+// {quem} é o hash do IP no Caderno e no CMS; nos jogos, também s-{sid} (por sessão) e ip-{ipHash} (teto do IP).
 
 export const LIMITES = {
   comentar: [
@@ -11,11 +12,11 @@ export const LIMITES = {
   leitura: [{ janela: 60, max: 120 }],
 };
 
-export async function verificarLimite(redis, acao, ipHash, regras, agora = Date.now()) {
+export async function verificarLimite(redis, acao, quem, regras, agora = Date.now(), prefixo = 'caderno') {
   const seg = Math.floor(agora / 1000);
   for (const { janela, max } of regras) {
     const indice = Math.floor(seg / janela);
-    const chave = `caderno:rl:${acao}:${ipHash}:${janela}:${indice}`;
+    const chave = `${prefixo}:rl:${acao}:${quem}:${janela}:${indice}`;
     const total = await redis.incr(chave);
     if (total === 1) await redis.expire(chave, janela + 5);
     if (total > max) {

@@ -45,6 +45,7 @@ const Newsletter = lazy(() => import('./caderno/Newsletter.jsx'));
 const CadernoLista = lazy(() => import('./caderno/CadernoLista.jsx'));
 const CadernoArtigo = lazy(() => import('./caderno/CadernoArtigo.jsx'));
 const Painel = lazy(() => import('./admin/Painel.jsx'));
+const Jogos = lazy(() => import('./jogos/Jogos.tsx'));
 
 // Nome (ICONES do esquema do CMS) -> componente do lucide-react.
 const ICONES_LUCIDE = {
@@ -927,6 +928,10 @@ function App() {
 
   if (pathname.startsWith('/admin/')) {
     return <Suspense fallback={<PaginaCarregando />}><Painel /></Suspense>;
+  }
+
+  if (pathname.startsWith('/jogos/')) {
+    return <Suspense fallback={<PaginaCarregando />}><Jogos /></Suspense>;
   }
 
   if (pathname === '/caderno/') {

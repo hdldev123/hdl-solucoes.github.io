@@ -1,6 +1,5 @@
-import { criarHandler } from '../_lib/http.js';
-import { LIMITES } from '../_lib/limite.js';
-import { contemPalavrao } from '../_lib/moderacao.js';
+import { LIMITES } from '../limite.js';
+import { contemPalavrao } from '../moderacao.js';
 
 export function lerComentario(item) {
   if (item && typeof item === 'object') return item; // Upstash já desserializa JSON
@@ -36,5 +35,3 @@ export const rota = {
   usaSlug: true,
   processar,
 };
-
-export default criarHandler(rota);

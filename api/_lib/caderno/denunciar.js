@@ -1,6 +1,5 @@
-import { criarHandler } from '../_lib/http.js';
-import { LIMITES } from '../_lib/limite.js';
-import { RE_ID_COMENTARIO } from '../_lib/slug.js';
+import { LIMITES } from '../limite.js';
+import { RE_ID_COMENTARIO } from '../slug.js';
 import { lerComentario } from './interacoes.js';
 
 const LIMIAR_OCULTAR = 3;
@@ -31,5 +30,3 @@ export const rota = {
   usaSlug: true,
   processar,
 };
-
-export default criarHandler(rota);
