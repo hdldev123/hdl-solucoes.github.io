@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "caderno:coletar": "node scripts/caderno/coletar.mjs",
+    "caderno:imagens": "node scripts/caderno/imagem.mjs --backfill",
+    "instagram:post": "node scripts/instagram/marca.mjs",
     "jogos:catalogo": "node scripts/jogos/disco-de-ouro/catalogo.mjs"
   },
   "dependencies": {

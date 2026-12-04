@@ -1,0 +1,8 @@
+{
+  "categoria": "produto",
+  "slides": [
+    { "tipo": "capa", "titulo": "Nome do *produto.*", "texto": "Tecnologia a serviço das pessoas.", "botao": "Conheça o app" },
+    { "tipo": "lista", "titulo": "O que ele *faz*", "itens": ["Primeira funcionalidade", "Segunda funcionalidade", "Terceira funcionalidade"] },
+    { "tipo": "cta", "titulo": "Baixe *agora.*", "botao": "Link na bio" }
+  ]
+}

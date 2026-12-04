@@ -1,0 +1,7 @@
+{
+  "categoria": "bastidores",
+  "slides": [
+    { "tipo": "capa", "titulo": "Por trás do código, *pessoas.*", "texto": "Conheça um pouco da nossa equipe." },
+    { "tipo": "cta", "titulo": "Quer ver *mais?*", "texto": "Acompanhe os bastidores nos stories.", "botao": "Seguir" }
+  ]
+}
