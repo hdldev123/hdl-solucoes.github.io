@@ -1,8 +1,64 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T18:17:03.703Z",
-  "proximaAtualizacao": "2026-12-04T22:23:00.000Z",
+  "atualizadoEm": "2026-12-04T22:08:34.521Z",
+  "proximaAtualizacao": "2026-12-05T09:23:00.000Z",
   "posts": [
+    {
+      "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
+      "titulo": "Super El Niño pressiona clima global e eleva preços de alimentos no Brasil",
+      "subtitulo": "Considerado o mais intenso desde 1950, fenômeno meteorológico ameaça a segurança alimentar global e encarece itens básicos no mercado interno.",
+      "resumo": "Com projeções da OMM indicando persistência do El Niño até maio, os efeitos climáticos extremos desestabilizam safras globais e provocam fortes altas nos preços de hortaliças e frutas no comércio brasileiro.",
+      "categoria": "ciencia",
+      "tags": [
+        "el nino",
+        "clima",
+        "agricultura",
+        "economia",
+        "meio ambiente"
+      ],
+      "publicadoEm": "2026-12-04T22:08:34.521Z",
+      "tempoLeitura": 3,
+      "destaque": 9.55,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2017/10/12308593123_9123082aa1_k-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/04/ciencia-e-espaco/tomate-cebola-e-limao-como-o-el-nino-afeta-a-producao-de-alimentos"
+        }
+      ],
+      "chave": [
+        "el",
+        "nino",
+        "unprecedented",
+        "making",
+        "bad",
+        "climate",
+        "situation",
+        "worse",
+        "tomate",
+        "cebola",
+        "limao",
+        "afeta",
+        "producao",
+        "alimentos"
+      ],
+      "entidades": [
+        "el",
+        "nino",
+        "brasil"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027",
+        "https://olhardigital.com.br/2026/12/04/ciencia-e-espaco/tomate-cebola-e-limao-como-o-el-nino-afeta-a-producao-de-alimentos"
+      ]
+    },
     {
       "slug": "justica-libera-transmissoes-ao-vivo-do-discord-no-brasil-apenas-para-20261204",
       "titulo": "Justiça libera transmissões ao vivo do Discord no Brasil apenas para maiores de idade",

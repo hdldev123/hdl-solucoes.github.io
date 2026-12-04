@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
+  "titulo": "Super El Niño pressiona clima global e eleva preços de alimentos no Brasil",
+  "subtitulo": "Considerado o mais intenso desde 1950, fenômeno meteorológico ameaça a segurança alimentar global e encarece itens básicos no mercado interno.",
+  "resumo": "Com projeções da OMM indicando persistência do El Niño até maio, os efeitos climáticos extremos desestabilizam safras globais e provocam fortes altas nos preços de hortaliças e frutas no comércio brasileiro.",
+  "categoria": "ciencia",
+  "tags": [
+    "el nino",
+    "clima",
+    "agricultura",
+    "economia",
+    "meio ambiente"
+  ],
+  "publicadoEm": "2026-12-04T22:08:34.521Z",
+  "atualizadoEm": "2026-12-04T22:08:34.521Z",
+  "tempoLeitura": 3,
+  "palavras": 564,
+  "pontosChave": [
+    "A Organização Meteorológica Mundial aponta 100% de probabilidade de o El Niño prosseguir até março e 80% até maio.",
+    "Entidades da ONU alertam que quase 50 milhões de indivíduos podem ingressar na insegurança alimentar até o final de 2027.",
+    "No Brasil, itens básicos como tomate e limão sofreram fortes aumentos decorrentes de chuvas fora de época e estiagem.",
+    "Setores de serviços alimentares precisam revisar cardápios e cadeias de suprimento para conter os prejuízos."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O atual ciclo do El Niño desponta como o mais severo já documentado desde o início dos registros modernos, em 1950. Ao aquecer as águas do Oceano Pacífico tropical e liberar imensas cargas de calor na atmosfera terrestre, o fenômeno intensifica as perturbações provocadas pelos gases de efeito estufa e gera desdobramentos críticos sobre a produção agrícola internacional e os custos operacionais no mercado brasileiro.",
+        "Em atualização recente, a Organização Meteorológica Mundial comunicou que o evento tem probabilidade absoluta de prosseguir até março e cerca de 80% de chance de se estender até maio. Estimativas anteriores divulgadas em outubro já indicavam certeza plena de atividade até fevereiro, um patamar estatístico inédito nas previsões da agência, que tem demandado respostas humanitárias urgentes perante calamidades deflagradas em dezenas de nações."
+      ]
+    },
+    {
+      "titulo": "Ameaça à segurança alimentar internacional",
+      "paragrafos": [
+        "O impacto combinado de inundações, secas prolongadas e ondas de calor já levou dezenas de governos a decretarem situação de desastre. Conforme projeções conjuntas da Organização das Nações Unidas para a Alimentação e a Agricultura e do Programa Mundial de Alimentos, as perturbações associadas ao fenômeno podem lançar aproximadamente 50 milhões de pessoas em condições de vulnerabilidade alimentar até o encerramento de 2027, agravando um quadro em que cerca de 645 milhões já enfrentavam privação nutricional em 2025.",
+        "O secretário-geral da Organização das Nações Unidas, António Guterres, destacou que o fenômeno em patamares recordes amplifica a temperatura de um planeta já superaquecido. O pronunciamento ocorre no rastro de negociações inconclusivas durante a conferência climática global COP31, ressaltando a urgência de interromper o consumo de combustíveis fósseis e ampliar investimentos voltados à mitigação de catástrofes."
+      ]
+    },
+    {
+      "titulo": "Reflexos diretos nas lavouras e na mesa do consumidor brasileiro",
+      "paragrafos": [
+        "No território brasileiro, os efeitos dessa instabilidade meteorológica já alteraram o ritmo de colheitas cruciais e impulsionaram os índices de preços levantados pelo Instituto Brasileiro de Geografia e Estatística. Entre setembro e outubro de 2026, três produtos representativos registraram fortes variações para cima: o tomate acumulou salto de 64,7%, o limão subiu 48,8% e a cebola teve elevação de 22,6%.",
+        "A dinâmica das lavouras revela como oscilações de umidade e temperatura prejudicam o ciclo produtivo em diferentes regiões. No caso do tomate, quedas bruscas de temperatura e chuvas intensas atrasaram a maturação dos frutos ao longo do segundo semestre. A cebola foi prejudicada pela estiagem no Nordeste ligada ao fenômeno, com falta de água no Rio Grande do Norte. Já o limão teve sua oferta afetada por tempestades durante a florada nos pomares paulistas, somadas ao ciclo natural de entressafra."
+      ]
+    },
+    {
+      "titulo": "Ajustes operacionais no setor de alimentação fora do lar",
+      "paragrafos": [
+        "A menor previsibilidade no fornecimento e os encarecimentos sucessivos transbordam os limites do campo e pressionam diretamente restaurantes e bares, cujas margens de lucro costumam ser estreitas. Falhas de entrega e custos imprevistos de aquisição passam a exigir controle detalhado de inventário e reformulação estratégica de compras.",
+        "Para responder a esse cenário de volatilidade climática, entidades do segmento recomendam a diversificação da carteira de distribuidores e a revisão contínua das fichas técnicas de cada prato. Adotar cardápios flexíveis viabiliza a substituição planejada de ingredientes vulneráveis por insumos alternativos com bom rendimento e custo balanceado, contendo a elevação de despesas sem prejudicar a entrega final aos clientes."
+      ]
+    }
+  ],
+  "porQueImporta": "Para o mercado e as empresas no Brasil, a continuidade do El Niño ilustra como os choques climáticos afetam o planejamento financeiro, a logística de suprimentos e o poder de compra. Compreender essas variáveis permite que organizações monitorem riscos operacionais com maior antecedência, adaptando cardápios, estoques e rotas de abastecimento diante de desequilíbrios na safra nacional.",
+  "assuntosImagem": [
+    "El Niño",
+    "Agriculture in Brazil"
+  ],
+  "imagem": {
+    "url": "https://cdn.arstechnica.net/wp-content/uploads/2017/10/12308593123_9123082aa1_k-1152x648.jpg",
+    "largura": 1152,
+    "altura": 648,
+    "tipo": "image/jpeg",
+    "fonte": "Ars Technica"
+  },
+  "fontes": [
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027",
+      "titulo": "An unprecedented El Niño is making a bad climate situation worse",
+      "publicadoEm": "2026-12-04T14:59:01.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/04/ciencia-e-espaco/tomate-cebola-e-limao-como-o-el-nino-afeta-a-producao-de-alimentos",
+      "titulo": "Tomate, cebola e limão: como o El Niño afeta a produção de alimentos",
+      "publicadoEm": "2026-12-04T19:05:04.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-04T22:08:34.521Z"
+  }
+}
