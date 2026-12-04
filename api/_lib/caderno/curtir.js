@@ -1,5 +1,4 @@
-import { criarHandler } from '../_lib/http.js';
-import { LIMITES } from '../_lib/limite.js';
+import { LIMITES } from '../limite.js';
 
 const MAX_VISITANTES_POR_IP = 3;
 
@@ -32,5 +31,3 @@ export const rota = {
   usaSlug: true,
   processar,
 };
-
-export default criarHandler(rota);

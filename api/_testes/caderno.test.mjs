@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { criarHandler } from '../_lib/http.js';
-import { rota as rotaCurtir } from '../caderno/curtir.js';
+import { rota as rotaCurtir } from '../_lib/caderno/curtir.js';
 import { rota as rotaComentarios } from '../caderno/comentarios.js';
-import { rota as rotaDenunciar } from '../caderno/denunciar.js';
-import { rota as rotaInteracoes } from '../caderno/interacoes.js';
+import { rota as rotaDenunciar } from '../_lib/caderno/denunciar.js';
+import { rota as rotaInteracoes } from '../_lib/caderno/interacoes.js';
 import { rota as rotaResumo } from '../caderno/resumo.js';
 
 // ---- Redis falso em memória ----

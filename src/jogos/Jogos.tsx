@@ -1,0 +1,84 @@
+// Área de jogos do site (/jogos/*), carregada sob demanda pelo App.jsx (PLANO C7).
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import logoClaro from '../assets/logo-hdl-claro.webp';
+import logoEscuro from '../assets/logo-hdl-escuro.webp';
+import SeletorTema from '../SeletorTema.jsx';
+import { useTema } from '../tema.js';
+import { ROTAS } from './disco-de-ouro/contrato.js';
+import { TEXTOS } from './disco-de-ouro/textos.js';
+import { Carregando, CreditosJogo } from './disco-de-ouro/ui';
+import Hub from './Hub';
+import './jogos.css';
+
+const DiscoDeOuro = lazy(() => import('./disco-de-ouro/DiscoDeOuro'));
+const MataMata = lazy(() => import('./disco-de-ouro/mata-mata/MataMata'));
+
+function normalizar(pathname: string) {
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
+function Layout({ children, comCreditos }: { children: ReactNode; comCreditos: boolean }) {
+  const tema = useTema();
+  return (
+    <div className="site-shell jogos-shell">
+      <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
+      <header className="site-header jogos-header">
+        <a className="brand" href="/" aria-label="HDL Soluções, página inicial">
+          <img className="brand-logo brand-logo-light" src={logoClaro} alt="HDL Soluções" width="600" height="358" />
+          <img className="brand-logo brand-logo-dark" src={logoEscuro} alt="HDL Soluções" width="600" height="358" />
+        </a>
+        <nav className="site-nav" aria-label="Navegação dos jogos">
+          <a href={ROTAS.hub}>{TEXTOS.geral.jogos}</a>
+          <a href="/">{TEXTOS.geral.voltarAoSite}</a>
+        </nav>
+        <div className="header-actions">
+          <a className="jogos-voltar" href="/">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>{TEXTOS.geral.voltarAoSite}</span>
+          </a>
+          <SeletorTema {...tema} />
+        </div>
+      </header>
+      <main id="conteudo" className="jogos-main" tabIndex={-1}>
+        {children}
+      </main>
+      <footer className="jogos-rodape">
+        {comCreditos && <CreditosJogo />}
+        <span>© {new Date().getFullYear()} HDL Soluções</span>
+      </footer>
+    </div>
+  );
+}
+
+export default function Jogos() {
+  const caminho = normalizar(window.location.pathname);
+
+  useEffect(() => {
+    const titulos: Record<string, string> = {
+      [ROTAS.hub]: `${TEXTOS.hub.titulo} | HDL Soluções`,
+      [ROTAS.jogo]: `${TEXTOS.jogo.nome} | ${TEXTOS.hub.titulo}`,
+      [ROTAS.mataMata]: `${TEXTOS.mataMata.titulo} · ${TEXTOS.jogo.nome}`,
+    };
+    document.title = titulos[caminho] ?? `${TEXTOS.hub.titulo} | HDL Soluções`;
+  }, [caminho]);
+
+  let conteudo: ReactNode;
+  if (caminho === ROTAS.hub) conteudo = <Hub />;
+  else if (caminho === ROTAS.jogo) conteudo = <DiscoDeOuro />;
+  else if (caminho === ROTAS.mataMata) conteudo = <MataMata />;
+  else {
+    conteudo = (
+      <section className="jogos-nao-encontrado">
+        <h1>{TEXTOS.geral.naoEncontrado}</h1>
+        <a className="text-link" href={ROTAS.hub}>{TEXTOS.geral.verJogos}</a>
+      </section>
+    );
+  }
+
+  return (
+    <Layout comCreditos={caminho.startsWith(ROTAS.jogo)}>
+      <Suspense fallback={<Carregando tela />}>{conteudo}</Suspense>
+    </Layout>
+  );
+}
