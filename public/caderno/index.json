@@ -1,8 +1,70 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T13:05:08.602Z",
-  "proximaAtualizacao": "2026-12-04T17:23:00.000Z",
+  "atualizadoEm": "2026-12-04T18:17:03.703Z",
+  "proximaAtualizacao": "2026-12-04T22:23:00.000Z",
   "posts": [
+    {
+      "slug": "justica-libera-transmissoes-ao-vivo-do-discord-no-brasil-apenas-para-20261204",
+      "titulo": "Justiça libera transmissões ao vivo do Discord no Brasil apenas para maiores de idade",
+      "subtitulo": "Decisão judicial impõe monitoramento policial por seis meses e multas milionárias em caso de novas infrações envolvendo menores",
+      "resumo": "A Justiça Federal autorizou a retomada das transmissões ao vivo no Discord no Brasil com exclusividade para maiores de 18 anos, exigindo verificação de idade, controle rígido e fiscalização contínua por órgãos de segurança pública.",
+      "categoria": "seguranca",
+      "tags": [
+        "discord",
+        "justica",
+        "anpd",
+        "seguranca",
+        "brasil"
+      ],
+      "publicadoEm": "2026-12-04T18:17:03.703Z",
+      "tempoLeitura": 2,
+      "destaque": 14.82,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2023/11/discord-capa-3.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/mercado/justica-libera-lives-do-discord-no-brasil-sob-vigilancia-policial-e-multa-milionaria"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/justica-autoriza-discord-a-retomar-lives-para-adultos-no-brasil"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/03/justica-discord-lives.ghtml"
+        }
+      ],
+      "chave": [
+        "justica",
+        "discord",
+        "lives",
+        "autoriza",
+        "retomar",
+        "brasil",
+        "adultos",
+        "libera",
+        "sob",
+        "vigilancia",
+        "policial",
+        "multa",
+        "milionaria",
+        "maiores",
+        "18",
+        "anos"
+      ],
+      "entidades": [
+        "discord",
+        "brasil"
+      ],
+      "urls": [
+        "https://canaltech.com.br/mercado/justica-libera-lives-do-discord-no-brasil-sob-vigilancia-policial-e-multa-milionaria",
+        "https://tecnoblog.net/noticias/justica-autoriza-discord-a-retomar-lives-para-adultos-no-brasil",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/03/justica-discord-lives.ghtml"
+      ]
+    },
     {
       "slug": "motorola-signature-27-desembarca-no-brasil-com-foco-em-fotografia-e-20261204",
       "titulo": "Motorola Signature 27 desembarca no Brasil com foco em fotografia e hardware de ponta",
