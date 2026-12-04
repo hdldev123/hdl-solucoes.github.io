@@ -7,6 +7,7 @@ import { FONTES } from './fontes.mjs';
 import { buscarFonte } from './rss.mjs';
 import { agrupar, chaveDoCluster, entidadesDoTitulo, dentroDaJanela, ehOferta, jaPublicado } from './agrupar.mjs';
 import { extrairCluster } from './extrair.mjs';
+import { candidatosDasFontes, escolherImagem } from './imagem.mjs';
 import { ErroRodada, modeloPadrao, redigir, validarConfig } from './redigir.mjs';
 import { validar, MOTIVO_SEM_ACENTO } from './validar.mjs';
 import { repararMojibakeProfundo } from './texto.mjs';
@@ -174,6 +175,14 @@ async function main() {
       if (!usadas.length) usadas = fontes.map((_, i) => i);
       const itensUsados = usadas.map((i) => fontes[i].item);
 
+      let imagem = null;
+      try {
+        imagem = await escolherImagem(candidatosDasFontes(usadas.map((i) => fontes[i])));
+      } catch {
+        imagem = null;
+      }
+      console.log(imagem ? `  Imagem: ${imagem.fonte} ${imagem.largura}x${imagem.altura}` : '  Sem imagem utilizável.');
+
       const res = await publicarPost(RAIZ, {
         conteudo: v.post,
         fontes: itensUsados,
@@ -182,6 +191,7 @@ async function main() {
         chave: chaveDoCluster(cluster),
         entidades: [...new Set([...(cluster.entidades || []), ...entidadesDoTitulo(v.post.titulo)])],
         urls: cluster.urls,
+        imagem,
       });
       posts = res.indice.posts;
       publicados.push({ titulo: v.post.titulo, categoria: v.post.categoria, fontes: [...new Set(itensUsados.map((i) => i.fonteNome))].join(', ') });

@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O avanço da Astrobase evidencia a expansão da indústria espacial privada na Índia e o surgimento de alternativas globais na fabricação de foguetes reutilizáveis. Para o ecossistema de tecnologia e engenharia, o movimento demonstra como reformas regulatórias e o aproveitamento de talentos locais podem impulsionar inovações complexas em setores historicamente dominados por agências estatais.",
+  "imagem": {
+    "url": "https://techcrunch.com/wp-content/uploads/2026/11/astrobase-co-founders.jpg?resize=1200,800",
+    "largura": 1200,
+    "altura": 800,
+    "tipo": "image/jpeg",
+    "fonte": "TechCrunch"
+  },
   "fontes": [
     {
       "nome": "TechCrunch",

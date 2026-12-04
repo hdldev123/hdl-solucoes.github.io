@@ -1,8 +1,114 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T01:07:41.751Z",
-  "proximaAtualizacao": "2026-12-04T09:23:00.000Z",
+  "atualizadoEm": "2026-12-04T13:05:08.602Z",
+  "proximaAtualizacao": "2026-12-04T17:23:00.000Z",
   "posts": [
+    {
+      "slug": "motorola-signature-27-desembarca-no-brasil-com-foco-em-fotografia-e-20261204",
+      "titulo": "Motorola Signature 27 desembarca no Brasil com foco em fotografia e hardware de ponta",
+      "subtitulo": "Novo celular ultra premium chega ao mercado brasileiro com processador Snapdragon de última geração, bateria de alta capacidade e câmeras avançadas",
+      "resumo": "A Motorola traz ao Brasil o novo Signature 27, um smartphone topo de linha equipado com processador Snapdragon 8 Elite Extreme de sexta geração, bateria de 7.000 mAh e sistema fotográfico com sensor principal de 50 MP e zoom de 200 MP.",
+      "categoria": "hardware",
+      "tags": [
+        "motorola",
+        "smartphone",
+        "hardware",
+        "tecnologia",
+        "lancamento"
+      ],
+      "publicadoEm": "2026-12-04T13:05:08.602Z",
+      "tempoLeitura": 2,
+      "destaque": 13.84,
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/vendas-do-novo-motorola-signature-27-comecam-dia-8"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/review/motorola-signature-27"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority"
+        }
+      ],
+      "chave": [
+        "motorola",
+        "signature",
+        "27",
+        "review",
+        "daring",
+        "decadent",
+        "technical",
+        "superiority",
+        "vendas",
+        "comecam",
+        "dia"
+      ],
+      "entidades": [
+        "signature",
+        "daring",
+        "decadent",
+        "technical",
+        "motorola",
+        "brasil"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/vendas-do-novo-motorola-signature-27-comecam-dia-8",
+        "https://www.wired.com/review/motorola-signature-27",
+        "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority"
+      ],
+      "imagem": {
+        "url": "https://media.wired.com/photos/6b10dc01b13083be21219660/191:100/w_1280,c_limit/Review--Motorola-Signature-27.jpg",
+        "fonte": "Wired"
+      }
+    },
+    {
+      "slug": "telegram-lanca-aba-de-noticias-e-novos-recursos-de-inteligencia-20261204",
+      "titulo": "Telegram lança aba de notícias e novos recursos de inteligência artificial",
+      "subtitulo": "Plataforma apresenta feed com foco em canais, tradução automática e agente de inteligência artificial voltado para computadores Apple.",
+      "resumo": "O Telegram introduziu um novo feed de notícias com formato de rede social, voltado para assinantes do serviço premium. A plataforma também revelou melhorias de desempenho, tradução automática de conversas e um agente de IA chamado Dictator.",
+      "categoria": "ia",
+      "tags": [
+        "telegram",
+        "inteligencia artificial",
+        "aplicativos",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-04T09:05:16.776Z",
+      "tempoLeitura": 2,
+      "destaque": 7.94,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/apps/telegram-ganha-feed-estilo-rede-social-sem-algoritmo-viciante-veja-mais-novidades"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/telegram-ganha-feed-de-canais-com-cara-de-rede-social"
+        }
+      ],
+      "chave": [
+        "telegram",
+        "ganha",
+        "feed",
+        "rede",
+        "social",
+        "canais",
+        "cara",
+        "estilo",
+        "algoritmo",
+        "viciante",
+        "veja",
+        "novidades"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://canaltech.com.br/apps/telegram-ganha-feed-estilo-rede-social-sem-algoritmo-viciante-veja-mais-novidades",
+        "https://tecnoblog.net/noticias/telegram-ganha-feed-de-canais-com-cara-de-rede-social"
+      ]
+    },
     {
       "slug": "nsa-acelera-transicao-para-criptografia-pos-quantica-diante-de-20261203",
       "titulo": "NSA acelera transição para criptografia pós-quântica diante de avanços em IA",
@@ -47,7 +153,11 @@
       "urls": [
         "https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography",
         "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
-      ]
+      ],
+      "imagem": {
+        "url": "https://image.theregister.com/226933.jpg?imageId=226933&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      }
     },
     {
       "slug": "plano-base-do-youtube-tv-sofre-reajuste-de-preco-e-passa-a-custar-20261203",
@@ -101,7 +211,11 @@
         "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7",
         "https://www.theverge.com/streaming/1049530/youtube-tv-price-increase",
         "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/acastro_STK092_04.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "ceo-da-nvidia-presta-esclarecimentos-ao-congresso-dos-eua-20261203",
@@ -188,7 +302,11 @@
         "https://g1.globo.com/tecnologia/noticia/2026/12/02/ceo-da-nvidia-admitiu-desvio-de-chips-para-a-china-diz-congressista-dos-eua.ghtml",
         "https://www.engadget.com/2334570/us-lawmakers-say-nvidia-lawyer-absolutely-contradicted-jensen-huangs-testimony",
         "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8c87/live/b8397c30-ef60-11f1-86a9-4990d1e92fdd.jpg",
+        "fonte": "BBC Technology"
+      }
     },
     {
       "slug": "iphone-duo-enfrenta-problemas-de-dobradica-e-escassez-de-pecas-20261203",
@@ -253,7 +371,11 @@
         "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
         "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores",
         "https://canaltech.com.br/smartphone/iphone-duo-ameaca-dominio-da-samsung-e-encosta-nas-vendas-do-galaxy-z-fold-8"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/268762_iPhone_Duo_AKrales_1191.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "google-apresenta-gemini-4-live-e-gemini-4-live-translate-com-foco-em-20261203",
@@ -300,7 +422,11 @@
       "urls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate",
         "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost"
-      ]
+      ],
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png",
+        "fonte": "Google Blog"
+      }
     },
     {
       "slug": "openai-expande-acesso-aos-agentes-dots-e-amplia-parceria-com-a-20261202",
@@ -370,7 +496,11 @@
         "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
         "https://olhardigital.com.br/2026/12/02/inteligencia-artificial/openai-libera-agentes-pessoais-do-chatgpt-para-mais-assinantes-veja-novidades",
         "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier"
-      ]
+      ],
+      "imagem": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/17cVvR9c9ngp0cAHLQkWQW/51d77b4b54aca84dcbc0e8b4f41c111d/openai-salesforce-partnership-social.png?w=1600&h=900&fit=fill",
+        "fonte": "OpenAI"
+      }
     },
     {
       "slug": "retrospectivas-de-2026-do-youtube-e-youtube-music-chegam-com-foco-em-20261202",
@@ -434,7 +564,11 @@
         "https://blog.google/products-and-platforms/products/youtube/youtube-recap-2026",
         "https://canaltech.com.br/apps/youtube-music-recap-veja-como-acessar-sua-retrospectiva-de-2026",
         "https://www.wired.com/story/youtube-year-end-recaps-generative-ai"
-      ]
+      ],
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Cover_-_Screens_Only_-_White_-_no_lines.max-1440x810.png",
+        "fonte": "Google Blog"
+      }
     },
     {
       "slug": "motional-inicia-operacao-sem-motorista-em-las-vegas-pelo-aplicativo-20261202",
@@ -481,7 +615,11 @@
       "urls": [
         "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas",
         "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
-      ]
+      ],
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/12/motional-las-vegas.jpg?resize=1200,800",
+        "fonte": "TechCrunch"
+      }
     },
     {
       "slug": "google-enfrenta-processo-de-pais-e-pressao-politica-nos-estados-20261202",
@@ -537,7 +675,11 @@
       "urls": [
         "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools",
         "https://g1.globo.com/tecnologia/noticia/2026/12/02/pais-processam-google-para-tirar-ia-gemini-de-ferramentas-educacionais-nos-eua.ghtml"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/43b416aaef7cf351570f1128d7dc7e44a61edb82/643_0_7200_5760/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "google-atualiza-o-android-com-criador-de-videos-transcricao-de-sinais-20261201",
@@ -604,7 +746,11 @@
         "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker",
         "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl",
         "https://www.engadget.com/2332661/decembers-android-drop-brings-tap-to-share-and-asl-transcription-to-more-devices"
-      ]
+      ],
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_share.max-1440x810.png",
+        "fonte": "Google Blog"
+      }
     },
     {
       "slug": "google-corrige-falha-no-authenticator-que-bloqueava-iphones-20261201",
@@ -664,7 +810,11 @@
         "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts",
         "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone",
         "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes"
-      ]
+      ],
+      "imagem": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2024/07/31/google-authenticator.jpg",
+        "fonte": "BleepingComputer"
+      }
     },
     {
       "slug": "governos-alertam-para-onda-de-ataques-ciberneticos-impulsionados-por-20261201",
@@ -711,7 +861,11 @@
       "urls": [
         "https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o?at_medium=RSS&at_campaign=rss",
         "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e21c/live/83c668c0-ed79-11f1-b51d-fbf7c298adc7.jpg",
+        "fonte": "BBC Technology"
+      }
     },
     {
       "slug": "pesquisa-da-anthropic-descarta-que-inteligencia-artificial-tenha-20261201",
@@ -760,7 +914,11 @@
       "urls": [
         "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
         "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
-      ]
+      ],
+      "imagem": {
+        "url": "https://image.theregister.com/5313569.jpg?imageId=5313569&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      }
     },
     {
       "slug": "tentativas-de-rodar-gta-6-no-android-e-pc-geram-riscos-e-testes-20261130",
@@ -905,7 +1063,11 @@
         "https://canaltech.com.br/games/video-inedito-mostra-star-wars-orca-o-ambicioso-mundo-aberto-cancelado-pela-ea",
         "https://www.engadget.com/2331213/we-finally-have-a-trailer-for-the-mysterious-star-wars-starfighter",
         "https://olhardigital.com.br/2026/11/30/cinema-e-streaming/ryan-gosling-e-um-fora-da-lei-em-novo-filme-de-star-wars-veja-o-trailer"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/KIT-FF-000541-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "ataque-cibernetico-ao-departamento-de-trabalho-e-pensoes-do-reino-20261130",
@@ -962,7 +1124,11 @@
       "urls": [
         "https://www.bbc.co.uk/news/articles/cm0evxd9x850o?at_medium=RSS&at_campaign=rss",
         "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/68df/live/2816d9b0-ece8-11f1-bea7-dbdff43ac2cf.jpg",
+        "fonte": "BBC Technology"
+      }
     },
     {
       "slug": "jensen-huang-enfrenta-o-congresso-dos-estados-unidos-em-meio-a-20261130",
@@ -1015,7 +1181,11 @@
       "urls": [
         "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
         "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/faf2/live/3afcf8f0-ed2b-11f1-9d8e-95de2b0bfcb5.jpg",
+        "fonte": "BBC Technology"
+      }
     },
     {
       "slug": "atores-britanicos-exigem-leis-contra-uso-nao-autorizado-de-20261130",
@@ -1056,7 +1226,11 @@
       ],
       "urls": [
         "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/0d266513222ceac3ae77953bdefe16489049abb0/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "startup-indiana-astrobase-capta-75-milhoes-de-dolares-para-20261129",
@@ -1097,7 +1271,11 @@
       ],
       "urls": [
         "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets"
-      ]
+      ],
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/11/astrobase-co-founders.jpg?resize=1200,800",
+        "fonte": "TechCrunch"
+      }
     },
     {
       "slug": "meta-aposta-no-muse-seu-novo-assistente-de-inteligencia-artificial-20261129",
@@ -1158,7 +1336,11 @@
       "urls": [
         "https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket",
         "https://g1.globo.com/inovacao/noticia/2026/11/29/minha-semana-usando-o-muse-a-grande-aposta-da-meta-na-corrida-de-ia-util-mas-atrapalhado.ghtml"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/2db042e2d6173eb91cf36ec356a8098aa7d6359b/404_0_2156_1724/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "o-impacto-cultural-e-os-desafios-de-grand-theft-auto-vi-entre-20261129",
@@ -1222,7 +1404,11 @@
       "urls": [
         "https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime",
         "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/bc005eca93957ea0392a8df09b5e400c8896d140/500_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "a-ascensao-dos-bilionarios-da-inteligencia-artificial-e-as-incertezas-20261129",
@@ -1259,7 +1445,11 @@
       ],
       "urls": [
         "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/54b95db96a7e335fb27a599e69442a5c7588a445/467_0_4679_3742/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "o-fenomeno-do-consumismo-em-aplicativos-de-segunda-mao-20261129",
@@ -1303,7 +1493,11 @@
       ],
       "urls": [
         "https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/6849cebc9e2cb1a0a6e85c8c1c710d8d91142b42/651_1770_4237_3387/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "especialistas-apontam-que-modelos-de-ia-podem-ter-quebrado-barreiras-20261128",
@@ -1342,7 +1536,11 @@
       "entidades": [],
       "urls": [
         "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/f08944d0a359b09c93c14ea8aeeac1ec4a540ba1/1397_0_5399_4320/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "novos-recursos-da-amazon-transformam-a-experiencia-com-assistentes-e-20261128",
@@ -1396,7 +1594,11 @@
       "urls": [
         "https://www.theverge.com/tech/1043764/amazon-alexa-photo-frame-review",
         "https://www.engadget.com/2325994/cool-amazon-echo-show-features-shouldnt-overlook"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/LR6B6927_e6db04.jpeg?quality=90&strip=all&crop=0%2C6.9923008450148%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "incidente-cibernetico-forca-governo-a-tirar-do-ar-sistemas-de-pensoes-20261128",
@@ -1430,7 +1632,11 @@
       "entidades": [],
       "urls": [
         "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8250/live/ce59c850-eb44-11f1-867f-2ba50c8646d5.jpg",
+        "fonte": "BBC Technology"
+      }
     },
     {
       "slug": "robos-de-inteligencia-artificial-geram-caos-e-forcam-restaurantes-20261128",
@@ -1471,7 +1677,11 @@
       "entidades": [],
       "urls": [
         "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/8bc6323ce50cd4f0f889dd06738199072098a24d/530_0_5223_4180/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "openai-testa-integracao-profunda-do-chatgpt-com-funcoes-nativas-do-20261127",
@@ -1582,7 +1792,11 @@
         "https://g1.globo.com/tecnologia/noticia/2026/11/27/open-ai-apple-ia-segredo-processo.ghtml",
         "https://olhardigital.com.br/2026/11/27/pro/openai-contra-ataca-e-acusa-apple-de-roubar-segredos-comerciais",
         "https://www.engadget.com/2329747/openai-countersues-apple-and-accuses-it-of-stealing-trade-secrets"
-      ]
+      ],
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/K0kuvQBJX7tVh8H95-1nh_A0Pg4=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/p/J/T7sYARRquSwIP78LZNqg/videoframe-1286400.png",
+        "fonte": "g1 Tecnologia"
+      }
     },
     {
       "slug": "plataforma-de-computacao-em-nuvem-da-forca-aerea-dos-estados-unidos-20261127",
@@ -1636,7 +1850,11 @@
       "urls": [
         "https://www.theguardian.com/technology/2026/nov/27/hackers-breach-us-air-force-cloud-computing",
         "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach"
-      ]
+      ],
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/b78bd09c92d89960e79cab8a33338868663794eb/171_0_1706_1365/master/1706.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=0540f9b74f59c65d1f65a63e5e9ef2f6",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "malware-remus-instala-extensao-falsa-para-roubar-e-mails-do-gmail-20261127",
@@ -1692,7 +1910,11 @@
       "urls": [
         "https://canaltech.com.br/seguranca/extensao-falsa-do-planilhas-google-e-usada-para-espionar-e-roubar-e-mails-do-gmail",
         "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension"
-      ]
+      ],
+      "imagem": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/11/25/Gmail.jpg",
+        "fonte": "BleepingComputer"
+      }
     },
     {
       "slug": "samsung-reduz-o-preco-do-galaxy-tab-s10-fe-plus-na-black-friday-20261127",
@@ -1866,7 +2088,11 @@
       "urls": [
         "https://www.theverge.com/tech/1042613/samsung-r95h-rgb-led-tv-review",
         "https://tecnoblog.net/achados/aproveite-tv-lg-mini-led-50-cai-33-em-ate-12x-na-black-week"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268593_Samsung_R95H_RGB_LED_TV_JHiggins_0014.jpg?quality=90&strip=all&crop=0%2C7.6134042997563%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "grand-theft-auto-vi-quebra-recordes-e-marca-o-fim-de-uma-era-no-20261126",
@@ -1923,7 +2149,11 @@
       "urls": [
         "https://www.theguardian.com/games/2026/nov/25/the-secret-to-grand-theft-auto-vi-routine-rockstar-games",
         "https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue"
-      ]
+      ],
+      "imagem": {
+        "url": "https://media.guim.co.uk/ef5fa26a7887426e1b7a631c556eccd3610d759b/478_0_2700_2160/2000.jpg",
+        "fonte": "The Guardian"
+      }
     },
     {
       "slug": "procuradores-estaduais-tentam-barrar-leilao-de-conversas-de-usuarios-20261126",
@@ -1983,7 +2213,11 @@
         "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
         "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats",
         "https://www.engadget.com/2328630/state-ags-are-trying-to-stop-characterai-from-auctioning-off-users-chat-histories"
-      ]
+      ],
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25557391/STK278_character_ai_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      }
     },
     {
       "slug": "gta-6-roda-com-mais-estabilidade-no-xbox-series-x-do-que-no-ps5-padrao-20261125",
@@ -2054,7 +2288,11 @@
         "https://canaltech.com.br/games/xbox-series-x-leva-vantagem-sobre-o-ps5-em-cenas-pesadas-de-gta-6-entenda-por-que",
         "https://www.engadget.com/2328792/can-you-play-gta-6-from-external-hard-drive",
         "https://olhardigital.com.br/2026/11/25/games-e-consoles/neuralink-gta-6-paciente-joga-ps5-pensamento"
-      ]
+      ],
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/can-you-play-gta-6-from-an-external-hard-drive-on-ps5-or-xbox-series-xs/l-intro-1795642883.jpg",
+        "fonte": "Engadget"
+      }
     },
     {
       "slug": "fcc-autoriza-spacex-a-implantar-ate-um-milhao-de-satelites-para-data-20261125",
@@ -2121,7 +2359,11 @@
         "https://g1.globo.com/tecnologia/noticia/2026/11/25/fcc-autoriza-spacex-a-lancar-1-milhao-de-satelites-para-criar-data-centers-no-espaco.ghtml",
         "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space",
         "https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers"
-      ]
+      ],
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/YGI1NSKYyuZGF5vL5X5D0FGN1L8=/4096x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/U/x/6cSdSsTYerAHHHmQWfXw/hs8acxbw0aagman.jfif",
+        "fonte": "g1 Tecnologia"
+      }
     },
     {
       "slug": "jensen-huang-reassume-o-comando-da-nvidia-apos-afastamento-relampago-20261125",
@@ -2218,7 +2460,11 @@
         "https://www.wired.com/story/jensen-huang-apologizes-to-nvidia-employees-in-first-all-hands-since-his-return",
         "https://www.theregister.com/systems/2026/11/24/us-blacklists-megaspeed-hours-after-jensen-huang-returns-to-nvidia/5311901",
         "https://g1.globo.com/tecnologia/noticia/2026/11/24/volta-de-huang-levanta-duvidas-sobre-independencia-do-conselho-da-nvidia.ghtml"
-      ]
+      ],
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/bde3/live/fa4083e0-e8b6-11f1-9e64-bddd508b9881.jpg",
+        "fonte": "BBC Technology"
+      }
     }
   ]
 }

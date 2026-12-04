@@ -53,6 +53,13 @@
     }
   ],
   "porQueImporta": "Para o ecossistema brasileiro de tecnologia, a batalha entre Apple e OpenAI evidencia que a inteligência artificial começa a transbordar do software para o hardware de consumo. A disputa judicial e a pressão sobre fornecedores globais de componentes podem moldar a distribuição, os custos e a diversidade de dispositivos inteligentes que chegarão a desenvolvedores e consumidores no mercado nacional nos próximos anos.",
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/K0kuvQBJX7tVh8H95-1nh_A0Pg4=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/p/J/T7sYARRquSwIP78LZNqg/videoframe-1286400.png",
+    "largura": 1920,
+    "altura": 1080,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
   "fontes": [
     {
       "nome": "g1 Tecnologia",

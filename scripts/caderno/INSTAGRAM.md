@@ -103,3 +103,19 @@ o token gerado em "API setup with Instagram login" dura 60 dias, é renovado aut
 cada ~3 dias e guardado no Redis (`caderno:instagram:token`, que tem prioridade sobre o
 secret); a versão padrão da API é `v24.0`. Se o token expirar (erro 190): gere outro, atualize
 o secret `INSTAGRAM_ACCESS_TOKEN` e apague a chave `caderno:instagram:token` no Redis.
+
+## Imagens das notícias
+
+- **Origem:** na publicação, `coletar.mjs` pega a imagem de compartilhamento (`og:image`,
+  `twitter:image`, `link rel=image_src`, e `media:content`/`enclosure` do RSS como último recurso)
+  das matérias-fonte, na ordem das fontes usadas. Só entram JPEG/PNG com pelo menos 600x400,
+  proporção entre 0,5 e 2,6 e até 8 MB (o renderizador não desenha WebP/AVIF/GIF/SVG). Logos e
+  placeholders são descartados. O resultado fica em `imagem` no JSON do post
+  (`url`, `largura`, `altura`, `tipo`, `fonte`) e `imagem: { url, fonte }` no `index.json`.
+  Sem imagem válida o campo não existe, e a notícia é publicada normalmente.
+- **Backfill** (posts sem `imagem`, padrão últimos 7 dias):
+  `npm run caderno:imagens -- --dias=10` (ou `--slug=xxx`, `--dry-run`).
+- **Trocar a imagem de uma notícia:** edite o campo `imagem` do `public/caderno/posts/{slug}.json`
+  (e o `imagem` do item no `index.json`) com uma URL JPEG/PNG; `fonte` é o crédito exibido.
+- **Direitos:** as fotos pertencem aos veículos e fabricantes. O slide exibe o crédito
+  "Foto: {fonte}".

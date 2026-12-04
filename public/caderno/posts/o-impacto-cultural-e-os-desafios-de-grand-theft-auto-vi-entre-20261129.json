@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "O sucesso estrondoso de Grand Theft Auto VI e a recepção por parte do público maduro demonstram a maturidade demográfica do mercado de entretenimento interativo. Para empresas e desenvolvedores, o engajamento com públicos que possuem maior poder aquisitivo, mas tempo limitado, exige estratégias de design que valorizem narrativas imersivas e elementos interativos integrados, como redes sociais simuladas, capazes de reter a atenção de consumidores com rotinas corporativas e familiares intensas no Brasil e no mundo.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/bc005eca93957ea0392a8df09b5e400c8896d140/500_0_5000_4000/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

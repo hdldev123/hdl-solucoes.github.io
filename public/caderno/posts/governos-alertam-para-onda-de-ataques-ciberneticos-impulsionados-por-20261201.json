@@ -41,6 +41,13 @@
     }
   ],
   "porQueImporta": "O avanço de ataques cibernéticos potencializados por inteligência artificial representa um desafio crítico para a infraestrutura digital de governos e empresas em todo o mundo. A capacidade dessas ferramentas automatizadas de varrer sistemas e explorar vulnerabilidades em tempo recorde exige que equipes de tecnologia e desenvolvedores no Brasil e no exterior redobrem os esforços na aplicação rápida de correções de segurança, revisão de código e implementação de defesas robustas para evitar paralisações repentinas de serviços essenciais.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e21c/live/83c668c0-ed79-11f1-b51d-fbf7c298adc7.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

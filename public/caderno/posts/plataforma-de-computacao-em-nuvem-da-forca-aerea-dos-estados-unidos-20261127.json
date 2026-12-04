@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O incidente evidencia a vulnerabilidade de infraestruturas digitais críticas operadas por governos e grandes corporações, demonstrando que mesmo plataformas de nuvem altamente centralizadas e estruturadas por múltiplos fornecedores de tecnologia podem ser penetradas por explorações de software. Para profissionais de tecnologia e segurança da informação, o caso reforça a urgência de monitoramento contínuo, correção rápida de falhas e adoção de defesas adaptativas contra ameaças automatizadas por inteligência artificial.",
+  "imagem": {
+    "url": "https://i.guim.co.uk/img/media/b78bd09c92d89960e79cab8a33338868663794eb/171_0_1706_1365/master/1706.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=0540f9b74f59c65d1f65a63e5e9ef2f6",
+    "largura": 1200,
+    "altura": 630,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

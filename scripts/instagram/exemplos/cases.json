@@ -1,0 +1,10 @@
+{
+  "categoria": "cases",
+  "rotulo": "Case · Nome do cliente",
+  "slides": [
+    { "tipo": "capa", "titulo": "Nome do *projeto.*", "texto": "Uma frase sobre o problema do cliente e o que foi entregue.", "botao": "Veja o case" },
+    { "tipo": "lista", "titulo": "O *desafio*", "itens": ["Primeiro ponto do desafio", "Segundo ponto do desafio"] },
+    { "tipo": "lista", "titulo": "A *solução*", "itens": ["O que construímos", "Como resolvemos", "O resultado para o cliente"] },
+    { "tipo": "cta", "titulo": "Seu projeto pode ser *o próximo.*", "botao": "Fale com a HDL" }
+  ]
+}

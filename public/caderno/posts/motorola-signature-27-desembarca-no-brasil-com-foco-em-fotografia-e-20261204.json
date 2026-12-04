@@ -1,0 +1,84 @@
+{
+  "versao": 1,
+  "slug": "motorola-signature-27-desembarca-no-brasil-com-foco-em-fotografia-e-20261204",
+  "titulo": "Motorola Signature 27 desembarca no Brasil com foco em fotografia e hardware de ponta",
+  "subtitulo": "Novo celular ultra premium chega ao mercado brasileiro com processador Snapdragon de última geração, bateria de alta capacidade e câmeras avançadas",
+  "resumo": "A Motorola traz ao Brasil o novo Signature 27, um smartphone topo de linha equipado com processador Snapdragon 8 Elite Extreme de sexta geração, bateria de 7.000 mAh e sistema fotográfico com sensor principal de 50 MP e zoom de 200 MP.",
+  "categoria": "hardware",
+  "tags": [
+    "motorola",
+    "smartphone",
+    "hardware",
+    "tecnologia",
+    "lancamento"
+  ],
+  "publicadoEm": "2026-12-04T13:05:08.602Z",
+  "atualizadoEm": "2026-12-04T13:05:08.602Z",
+  "tempoLeitura": 2,
+  "palavras": 354,
+  "pontosChave": [
+    "Dispositivo chega ao mercado brasileiro em dezembro",
+    "Processador Snapdragon 8 Elite Extreme de 6ª geração",
+    "Bateria de 7.000 mAh com suporte a carregamento rápido de 90W",
+    "Sistema de câmeras com sensor Sony Lytia e zoom de até 100x"
+  ],
+  "secoes": [
+    {
+      "titulo": "Desempenho e especificacoes avancadas",
+      "paragrafos": [
+        "O novo Motorola Signature 27 chega ao mercado brasileiro trazendo especificacoes robustas para competir diretamente no segmento ultra premium. Equipado com o processador Snapdragon 8 Elite Extreme de sexta geracao, o dispositivo conta com 12 GB de memoria RAM base, que podem ser complementados por recursos de expansao virtual, garantindo fluidez em multitarefas e aplicacoes pesadas.",
+        "A construcao do aparelho aposta em durabilidade e resistencia, apresentando certificacao contra agua e poeira, chassis texturizado para melhor pegada e tela OLED em tandem protegida por vidro reforçado. O sistema de audio traz ajustes assinados pela Bang e Olufsen, oferecendo alto-falantes potentes com perfis personalizáveis para diferentes tipos de midia."
+      ]
+    },
+    {
+      "titulo": "Inovacoes no conjunto fotografico",
+      "paragrafos": [
+        "O departamento de cameras e um dos principais atrativos do modelo. O sensor principal utiliza a tecnologia Sony Lytia com 50 megapixels, projetado para capturar detalhes nitidos mesmo em condicoes de baixa luminosidade. Alem disso, o aparelho conta com um sensor secundario voltado para telefoto com alta resolucao e capacidade de zoom avancada.",
+        "O conjunto tambem inclui um sensor dedicado para reducao de desfoque em cenas de acao rapida, alem de lentes ultrawide. Para selfies e chamadas de video, a camera frontal entrega alta resolucao e recursos de estabilizacao para gravacoes em formatos avancados."
+      ]
+    },
+    {
+      "titulo": "Autonomia e disponibilidade",
+      "paragrafos": [
+        "No quesito energia, o Signature 27 destaca-se pela bateria de 7.000 mAh feita com materiais de nova geracao, projetada para durar mais de um dia em uso intenso. O suporte ao carregamento rapido por fio chega a 90 watts com acessorios compativeis, enquanto o carregamento sem fio atinge 50 watts.",
+        "A fabricante tambem ampliou seu suporte de software, garantindo um ciclo de sete anos de atualizacoes de sistema operacional e pacotes de seguranca. As vendas oficiais no pais comecam na proxima semana, com pre-venda disponivel na loja oficial da marca."
+      ]
+    }
+  ],
+  "porQueImporta": "O lançamento do Motorola Signature 27 eleva o sarrafo para o mercado de smartphones ultra premium no Brasil ao introduzir componentes de última geração antes de seus concorrentes diretos. Para desenvolvedores e usuários, a chegada de um hardware tão potente com suporte prolongado de atualizações sinaliza uma nova fase na longevidade e na capacidade de processamento local para inteligência artificial e aplicativos complexos.",
+  "imagem": {
+    "url": "https://media.wired.com/photos/6b10dc01b13083be21219660/191:100/w_1280,c_limit/Review--Motorola-Signature-27.jpg",
+    "largura": 1200,
+    "altura": 628,
+    "tipo": "image/jpeg",
+    "fonte": "Wired"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/vendas-do-novo-motorola-signature-27-comecam-dia-8",
+      "titulo": "Vendas do novo Motorola Signature 27 começam dia 8",
+      "publicadoEm": "2026-12-04T12:00:54.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Wired",
+      "url": "https://www.wired.com/review/motorola-signature-27",
+      "titulo": "Motorola Signature 27 Review: Daring and Decadent",
+      "publicadoEm": "2026-12-03T14:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority",
+      "titulo": "Motorola Signature 27 review: Technical superiority",
+      "publicadoEm": "2026-12-03T14:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-04T13:05:08.602Z"
+  }
+}

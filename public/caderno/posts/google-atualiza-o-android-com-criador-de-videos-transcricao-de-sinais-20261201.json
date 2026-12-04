@@ -57,6 +57,13 @@
     }
   ],
   "porQueImporta": "A expansão de funcionalidades antes exclusivas da linha própria do Google para ecossistemas de terceiros reforça a interoperabilidade no mercado de smartphones Android, permitindo que usuários e profissionais compartilhem arquivos e utilizem recursos de inteligência artificial sem ficarem restritos a uma única fabricante de hardware.",
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_share.max-1440x810.png",
+    "largura": 1440,
+    "altura": 810,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
   "fontes": [
     {
       "nome": "Google Blog",
