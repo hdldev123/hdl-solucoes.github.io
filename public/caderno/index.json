@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "atualizadoEm": "2026-12-04T22:08:34.521Z",
-  "proximaAtualizacao": "2026-12-05T09:23:00.000Z",
+  "proximaAtualizacao": "2026-12-05T09:05:00.000Z",
   "posts": [
     {
       "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
@@ -2609,5 +2609,11 @@
         "fonte": "BBC Technology"
       }
     }
-  ]
+  ],
+  "agenda": {
+    "ativa": true,
+    "horaInicio": 6,
+    "horaFim": 22,
+    "intervaloHoras": 3.5
+  }
 }
