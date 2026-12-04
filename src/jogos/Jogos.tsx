@@ -7,18 +7,22 @@ import SeletorTema from '../SeletorTema.jsx';
 import { useTema } from '../tema.js';
 import { ROTAS } from './disco-de-ouro/contrato.js';
 import { TEXTOS } from './disco-de-ouro/textos.js';
+import { ROTAS as ROTAS_PA } from './primeiro-acorde/contrato.js';
+import { TEXTOS as TEXTOS_PA } from './primeiro-acorde/textos.js';
 import { Carregando, CreditosJogo } from './disco-de-ouro/ui';
+import { CreditosPrimeiroAcorde } from './primeiro-acorde/ui';
 import Hub from './Hub';
 import './jogos.css';
 
 const DiscoDeOuro = lazy(() => import('./disco-de-ouro/DiscoDeOuro'));
 const MataMata = lazy(() => import('./disco-de-ouro/mata-mata/MataMata'));
+const PrimeiroAcorde = lazy(() => import('./primeiro-acorde/PrimeiroAcorde'));
 
 function normalizar(pathname: string) {
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
 }
 
-function Layout({ children, comCreditos }: { children: ReactNode; comCreditos: boolean }) {
+function Layout({ children, creditos }: { children: ReactNode; creditos: ReactNode }) {
   const tema = useTema();
   return (
     <div className="site-shell jogos-shell">
@@ -44,7 +48,7 @@ function Layout({ children, comCreditos }: { children: ReactNode; comCreditos: b
         {children}
       </main>
       <footer className="jogos-rodape">
-        {comCreditos && <CreditosJogo />}
+        {creditos}
         <span>© {new Date().getFullYear()} HDL Soluções</span>
       </footer>
     </div>
@@ -59,6 +63,7 @@ export default function Jogos() {
       [ROTAS.hub]: `${TEXTOS.hub.titulo} | HDL Soluções`,
       [ROTAS.jogo]: `${TEXTOS.jogo.nome} | ${TEXTOS.hub.titulo}`,
       [ROTAS.mataMata]: `${TEXTOS.mataMata.titulo} · ${TEXTOS.jogo.nome}`,
+      [ROTAS_PA.jogo]: `${TEXTOS_PA.jogo.nome} | ${TEXTOS.hub.titulo}`,
     };
     document.title = titulos[caminho] ?? `${TEXTOS.hub.titulo} | HDL Soluções`;
   }, [caminho]);
@@ -67,6 +72,7 @@ export default function Jogos() {
   if (caminho === ROTAS.hub) conteudo = <Hub />;
   else if (caminho === ROTAS.jogo) conteudo = <DiscoDeOuro />;
   else if (caminho === ROTAS.mataMata) conteudo = <MataMata />;
+  else if (caminho === ROTAS_PA.jogo) conteudo = <PrimeiroAcorde />;
   else {
     conteudo = (
       <section className="jogos-nao-encontrado">
@@ -77,7 +83,7 @@ export default function Jogos() {
   }
 
   return (
-    <Layout comCreditos={caminho.startsWith(ROTAS.jogo)}>
+    <Layout creditos={caminho.startsWith(ROTAS.jogo) ? <CreditosJogo /> : caminho === ROTAS_PA.jogo ? <CreditosPrimeiroAcorde /> : null}>
       <Suspense fallback={<Carregando tela />}>{conteudo}</Suspense>
     </Layout>
   );

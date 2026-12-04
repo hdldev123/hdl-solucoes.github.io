@@ -7,12 +7,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROTAS } from '../../src/jogos/disco-de-ouro/contrato.js';
 import { TEXTOS } from '../../src/jogos/disco-de-ouro/textos.js';
+import { ROTAS as ROTAS_PA } from '../../src/jogos/primeiro-acorde/contrato.js';
+import { TEXTOS as TEXTOS_PA } from '../../src/jogos/primeiro-acorde/textos.js';
 
 /** Rotas dos jogos e o título de cada uma (os mesmos de src/jogos/Jogos.tsx). */
 export const PAGINAS_JOGOS = [
   { rota: ROTAS.hub, titulo: `${TEXTOS.hub.titulo} | HDL Soluções` },
   { rota: ROTAS.jogo, titulo: `${TEXTOS.jogo.nome} | ${TEXTOS.hub.titulo}` },
   { rota: ROTAS.mataMata, titulo: `${TEXTOS.mataMata.titulo} · ${TEXTOS.jogo.nome}` },
+  { rota: ROTAS_PA.jogo, titulo: `${TEXTOS_PA.jogo.nome} | ${TEXTOS.hub.titulo}` },
 ];
 
 const escapar = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

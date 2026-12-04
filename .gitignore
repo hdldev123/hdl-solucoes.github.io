@@ -35,3 +35,7 @@ docs/*
 
 # Slides gerados localmente pelo npm run instagram:post
 instagram-posts/
+
+# Primeiro Acorde: a fila em texto puro nunca vai para o git (repositório público)
+scripts/jogos/primeiro-acorde/dados/*
+!scripts/jogos/primeiro-acorde/dados/fila.exemplo.csv

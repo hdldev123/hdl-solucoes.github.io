@@ -1,0 +1,417 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — Primeiro Acorde
+  version: 1.0.0
+  description: |
+    Função única api/jogos/[rota].js. Toda rota exige ?jogo=primeiro-acorde. Duas rotas: GET desafio e POST palpite.
+    Erros: { "erro": "mensagem em português", "codigo": "<código>" }. Os 409 trazem também o estado atual da partida.
+    POST exige Content-Type application/json; POST com Origin de outro host recebe 403.
+    Query fora da lista da rota: 400 parametro_invalido.
+    Toda resposta das duas rotas tem Cache-Control: no-store.
+    Sessão anônima pelo cookie hdl_jogos (o mesmo do Disco de Ouro; HttpOnly, Secure, SameSite=Lax, Path=/api/jogos,
+    180 dias), criado na primeira jogada (palpite ou pular) e renovado a cada jogada. Cookie com assinatura válida
+    vale como sessão verificada. Sem cookie, a primeira jogada exige o token do Cloudflare Turnstile.
+    O dia do desafio é a data em Brasília (UTC-3 fixo) e vira às 03:00 UTC. Só o servidor decide o dia.
+    Antes do fim da partida, nenhuma resposta identifica a música: só título e artista das 4 opções, a URL da prévia
+    e o segundo de início. Revelação e comunidade só aparecem quando status é "fim".
+    Sem JOGOS_SEGREDO_SESSAO em produção ou prévia, ou sem Redis: 503 indisponivel.
+    Fora de produção, os dados ficam em chaves próprias do Redis (jogos-<ambiente>:…).
+servers:
+  - url: /api/jogos
+components:
+  parameters:
+    jogo:
+      name: jogo
+      in: query
+      required: true
+      schema: { const: primeiro-acorde }
+  headers:
+    SetCookie:
+      description: hdl_jogos=<sid>.<hmac>; emitido em toda jogada aceita (cria a sessão na primeira e renova o prazo nas outras)
+      schema: { type: string }
+    RetryAfter:
+      description: Segundos até poder tentar de novo
+      schema: { type: integer }
+  schemas:
+    Erro:
+      type: object
+      required: [erro]
+      properties:
+        erro: { type: string }
+        codigo:
+          enum: [jogo_invalido, parametro_invalido, corpo_invalido, sem_desafio, dia_encerrado, etapa_desatualizada,
+                 partida_encerrada, opcao_invalida, verificacao_necessaria, verificacao_falhou, limite, indisponivel]
+    ErroComEstado:
+      description: Erro 409. Traz o estado atual da partida (etapa_desatualizada, partida_encerrada) ou o dia de hoje (dia_encerrado).
+      allOf:
+        - $ref: '#/components/schemas/Erro'
+        - type: object
+          properties:
+            dia:
+              type: string
+              format: date
+              description: Só em dia_encerrado. O dia de hoje no horário de Brasília
+              example: '2026-12-16'
+            estado: { $ref: '#/components/schemas/EstadoPartida' }
+    Marca:
+      description: 'Marca de cada etapa jogada: a acertou, e errou, p pulou'
+      enum: [a, e, p]
+    IdOpcao:
+      enum: ['1', '2', '3', '4']
+    Resultado:
+      description: Segundos do trecho em que a pessoa acertou, ou x (não acertou)
+      enum: ['1', '2', '4', '8', x]
+    OpcaoPublica:
+      type: object
+      required: [id, titulo, artista]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/IdOpcao' }
+        titulo: { type: string, minLength: 1, maxLength: 120 }
+        artista: { type: string, minLength: 1, maxLength: 120 }
+    AudioDoDia:
+      type: object
+      required: [url, inicio, expiraEm]
+      properties:
+        url:
+          type: string
+          format: uri
+          description: URL assinada da prévia, em dzcdn.net. Vale cerca de 15 minutos. O navegador toca direto dela
+        inicio:
+          type: number
+          minimum: 0
+          maximum: 22
+          multipleOf: 0.1
+          description: Segundo da prévia em que o trecho começa
+          example: 12.5
+        expiraEm: { type: string, format: date-time }
+    PartidaPublica:
+      type: object
+      required: [etapa, historico, eliminadas, resultado]
+      properties:
+        etapa:
+          type: integer
+          minimum: 0
+          maximum: 3
+          description: Etapa atual (0 a 3) enquanto joga. No fim, a etapa em que acabou (historico.length - 1)
+        historico:
+          type: array
+          items: { $ref: '#/components/schemas/Marca' }
+          maxItems: 4
+        eliminadas:
+          type: array
+          description: Ids das opções descartadas, em ordem
+          items: { $ref: '#/components/schemas/IdOpcao' }
+        resultado:
+          oneOf:
+            - $ref: '#/components/schemas/Resultado'
+            - type: 'null'
+          description: Null enquanto a partida segue
+    Revelacao:
+      description: Só quando status é fim
+      type: object
+      required: [opcaoCorreta, titulo, artista, ano, capa, linkDeezer]
+      properties:
+        opcaoCorreta: { $ref: '#/components/schemas/IdOpcao' }
+        titulo: { type: string }
+        artista: { type: string }
+        ano: { type: integer }
+        capa:
+          type: [string, 'null']
+          format: uri
+          description: Capa de 250x250 no CDN do Deezer
+        linkDeezer: { type: string, format: uri, example: 'https://www.deezer.com/track/<id>' }
+    FatiaComunidade:
+      type: object
+      required: [pessoas, percentual]
+      properties:
+        pessoas: { type: integer, minimum: 0 }
+        percentual: { type: number, description: Uma casa decimal, example: 25 }
+    Comunidade:
+      description: Só quando status é fim. Contagem do dia por resultado, sem o código da sessão
+      type: object
+      required: [total, resultados]
+      properties:
+        total: { type: integer, minimum: 0 }
+        resultados:
+          type: object
+          required: ['1', '2', '4', '8', x]
+          properties:
+            '1': { $ref: '#/components/schemas/FatiaComunidade' }
+            '2': { $ref: '#/components/schemas/FatiaComunidade' }
+            '4': { $ref: '#/components/schemas/FatiaComunidade' }
+            '8': { $ref: '#/components/schemas/FatiaComunidade' }
+            x: { $ref: '#/components/schemas/FatiaComunidade' }
+    EstadoPartida:
+      type: object
+      required: [status, dia, numero, partida, revelacao, comunidade]
+      properties:
+        status: { enum: [jogando, fim] }
+        dia: { type: string, format: date, example: '2026-12-15' }
+        numero: { type: integer, minimum: 1, description: Número do desafio; 1 no dia de início }
+        partida: { $ref: '#/components/schemas/PartidaPublica' }
+        revelacao:
+          oneOf:
+            - $ref: '#/components/schemas/Revelacao'
+            - type: 'null'
+          description: Null enquanto status é jogando
+        comunidade:
+          oneOf:
+            - $ref: '#/components/schemas/Comunidade'
+            - type: 'null'
+          description: Null enquanto status é jogando
+    DesafioAtivo:
+      allOf:
+        - $ref: '#/components/schemas/EstadoPartida'
+        - type: object
+          required: [agora, proximoEm, verificado, opcoes, audio]
+          properties:
+            agora: { type: string, format: date-time, description: Relógio do servidor }
+            proximoEm: { type: string, format: date-time, description: Próxima meia-noite de Brasília (03:00 UTC) }
+            verificado: { type: boolean, description: Há cookie com assinatura válida }
+            opcoes:
+              type: array
+              minItems: 4
+              maxItems: 4
+              description: As 4 opções na ordem do servidor. Não indicam qual é a certa
+              items: { $ref: '#/components/schemas/OpcaoPublica' }
+            audio:
+              oneOf:
+                - $ref: '#/components/schemas/AudioDoDia'
+                - type: 'null'
+              description: Null quando o Deezer não devolveu prévia. A tela mostra erro com "Tentar de novo"
+    SemDesafio:
+      type: object
+      required: [status, motivo, dia, agora, proximoEm, comecaEm]
+      properties:
+        status: { const: sem_desafio }
+        motivo:
+          enum: [antes_do_inicio, fila_encerrada, indisponivel]
+          description: indisponivel é fila ausente, chave ausente ou arquivo inválido (o servidor registra o motivo no log)
+        dia: { type: string, format: date }
+        agora: { type: string, format: date-time }
+        proximoEm: { type: string, format: date-time }
+        comecaEm:
+          type: [string, 'null']
+          format: date
+          description: Primeiro dia do jogo; null quando ainda não há data
+    CorpoPalpite:
+      type: object
+      required: [dia, etapa, acao]
+      properties:
+        dia: { type: string, format: date, description: O dia que a tela está mostrando, example: '2026-12-15' }
+        etapa: { type: integer, minimum: 0, maximum: 3, description: A etapa que a tela está mostrando }
+        acao: { enum: [palpite, pular] }
+        opcao:
+          description: Obrigatória em palpite; ignorada em pular
+          $ref: '#/components/schemas/IdOpcao'
+        turnstile:
+          type: string
+          description: Token do Cloudflare Turnstile. Obrigatório sem cookie de sessão; uso único
+    RespostaPalpite:
+      allOf:
+        - $ref: '#/components/schemas/EstadoPartida'
+        - type: object
+          required: [ultimaAcao]
+          properties:
+            ultimaAcao:
+              enum: [acertou, errou, pulou, desistiu]
+              description: errou vale também quando o erro encerra com x. desistiu é pular na etapa de 8 s
+  responses:
+    Erro:
+      description: Erro
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+    Limite:
+      description: Limite excedido (codigo limite), da sessão, do IP sem sessão ou o teto do IP
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+paths:
+  /desafio:
+    get:
+      summary: Lê o desafio de hoje e a partida da sessão. Não cria sessão nem cookie
+      description: |
+        Ação de limite jogos-leitura (a mesma do Disco de Ouro). Sem parâmetros além de jogo.
+        Sem desafio hoje, responde 200 com status sem_desafio (não é erro).
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      responses:
+        '200':
+          description: Desafio ativo (jogando ou fim) ou sem desafio
+          headers:
+            Cache-Control: { schema: { const: no-store } }
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/DesafioAtivo'
+                  - $ref: '#/components/schemas/SemDesafio'
+              examples:
+                jogando:
+                  summary: Partida em andamento (textos fictícios)
+                  value:
+                    status: jogando
+                    dia: '2026-12-15'
+                    numero: 1
+                    agora: '2026-12-15T13:00:00.000Z'
+                    proximoEm: '2026-12-16T03:00:00.000Z'
+                    verificado: false
+                    opcoes:
+                      - { id: '1', titulo: Música A, artista: Artista A }
+                      - { id: '2', titulo: Música B, artista: Artista B }
+                      - { id: '3', titulo: Música C, artista: Artista C }
+                      - { id: '4', titulo: Música D, artista: Artista D }
+                    audio:
+                      url: 'https://cdnt-preview.dzcdn.net/api/1/1/…mp3?hdnea=exp=…'
+                      inicio: 12.5
+                      expiraEm: '2026-12-15T13:14:00.000Z'
+                    partida: { etapa: 1, historico: [e], eliminadas: ['3'], resultado: null }
+                    revelacao: null
+                    comunidade: null
+                fim:
+                  summary: Partida encerrada (textos fictícios)
+                  value:
+                    status: fim
+                    dia: '2026-12-15'
+                    numero: 1
+                    agora: '2026-12-15T13:05:00.000Z'
+                    proximoEm: '2026-12-16T03:00:00.000Z'
+                    verificado: true
+                    opcoes:
+                      - { id: '1', titulo: Música A, artista: Artista A }
+                      - { id: '2', titulo: Música B, artista: Artista B }
+                      - { id: '3', titulo: Música C, artista: Artista C }
+                      - { id: '4', titulo: Música D, artista: Artista D }
+                    audio:
+                      url: 'https://cdnt-preview.dzcdn.net/api/1/1/…mp3?hdnea=exp=…'
+                      inicio: 12.5
+                      expiraEm: '2026-12-15T13:14:00.000Z'
+                    partida: { etapa: 2, historico: [e, p, a], eliminadas: ['3'], resultado: '4' }
+                    revelacao:
+                      opcaoCorreta: '2'
+                      titulo: Música B
+                      artista: Artista B
+                      ano: 2019
+                      capa: 'https://cdn-images.dzcdn.net/images/cover/<32 hex>/250x250-000000-80-0-0.jpg'
+                      linkDeezer: 'https://www.deezer.com/track/<id>'
+                    comunidade:
+                      total: 200
+                      resultados:
+                        '1': { pessoas: 20, percentual: 10 }
+                        '2': { pessoas: 50, percentual: 25 }
+                        '4': { pessoas: 60, percentual: 30 }
+                        '8': { pessoas: 30, percentual: 15 }
+                        x: { pessoas: 40, percentual: 20 }
+                semDesafio:
+                  summary: Antes do início
+                  value:
+                    status: sem_desafio
+                    motivo: antes_do_inicio
+                    dia: '2026-12-10'
+                    agora: '2026-12-10T13:00:00.000Z'
+                    proximoEm: '2026-12-11T03:00:00.000Z'
+                    comecaEm: '2026-12-15'
+        '400':
+          description: Parâmetro fora da lista (parametro_invalido) ou jogo inválido (jogo_invalido)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503':
+          description: indisponivel. Sem JOGOS_SEGREDO_SESSAO em produção ou prévia, ou sem Redis
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+  /palpite:
+    post:
+      summary: Registra uma jogada (palpite ou pular) na etapa atual
+      description: |
+        Ação de limite jogos-palpite. Por sessão: 30 a cada 10 minutos e 100 por dia.
+        Sem sessão (por IP): 120 a cada 10 minutos e 1.500 por dia. Teto por IP: 2.400 a cada 10 minutos
+        e 30.000 por dia. Uma partida tem no máximo 4 jogadas por dia.
+
+        A gravação é atômica (compare-and-set): duas jogadas simultâneas da mesma sessão não passam as duas.
+
+        Ordem de validação (o token do Turnstile é de uso único, então é conferido por último, antes de gravar):
+        1. Corpo inválido: 400 corpo_invalido.
+        2. dia diferente de hoje: 409 dia_encerrado, com o dia de hoje em "dia".
+        3. Sem desafio hoje: 404 sem_desafio.
+        4. Partida já encerrada: 409 partida_encerrada, com estado. etapa diferente da do servidor: 409 etapa_desatualizada, com estado.
+        5. Opção já descartada: 400 opcao_invalida.
+        6. Sem sessão: sem token, 403 verificacao_necessaria; token recusado, 403 verificacao_falhou; sem chave do Turnstile
+           fora da máquina do dev, 503 indisponivel.
+        7. A partida mudou entre a leitura e a gravação: 409 etapa_desatualizada, com estado.
+      parameters: [{ $ref: '#/components/parameters/jogo' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CorpoPalpite' }
+            examples:
+              palpite:
+                value: { dia: '2026-12-15', etapa: 0, acao: palpite, opcao: '3', turnstile: '<só sem sessão>' }
+              pular:
+                value: { dia: '2026-12-15', etapa: 1, acao: pular }
+      responses:
+        '200':
+          description: Jogada aceita. Devolve o estado novo da partida
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+            Cache-Control: { schema: { const: no-store } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespostaPalpite' }
+              example:
+                status: jogando
+                dia: '2026-12-15'
+                numero: 1
+                partida: { etapa: 2, historico: [e, p], eliminadas: ['3'], resultado: null }
+                revelacao: null
+                comunidade: null
+                ultimaAcao: pulou
+        '400':
+          description: corpo_invalido (corpo fora da regra), opcao_invalida (opção já descartada) ou parametro_invalido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '403':
+          description: |
+            Origin de outro host, ou Turnstile: verificacao_necessaria (sessão nova sem token)
+            ou verificacao_falhou (token recusado).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '404':
+          description: sem_desafio. Não há desafio hoje (antes do início, depois do último dia ou fila indisponível)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '405':
+          description: Método não permitido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '409':
+          description: |
+            dia_encerrado (o desafio mudou; traz "dia" de hoje), etapa_desatualizada ou partida_encerrada
+            (trazem "estado" para a tela se atualizar).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErroComEstado' }
+              examples:
+                diaEncerrado:
+                  value: { erro: O desafio mudou., codigo: dia_encerrado, dia: '2026-12-16' }
+        '415':
+          description: Content-Type diferente de application/json
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503':
+          description: indisponivel. Sem JOGOS_SEGREDO_SESSAO, sem Redis ou sem chave do Turnstile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
