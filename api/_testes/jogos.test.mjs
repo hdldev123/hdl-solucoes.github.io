@@ -115,6 +115,24 @@ const P = 'jogos-local';
 const semLimite = (k) => !k.includes(':rl:');
 const votar = (c, ano, i, extra = {}) => c.chamar({ method: 'POST', rota: 'votos', body: { ano, musicaId: `song-${ano}-m${i}`, ...extra } });
 
+test('na Vercel, o ?rota= que a plataforma acrescenta não vira parâmetro desconhecido', async () => {
+  const handler = criarHandlerJogos({ redis: redisFalso(), env: ENV, catalogo: CATALOGO, fetchFn: turnstileOk });
+  // Como a Vercel entrega a função dinâmica api/jogos/[rota].js: caminho original + ?rota=<segmento> e req.query.
+  const req = { method: 'GET', url: '/api/jogos/sessao?jogo=disco-de-ouro&rota=sessao', query: { jogo: 'disco-de-ouro', rota: 'sessao' }, headers: { host: 'site.test', 'x-forwarded-for': '1.2.3.4' } };
+  const res = resFalso();
+  await handler(req, res);
+  assert.equal(res.statusCode, 200);
+  const r2 = { ...req, url: '/api/jogos/rankings?jogo=disco-de-ouro&rota=rankings', query: { jogo: 'disco-de-ouro', rota: 'rankings' } };
+  const res2 = resFalso();
+  await handler(r2, res2);
+  assert.equal(res2.statusCode, 200);
+  // ?rota= com outro valor continua recusado.
+  const r3 = { ...req, url: '/api/jogos/sessao?jogo=disco-de-ouro&rota=votos', query: { jogo: 'disco-de-ouro', rota: 'sessao' } };
+  const res3 = resFalso();
+  await handler(r3, res3);
+  assert.equal(res3.corpo.codigo, 'parametro_invalido');
+});
+
 test('nomeDaRota lê só o caminho', () => {
   assert.equal(nomeDaRota({ url: '/api/jogos/votos?jogo=x' }), 'votos');
   assert.equal(nomeDaRota({ url: '/api/jogos/x?rota=votos' }), 'x');
