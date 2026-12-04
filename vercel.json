@@ -58,7 +58,7 @@
   },
   "schedules": {
     "caderno-coleta": {
-      "schedule": "0 6-22 * * *",
+      "schedule": "0 * * * *",
       "timezone": "America/Sao_Paulo",
       "function": "api/caderno/agendador"
     },

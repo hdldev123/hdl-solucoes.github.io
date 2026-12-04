@@ -9,6 +9,8 @@
 //   GITHUB_DISPATCH_TOKEN  token fine-grained com "Actions: Read and write" neste repositório
 //   GITHUB_REPO            opcional, padrão hdldev123/hdl-solucoes.github.io
 import { handleSchedule } from '@vercel/schedules';
+import { obterRedis } from '../_lib/redis.js';
+import { lerConfig, dentroDaJanela } from '../_lib/caderno/agenda.js';
 
 const REPO_PADRAO = 'hdldev123/hdl-solucoes.github.io';
 const TIMEOUT_MS = 15000;
@@ -48,11 +50,26 @@ export async function dispararWorkflow(nome, { env = process.env, fetchFn = fetc
   return { workflow: alvo.workflow };
 }
 
-export async function executarAgendamento(metadata, { env = process.env, fetchFn = fetch, agora = new Date() } = {}) {
+export async function executarAgendamento(metadata, {
+  env = process.env, fetchFn = fetch, agora = new Date(), redis,
+} = {}) {
   const atraso = agora.getTime() - new Date(metadata.scheduledAt).getTime();
   if (Number.isFinite(atraso) && atraso > ATRASO_MAX_MS) {
     console.warn(`[agendador] ${metadata.name} (${metadata.executionId}) descartado: ${Math.round(atraso / 60000)} min de atraso.`);
     return { disparado: false };
+  }
+  if (metadata.name === 'caderno-coleta') {
+    // Ativa/desativa e janela de horário vêm do CMS (o intervalo é conferido pela própria coleta).
+    const config = await lerConfig(redis === undefined ? obterRedis(env) : redis);
+    let motivo = '';
+    if (!config.coleta.ativa) motivo = 'coleta desativada no CMS (Agendamentos)';
+    else if (!dentroDaJanela(agora, config.coleta)) {
+      motivo = `fora da janela de horário (${config.coleta.horaInicio}h-${config.coleta.horaFim}h de Brasília)`;
+    }
+    if (motivo) {
+      console.log(`[agendador] ${metadata.name} (${metadata.executionId}) não disparado: ${motivo}.`);
+      return { disparado: false, motivo };
+    }
   }
   const { workflow } = await dispararWorkflow(metadata.name, { env, fetchFn });
   console.log(`[agendador] ${metadata.name} (${metadata.executionId}) → ${workflow} disparado.`);

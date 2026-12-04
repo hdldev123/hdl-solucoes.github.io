@@ -9,7 +9,7 @@ import { gerarSlug, proximaAtualizacao, publicarPost, SLUG_RE } from './publicar
 import { validar, acharTrechoCopiado, acentuadosPor100, apararResumo, MAX_RESUMO, MOTIVO_SEM_ACENTO, MOTIVO_MOJIBAKE } from './validar.mjs';
 import { repararMojibake, repararMojibakeProfundo } from './texto.mjs';
 import { redigir, ErroRodada, montarConteudoUsuario, SISTEMA } from './redigir.mjs';
-import { lerArgs, portaoDeRitmo, INTERVALO_MIN_MS } from './coletar.mjs';
+import { lerArgs, portaoDeRitmo, maximoDaRodada, INTERVALO_MIN_MS } from './coletar.mjs';
 import { FONTES } from './fontes.mjs';
 
 const fonteEn = { id: 'verge', nome: 'The Verge', site: 'theverge.com', idioma: 'en' };
@@ -162,30 +162,33 @@ test('slug segue o contrato', () => {
   assert.ok(gerarSlug('Titulo qualquer aqui', new Date('2026-11-26T01:00:00Z')).endsWith('-20261125'));
 });
 
-test('proximaAtualizacao: max(última + 3h30, próxima hora cheia + 23min) dentro de 06-22h BRT', () => {
+test('proximaAtualizacao: respeita janela, intervalo e minuto previsto da agenda (padrão)', () => {
   const d = (x) => new Date(x);
-  // publicou agora (13:08Z): 16:38Z -> primeira rodada :23 depois disso
-  assert.equal(proximaAtualizacao(d('2026-11-25T13:08:00Z')), '2026-11-25T17:23:00.000Z');
-  // última notícia antiga: vale só a próxima hora cheia + 23min
-  assert.equal(proximaAtualizacao(d('2026-11-25T13:06:00Z'), '2026-11-25T02:00:00Z'), '2026-11-25T13:23:00.000Z');
-  assert.equal(proximaAtualizacao(d('2026-11-25T13:30:00Z'), '2026-11-25T02:00:00Z'), '2026-11-25T14:23:00.000Z');
+  // publicou agora (13:08Z): +3h30 = 16:38Z -> primeira rodada :05 depois disso
+  assert.equal(proximaAtualizacao(d('2026-11-25T13:08:00Z')), '2026-11-25T17:05:00.000Z');
+  // última notícia antiga: vale só a próxima hora cheia + 5min
+  assert.equal(proximaAtualizacao(d('2026-11-25T13:06:00Z'), '2026-11-25T02:00:00Z'), '2026-11-25T14:05:00.000Z');
   // última + 3h30 manda quando é maior
-  assert.equal(proximaAtualizacao(d('2026-11-25T09:30:00Z'), '2026-11-25T08:00:00Z'), '2026-11-25T12:23:00.000Z');
-  // 21h30Z + 3h30 = 01h00Z (22h BRT): ainda cabe na rodada 22h23 BRT
-  assert.equal(proximaAtualizacao(d('2026-11-25T21:30:00Z')), '2026-11-26T01:23:00.000Z');
-  // depois das 22h23 BRT vai para 06h23 BRT (09:23Z) do dia seguinte
-  assert.equal(proximaAtualizacao(d('2026-11-25T22:30:00Z')), '2026-11-26T09:23:00.000Z');
-  assert.equal(proximaAtualizacao(d('2026-11-26T01:30:00Z'), '2026-11-25T01:00:00Z'), '2026-11-26T09:23:00.000Z');
-  assert.equal(proximaAtualizacao(d('2026-11-25T00:10:00Z'), '2026-11-24T00:00:00Z'), '2026-11-25T00:23:00.000Z');
+  assert.equal(proximaAtualizacao(d('2026-11-25T09:30:00Z'), '2026-11-25T08:00:00Z'), '2026-11-25T12:05:00.000Z');
+  // 19h30 BRT ainda cabe na janela; depois das 22h BRT vai para 06h05 BRT (09:05Z) do dia seguinte
+  assert.equal(proximaAtualizacao(d('2026-11-25T22:30:00Z'), '2026-11-24T00:00:00Z'), '2026-11-25T23:05:00.000Z');
+  assert.equal(proximaAtualizacao(d('2026-11-26T01:30:00Z'), '2026-11-25T01:00:00Z'), '2026-11-26T09:05:00.000Z');
+  // config do CMS: intervalo de 1h, janela 08h-12h BRT
+  const cfg = { coleta: { ativa: true, horaInicio: 8, horaFim: 12, intervaloHoras: 1, maxPorRodada: 1 }, instagram: { ativo: true, horaInicio: 6, horaFim: 22 } };
+  assert.equal(proximaAtualizacao(d('2026-11-25T13:08:00Z'), '2026-11-25T13:00:00Z', cfg), '2026-11-25T14:05:00.000Z');
+  assert.equal(proximaAtualizacao(d('2026-11-25T16:00:00Z'), '2026-11-25T14:05:00Z', cfg), '2026-11-26T11:05:00.000Z');
+  // coleta desativada: null
+  assert.equal(proximaAtualizacao(d('2026-11-25T13:08:00Z'), '2026-11-25T13:00:00Z', { ...cfg, coleta: { ...cfg.coleta, ativa: false } }), null);
 });
 
 // ---------- portão de ritmo ----------
+const CFG = (c = {}) => ({ coleta: { ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1, ...c }, instagram: { ativo: true, horaInicio: 6, horaFim: 22 } });
 test('portão de ritmo: schedule com última notícia recente pula; antiga segue; manual ignora', () => {
   const agora = new Date('2026-11-25T15:23:00Z');
   const posts = (h) => [{ publicadoEm: new Date(agora.getTime() - h * 3600000).toISOString() }];
   const r1 = portaoDeRitmo(posts(1), { env: { GITHUB_EVENT_NAME: 'schedule' }, agora });
   assert.equal(r1.pular, true);
-  assert.equal(r1.mensagem, 'Rodada pulada: última notícia publicada há 1h 0min (mínimo 3h 30min).');
+  assert.match(r1.mensagem, /^Rodada pulada: Última notícia há 60 min; o intervalo mínimo é 3.5h/);
   assert.equal(portaoDeRitmo(posts(4), { env: { GITHUB_EVENT_NAME: 'schedule' }, agora }).pular, false);
   assert.equal(portaoDeRitmo(posts(3.5), { env: { GITHUB_EVENT_NAME: 'schedule' }, agora }).pular, false);
   assert.equal(portaoDeRitmo(posts(1), { env: { GITHUB_EVENT_NAME: 'workflow_dispatch' }, agora }).pular, false);
@@ -197,6 +200,32 @@ test('portão de ritmo: schedule com última notícia recente pula; antiga segue
   assert.equal(portaoDeRitmo([], { env: { GITHUB_EVENT_NAME: 'schedule' }, agora }).pular, false);
   assert.equal(portaoDeRitmo(posts(1), { env: { GITHUB_EVENT_NAME: 'schedule', CADERNO_INTERVALO_MIN_HORAS: '0.5' }, agora }).pular, false);
   assert.equal(INTERVALO_MIN_MS, 3.5 * 3600 * 1000);
+});
+
+test('portão de ritmo: usa a config do CMS (desativada, janela, intervalo) e o override por env', () => {
+  const agora = new Date('2026-11-25T15:23:00Z'); // 12h23 BRT
+  const env = { GITHUB_EVENT_NAME: 'schedule' };
+  const posts = (h) => [{ publicadoEm: new Date(agora.getTime() - h * 3600000).toISOString() }];
+  const desativada = portaoDeRitmo(posts(10), { env, agora, config: CFG({ ativa: false }) });
+  assert.equal(desativada.pular, true);
+  assert.match(desativada.mensagem, /desativada no CMS/);
+  const fora = portaoDeRitmo(posts(10), { env, agora, config: CFG({ horaInicio: 13, horaFim: 20 }) });
+  assert.equal(fora.pular, true);
+  assert.match(fora.mensagem, /Fora da janela/);
+  assert.equal(portaoDeRitmo(posts(2), { env, agora, config: CFG({ intervaloHoras: 1.5 }) }).pular, false);
+  assert.equal(portaoDeRitmo(posts(2), { env, agora, config: CFG({ intervaloHoras: 6 }) }).pular, true);
+  // CADERNO_INTERVALO_MIN_HORAS sobrescreve o intervalo da config
+  assert.equal(portaoDeRitmo(posts(2), { env: { ...env, CADERNO_INTERVALO_MIN_HORAS: '1' }, agora, config: CFG({ intervaloHoras: 6 }) }).pular, false);
+  // execução manual ignora tudo
+  assert.equal(portaoDeRitmo(posts(0.1), { env: {}, agora, config: CFG({ ativa: false }) }).pular, false);
+});
+
+test('maximoDaRodada: agendada usa o CMS; manual usa o --max', () => {
+  const cfg = CFG({ maxPorRodada: 3 });
+  assert.equal(maximoDaRodada({ max: 1 }, cfg, { CADERNO_AGENDADO: 'true' }), 3);
+  assert.equal(maximoDaRodada({ max: 1 }, cfg, { GITHUB_EVENT_NAME: 'schedule' }), 3);
+  assert.equal(maximoDaRodada({ max: 2 }, cfg, {}), 2);
+  assert.equal(maximoDaRodada({ max: 2 }, undefined, { CADERNO_AGENDADO: 'true' }), 1);
 });
 
 // ---------- validação ----------
@@ -469,7 +498,7 @@ test('publicarPost grava post e índice (ordenado, atômico, limite 300)', async
   assert.notEqual(r1.slug, r2.slug);
   const idx = JSON.parse(await readFile(path.join(raiz, 'index.json'), 'utf8'));
   assert.equal(idx.posts[0].slug, r2.slug);
-  assert.equal(idx.proximaAtualizacao, '2026-11-25T18:23:00.000Z');
+  assert.equal(idx.proximaAtualizacao, '2026-11-25T18:05:00.000Z');
   const txt = await readFile(path.join(raiz, 'posts', `${r1.slug}.json`), 'utf8');
   assert.ok(txt.endsWith('}\n'));
   const post = JSON.parse(txt);

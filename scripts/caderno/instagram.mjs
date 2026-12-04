@@ -5,6 +5,7 @@ import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
+import { lerConfig, podePostarInstagram } from '../../api/_lib/caderno/agenda.js';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
@@ -219,6 +220,16 @@ export async function executarInstagram({
   if (ativo && !redis) {
     console.error('ERRO: Redis (UPSTASH_REDIS_REST_URL/TOKEN) não configurado. Sem ele não há idempotência; nada será publicado.');
     return 1;
+  }
+
+  // Liga/desliga e janela de horário do CMS (Agendamentos); INSTAGRAM_ATIVO segue como chave-mestra.
+  if (ativo) {
+    const config = await lerConfig(redis);
+    const decisao = podePostarInstagram(config, { agora });
+    if (!decisao.pode) {
+      await aviso(`Instagram: ${decisao.motivo} Nada publicado nesta rodada.`, env);
+      return 0;
+    }
   }
 
   // --- Seleção

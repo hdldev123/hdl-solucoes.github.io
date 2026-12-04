@@ -2,12 +2,11 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { semAcento } from './agrupar.mjs';
+import { normalizarConfig, proximaAtualizacao as agendaProximaAtualizacao } from '../../api/_lib/caderno/agenda.js';
 
 export const MAX_POSTS_INDEX = 300;
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-// Rodadas de hora em hora, das 06h23 às 22h23 de Brasília (UTC-3): minuto 23, UTC 00-01 e 09-23.
-export const MINUTO_RODADA = 23;
-const HORAS_UTC_RODADA = new Set([0, 1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
+// Intervalo mínimo padrão entre notícias (o CMS pode mudar; ver api/_lib/caderno/agenda.js).
 export const INTERVALO_MIN_MS = 3.5 * 3600 * 1000;
 
 function yyyymmddBrt(data) {
@@ -30,20 +29,20 @@ export function gerarSlug(titulo, data = new Date()) {
 }
 
 /**
- * Próxima rodada em que uma nova notícia pode sair: a primeira hora-cheia+23min dentro da janela
- * 06–22h BRT que seja posterior a `agora` e esteja ao menos `intervaloMs` após a última publicação.
+ * Próxima rodada em que uma nova notícia pode sair, segundo a agenda (janela e intervalo do CMS;
+ * sem `config`, o padrão). `null` se a coleta estiver desativada.
  */
-export function proximaAtualizacao(agora = new Date(), ultima = agora, intervaloMs = INTERVALO_MIN_MS) {
-  const ult = ultima instanceof Date ? ultima.getTime() : Date.parse(ultima);
-  const minimo = Math.max(agora.getTime(), Number.isFinite(ult) ? ult + intervaloMs : 0);
-  const inicioHora = Math.floor(agora.getTime() / 3600000) * 3600000;
-  for (let h = 0; h < 24 * 3; h++) {
-    const c = inicioHora + h * 3600000 + MINUTO_RODADA * 60000;
-    if (c <= agora.getTime() || c < minimo) continue;
-    if (HORAS_UTC_RODADA.has(new Date(c).getUTCHours())) return new Date(c).toISOString();
-  }
-  /* istanbul ignore next */
-  throw new Error('grade inválida');
+export function proximaAtualizacao(agora = new Date(), ultima = agora, config = undefined) {
+  const ultimaIso = ultima instanceof Date ? ultima.toISOString() : ultima;
+  return agendaProximaAtualizacao(config ?? normalizarConfig(null), { agora, ultimaPublicacao: ultimaIso });
+}
+
+/** Resumo público da agenda gravado no index.json (o site mostra "a cada Xh, das Hh às Hh"). */
+export function resumoAgenda(config = undefined) {
+  const { coleta } = config ?? normalizarConfig(null);
+  return {
+    ativa: coleta.ativa, horaInicio: coleta.horaInicio, horaFim: coleta.horaFim, intervaloHoras: coleta.intervaloHoras,
+  };
 }
 
 /** Resumo da imagem guardado no index.json (o suficiente para os cards da lista). */
@@ -150,7 +149,8 @@ export async function publicarPost(raiz, p, agora = new Date()) {
 
   idx.versao = 1;
   idx.atualizadoEm = iso;
-  idx.proximaAtualizacao = proximaAtualizacao(agora);
+  idx.proximaAtualizacao = proximaAtualizacao(agora, agora, p.config);
+  idx.agenda = resumoAgenda(p.config);
   await escreverJsonAtomico(path.join(raiz, 'index.json'), idx);
   return { slug, post, indice: idx };
 }

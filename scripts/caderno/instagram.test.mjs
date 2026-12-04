@@ -366,3 +366,29 @@ test('modo unificado: erro 190 retorna 1 com orientação de gerar novo token, s
   assert.equal(redis.m.has('caderno:instagram:publicado:a'), false);
   assert.equal(redis.m.has('caderno:instagram:trava:a'), false);
 });
+
+test('agenda do CMS: Instagram desligado ou fora da janela não publica (e não chama a API)', async () => {
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  const cfg = (instagram) => JSON.stringify({ coleta: { ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1 }, instagram });
+  for (const instagram of [
+    { ativo: false, horaInicio: 6, horaFim: 22 },
+    { ativo: true, horaInicio: 14, horaFim: 20 }, // AGORA = 09h BRT
+  ]) {
+    const raiz = await criarRaiz([post('a', 1)]);
+    const ig = igFalso();
+    const redis = redisFalso({ 'caderno:agenda:config': cfg(instagram) });
+    const r = await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env }));
+    assert.equal(r, 0);
+    assert.equal(ig.chamadas.length, 0);
+    assert.equal(redis.m.has('caderno:instagram:publicado:a'), false);
+  }
+});
+
+test('agenda do CMS: dentro da janela publica normalmente', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = redisFalso({ 'caderno:agenda:config': JSON.stringify({ instagram: { ativo: true, horaInicio: 8, horaFim: 10 } }) });
+  const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
+});
