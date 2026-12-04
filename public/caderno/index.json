@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T01:07:41.751Z",
-  "proximaAtualizacao": "2026-12-04T09:23:00.000Z",
+  "atualizadoEm": "2026-12-04T09:05:16.776Z",
+  "proximaAtualizacao": "2026-12-04T13:23:00.000Z",
   "posts": [
+    {
+      "slug": "telegram-lanca-aba-de-noticias-e-novos-recursos-de-inteligencia-20261204",
+      "titulo": "Telegram lança aba de notícias e novos recursos de inteligência artificial",
+      "subtitulo": "Plataforma apresenta feed com foco em canais, tradução automática e agente de inteligência artificial voltado para computadores Apple.",
+      "resumo": "O Telegram introduziu um novo feed de notícias com formato de rede social, voltado para assinantes do serviço premium. A plataforma também revelou melhorias de desempenho, tradução automática de conversas e um agente de IA chamado Dictator.",
+      "categoria": "ia",
+      "tags": [
+        "telegram",
+        "inteligencia artificial",
+        "aplicativos",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-04T09:05:16.776Z",
+      "tempoLeitura": 2,
+      "destaque": 7.94,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/apps/telegram-ganha-feed-estilo-rede-social-sem-algoritmo-viciante-veja-mais-novidades"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/telegram-ganha-feed-de-canais-com-cara-de-rede-social"
+        }
+      ],
+      "chave": [
+        "telegram",
+        "ganha",
+        "feed",
+        "rede",
+        "social",
+        "canais",
+        "cara",
+        "estilo",
+        "algoritmo",
+        "viciante",
+        "veja",
+        "novidades"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://canaltech.com.br/apps/telegram-ganha-feed-estilo-rede-social-sem-algoritmo-viciante-veja-mais-novidades",
+        "https://tecnoblog.net/noticias/telegram-ganha-feed-de-canais-com-cara-de-rede-social"
+      ]
+    },
     {
       "slug": "nsa-acelera-transicao-para-criptografia-pos-quantica-diante-de-20261203",
       "titulo": "NSA acelera transição para criptografia pós-quântica diante de avanços em IA",
