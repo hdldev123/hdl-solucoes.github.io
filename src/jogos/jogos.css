@@ -599,8 +599,8 @@
 
 .ddo-capa-arte span {
   position: absolute;
+  top: 6px;
   right: 8px;
-  bottom: 6px;
   color: rgba(241, 243, 247, 0.7);
   font-size: 12px;
   font-weight: 700;
@@ -923,6 +923,11 @@
   width: 56px;
 }
 
+/* Na lista o ano já está na linha: a capa pequena sem foto não repete o ano. */
+.ddo-lista-anos .ddo-capa-arte span {
+  display: none;
+}
+
 .ddo-lista-ano {
   font-family: var(--font-display);
   font-weight: 800;
@@ -1198,6 +1203,101 @@
 @media (max-width: 480px) {
   .ddo-menu-grade {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  /* Menu do jogo: barra de progresso inteira com o texto embaixo, e o botão principal na largura da tela. */
+  .ddo-progresso {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ddo-progresso-barra {
+    width: 100%;
+  }
+
+  .ddo-menu-acoes {
+    justify-items: stretch;
+  }
+
+  .ddo-menu-acoes > .button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ações empilhadas, na largura da tela (suas escolhas, mata-mata, campeã). */
+  .ddo-acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ddo-acoes > .button,
+  .ddo-acoes > .ddo-botao-icone {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .ddo-acoes > .ddo-link-deezer {
+    align-self: center;
+  }
+
+  /* Na campeã o bloco alinha à esquerda; as ações ocupam a largura toda. */
+  .ddo-vencedora .ddo-acoes {
+    justify-self: stretch;
+  }
+
+  /* Pé da tela do ano: os botões dividem a largura. */
+  .ddo-ano-rodape > * {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .ddo-ano-rodape .ddo-botao-grande {
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
+  /* Suas escolhas: "Escolher" à direita nos anos ainda sem música. */
+  .ddo-lista-vazia > .ddo-link-discreto {
+    justify-self: end;
+  }
+
+  /* Rankings: décadas em duas colunas, para não ocupar uma tela por década. */
+  .ddo-decadas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ddo-decadas li {
+    padding: 8px;
+  }
+
+  /* Campeã: capa menor, para os botões aparecerem sem rolar tanto. */
+  .ddo-vencedora .ddo-capa-grande {
+    width: min(300px, 100%);
+  }
+}
+
+@media (min-width: 360px) and (max-width: 640px) {
+  /* Escolher o ano: 5 colunas cabem e deixam a grade 3 linhas mais curta. */
+  .ddo-grade-anos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .ddo-grade-anos button {
+    font-size: 13px;
+  }
+}
+
+/* Tela de toque: o volume é o do aparelho (e o iOS ignora o volume da página). */
+@media (pointer: coarse) {
+  .ddo-volume {
+    display: none;
   }
 }
 

@@ -17,6 +17,7 @@ import {
   Leaf,
   Mail,
   Map,
+  Menu,
   Rocket,
   Shield,
   ShoppingCart,
@@ -472,6 +473,8 @@ function HomeConteudo({ conteudo }) {
   const tema = useTema();
   const { posts: postsRecentes, estado: estadoCaderno } = useCadernoRecentes();
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [menuCelularAberto, setMenuCelularAberto] = useState(false);
+  const cabecalhoRef = useRef(null);
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
   const [isBrevoReady, setIsBrevoReady] = useState(false);
 
@@ -530,6 +533,29 @@ function HomeConteudo({ conteudo }) {
     };
   }, [isContactModalOpen, isSupportModalOpen]);
 
+  // Menu do celular: fecha com Esc, com toque fora do cabeçalho e quando a tela passa a mostrar o menu normal.
+  useEffect(() => {
+    if (!menuCelularAberto) return undefined;
+    const aoTeclar = (evento) => {
+      if (evento.key === 'Escape') setMenuCelularAberto(false);
+    };
+    const aoTocarFora = (evento) => {
+      if (cabecalhoRef.current && !cabecalhoRef.current.contains(evento.target)) setMenuCelularAberto(false);
+    };
+    const telaLarga = window.matchMedia('(min-width: 981px)');
+    const aoMudarTela = () => {
+      if (telaLarga.matches) setMenuCelularAberto(false);
+    };
+    window.addEventListener('keydown', aoTeclar);
+    document.addEventListener('pointerdown', aoTocarFora);
+    telaLarga.addEventListener('change', aoMudarTela);
+    return () => {
+      window.removeEventListener('keydown', aoTeclar);
+      document.removeEventListener('pointerdown', aoTocarFora);
+      telaLarga.removeEventListener('change', aoMudarTela);
+    };
+  }, [menuCelularAberto]);
+
   const emailContato = site.emailContato;
   const mostrarAviso = avisoGlobal.ativo && avisoGlobal.texto;
 
@@ -551,7 +577,7 @@ function HomeConteudo({ conteudo }) {
 
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-      <header className="site-header">
+      <header className="site-header" ref={cabecalhoRef}>
         <a className="brand" href="#inicio" aria-label={`${site.nome}, início`}>
           <img className="brand-logo brand-logo-light" src={logoClaro} alt={site.nome} width="600" height="358" />
           <img className="brand-logo brand-logo-dark" src={logoEscuro} alt={site.nome} width="600" height="358" />
@@ -569,7 +595,28 @@ function HomeConteudo({ conteudo }) {
           <button className="header-contact" type="button" onClick={() => setIsContactModalOpen(true)}>
             <span>{modalContato.kicker}</span> <ArrowUpRight size={16} aria-hidden="true" />
           </button>
+
+          <button
+            className="header-menu"
+            type="button"
+            aria-expanded={menuCelularAberto}
+            aria-controls="menu-celular"
+            aria-label={menuCelularAberto ? 'Fechar menu' : 'Abrir menu'}
+            onClick={() => setMenuCelularAberto((aberto) => !aberto)}
+          >
+            {menuCelularAberto ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
+
+        {menuCelularAberto ? (
+          <nav id="menu-celular" className="menu-celular" aria-label="Navegação principal">
+            {menu.itens.map((item, indice) => (
+              <a href={hrefValido(item.href)} key={`${item.rotulo}-${indice}`} onClick={() => setMenuCelularAberto(false)}>
+                {item.rotulo}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </header>
 
       <main id="conteudo">
