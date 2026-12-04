@@ -46,6 +46,23 @@
     }
   ],
   "porQueImporta": "A movimentação da OpenAI para aprofundar a integração do ChatGPT com as camadas fundamentais do Android sinaliza uma disputa acirrada no mercado de assistentes de inteligência artificial em dispositivos móveis. Para desenvolvedores e empresas do setor tecnológico no Brasil, a expansão dessas capacidades de automação e controle em segundo plano indica que os futuros assistentes pessoais deverão exigir novas abordagens de privacidade, conformidade e compatibilidade com aplicativos nativos e de terceiros.",
+  "assuntosImagem": [
+    "ChatGPT",
+    "OpenAI"
+  ],
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/OpenAI_logo_2025_%28symbol%29.svg/1280px-OpenAI_logo_2025_%28symbol%29.svg.png",
+    "largura": 1280,
+    "altura": 1269,
+    "tipo": "image/png",
+    "fonte": "Wikimedia Commons",
+    "autor": "ChatGPT",
+    "licenca": "domínio público",
+    "credito": "ChatGPT / Wikimedia Commons (domínio público)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg",
+    "assunto": "ChatGPT",
+    "modo": "logo"
+  },
   "fontes": [
     {
       "nome": "Tecnoblog",

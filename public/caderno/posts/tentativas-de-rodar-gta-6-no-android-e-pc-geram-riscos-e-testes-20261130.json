@@ -45,6 +45,19 @@
     }
   ],
   "porQueImporta": "O cenário em torno de GTA 6 demonstra como a alta expectativa por lançamentos tecnológicos atrai tanto desenvolvedores independentes dispostos a testes extremos quanto agentes maliciosos. Para empresas e usuários, o momento reforça a necessidade de cautela rigorosa contra golpes de engenharia social que utilizam softwares falsos e promessas de downloads antecipados para comprometer a segurança de sistemas corporativos e pessoais.",
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Rockstar_Games_Logo.svg/1280px-Rockstar_Games_Logo.svg.png",
+    "largura": 1280,
+    "altura": 1179,
+    "tipo": "image/png",
+    "fonte": "Wikimedia Commons",
+    "autor": "Rockstar Games",
+    "licenca": "domínio público",
+    "credito": "Rockstar Games / Wikimedia Commons (domínio público)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg",
+    "assunto": "Rockstar Games",
+    "modo": "logo"
+  },
   "fontes": [
     {
       "nome": "Canaltech",

@@ -148,6 +148,34 @@ export function fotoCobrindo(buf, caixa) {
   );
 }
 
+/** Modos em que a imagem aparece inteira (sem corte) sobre fundo branco. */
+export const imagemInteira = (modo) => modo === 'logo' || modo === 'inteira';
+
+/**
+ * Foto na caixa conforme o modo: 'logo' (marca) e 'inteira' (render de produto) ficam inteiros e
+ * centralizados sobre fundo branco; o resto cobre a caixa.
+ */
+export function fotoNaCaixa(buf, caixa, modo) {
+  if (!imagemInteira(modo)) return fotoCobrindo(buf, caixa);
+  const margemX = Math.round(caixa.width * (modo === 'logo' ? 0.22 : 0.08));
+  const margemY = Math.round(caixa.height * (modo === 'logo' ? 0.2 : 0.06));
+  // Em caixas altas (capa), reserva o topo para o selo e o logo da HDL.
+  const topo = caixa.height >= 600 ? Math.max(margemY, 160) : margemY;
+  const largura = caixa.width - 2 * margemX;
+  const altura = caixa.height - topo - margemY;
+  return div(
+    {
+      position: 'absolute', overflow: 'hidden', backgroundColor: '#FFFFFF', ...caixa,
+    },
+    div(
+      {
+        position: 'absolute', left: margemX, top: topo, width: largura, height: altura, alignItems: 'center', justifyContent: 'center',
+      },
+      img(dataUri(buf), { width: largura, height: altura, objectFit: 'contain' }),
+    ),
+  );
+}
+
 export const gradiente = (caixa, de, para, angulo = 180) => div({
   position: 'absolute',
   ...caixa,

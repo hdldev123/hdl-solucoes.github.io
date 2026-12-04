@@ -623,6 +623,20 @@
   color: transparent;
 }
 
+/* Logo de marca (imagem do assunto em SVG): inteiro, centralizado, sobre fundo branco. */
+.capa-foto.capa-foto-logo,
+.capa-foto.capa-foto-inteira {
+  object-fit: contain;
+  padding: 7% 18%;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* Render de produto (PNG do assunto): inteiro, com menos respiro que o logo. */
+.capa-foto.capa-foto-inteira {
+  padding: 3% 6%;
+}
+
 .cartao-capa .capa-foto {
   transition: transform 0.4s ease;
 }
