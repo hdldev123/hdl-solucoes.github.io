@@ -8,7 +8,7 @@ import Newsletter, { RetornoNewsletter } from './Newsletter.jsx';
 import {
   CATEGORIAS, definirMeta, dataRelativa, escolherDestaque, textoPlano, useIndice,
 } from './dados.js';
-import { rotuloProximaAtualizacao } from './agenda.js';
+import { rotuloProximaAtualizacao, textoRitmo } from './agenda.js';
 
 const POR_PAGINA = 12;
 
@@ -59,7 +59,7 @@ export default function CadernoLista() {
   useEffect(() => {
     definirMeta(
       'Caderno HDL | Notícias de tecnologia explicadas em português',
-      'As notícias de tecnologia que importam, explicadas em português. Atualizado a cada 4 horas pelo Caderno HDL.',
+      'As notícias de tecnologia que importam, explicadas em português. Atualizado ao longo do dia pelo Caderno HDL.',
     );
   }, []);
 
@@ -141,10 +141,12 @@ export default function CadernoLista() {
           {indice?.atualizadoEm ? (
             <p className="caderno-status">
               <span>Atualizado <time dateTime={indice.atualizadoEm}>{dataRelativa(indice.atualizadoEm)}</time></span>
-              <span>Próxima atualização {rotuloProximaAtualizacao(indice.proximaAtualizacao)}</span>
+              {indice.agenda?.ativa === false
+                ? <span>Atualizações pausadas</span>
+                : <span>Próxima atualização {rotuloProximaAtualizacao(indice.proximaAtualizacao)}</span>}
             </p>
           ) : (
-            <p className="caderno-status"><span>Atualizado a cada 4 horas, das 6h às 22h</span></p>
+            <p className="caderno-status"><span>{textoRitmo(indice?.agenda)}</span></p>
           )}
         </header>
 
@@ -166,8 +168,7 @@ export default function CadernoLista() {
           <div className="estado-vazio">
             <h2>Primeiras notícias a caminho</h2>
             <p>
-              As primeiras notícias chegam na próxima rodada — o Caderno é atualizado a cada 4 horas,
-              das 6h às 22h.
+              As primeiras notícias chegam na próxima rodada. {textoRitmo(indice?.agenda)}.
             </p>
             <a className="text-link" href="/">Voltar ao site</a>
           </div>

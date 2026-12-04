@@ -64,3 +64,60 @@ test('agendador: todo schedule do vercel.json aponta para o agendador e tem work
     for (const input of Object.keys(AGENDAMENTOS[nome].inputs)) assert.match(wf, new RegExp(`\\n\\s+${input}:`));
   }
 });
+
+function redisComConfig(config) {
+  return { async get() { return config ? JSON.stringify(config) : null; } };
+}
+const metaColeta = (agora) => ({ name: 'caderno-coleta', executionId: 'e', scheduledAt: new Date(agora.getTime() - 60000) });
+const cfgAgenda = (coleta = {}) => ({
+  coleta: { ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1, ...coleta },
+  instagram: { ativo: true, horaInicio: 6, horaFim: 22 },
+});
+
+test('agendador: coleta desativada no CMS não dispara', async () => {
+  const agora = new Date('2026-11-26T12:00:00Z'); // 09h BRT
+  const { fn, chamadas } = fetchFalso();
+  const r = await executarAgendamento(metaColeta(agora), { env: ENV, fetchFn: fn, agora, redis: redisComConfig(cfgAgenda({ ativa: false })) });
+  assert.equal(r.disparado, false);
+  assert.match(r.motivo, /desativada/);
+  assert.equal(chamadas.length, 0);
+});
+
+test('agendador: fora da janela do CMS não dispara; dentro dispara', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const janela = redisComConfig(cfgAgenda({ horaInicio: 10, horaFim: 12 }));
+  const fora = new Date('2026-11-26T12:00:00Z'); // 09h BRT
+  const r = await executarAgendamento(metaColeta(fora), { env: ENV, fetchFn: fn, agora: fora, redis: janela });
+  assert.equal(r.disparado, false);
+  assert.match(r.motivo, /fora da janela/);
+  assert.equal(chamadas.length, 0);
+
+  const dentro = new Date('2026-11-26T14:00:00Z'); // 11h BRT
+  assert.deepEqual(
+    await executarAgendamento(metaColeta(dentro), { env: ENV, fetchFn: fn, agora: dentro, redis: janela }),
+    { disparado: true, workflow: 'caderno-hdl.yml' },
+  );
+  assert.equal(chamadas.length, 1);
+  // 22h59 BRT ainda está na janela padrão; 23h00 não
+  const noite = new Date('2026-11-27T01:59:00Z');
+  assert.equal((await executarAgendamento(metaColeta(noite), { env: ENV, fetchFn: fn, agora: noite, redis: redisComConfig(null) })).disparado, true);
+  const tarde = new Date('2026-11-27T02:00:00Z');
+  assert.equal((await executarAgendamento(metaColeta(tarde), { env: ENV, fetchFn: fn, agora: tarde, redis: redisComConfig(null) })).disparado, false);
+});
+
+test('agendador: erro ao ler o Redis usa o padrão; newsletter ignora a config da coleta', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const quebrado = { async get() { throw new Error('redis fora'); } };
+  const agora = new Date('2026-11-26T12:00:00Z');
+  assert.equal((await executarAgendamento(metaColeta(agora), { env: ENV, fetchFn: fn, agora, redis: quebrado })).disparado, true);
+  const madrugada = new Date('2026-11-26T08:00:00Z'); // 05h BRT, fora da janela da coleta
+  const nl = { name: 'caderno-newsletter', executionId: 'n', scheduledAt: new Date(madrugada.getTime() - 60000) };
+  const desativada = redisComConfig(cfgAgenda({ ativa: false }));
+  assert.deepEqual(await executarAgendamento(nl, { env: ENV, fetchFn: fn, agora: madrugada, redis: desativada }), { disparado: true, workflow: 'caderno-newsletter.yml' });
+  assert.equal(chamadas.length, 2);
+});
+
+test('vercel.json: a coleta é chamada de hora em hora (o agendador filtra pela janela)', () => {
+  const config = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+  assert.equal(config.schedules['caderno-coleta'].schedule, '0 * * * *');
+});

@@ -10,6 +10,7 @@ export const PERMISSOES = {
   'midia.remover': 'Remover imagens da biblioteca de mídia',
   'usuarios.gerenciar': 'Gerenciar pessoas e papéis',
   'registro.ver': 'Ver o registro de atividades',
+  'agenda.editar': 'Configurar os agendamentos do Caderno (coleta e Instagram)',
 };
 
 export const PAPEIS = {
@@ -21,7 +22,7 @@ export const PAPEIS = {
   editor: {
     rotulo: 'Editor',
     descricao: 'Edita, publica e reverte conteúdo; gerencia mídia.',
-    permissoes: ['conteudo.editar', 'conteudo.publicar', 'conteudo.reverter', 'revisoes.ver', 'midia.enviar', 'midia.remover', 'registro.ver'],
+    permissoes: ['conteudo.editar', 'conteudo.publicar', 'conteudo.reverter', 'revisoes.ver', 'midia.enviar', 'midia.remover', 'registro.ver', 'agenda.editar'],
   },
   redator: {
     rotulo: 'Redator',
