@@ -15,6 +15,7 @@
 | Imagem 9:16 | `src/jogos/disco-de-ouro/compartilhar/` |
 | API | `api/jogos/[rota].js` → `api/_lib/jogos/` ([contrato OpenAPI](api-disco-de-ouro.yaml)) |
 | Catálogo publicado | `public/jogos/disco-de-ouro/catalogo.v1.json` (só o pipeline escreve) |
+| Páginas das rotas dos jogos no build (`dist/jogos/…/index.html`, para `/jogos/` com barra não dar 404 na Vercel) | `scripts/jogos/paginas.mjs`, chamado pelo `npm run build` |
 | Curadoria (CSV) e relatório | `scripts/jogos/disco-de-ouro/dados/` ([critério](curadoria.md)) |
 
 ## Variáveis de ambiente (Vercel)

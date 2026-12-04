@@ -65,6 +65,9 @@ function lerQuery(req) {
   if (req.query && typeof req.query === 'object') {
     for (const [k, v] of Object.entries(req.query)) if (k !== 'rota') q[k] = Array.isArray(v) ? v[0] : v;
   }
+  // Na Vercel, o segmento do arquivo api/jogos/[rota].js chega também como ?rota=<nome> na URL. Ele não é
+  // parâmetro de quem chamou: sai quando é igual à rota do caminho (outro valor continua sendo recusado).
+  if (q.rota !== undefined && q.rota === nomeDaRota(req)) delete q.rota;
   return q;
 }
 
