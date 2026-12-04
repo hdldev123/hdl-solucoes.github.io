@@ -1,5 +1,5 @@
 import { Clock, Heart, MessageCircle } from 'lucide-react';
-import CapaGerada from './CapaGerada.jsx';
+import CapaPost from './CapaPost.jsx';
 import { dataRelativa, rotuloCategoria, urlDoPost } from './dados.js';
 
 export function nFontes(post) {
@@ -12,7 +12,7 @@ export default function CartaoPost({ post, resumo, destaque = false }) {
   return (
     <article className={`cartao${destaque ? ' cartao-destaque' : ''}`} aria-labelledby={titleId}>
       <a className="cartao-capa" href={urlDoPost(post.slug)} tabIndex={-1} aria-hidden="true">
-        <CapaGerada categoria={post.categoria} slug={post.slug} palavra={post.tags?.[0]} cheia={destaque} />
+        <CapaPost post={post} cheia={destaque} />
       </a>
       <div className="cartao-corpo">
         <span className="cartao-categoria">{rotuloCategoria(post.categoria)}</span>

@@ -616,6 +616,29 @@
   aspect-ratio: auto;
 }
 
+/* Foto da matéria-fonte no lugar da capa gerada: mesmo recorte 16:9, cortando pelo centro. */
+.capa-foto {
+  object-fit: cover;
+  object-position: center;
+  color: transparent;
+}
+
+.cartao-capa .capa-foto {
+  transition: transform 0.4s ease;
+}
+
+.cartao:hover .cartao-capa .capa-foto {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao-capa .capa-foto,
+  .cartao:hover .cartao-capa .capa-foto {
+    transition: none;
+    transform: none;
+  }
+}
+
 .capa-hero {
   width: min(960px, 100cqw);
   margin: 8px calc((100% - min(960px, 100cqw)) / 2) 36px;
