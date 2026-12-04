@@ -1,8 +1,65 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T09:05:16.776Z",
-  "proximaAtualizacao": "2026-12-04T13:23:00.000Z",
+  "atualizadoEm": "2026-12-04T13:05:08.602Z",
+  "proximaAtualizacao": "2026-12-04T17:23:00.000Z",
   "posts": [
+    {
+      "slug": "motorola-signature-27-desembarca-no-brasil-com-foco-em-fotografia-e-20261204",
+      "titulo": "Motorola Signature 27 desembarca no Brasil com foco em fotografia e hardware de ponta",
+      "subtitulo": "Novo celular ultra premium chega ao mercado brasileiro com processador Snapdragon de última geração, bateria de alta capacidade e câmeras avançadas",
+      "resumo": "A Motorola traz ao Brasil o novo Signature 27, um smartphone topo de linha equipado com processador Snapdragon 8 Elite Extreme de sexta geração, bateria de 7.000 mAh e sistema fotográfico com sensor principal de 50 MP e zoom de 200 MP.",
+      "categoria": "hardware",
+      "tags": [
+        "motorola",
+        "smartphone",
+        "hardware",
+        "tecnologia",
+        "lancamento"
+      ],
+      "publicadoEm": "2026-12-04T13:05:08.602Z",
+      "tempoLeitura": 2,
+      "destaque": 13.84,
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/vendas-do-novo-motorola-signature-27-comecam-dia-8"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/review/motorola-signature-27"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority"
+        }
+      ],
+      "chave": [
+        "motorola",
+        "signature",
+        "27",
+        "review",
+        "daring",
+        "decadent",
+        "technical",
+        "superiority",
+        "vendas",
+        "comecam",
+        "dia"
+      ],
+      "entidades": [
+        "signature",
+        "daring",
+        "decadent",
+        "technical",
+        "motorola",
+        "brasil"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/vendas-do-novo-motorola-signature-27-comecam-dia-8",
+        "https://www.wired.com/review/motorola-signature-27",
+        "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority"
+      ]
+    },
     {
       "slug": "telegram-lanca-aba-de-noticias-e-novos-recursos-de-inteligencia-20261204",
       "titulo": "Telegram lança aba de notícias e novos recursos de inteligência artificial",
