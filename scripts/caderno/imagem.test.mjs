@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { extrairImagensDeHtml, urlSemSelo, dimensoesImagem, validarImagem, escolherImagem, backfill, candidatosDasFontes } from './imagem.mjs';
+import { buscarImagemWikipedia, termosImagem, resolverImagem, extrairImagensDeHtml, urlSemSelo, dimensoesImagem, validarImagem, escolherImagem, backfill, candidatosDasFontes } from './imagem.mjs';
 import { publicarPost } from './publicar.mjs';
 import { parseFeed } from './rss.mjs';
-import { validar } from './validar.mjs';
+import { validar, limparAssuntosImagem } from './validar.mjs';
 
 function png(w, h) {
   const b = Buffer.alloc(33);
@@ -134,7 +134,9 @@ test('backfill grava imagem em posts recentes sem imagem (e respeita dry-run)', 
   const mapa = { 'https://x.com/n': Buffer.from('<meta property="og:image" content="/f.jpg">'), 'https://x.com/s': Buffer.from('<p>sem meta</p>'), 'https://x.com/f.jpg': jpeg(1200, 800) };
   const f = fetchDe(mapa);
   const seco = await backfill(raiz, { dias: 7, agora, dryRun: true, fetchImpl: f, log: () => {} });
-  assert.equal(seco.filter((r) => r.imagem).length, 1);
+  // 'novo' usa a foto da fonte; 'sem' (fonte sem og:image e sem Wikipedia no mapa) cai na reserva.
+  assert.equal(seco.filter((r) => r.imagem).length, 2);
+  assert.equal(seco.find((r) => r.slug === 'sem').imagem.reserva, true);
   assert.equal('imagem' in JSON.parse(await readFile(path.join(raiz, 'posts', 'novo.json'), 'utf8')), false);
   await backfill(raiz, { dias: 7, agora, fetchImpl: f, log: () => {} });
   const p = JSON.parse(await readFile(path.join(raiz, 'posts', 'novo.json'), 'utf8'));
@@ -144,7 +146,10 @@ test('backfill grava imagem em posts recentes sem imagem (e respeita dry-run)', 
   const idx = JSON.parse(await readFile(path.join(raiz, 'index.json'), 'utf8'));
   assert.equal(idx.posts.find((x) => x.slug === 'novo').imagem.fonte, 'Fonte');
   assert.equal('imagem' in idx.posts.find((x) => x.slug === 'velho'), false);
-  assert.equal('imagem' in JSON.parse(await readFile(path.join(raiz, 'posts', 'sem.json'), 'utf8')), false);
+  const sem = JSON.parse(await readFile(path.join(raiz, 'posts', 'sem.json'), 'utf8'));
+  assert.equal(sem.imagem.reserva, true);
+  assert.equal(sem.imagem.fonte, 'Wikimedia Commons');
+  assert.equal(idx.posts.find((x) => x.slug === 'sem').imagem.reserva, true);
 });
 
 test('urlSemSelo: troca o og:image do Guardian pelo recorte limpo e vem antes do original', () => {
@@ -154,4 +159,78 @@ test('urlSemSelo: troca o og:image do Guardian pelo recorte limpo e vem antes do
   assert.equal(urlSemSelo('https://exemplo.com/foto.jpg'), null);
   const html = `<meta property="og:image" content="${guardian.replace(/&/g, '&amp;')}">`;
   assert.deepEqual(extrairImagensDeHtml(html, 'https://www.theguardian.com/x'), [limpa, guardian]);
+});
+
+/* ---------- imagem do assunto (Wikipedia) e reserva ---------- */
+
+// Fetch falso da API da Wikipedia: responde por título (titles=) ou busca (gsrsearch=).
+function fetchWikipedia({ paginas = {}, busca = {}, arquivos = {} }) {
+  return async (url) => {
+    const u = new URL(url);
+    const json = (obj) => ({ ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => obj });
+    if (u.hostname === 'en.wikipedia.org') {
+      const titles = u.searchParams.get('titles');
+      if (titles?.startsWith('File:')) {
+        return json({ query: { pages: [{ imageinfo: [{ descriptionurl: 'https://commons.wikimedia.org/wiki/' + titles, extmetadata: { Artist: { value: '<a href="x">Fulano</a>' }, LicenseShortName: { value: 'CC BY-SA 4.0' } } }] }] } });
+      }
+      if (titles) return json({ query: { pages: [paginas[titles] || { title: titles, missing: true }] } });
+      return json({ query: { pages: busca[u.searchParams.get('gsrsearch')] || [] } });
+    }
+    const buf = arquivos[url.split('?')[0]];
+    return buf ? { ok: true, status: 200, headers: { get: () => null }, arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length) } : { ok: false, status: 404 };
+  };
+}
+
+test('buscarImagemWikipedia: título exato de tecnologia, crédito do autor e licença', async () => {
+  const f = fetchWikipedia({
+    paginas: { 'Nintendo Switch': { title: 'Nintendo Switch', description: 'Hybrid video game console', pageimage: 'Switch.jpg', thumbnail: { source: 'https://upload.test/switch.jpg?utm=1' } } },
+    arquivos: { 'https://upload.test/switch.jpg': jpeg(1280, 800) },
+  });
+  const img = await buscarImagemWikipedia('Nintendo Switch', { fetchImpl: f });
+  assert.equal(img.url, 'https://upload.test/switch.jpg');
+  assert.equal(img.credito, 'Fulano / Wikimedia Commons (CC BY-SA 4.0)');
+  assert.equal(img.assunto, 'Nintendo Switch');
+  assert.equal(img.modo, undefined);
+});
+
+test('buscarImagemWikipedia: ignora artigo fora de tecnologia e acha o certo na busca; SVG vira logo', async () => {
+  const f = fetchWikipedia({
+    paginas: { Telegram: { title: 'Telegram', description: 'Message transmitted by telegraph', pageimage: 'Old.jpg', thumbnail: { source: 'https://upload.test/old.jpg' } } },
+    busca: {
+      Telegram: [
+        { index: 1, title: 'Telegram', description: 'Message transmitted by telegraph', pageimage: 'Old.jpg', thumbnail: { source: 'https://upload.test/old.jpg' } },
+        { index: 2, title: 'Telegram (software)', description: 'Cloud-based instant messaging service', pageimage: 'Telegram_logo.svg', thumbnail: { source: 'https://upload.test/tg.svg.png' } },
+      ],
+    },
+    arquivos: { 'https://upload.test/tg.svg.png': png(1280, 1280), 'https://upload.test/old.jpg': jpeg(1280, 900) },
+  });
+  const img = await buscarImagemWikipedia('Telegram', { fetchImpl: f });
+  assert.equal(img.assunto, 'Telegram (software)');
+  assert.equal(img.modo, 'logo');
+  assert.equal(img.credito, 'Telegram / Wikimedia Commons (CC BY-SA 4.0)');
+});
+
+test('buscarImagemWikipedia: nada utilizável devolve null sem lançar', async () => {
+  assert.equal(await buscarImagemWikipedia('Inexistente', { fetchImpl: fetchWikipedia({}) }), null);
+  assert.equal(await buscarImagemWikipedia('x', { fetchImpl: async () => { throw new Error('rede'); } }), null);
+});
+
+test('termosImagem: assuntos da IA primeiro, depois nomes próprios do título e a primeira tag', () => {
+  assert.deepEqual(
+    termosImagem({ assuntosImagem: ['Samsung Galaxy Tab'], titulo: 'Samsung reduz o preço do Galaxy Tab S10 FE Plus na Black Friday', tags: ['samsung', 'tablet'] }),
+    ['Samsung Galaxy Tab', 'Galaxy Tab S10 FE Plus', 'Black Friday', 'Samsung'],
+  );
+  assert.deepEqual(termosImagem({ titulo: 'Tentativas de rodar GTA 6 no Android', tags: ['games'] }), ['GTA 6', 'Android', 'games']);
+});
+
+test('resolverImagem: sem foto nas fontes nem na Wikipedia, devolve a reserva da editoria', async () => {
+  const img = await resolverImagem({ candidatos: [], post: { titulo: 'Algo sem nome', categoria: 'ciencia', tags: ['espaco'] } }, { fetchImpl: fetchWikipedia({}) });
+  assert.equal(img.reserva, true);
+  assert.match(img.url, /Hubble/);
+  assert.match(img.credito, /NASA \/ Wikimedia Commons/);
+});
+
+test('limparAssuntosImagem: só textos curtos, sem duplicatas, no máximo 4', () => {
+  assert.deepEqual(limparAssuntosImagem(['Telegram (software)', ' <b>Nvidia</b> ', 'a', 5, 'Nvidia', 'x'.repeat(90), 'Nvidia ']), ['Telegram (software)', 'bNvidia/b', 'Nvidia']);
+  assert.deepEqual(limparAssuntosImagem(null), []);
 });

@@ -7,7 +7,7 @@ import { FONTES } from './fontes.mjs';
 import { buscarFonte } from './rss.mjs';
 import { agrupar, chaveDoCluster, entidadesDoTitulo, dentroDaJanela, ehOferta, jaPublicado } from './agrupar.mjs';
 import { extrairCluster } from './extrair.mjs';
-import { candidatosDasFontes, escolherImagem } from './imagem.mjs';
+import { candidatosDasFontes, resolverImagem } from './imagem.mjs';
 import { ErroRodada, modeloPadrao, redigir, validarConfig } from './redigir.mjs';
 import { validar, MOTIVO_SEM_ACENTO } from './validar.mjs';
 import { repararMojibakeProfundo } from './texto.mjs';
@@ -175,13 +175,19 @@ async function main() {
       if (!usadas.length) usadas = fontes.map((_, i) => i);
       const itensUsados = usadas.map((i) => fontes[i].item);
 
+      // Foto da matéria-fonte → imagem livre do assunto (Wikipedia) → reserva da editoria.
       let imagem = null;
       try {
-        imagem = await escolherImagem(candidatosDasFontes(usadas.map((i) => fontes[i])));
+        imagem = await resolverImagem({ candidatos: candidatosDasFontes(usadas.map((i) => fontes[i])), post: v.post });
       } catch {
         imagem = null;
       }
-      console.log(imagem ? `  Imagem: ${imagem.fonte} ${imagem.largura}x${imagem.altura}` : '  Sem imagem utilizável.');
+      if (imagem) {
+        const origem = imagem.reserva ? 'reserva da editoria' : imagem.assunto ? `assunto "${imagem.assunto}"` : 'matéria-fonte';
+        console.log(`  Imagem (${origem}): ${imagem.fonte} ${imagem.largura}x${imagem.altura}`);
+      } else {
+        console.log('  Sem imagem utilizável.');
+      }
 
       const res = await publicarPost(RAIZ, {
         conteudo: v.post,

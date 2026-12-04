@@ -46,6 +46,16 @@ export function proximaAtualizacao(agora = new Date(), ultima = agora, intervalo
   throw new Error('grade inválida');
 }
 
+/** Resumo da imagem guardado no index.json (o suficiente para os cards da lista). */
+export function entradaImagemIndice(imagem) {
+  return {
+    url: imagem.url,
+    fonte: imagem.fonte,
+    ...(imagem.modo ? { modo: imagem.modo } : {}),
+    ...(imagem.reserva ? { reserva: true } : {}),
+  };
+}
+
 export function tempoLeitura(palavras) {
   return Math.max(1, Math.ceil(palavras / 200));
 }
@@ -110,6 +120,7 @@ export async function publicarPost(raiz, p, agora = new Date()) {
     pontosChave: c.pontosChave,
     secoes: c.secoes,
     porQueImporta: c.porQueImporta,
+    ...(c.assuntosImagem?.length ? { assuntosImagem: c.assuntosImagem } : {}),
     ...(p.imagem ? { imagem: p.imagem } : {}),
     fontes: p.fontes.map((f) => ({ nome: f.fonteNome, url: f.url, titulo: f.titulo, publicadoEm: f.publicadoEm, idioma: f.idioma })),
     geracao: { modelo: p.modelo, metodo: 'ia-a-partir-de-fontes', geradoEm: iso },
@@ -126,7 +137,7 @@ export async function publicarPost(raiz, p, agora = new Date()) {
     publicadoEm: iso,
     tempoLeitura: lei,
     destaque: p.destaque,
-    ...(p.imagem ? { imagem: { url: p.imagem.url, fonte: p.imagem.fonte } } : {}),
+    ...(p.imagem ? { imagem: entradaImagemIndice(p.imagem) } : {}),
     fontes: p.fontes.map((f) => ({ nome: f.fonteNome, url: f.url })),
     chave: p.chave,
     // campos internos (dedupe); o front ignora

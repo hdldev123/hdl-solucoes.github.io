@@ -109,6 +109,20 @@ function checarTamanho(nome, s, min, max, erros) {
  * @param textosFontes array com os textos das fontes (para anti-plágio)
  * @returns { ok, erros, post } — `post` contém campos já limpos quando ok.
  */
+/**
+ * Termos para buscar a imagem do assunto (títulos de artigos da Wikipédia em inglês). Opcional:
+ * nunca reprova a notícia; descarta o que não for texto curto.
+ */
+export function limparAssuntosImagem(lista) {
+  if (!Array.isArray(lista)) return [];
+  const saida = [];
+  for (const item of lista) {
+    const t = typeof item === 'string' ? item.replace(/[<>{}[\]]/g, '').replace(/\s+/g, ' ').trim() : '';
+    if (t.length >= 2 && t.length <= 80 && !saida.includes(t)) saida.push(t);
+  }
+  return saida.slice(0, 4);
+}
+
 export function validar(dados, textosFontes = []) {
   const erros = [];
   if (!dados || typeof dados !== 'object') return { ok: false, erros: ['retorno vazio'], post: null };
@@ -176,6 +190,9 @@ export function validar(dados, textosFontes = []) {
   return {
     ok: true,
     erros: [],
-    post: { titulo, subtitulo, resumo, categoria: dados.categoria, tags, pontosChave, secoes, porQueImporta, palavras },
+    post: {
+      titulo, subtitulo, resumo, categoria: dados.categoria, tags, pontosChave, secoes, porQueImporta, palavras,
+      assuntosImagem: limparAssuntosImagem(dados.assuntosImagem),
+    },
   };
 }
