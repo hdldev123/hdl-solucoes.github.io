@@ -38,6 +38,19 @@
     }
   ],
   "porQueImporta": "As novidades introduzidas pelo Telegram alteram a forma como criadores de conteúdo e usuários interagem com os canais e gerenciam mensagens no dia a dia. Para empresas e desenvolvedores, a chegada de novas opções de automação, tradução e recursos como o Telegram Serverless amplia as possibilidades de integração e hospedagem de serviços diretamente na infraestrutura da plataforma, embora a disponibilidade inicial restrita a assinantes premium exija cautela na adoção comercial no mercado brasileiro.",
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Telegram_2019_Logo.svg/1280px-Telegram_2019_Logo.svg.png",
+    "largura": 1280,
+    "altura": 1280,
+    "tipo": "image/png",
+    "fonte": "Wikimedia Commons",
+    "autor": "Telegram",
+    "licenca": "domínio público",
+    "credito": "Telegram / Wikimedia Commons (domínio público)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Telegram_2019_Logo.svg",
+    "assunto": "Telegram (software)",
+    "modo": "logo"
+  },
   "fontes": [
     {
       "nome": "Canaltech",
