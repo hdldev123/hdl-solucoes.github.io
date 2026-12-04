@@ -110,6 +110,7 @@ export async function publicarPost(raiz, p, agora = new Date()) {
     pontosChave: c.pontosChave,
     secoes: c.secoes,
     porQueImporta: c.porQueImporta,
+    ...(p.imagem ? { imagem: p.imagem } : {}),
     fontes: p.fontes.map((f) => ({ nome: f.fonteNome, url: f.url, titulo: f.titulo, publicadoEm: f.publicadoEm, idioma: f.idioma })),
     geracao: { modelo: p.modelo, metodo: 'ia-a-partir-de-fontes', geradoEm: iso },
   };
@@ -125,6 +126,7 @@ export async function publicarPost(raiz, p, agora = new Date()) {
     publicadoEm: iso,
     tempoLeitura: lei,
     destaque: p.destaque,
+    ...(p.imagem ? { imagem: { url: p.imagem.url, fonte: p.imagem.fonte } } : {}),
     fontes: p.fontes.map((f) => ({ nome: f.fonteNome, url: f.url })),
     chave: p.chave,
     // campos internos (dedupe); o front ignora
