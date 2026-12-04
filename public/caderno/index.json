@@ -107,7 +107,12 @@
       "urls": [
         "https://canaltech.com.br/apps/telegram-ganha-feed-estilo-rede-social-sem-algoritmo-viciante-veja-mais-novidades",
         "https://tecnoblog.net/noticias/telegram-ganha-feed-de-canais-com-cara-de-rede-social"
-      ]
+      ],
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Telegram_2019_Logo.svg/1280px-Telegram_2019_Logo.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      }
     },
     {
       "slug": "nsa-acelera-transicao-para-criptografia-pos-quantica-diante-de-20261203",
@@ -989,7 +994,12 @@
         "https://canaltech.com.br/games/gta-6-no-android-teste-com-emulador-de-pc-quase-faz-tablet-derreter",
         "https://canaltech.com.br/games/gta-6-no-pc-projeto-scarlettport-avanca-com-amd-fsr-3-e-salta-ate-71-em-fps",
         "https://tecnoblog.net/noticias/gta-6-para-pc-vira-isca-para-golpes-que-roubam-senhas-e-dados"
-      ]
+      ],
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Rockstar_Games_Logo.svg/1280px-Rockstar_Games_Logo.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      }
     },
     {
       "slug": "lucasfilm-divulga-o-primeiro-trailer-de-star-wars-starfighter-20261130",
@@ -1734,7 +1744,12 @@
       "urls": [
         "https://tecnoblog.net/noticias/chatgpt-quer-assumir-ligacoes-e-outras-funcoes-basicas-no-android",
         "https://canaltech.com.br/inteligencia-artificial/chatgpt-quer-tomar-vaga-do-gemini-no-android-fazendo-ligacoes-e-lendo-a-tela"
-      ]
+      ],
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/OpenAI_logo_2025_%28symbol%29.svg/1280px-OpenAI_logo_2025_%28symbol%29.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      }
     },
     {
       "slug": "openai-processa-apple-por-roubo-de-segredos-comerciais-e-pressao-20261127",
@@ -1974,7 +1989,12 @@
       "urls": [
         "https://canaltech.com.br/tablet/samsung-derruba-preco-do-galaxy-tab-s10-fe-com-tela-de-13-polegadas",
         "https://tecnoblog.net/achados/vespera-da-black-galaxy-tab-s10-fe-plus-5g-sai-pelo-menor-preco-que-ja-vimos"
-      ]
+      ],
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Samsung_galaxy_tab.png/1280px-Samsung_galaxy_tab.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "inteira"
+      }
     },
     {
       "slug": "nintendo-switch-e-o-novo-switch-2-disputam-atencao-com-precos-e-20261126",
@@ -2027,7 +2047,12 @@
       "urls": [
         "https://canaltech.com.br/games/nintendo-switch-original-ainda-vale-a-pena-comprar-2026",
         "https://tecnoblog.net/achados/black-week-nintendo-switch-2-tem-uma-das-melhores-ofertas-ate-hoje-na-amazon"
-      ]
+      ],
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Nintendo_Switch_logo.svg/1280px-Nintendo_Switch_logo.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      }
     },
     {
       "slug": "samsung-r95h-e-novas-tvs-mostram-avancos-e-limites-da-tecnologia-rgb-20261126",

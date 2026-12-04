@@ -5,7 +5,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { USER_AGENT, decodificarEntidades } from './rss.mjs';
-import { escreverJsonAtomico, lerIndex } from './publicar.mjs';
+import { escreverJsonAtomico, lerIndex, entradaImagemIndice } from './publicar.mjs';
+import { imagemReserva } from '../../api/_lib/imagens-reserva.js';
 
 export const MAX_BYTES = 8 * 1024 * 1024;
 export const MIN_LARGURA = 600;
@@ -179,6 +180,155 @@ export function candidatosDasFontes(fontes) {
   return out;
 }
 
+// ---------- imagem do assunto (Wikipedia / Wikimedia Commons) ----------
+// Quando as fontes não têm foto utilizável, procura a imagem principal do artigo da Wikipedia
+// (em inglês) sobre a marca, o produto ou a pessoa da notícia. Só imagens de licença livre
+// (pilicense=free); o crédito (autor + licença) vem dos metadados do arquivo.
+
+const API_WIKIPEDIA = 'https://en.wikipedia.org/w/api.php';
+// Miniaturas do Wikimedia só existem em tamanhos padronizados (1280 funciona; 1600 não).
+const LARGURA_MINIATURA = 1280;
+// A descrição curta do artigo precisa indicar que o assunto é de tecnologia/negócios/ciência
+// (evita "Telegram" → telegrama, "Apple" → fruta).
+const DESCRICAO_TECH = /\b(software|app|application|service|company|corporation|conglomerate|brand|manufacturer|console|phone|smartphone|tablet|computer|laptop|video game|game|operating system|chip|processor|semiconductor|artificial intelligence|chatbot|language model|website|platform|social media|social network|messaging|browser|search engine|technology|electronics|device|spacecraft|rocket|satellite|telescope|space agency|automaker|electric vehicle|businessman|businesswoman|entrepreneur|executive|programming|protocol|cloud|internet|streaming|camera|wearable|television|startup|engineer|scientist|agency|government|regulator|exchange|bank|network|malware|cyber|encryption)\b/i;
+
+const semAcentoMin = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+async function apiWikipedia(params, { fetchImpl = fetch, timeoutMs = 10000 } = {}) {
+  const u = new URL(API_WIKIPEDIA);
+  for (const [k, v] of Object.entries({ action: 'query', format: 'json', formatversion: '2', ...params })) u.searchParams.set(k, v);
+  const res = await fetchImpl(u.href, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`Wikipedia HTTP ${res.status}`);
+  return res.json();
+}
+
+const PROPS_PAGINA = {
+  prop: 'pageimages|description', piprop: 'thumbnail|name', pithumbsize: String(LARGURA_MINIATURA), pilicense: 'free',
+};
+
+/** O título do artigo tem relação com o termo? (alguma palavra de 3+ letras em comum) */
+function tituloCombina(titulo, termo) {
+  const palavras = (t) => new Set(semAcentoMin(t).split(/[^a-z0-9]+/).filter((p) => p.length >= 3 || /\d/.test(p)));
+  const a = palavras(titulo);
+  return [...palavras(termo)].some((p) => a.has(p));
+}
+
+const paginaServe = (p, termo) => p && !p.missing && p.thumbnail?.source && p.pageimage
+  && DESCRICAO_TECH.test(p.description || '') && tituloCombina(p.title, termo);
+
+/** Crédito do arquivo (autor e licença) pelos metadados do Commons. */
+async function creditoArquivo(nomeArquivo, opts) {
+  const j = await apiWikipedia({ titles: `File:${nomeArquivo}`, prop: 'imageinfo', iiprop: 'extmetadata|url' }, opts);
+  const info = j?.query?.pages?.[0]?.imageinfo?.[0];
+  const meta = info?.extmetadata || {};
+  const limpo = (v) => decodificarEntidades(String(v || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  // Alguns autores trazem e-mail/usuário entre colchetes: fica só o nome.
+  const autor = limpo(meta.Artist?.value).replace(/\s*[[(].*$/, '').slice(0, 60) || 'autor desconhecido';
+  const licencaBruta = limpo(meta.LicenseShortName?.value);
+  const licenca = /public domain/i.test(licencaBruta) ? 'domínio público' : licencaBruta || 'licença livre';
+  return { autor, licenca, pagina: info?.descriptionurl || null };
+}
+
+/**
+ * Imagem livre do artigo da Wikipedia sobre `termo` (marca, produto, pessoa...). Tenta o título
+ * exato e depois a busca; valida JPEG/PNG e tamanho. Logos (SVG) voltam com modo 'logo' para
+ * serem exibidos inteiros. Devolve a imagem pronta para o post ou null. Nunca lança.
+ */
+export async function buscarImagemWikipedia(termo, opts = {}) {
+  const t = String(termo || '').trim();
+  if (t.length < 2) return null;
+  try {
+    let pagina = null;
+    const exato = await apiWikipedia({ titles: t, redirects: '1', ...PROPS_PAGINA }, opts);
+    const p0 = exato?.query?.pages?.[0];
+    if (paginaServe(p0, t)) pagina = p0;
+    if (!pagina) {
+      const busca = await apiWikipedia({
+        generator: 'search', gsrsearch: t, gsrlimit: '5', gsrnamespace: '0', ...PROPS_PAGINA,
+      }, opts);
+      const paginas = (busca?.query?.pages || []).sort((a, b) => (a.index ?? 99) - (b.index ?? 99));
+      pagina = paginas.find((p) => paginaServe(p, t)) || null;
+    }
+    if (!pagina) return null;
+    const v = await validarImagem(pagina.thumbnail.source.split('?')[0], opts);
+    if (!v) return null;
+    const { autor, licenca, pagina: paginaArquivo } = await creditoArquivo(pagina.pageimage, opts);
+    // Logo (SVG): o crédito cita a marca; slide e site mostram o logo inteiro, sem corte.
+    // PNG na Wikipedia costuma ser render de produto com fundo transparente: também inteiro.
+    const logo = /\.svg$/i.test(pagina.pageimage);
+    const inteira = !logo && v.tipo === 'image/png';
+    const quem = logo ? pagina.title.replace(/\s*\([^)]*\)\s*$/, '') : autor;
+    return {
+      ...v,
+      fonte: 'Wikimedia Commons',
+      autor: quem,
+      licenca,
+      credito: `${quem} / Wikimedia Commons (${licenca})`,
+      pagina: paginaArquivo,
+      assunto: pagina.title,
+      ...(logo ? { modo: 'logo' } : {}),
+      ...(inteira ? { modo: 'inteira' } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Termos para buscar a imagem do assunto, do mais específico ao mais geral: os indicados pela IA
+ * na redação (`assuntosImagem`), depois nomes próprios do título (sequências com maiúscula ou
+ * número) e a primeira tag.
+ */
+export function termosImagem(post) {
+  const termos = [];
+  const add = (t) => {
+    const limpo = String(t || '').replace(/\s+/g, ' ').trim();
+    if (limpo.length >= 2 && !termos.some((x) => semAcentoMin(x) === semAcentoMin(limpo))) termos.push(limpo);
+  };
+  for (const t of Array.isArray(post?.assuntosImagem) ? post.assuntosImagem : []) add(t);
+
+  const tags = new Set((post?.tags || []).map(semAcentoMin));
+  const palavras = String(post?.titulo || '').split(/\s+/);
+  const sequencias = [];
+  let atual = [];
+  palavras.forEach((bruta, i) => {
+    const p = bruta.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+]+$/gu, '');
+    const nomeProprio = /^\p{Lu}/u.test(p) || (/\d/.test(p) && atual.length > 0);
+    // A primeira palavra é maiúscula por ser início de frase: só conta se também for tag.
+    const vale = p && nomeProprio && (i > 0 || tags.has(semAcentoMin(p)));
+    if (vale) atual.push(p);
+    if (!vale || /[,:;]$/.test(bruta)) {
+      if (atual.length) sequencias.push(atual.join(' '));
+      atual = [];
+    }
+  });
+  if (atual.length) sequencias.push(atual.join(' '));
+  // Sequências mais longas (mais específicas) primeiro.
+  sequencias.sort((a, b) => b.split(' ').length - a.split(' ').length).forEach(add);
+  if (post?.tags?.[0]) add(post.tags[0]);
+  return termos.slice(0, 5);
+}
+
+/**
+ * Imagem da notícia, em ordem: foto das matérias-fonte → imagem livre do assunto na Wikipedia →
+ * imagem de reserva da editoria. Sempre devolve uma imagem.
+ */
+export async function resolverImagem({ candidatos = [], post }, opts = {}) {
+  const daFonte = await escolherImagem(candidatos, opts);
+  if (daFonte) return daFonte;
+  for (const termo of termosImagem(post)) {
+    const img = await buscarImagemWikipedia(termo, opts);
+    if (img) return img;
+  }
+  const { url, largura, altura, tipo, fonte, autor, licenca, credito, pagina } = imagemReserva(post?.categoria);
+  return {
+    url, largura, altura, tipo, fonte, autor, licenca, credito, pagina, reserva: true,
+  };
+}
+
 // ---------- backfill ----------
 export function lerArgs(argv) {
   const args = { backfill: false, dias: 7, slug: '', dryRun: false };
@@ -229,13 +379,10 @@ export async function backfill(raiz, { dias = 7, slug = '', dryRun = false, fetc
         motivos.push(`${f.nome}: ${e?.message || e}`);
       }
     }
-    const img = await escolherImagem(candidatos, { fetchImpl });
-    if (!img) {
-      log(`${entrada.slug}: sem imagem utilizável (${motivos.join('; ') || `${candidatos.length} candidata(s) inválida(s)`})`);
-      resultado.push({ slug: entrada.slug, motivo: motivos.join('; ') || 'candidatas inválidas (tamanho/formato)' });
-      continue;
-    }
-    log(`${entrada.slug}: ${img.fonte} ${img.largura}x${img.altura} ${img.url}`);
+    // Sempre resolve: fonte → assunto na Wikipedia → reserva da editoria.
+    const img = await resolverImagem({ candidatos, post }, { fetchImpl });
+    const origem = img.reserva ? 'reserva da editoria' : img.assunto ? `assunto "${img.assunto}"` : 'matéria-fonte';
+    log(`${entrada.slug}: ${origem} · ${img.fonte} ${img.largura}x${img.altura} ${img.url}${motivos.length ? ` (fontes: ${motivos.join('; ')})` : ''}`);
     resultado.push({ slug: entrada.slug, imagem: img });
     if (dryRun) continue;
     // Insere `imagem` logo depois de porQueImporta (antes de fontes), como em publicarPost.
@@ -246,7 +393,7 @@ export async function backfill(raiz, { dias = 7, slug = '', dryRun = false, fetc
     }
     if (!novo.imagem) novo.imagem = img;
     await escreverJsonAtomico(arquivo, novo);
-    entrada.imagem = { url: img.url, fonte: img.fonte };
+    entrada.imagem = entradaImagemIndice(img);
     alterouIndex = true;
   }
   if (alterouIndex) await escreverJsonAtomico(path.join(raiz, 'index.json'), idx);

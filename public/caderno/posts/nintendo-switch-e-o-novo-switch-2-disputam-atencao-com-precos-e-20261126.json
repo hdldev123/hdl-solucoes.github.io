@@ -41,6 +41,19 @@
     }
   ],
   "porQueImporta": "A coexistência das duas gerações de consoles da Nintendo no mercado brasileiro oferece aos consumidores diferentes patamares de escolha entre investimento financeiro e desempenho técnico, permitindo que tanto jogadores focados em custo-benefício quanto entusiastas de tecnologia encontrem opções adequadas aos seus perfis.",
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Nintendo_Switch_logo.svg/1280px-Nintendo_Switch_logo.svg.png",
+    "largura": 1280,
+    "altura": 1280,
+    "tipo": "image/png",
+    "fonte": "Wikimedia Commons",
+    "autor": "Nintendo Switch",
+    "licenca": "domínio público",
+    "credito": "Nintendo Switch / Wikimedia Commons (domínio público)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_logo.svg",
+    "assunto": "Nintendo Switch",
+    "modo": "logo"
+  },
   "fontes": [
     {
       "nome": "Canaltech",

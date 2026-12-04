@@ -47,6 +47,23 @@
     }
   ],
   "porQueImporta": "A queda no valor de comercialização do Galaxy Tab S10 FE Plus representa uma oportunidade vantajosa para profissionais liberais, estudantes e usuários brasileiros que buscam um dispositivo de tela ampla para tarefas diárias de escritório, estudos e consumo multimídia sem precisar arcar com o custo de acessórios avulsos como a caneta digital.",
+  "assuntosImagem": [
+    "Samsung Galaxy Tab",
+    "Samsung"
+  ],
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Samsung_galaxy_tab.png/1280px-Samsung_galaxy_tab.png",
+    "largura": 1280,
+    "altura": 960,
+    "tipo": "image/png",
+    "fonte": "Wikimedia Commons",
+    "autor": "KA KIT",
+    "licenca": "domínio público",
+    "credito": "KA KIT / Wikimedia Commons (domínio público)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_galaxy_tab.png",
+    "assunto": "Samsung Galaxy Tab",
+    "modo": "inteira"
+  },
   "fontes": [
     {
       "nome": "Canaltech",

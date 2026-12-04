@@ -69,7 +69,8 @@ test('página do post: head, OG, JSON-LD válido e sem </script> injetado', () =
   assert.equal((html.match(/name="description"/g) || []).length, 1);
   assert.match(html, /<link rel="canonical" href="https:\/\/exemplo\.test\/caderno\/novo-modelo-20261125\/"/);
   assert.match(html, /property="og:type" content="article"/);
-  assert.match(html, /property="og:image" content="https:\/\/exemplo\.test\/caderno\/og-caderno\.png"/);
+  // Post de teste sem imagem e categoria 'ia': usa a imagem de reserva da editoria.
+  assert.match(html, /property="og:image" content="https:\/\/upload\.wikimedia\.org\/[^"]+Valkyrie[^"]+"/);
   assert.match(html, /property="article:tag" content="modelos"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(html, /type="application\/rss\+xml"/);
@@ -174,15 +175,18 @@ test('post com foto usa a foto da matéria-fonte no og:image, twitter:image e JS
   assert.match(html, /property="og:image" content="https:\/\/img\.fonte\.test\/foto\.jpg"/);
   assert.match(html, /property="og:image:width" content="1600"/);
   assert.match(html, /property="og:image:height" content="900"/);
-  assert.match(html, /property="og:image:alt" content="[^"]*foto: Fonte Teste\)"/);
+  assert.match(html, /property="og:image:alt" content="[^"]*imagem: Fonte Teste\)"/);
   assert.match(html, /name="twitter:image" content="https:\/\/img\.fonte\.test\/foto\.jpg"/);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(ld.image, ['https://img.fonte.test/foto.jpg', 'https://exemplo.test/caderno/og-caderno.png']);
 });
 
-test('imagemCompartilhamento: sem foto (ou foto sem https) cai na arte fixa; sem dimensões, omite width/height', () => {
-  assert.equal(imagemCompartilhamento({ titulo: 'x' }, SITE).url, 'https://exemplo.test/caderno/og-caderno.png');
-  assert.equal(imagemCompartilhamento({ titulo: 'x', imagem: { url: 'http://inseguro.test/a.jpg' } }, SITE).url, 'https://exemplo.test/caderno/og-caderno.png');
+test('imagemCompartilhamento: post sem foto (ou sem https) usa a reserva da editoria; lista usa a arte fixa', () => {
+  const reservaSeg = imagemCompartilhamento({ titulo: 'x', categoria: 'seguranca' }, SITE);
+  assert.match(reservaSeg.url, /^https:\/\/upload\.wikimedia\.org\/.+Padlock/);
+  assert.match(reservaSeg.alt, /Wikimedia Commons/);
+  assert.match(imagemCompartilhamento({ titulo: 'x', imagem: { url: 'http://inseguro.test/a.jpg' } }, SITE).url, /wikimedia/);
+  assert.equal(imagemCompartilhamento(null, SITE).url, 'https://exemplo.test/caderno/og-caderno.png');
   const html = montarPaginaPost(TEMPLATE, post({ imagem: { url: 'https://img.fonte.test/b.png' } }), SITE);
   assert.match(html, /property="og:image" content="https:\/\/img\.fonte\.test\/b\.png"/);
   assert.doesNotMatch(html, /og:image:width/);
