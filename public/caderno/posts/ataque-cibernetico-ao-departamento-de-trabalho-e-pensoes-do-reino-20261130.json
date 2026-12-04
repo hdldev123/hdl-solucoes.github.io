@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O incidente evidencia os riscos crescentes associados ao uso de inteligência artificial em ataques cibernéticos contra infraestruturas críticas e serviços públicos essenciais. Para empresas, desenvolvedores e órgãos governamentais no Brasil e no mundo, o episódio reforça a urgência de investir em resiliência digital, monitoramento avançado e defesas automatizadas robustas para mitigar ameaças cada vez mais sofisticadas.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/68df/live/2816d9b0-ece8-11f1-bea7-dbdff43ac2cf.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O lançamento do Motorola Signature 27 eleva o sarrafo para o mercado de smartphones ultra premium no Brasil ao introduzir componentes de última geração antes de seus concorrentes diretos. Para desenvolvedores e usuários, a chegada de um hardware tão potente com suporte prolongado de atualizações sinaliza uma nova fase na longevidade e na capacidade de processamento local para inteligência artificial e aplicativos complexos.",
+  "imagem": {
+    "url": "https://media.wired.com/photos/6b10dc01b13083be21219660/191:100/w_1280,c_limit/Review--Motorola-Signature-27.jpg",
+    "largura": 1200,
+    "altura": 628,
+    "tipo": "image/jpeg",
+    "fonte": "Wired"
+  },
   "fontes": [
     {
       "nome": "Tecnoblog",

@@ -44,6 +44,13 @@
     }
   ],
   "porQueImporta": "O incidente destaca a urgência de governos e grandes organizações atualizarem sua infraestrutura digital e manterem defesas cibernéticas robustas para proteger serviços essenciais contra ameaças cada vez mais complexas.",
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8250/live/ce59c850-eb44-11f1-867f-2ba50c8646d5.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
   "fontes": [
     {
       "nome": "BBC Technology",

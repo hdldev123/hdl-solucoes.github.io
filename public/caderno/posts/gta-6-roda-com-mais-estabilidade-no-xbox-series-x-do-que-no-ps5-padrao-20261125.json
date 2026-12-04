@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A avaliação técnica de GTA 6 demonstra como otimizações de hardware e recursos avançados de tela influenciam diretamente a experiência de entretenimento em eletrônicos de consumo no Brasil, orientando desenvolvedores e consumidores sobre as reais capacidades dos consoles atuais.",
+  "imagem": {
+    "url": "https://www.engadget.com/img/gallery/can-you-play-gta-6-from-an-external-hard-drive-on-ps5-or-xbox-series-xs/l-intro-1795642883.jpg",
+    "largura": 1600,
+    "altura": 899,
+    "tipo": "image/jpeg",
+    "fonte": "Engadget"
+  },
   "fontes": [
     {
       "nome": "Tecnoblog",

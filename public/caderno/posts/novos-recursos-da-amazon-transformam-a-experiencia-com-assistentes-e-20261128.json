@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "As novidades apresentadas pela Amazon impactam diretamente o ecossistema de casas inteligentes e o mercado de dispositivos conectados no Brasil e no exterior. Para desenvolvedores e usuários, a expansão de recursos baseados em inteligência artificial generativa e a integração entre telas e aplicativos móveis sinalizam uma tendência contínua de automação residencial mais intuitiva e centralizada, exigindo atenção às novas opções de assinatura e privacidade.",
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/LR6B6927_e6db04.jpeg?quality=90&strip=all&crop=0%2C6.9923008450148%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
   "fontes": [
     {
       "nome": "The Verge",

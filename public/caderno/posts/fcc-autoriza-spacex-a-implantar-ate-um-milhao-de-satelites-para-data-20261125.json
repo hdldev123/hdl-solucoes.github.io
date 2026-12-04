@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A autorização concedida à SpaceX sinaliza uma mudança importante no panorama regulatório para a infraestrutura de inteligência artificial e computação em grande escala. Embora o projeto ainda enfrente severos desafios técnicos, financeiros e logísticos para se concretizar, o aval da FCC abre precedente para que empresas de tecnologia busquem alternativas espaciais para suprir a demanda massiva por energia e capacidade de processamento, redefinindo o futuro dos data centers e o gerenciamento de órbitas terrestres.",
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/YGI1NSKYyuZGF5vL5X5D0FGN1L8=/4096x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/U/x/6cSdSsTYerAHHHmQWfXw/hs8acxbw0aagman.jfif",
+    "largura": 4096,
+    "altura": 2304,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
   "fontes": [
     {
       "nome": "Ars Technica",

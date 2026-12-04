@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "O caso ilustra os conflitos regulatórios e sociais em torno da adoção massiva de tecnologias generativas em ambientes de ensino, servindo de alerta para empresas de tecnologia e instituições sobre a importância do controle pedagógico e do respeito à privacidade e escolha dos usuários e gestores educacionais.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/43b416aaef7cf351570f1128d7dc7e44a61edb82/643_0_7200_5760/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

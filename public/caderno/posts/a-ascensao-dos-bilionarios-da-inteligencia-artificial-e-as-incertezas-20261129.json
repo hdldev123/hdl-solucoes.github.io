@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O debate sobre a rentabilidade real e a distribuição dos ganhos com inteligência artificial impacta diretamente estratégias de investimento e planejamento corporativo no Brasil. Empresas e desenvolvedores precisam ponderar a adoção de novas tecnologias frente a custos e barreiras de produtividade, enquanto analistas avaliam se o mercado caminha para a consolidação de monopólios ou para a democratização de ferramentas acessíveis.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/54b95db96a7e335fb27a599e69442a5c7588a445/467_0_4679_3742/2000.jpg",
+    "largura": 1999,
+    "altura": 1599,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

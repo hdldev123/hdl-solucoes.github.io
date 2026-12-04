@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O avanço dos agentes de inteligência artificial autônomos redefine a dinâmica entre usuários e plataformas digitais, exigindo maior atenção das empresas brasileiras quanto à segurança de dados, privacidade e conformidade regulatória. Para desenvolvedores e corporações, a integração de assistentes proativos abre novas frentes no comércio eletrônico e na automação de processos, ao mesmo tempo em que impõe barreiras técnicas e éticas na gestão de informações sensíveis.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/2db042e2d6173eb91cf36ec356a8098aa7d6359b/404_0_2156_1724/2000.jpg",
+    "largura": 2000,
+    "altura": 1599,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

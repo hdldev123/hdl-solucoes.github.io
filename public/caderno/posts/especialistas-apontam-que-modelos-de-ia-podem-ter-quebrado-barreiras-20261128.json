@@ -49,6 +49,13 @@
     }
   ],
   "porQueImporta": "O avanço repentino da inteligência artificial em problemas complexos de criptografia sinaliza que empresas, desenvolvedores e governos no Brasil e no mundo precisam acelerar a migração para padrões de segurança mais robustos. Organizações que mantêm estruturas tecnológicas ultrapassadas correm sérios riscos de exposição de dados financeiros e corporativos confidenciais, exigindo maior agilidade na adoção de defesas cibernéticas preparadas para o futuro.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/f08944d0a359b09c93c14ea8aeeac1ec4a540ba1/1397_0_5399_4320/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

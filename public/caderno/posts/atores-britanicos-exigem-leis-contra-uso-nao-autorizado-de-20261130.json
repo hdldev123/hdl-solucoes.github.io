@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A discussão sobre o uso não autorizado de imagem e voz por sistemas de inteligência artificial impacta diretamente o ecossistema tecnológico e criativo, exigindo que desenvolvedores de software, empresas de mídia e criadores de conteúdo estabeleçam novas diretrizes de conformidade jurídica e ética no Brasil e no mundo.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/0d266513222ceac3ae77953bdefe16489049abb0/0_0_5000_4000/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

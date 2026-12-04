@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "Para empresas e desenvolvedores no Brasil, a chegada do Gemini 4 Live e do Gemini 4 Live Translate abre espaço para a criação de agentes de voz e sistemas de atendimento mais responsivos e naturais. A redução de latência e a inclusão de vozes com sotaques locais, incluindo opções para o Brasil, facilitam a implementação de soluções conversacionais em tempo real em aplicativos, centrais de atendimento e ferramentas de colaboração global.",
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png",
+    "largura": 1300,
+    "altura": 731,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
   "fontes": [
     {
       "nome": "Google Blog",

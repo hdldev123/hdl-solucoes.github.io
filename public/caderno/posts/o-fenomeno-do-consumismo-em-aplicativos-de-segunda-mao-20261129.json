@@ -44,6 +44,13 @@
     }
   ],
   "porQueImporta": "Compreender os mecanismos psicológicos e comportamentais por trás dos marketplaces digitais é essencial para empresas, desenvolvedores de interfaces e usuários no Brasil. O estudo do design de produtos voltados ao engajamento e a análise do impacto de notificações e algoritmos ajudam a promover um ecossistema digital mais transparente e equilibrado.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/6849cebc9e2cb1a0a6e85c8c1c710d8d91142b42/651_1770_4237_3387/2000.jpg",
+    "largura": 2000,
+    "altura": 1599,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",

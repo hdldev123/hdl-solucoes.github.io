@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "O incidente reforça a vulnerabilidade de processos corporativos e pessoais que dependem unicamente de aplicativos móveis para autenticação de dois fatores. Para empresas e desenvolvedores no Brasil, o caso evidencia a importância crítica de manter procedimentos rígidos de homologação de atualizações e de sempre contar com métodos alternativos de acesso, como códigos de backup impressos ou chaves de segurança físicas, evitando paralisações operacionais em caso de falhas repentinas de software.",
+  "imagem": {
+    "url": "https://www.bleepstatic.com/content/hl-images/2024/07/31/google-authenticator.jpg",
+    "largura": 1600,
+    "altura": 900,
+    "tipo": "image/jpeg",
+    "fonte": "BleepingComputer"
+  },
   "fontes": [
     {
       "nome": "TechCrunch",

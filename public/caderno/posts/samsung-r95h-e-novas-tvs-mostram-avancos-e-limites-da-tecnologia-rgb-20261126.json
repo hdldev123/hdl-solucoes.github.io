@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "A evolução dos televisores com painéis RGB LED e Mini LED impacta diretamente o mercado de eletrônicos de consumo no Brasil, oferecendo aos usuários e profissionais de tecnologia novas opções de alta fidelidade visual e brilho. Para o setor corporativo e de desenvolvimento de conteúdos audiovisuais, acompanhar essas mudanças tecnológicas é essencial para garantir a compatibilidade e a correta exibição de materiais com amplos espaços de cor em diferentes dispositivos.",
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268593_Samsung_R95H_RGB_LED_TV_JHiggins_0014.jpg?quality=90&strip=all&crop=0%2C7.6134042997563%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
   "fontes": [
     {
       "nome": "The Verge",

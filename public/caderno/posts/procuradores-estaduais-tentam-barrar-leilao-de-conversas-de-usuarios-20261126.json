@@ -45,6 +45,13 @@
     }
   ],
   "porQueImporta": "O caso envolvendo a falência da Character.AI estabelece um precedente crítico sobre os limites legais e éticos no tratamento de dados sensíveis de usuários por empresas de tecnologia em insolvência. Para o mercado e desenvolvedores, a forte intervenção regulatória demonstra que promessas de privacidade e a proteção de dados de menores não podem ser ignoradas ou comercializadas através de processos de recuperação judicial, sinalizando um cerco regulatório mais rígido sobre o destino de informações confidenciais de inteligência artificial.",
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25557391/STK278_character_ai_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
   "fontes": [
     {
       "nome": "The Verge",

@@ -46,6 +46,13 @@
     }
   ],
   "porQueImporta": "Para o mercado corporativo, desenvolvedores e profissionais de tecnologia no Brasil, o sucesso colossal de Grand Theft Auto VI evidencia que a busca cega por eficiência e automação por meio de inteligência artificial nem sempre atende às demandas por profundidade, conexão humana e valor artístico. A obra serve como estudo de caso sobre como o tempo de maturação, o planejamento minucioso e o foco na experiência do usuário continuam sendo diferenciais competitivos insubstituíveis em produtos digitais complexos.",
+  "imagem": {
+    "url": "https://media.guim.co.uk/ef5fa26a7887426e1b7a631c556eccd3610d759b/478_0_2700_2160/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
   "fontes": [
     {
       "nome": "The Guardian",
