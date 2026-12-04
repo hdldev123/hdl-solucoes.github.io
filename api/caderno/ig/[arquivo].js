@@ -48,10 +48,10 @@ export async function processar({
     // Foto da notícia (campo `imagem`). Se o post tem foto mas ela falhou agora, o slide sai sem
     // foto com cache curto, para a próxima requisição tentar de novo em vez de fixar por 1 ano.
     // O último slide (CTA escuro) não usa foto.
-    const { foto, falhou } = n < total
+    const { foto, imagem, falhou } = n < total
       ? await carregarFotoPost(post, { fetchFn: fetchFoto })
-      : { foto: null, falhou: false };
-    const corpo = await renderizarSlide(post, n, { foto });
+      : { foto: null, imagem: null, falhou: false };
+    const corpo = await renderizarSlide(post, n, { foto, imagem });
     return {
       status: 200,
       headers: {

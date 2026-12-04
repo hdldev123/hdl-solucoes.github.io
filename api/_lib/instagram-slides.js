@@ -7,9 +7,17 @@
 // Pipeline: layout satori (SVG) → resvg (RGBA) → JPEG. O Instagram só aceita JPEG por URL pública.
 import {
   LARGURA, ALTURA, MARGEM, CORES, editoria, limpar, caixaAlta, baixarFoto,
-  div, fotoCobrindo, gradiente, logo, selo, chip, rotulo, rodape, manchete, partesUltimaPalavra,
+  div, fotoNaCaixa, imagemInteira, gradiente, logo, selo, chip, rotulo, rodape, manchete, partesUltimaPalavra,
   renderizarJpeg,
 } from './instagram-base.js';
+import { imagemReserva, creditoImagem } from './imagens-reserva.js';
+
+/** "Foto: ..." (ou "Imagem: ..." para logos) a partir da imagem do post. */
+export function textoCredito(imagem) {
+  const credito = limpar(creditoImagem(imagem));
+  if (!credito) return '';
+  return `${imagem?.modo === 'logo' ? 'Imagem' : 'Foto'}: ${credito}`;
+}
 
 export { LARGURA, ALTURA };
 
@@ -27,7 +35,8 @@ export function descreverSlides(post) {
     titulo: limpar(post?.titulo),
     subtitulo: limpar(post?.subtitulo),
     foto: urlFoto,
-    credito: urlFoto ? limpar(post?.imagem?.fonte) : '',
+    modo: urlFoto ? post?.imagem?.modo || null : null,
+    credito: urlFoto ? textoCredito(post.imagem) : '',
   }];
 
   const pontos = (Array.isArray(post?.pontosChave) ? post.pontosChave : [])
@@ -61,14 +70,20 @@ export function contarSlides(post) {
 }
 
 /**
- * Baixa a foto da capa do post (JPEG/PNG). Devolve { foto, falhou }: `falhou` indica que o post
- * tinha imagem mas ela não pôde ser usada (o endpoint encurta o cache nesse caso).
+ * Baixa a imagem do post (JPEG/PNG). Sem imagem, ou se ela não baixar, usa a imagem de reserva
+ * da editoria. Devolve { foto, imagem, falhou }: `imagem` é a que foi de fato usada (para o
+ * crédito e o modo) e `falhou` indica que a imagem do post não pôde ser usada (o endpoint encurta
+ * o cache nesse caso, para tentar de novo).
  */
 export async function carregarFotoPost(post, { fetchFn = fetch } = {}) {
-  const url = post?.imagem?.url;
-  if (!url) return { foto: null, falhou: false };
-  const foto = await baixarFoto(url, { fetchFn });
-  return { foto, falhou: !foto };
+  const propria = post?.imagem?.url ? post.imagem : null;
+  if (propria) {
+    const foto = await baixarFoto(propria.url, { fetchFn });
+    if (foto) return { foto, imagem: propria, falhou: false };
+  }
+  const reserva = imagemReserva(post?.categoria);
+  const foto = await baixarFoto(reserva.url, { fetchFn });
+  return { foto, imagem: foto ? reserva : null, falhou: Boolean(propria) || !foto };
 }
 
 /* ---------- Peças do Caderno ---------- */
@@ -103,14 +118,21 @@ const rodapeClaro = (indicador, corIndicador) => rodape({
 });
 
 // Crédito da foto no creme, logo abaixo da foto, alinhado à direita.
-const credito = (fonte, top) => (fonte ? div({
-  position: 'absolute', right: MARGEM, top, fontFamily: 'Inter', fontWeight: 600, fontSize: 20, color: CORES.cinza,
-}, `Foto: ${fonte}`) : null);
+// O texto vem pronto ("Foto: autor / Wikimedia Commons (licença)") e quebra em até 2 linhas.
+// Fica à direita do chip da editoria, na largura que sobra (estimada pelo tamanho do rótulo).
+const credito = (texto, top, rotuloChip = '') => {
+  if (!texto) return null;
+  const larguraChip = Math.round(rotuloChip.length * 19.5 + 48);
+  const maxWidth = Math.max(300, LARGURA - 2 * MARGEM - larguraChip - 32);
+  return div({
+    position: 'absolute', right: MARGEM, top, maxWidth, justifyContent: 'flex-end', textAlign: 'right', fontFamily: 'Inter', fontWeight: 600, fontSize: 17, lineHeight: 1.3, color: CORES.cinza, lineClamp: 2,
+  }, texto);
+};
 
 // Topo dos slides internos: com foto, uma faixa da foto com selo e logo por cima; sem foto, a
 // faixa fina da editoria. O crédito da foto fica só na capa.
 const ALTURA_FAIXA = 340;
-function topoInterno(foto, cor) {
+function topoInterno(foto, cor, modo) {
   if (!foto) {
     return [
       div({
@@ -120,40 +142,46 @@ function topoInterno(foto, cor) {
       logo({ posicao: { right: MARGEM, top: 80 } }),
     ];
   }
+  const ehLogo = imagemInteira(modo);
   return [
-    fotoCobrindo(foto, {
+    fotoNaCaixa(foto, {
       left: 0, top: 0, width: LARGURA, height: ALTURA_FAIXA,
-    }),
-    gradiente({
+    }, modo),
+    ehLogo ? null : gradiente({
       left: 0, top: 0, width: LARGURA, height: ALTURA_FAIXA,
     }, 'rgba(0,0,0,0.6)', 'rgba(0,0,0,0.15)'),
     div({
       position: 'absolute', left: 0, top: ALTURA_FAIXA, width: LARGURA, height: 12, backgroundColor: cor,
     }),
     div({ position: 'absolute', left: MARGEM, top: 72 }, seloCaderno()),
-    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 70 } }),
-  ];
+    logo({ cor: ehLogo ? CORES.tinta : CORES.creme, posicao: { right: MARGEM, top: 70 } }),
+  ].filter(Boolean);
 }
 
 /* ---------- Layouts ---------- */
 
 // Capa com foto: foto sangrada no topo, selo e logo sobre ela, chip da editoria na divisa com o
 // creme e a manchete embaixo.
-function layoutCapaComFoto(s, foto) {
+function layoutCapaComFoto(s, foto, imagem) {
   const ed = editoria(s.categoria);
+  const modo = imagem?.modo;
+  const ehLogo = imagemInteira(modo);
   return [
-    fotoCobrindo(foto, {
+    fotoNaCaixa(foto, {
       left: 0, top: 0, width: LARGURA, height: ALTURA_FOTO,
-    }),
-    gradiente({
+    }, modo),
+    ehLogo ? null : gradiente({
       left: 0, top: 0, width: LARGURA, height: 300,
     }, 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0)'),
-    gradiente({
+    ehLogo ? null : gradiente({
       left: 0, top: ALTURA_FOTO - 220, width: LARGURA, height: 220,
     }, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.5)'),
+    ehLogo ? div({
+      position: 'absolute', left: 0, top: ALTURA_FOTO - 2, width: LARGURA, height: 2, backgroundColor: CORES.filete,
+    }) : null,
     div({ position: 'absolute', left: MARGEM, top: 72 }, seloCaderno()),
-    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 70 } }),
-    credito(s.credito, ALTURA_FOTO + 18),
+    logo({ cor: ehLogo ? CORES.tinta : CORES.creme, posicao: { right: MARGEM, top: 70 } }),
+    credito(textoCredito(imagem), ALTURA_FOTO + 12, s.rotulo),
     div(
       { position: 'absolute', left: MARGEM, top: ALTURA_FOTO - 33 },
       chip(s.rotulo, { fundo: ed.cor, cor: ed.textoChip }),
@@ -193,13 +221,13 @@ function layoutCapaSemFoto(s) {
   ];
 }
 
-function layoutPontos(s, n, total, { categoria, foto }) {
+function layoutPontos(s, n, total, { categoria, foto, imagem }) {
   const ed = editoria(categoria);
   const maxChars = Math.max(...s.pontos.map((p) => p.length));
   const fonte = maxChars > 150 ? 36 : 40;
   const linhas = s.numerar ? 6 : 12;
   return [
-    ...topoInterno(foto, ed.cor),
+    ...topoInterno(foto, ed.cor, imagem?.modo),
     div(
       {
         position: 'absolute', left: MARGEM, right: MARGEM, top: foto ? ALTURA_FAIXA + 60 : 230, bottom: foto ? 220 : 280, flexDirection: 'column', justifyContent: 'center',
@@ -254,7 +282,7 @@ function vnodeSlide(s, n, total, contexto) {
   const { foto } = contexto;
   let conteudo;
   let fundo = CORES.creme;
-  if (s.tipo === 'capa') conteudo = foto ? layoutCapaComFoto(s, foto) : layoutCapaSemFoto(s);
+  if (s.tipo === 'capa') conteudo = foto ? layoutCapaComFoto(s, foto, contexto.imagem) : layoutCapaSemFoto(s);
   else if (s.tipo === 'pontos') conteudo = layoutPontos(s, n, total, contexto);
   else {
     conteudo = layoutCta(s);
@@ -280,10 +308,12 @@ export async function renderizarSlide(post, n, opcoes = {}) {
   }
   const slide = slides[n - 1];
   const usaFoto = slide.tipo !== 'cta';
-  let { foto } = opcoes;
-  if (usaFoto && foto === undefined) ({ foto } = await carregarFotoPost(post, opcoes));
+  // `imagem` = a imagem de fato desenhada (a do post ou a reserva), para crédito e modo.
+  let { foto, imagem = post?.imagem } = opcoes;
+  if (usaFoto && foto === undefined) ({ foto, imagem } = await carregarFotoPost(post, opcoes));
   return renderizarJpeg(vnodeSlide(slide, n, slides.length, {
     foto: usaFoto ? foto : null,
+    imagem,
     categoria: post?.categoria,
   }));
 }

@@ -4,6 +4,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { imagemReserva, creditoImagem } from '../../api/_lib/imagens-reserva.js';
 
 export const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
 export const LIMITE_LISTA = 30;
@@ -97,17 +98,20 @@ const LINK_RSS = '<link rel="alternate" type="application/rss+xml" title="Cadern
  * senão a arte fixa do Caderno.
  */
 export function imagemCompartilhamento(post, site) {
-  const url = post?.imagem?.url;
-  if (typeof url === 'string' && /^https:\/\//i.test(url)) {
+  if (!post) {
     return {
-      url,
-      largura: Number(post.imagem.largura) || null,
-      altura: Number(post.imagem.altura) || null,
-      alt: post.imagem.fonte ? `${post.titulo} (foto: ${post.imagem.fonte})` : post.titulo,
+      url: urlImagem(site), largura: 1200, altura: 630, alt: OG_ALT,
     };
   }
+  // Notícia sem imagem (ou com URL que não é https): a imagem de reserva da editoria.
+  const propria = typeof post.imagem?.url === 'string' && /^https:\/\//i.test(post.imagem.url);
+  const imagem = propria ? post.imagem : imagemReserva(post.categoria);
+  const credito = creditoImagem(imagem);
   return {
-    url: urlImagem(site), largura: 1200, altura: 630, alt: OG_ALT,
+    url: imagem.url,
+    largura: Number(imagem.largura) || null,
+    altura: Number(imagem.altura) || null,
+    alt: credito ? `${post.titulo} (imagem: ${credito})` : post.titulo,
   };
 }
 

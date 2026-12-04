@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import jpeg from 'jpeg-js';
 import {
-  LARGURA, ALTURA, descreverSlides, contarSlides, renderizarSlide,
+  LARGURA, ALTURA, descreverSlides, contarSlides, renderizarSlide, carregarFotoPost, textoCredito,
 } from '../_lib/instagram-slides.js';
 import { processar, CACHE_LONGO, CACHE_CURTO } from '../caderno/ig/[arquivo].js';
 
@@ -107,7 +107,8 @@ test('endpoint: erro inesperado retorna 500 sem vazar detalhes', async () => {
 test('endpoint: 200 com JPEG e cache longo', async () => {
   const post = await postReal();
   const r = await processar({
-    arquivo: `${post.slug}.2.jpg`, fetchFn: async () => respostaJson({ ...post, imagem: undefined }), fetchFoto: semRede, env,
+    // Sem imagem no post: usa a reserva da editoria (baixada aqui pelo fetch falso).
+    arquivo: `${post.slug}.2.jpg`, fetchFn: async () => respostaJson({ ...post, imagem: undefined }), fetchFoto: async () => respostaFoto(jpegFalso()), env,
   });
   assert.equal(r.status, 200);
   assert.equal(r.headers['Content-Type'], 'image/jpeg');
@@ -156,7 +157,7 @@ const comFoto = {
 test('capa leva URL e crédito da foto; sem imagem, sem crédito', () => {
   const [capa] = descreverSlides(comFoto);
   assert.equal(capa.foto, 'https://img.exemplo.test/foto.jpg');
-  assert.equal(capa.credito, 'Exemplo');
+  assert.equal(capa.credito, 'Foto: Exemplo');
   const [semFoto] = descreverSlides(base);
   assert.equal(semFoto.foto, null);
   assert.equal(semFoto.credito, '');
@@ -204,4 +205,39 @@ test('endpoint: slide final (CTA) não baixa foto', async () => {
   });
   assert.equal(r.status, 200);
   assert.equal(r.headers['Cache-Control'], CACHE_LONGO);
+});
+
+/* ---------- reserva da editoria e logos ---------- */
+
+test('sem imagem no post, usa a reserva da editoria (e o crédito dela)', async () => {
+  const pedidas = [];
+  const fetchFn = async (url) => { pedidas.push(url); return respostaFoto(jpegFalso()); };
+  const r = await carregarFotoPost({ ...base, categoria: 'seguranca' }, { fetchFn });
+  assert.ok(r.foto);
+  assert.equal(r.falhou, false);
+  assert.equal(r.imagem.reserva, true);
+  assert.match(pedidas[0], /Padlock/);
+  assert.match(textoCredito(r.imagem), /^Foto: Tomasz Sienicki \/ Wikimedia Commons/);
+});
+
+test('imagem do post que falha cai na reserva, mas marca falhou (cache curto)', async () => {
+  const fetchFn = async (url) => (url.includes('exemplo.test') ? { ok: false, status: 404 } : respostaFoto(jpegFalso()));
+  const r = await carregarFotoPost(comFoto, { fetchFn });
+  assert.ok(r.foto);
+  assert.equal(r.imagem.reserva, true);
+  assert.equal(r.falhou, true);
+});
+
+test('logo (modo logo) renderiza inteiro e o crédito diz "Imagem:"', async () => {
+  const logoPost = {
+    ...comFoto,
+    imagem: {
+      url: 'https://upload.wikimedia.org/logo.png', modo: 'logo', fonte: 'Wikimedia Commons', credito: 'Telegram / Wikimedia Commons (domínio público)',
+    },
+  };
+  assert.equal(descreverSlides(logoPost)[0].credito, 'Imagem: Telegram / Wikimedia Commons (domínio público)');
+  for (const n of [1, 2]) {
+    const img = jpeg.decode(await renderizarSlide(logoPost, n, { fetchFn: async () => respostaFoto(jpegFalso(600, 600)) }));
+    assert.equal(img.width, LARGURA);
+  }
 });
