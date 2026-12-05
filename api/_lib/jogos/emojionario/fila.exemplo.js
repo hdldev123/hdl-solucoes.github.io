@@ -1,0 +1,61 @@
+// Fila de exemplo do Emojionário: pública e inventada (títulos e frases fictícios), usada só no ensaio e na máquina do dev.
+// Nunca repete item da fila real (o gancho scripts/jogos/emojionario/fila.mjs recusa).
+export default {
+  versao: 1,
+  formato: 'aberto',
+  jogo: 'emojionario',
+  inicio: null,
+  fila: {
+    versao: 1,
+    jogo: 'emojionario',
+    geradoEm: '2026-12-05T12:00:00.000Z',
+    rascunho: false,
+    dias: [
+      {
+        dia: 1,
+        categoria: 'filme',
+        emojis: '🍭🚀🪐',
+        extra: '🦸 🏆',
+        opcoes: ['Capitão Pirulito no Planeta Bolha', 'A Lagosta Astronauta', 'Doce Sonho de Júpiter', 'O Foguete de Chocolate'],
+        certa: 0,
+        porque: 'O pirulito e o foguete juntam o herói de balas com a viagem ao planeta de anéis. Exemplo inventado.',
+      },
+      {
+        dia: 2,
+        categoria: 'novela',
+        emojis: '💘🛒🐜',
+        extra: '🏪🎻',
+        opcoes: ['Amor no Corredor Três', 'Amor no Mercado das Pulgas', 'Coração de Feirante', 'A Formiga e o Violino'],
+        certa: 1,
+        porque: 'O coração, o carrinho e as formigas contam um romance de mercado. Exemplo inventado.',
+      },
+      {
+        dia: 3,
+        categoria: 'serie',
+        emojis: '🩺🌊🐙🐠🦀🐚🧜🏊🚤⚓',
+        extra: '🤿🐡',
+        opcoes: ['Os Plantonistas do Fundo do Mar', 'Doutores de Água Salgada', 'Maré de Emergência', 'O Hospital da Lagosta Submersa dos Mares!'],
+        certa: 2,
+        porque: 'Estetoscópio e bichos do mar: médicos no fundo do oceano. Exemplo inventado.',
+      },
+      {
+        dia: 4,
+        categoria: 'ditado',
+        emojis: '3️⃣🦆🏞️',
+        extra: '🥖😋',
+        opcoes: ['Pato apressado come areia', 'Três patos no mesmo lago', 'Pato que nada não bebe', 'Um pato sem lago'],
+        certa: 1,
+        porque: 'O número, o pato e o lago sugerem o ditado. Exemplo inventado.',
+      },
+      {
+        dia: 5,
+        categoria: 'expressao',
+        emojis: '🐢👋🏽',
+        extra: '🐌🕐',
+        opcoes: ['Ir de tartaruga', 'Passo de tartaruga atrasada', 'Pedir licença ao caracol', 'Dar uma de tartaruga'],
+        certa: 3,
+        porque: 'A tartaruga que acena fala em fazer as coisas devagar. Exemplo inventado.',
+      },
+    ],
+  },
+};

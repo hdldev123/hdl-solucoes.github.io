@@ -1,6 +1,8 @@
 // @ts-check
-// Vaga do jogo diário Emojionário (docs/jogos/diario/PLANO.md, D-03). O PR do jogo preenche `resumo` e `pronto`.
+// Emojionário (docs/jogos/emojionario/PLANO.md): jogo diário pronto.
+import { TEXTOS } from './textos.js';
+
 /** @type {import('../diario/contrato.js').MetaJogoDiario} */
 export const META = Object.freeze({
-  slug: 'emojionario', titulo: 'Emojionário', resumo: '', grupo: 'brasil', icone: 'Smile', pronto: false,
+  slug: 'emojionario', titulo: 'Emojionário', resumo: TEXTOS.resumo, grupo: 'brasil', icone: 'Smile', pronto: true,
 });
