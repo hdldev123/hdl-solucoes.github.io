@@ -1,51 +1,63 @@
 // @ts-check
-// Imagem de compartilhamento 9:16 (1080×1920) gerada no navegador (PLANO D12).
+// Imagem de compartilhamento do Disco de Ouro, 9:16 (1080×1920), desenhada no navegador com <canvas>.
+// Visual comum aos jogos vem de ../../compartilhar/cartaz.js; aqui ficam só as composições deste jogo.
 // As capas vêm do servidor de imagens do Deezer, que libera CORS; capa que falhar vira arte própria.
+import {
+  ALTURA, LARGURA, MARGEM, SUAVE, TEMAS, TINTA, FONTE_TEXTO, FONTE_TITULO,
+  carregarFontes, carregarImagem, caminhoArredondado, comAlfa, corMedia, criarCanvas, desenharChamada,
+  desenharFundo, desenharImagemArredondada, desenharPilula, desfocar, paraBlob, quebrarLinhas, textoAceso,
+} from '../../compartilhar/cartaz.js';
+import { enderecoCurto } from '../../compartilhar/textos.js';
 import { coresDaArte } from '../arte.js';
-import { ANOS } from '../contrato.js';
+import { ANOS, ROTAS } from '../contrato.js';
 import { TEXTOS } from '../textos.js';
 
-export const LARGURA = 1080;
-export const ALTURA = 1920;
-const MARGEM = 72;
-const AZUL = '#111926';
-const AZUL_FUNDO = '#0B1019';
-const AMBAR = '#F9BC20';
-const TINTA = '#F1F3F7';
-const SUAVE = '#AEB6C5';
+export { LARGURA, ALTURA };
+
+const TEMA = TEMAS.discoDeOuro;
 
 /**
  * @typedef {{ ano: number, musica: import('../contrato.js').Musica }} ItemImagem
  * @typedef {{ tipo: 'escolhas' | 'campea', itens: ItemImagem[], totalAnos?: number }} OpcoesImagem
  */
 
-/** @param {string} url @returns {Promise<HTMLImageElement | null>} */
-function carregarImagem(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    const timer = window.setTimeout(() => resolve(null), 8000);
-    img.onload = () => {
-      window.clearTimeout(timer);
-      resolve(img);
-    };
-    img.onerror = () => {
-      window.clearTimeout(timer);
-      resolve(null);
-    };
-    img.src = url;
-  });
+// Área da grade de capas no tipo 'escolhas' (tudo dentro da zona segura, entre o subtítulo e a chamada).
+const GRADE = { topo: 540, altura: 820 };
+
+/**
+ * Grade de capas: o MENOR número de colunas em que tudo cabe na altura (capas o maior possível).
+ * @param {number} n quantidade de capas @param {number} largura @param {number} altura
+ * @returns {{ colunas: number, lado: number, gap: number, linhas: number }}
+ */
+export function layoutGrade(n, largura, altura) {
+  const total = Math.max(1, Math.floor(n));
+  if (total === 1) return { colunas: 1, lado: Math.floor(Math.min(640, largura, altura)), gap: 0, linhas: 1 };
+  /** @param {number} c */
+  const medidas = (c) => {
+    const gap = c <= 3 ? 24 : c <= 6 ? 16 : 12;
+    const lado = Math.floor((largura - gap * (c - 1)) / c);
+    const linhas = Math.ceil(total / c);
+    return { colunas: c, lado, gap, linhas };
+  };
+  for (let c = 1; c <= 10; c++) {
+    const m = medidas(c);
+    if (m.linhas * m.lado + (m.linhas - 1) * m.gap <= altura) return m;
+  }
+  return medidas(10);
 }
 
 /**
- * Disco de arte própria.
+ * Disco de arte própria (música sem capa), recortado com cantos arredondados.
  * @param {CanvasRenderingContext2D} ctx @param {number} x @param {number} y @param {number} lado @param {string} id
  */
-function desenharDisco(ctx, x, y, lado, id) {
+function desenharArteSemCapa(ctx, x, y, lado, id) {
   const c = coresDaArte(id);
   const cx = x + lado / 2;
   const cy = y + lado / 2;
-  ctx.fillStyle = AZUL;
+  ctx.save();
+  caminhoArredondado(ctx, x, y, lado, lado, lado * 0.1);
+  ctx.clip();
+  ctx.fillStyle = c.vinil;
   ctx.fillRect(x, y, lado, lado);
   ctx.beginPath();
   ctx.arc(cx, cy, lado * 0.46, 0, Math.PI * 2);
@@ -67,147 +79,296 @@ function desenharDisco(ctx, x, y, lado, id) {
   ctx.fill();
   ctx.beginPath();
   ctx.arc(cx, cy, lado * 0.02, 0, Math.PI * 2);
-  ctx.fillStyle = AZUL_FUNDO;
+  ctx.fillStyle = TEMA.fundoBase;
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * Capa (ou arte própria) com cantos arredondados e sombra.
+ * @param {CanvasRenderingContext2D} ctx @param {ItemImagem} item @param {number} x @param {number} y @param {number} lado
+ * @param {Map<string, HTMLImageElement>} imagens @param {{ raio?: number, sombra?: number, deslocamento?: number }} [opcoes]
+ */
+function desenharCapa(ctx, item, x, y, lado, imagens, { raio = lado * 0.1, sombra = lado * 0.12, deslocamento = lado * 0.04 } = {}) {
+  const img = item.musica.capa ? imagens.get(item.musica.capa) : null;
+  // Sombra: desenhada uma vez no formato da capa, antes do conteúdo recortado.
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+  ctx.shadowBlur = sombra;
+  ctx.shadowOffsetY = deslocamento;
+  caminhoArredondado(ctx, x, y, lado, lado, raio);
+  ctx.fillStyle = '#05080D';
+  ctx.fill();
+  ctx.restore();
+  if (img) desenharImagemArredondada(ctx, img, x, y, lado, lado, raio);
+  else desenharArteSemCapa(ctx, x, y, lado, item.musica.id);
+}
+
+/** Estrela de 4 pontas (só o caminho). @param {CanvasRenderingContext2D} ctx @param {number} cx @param {number} cy @param {number} r */
+function caminhoEstrela(ctx, cx, cy, r) {
+  const f = r * 0.28;
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const ang = (Math.PI / 4) * i - Math.PI / 2;
+    const raio = i % 2 === 0 ? r : f;
+    const px = cx + Math.cos(ang) * raio;
+    const py = cy + Math.sin(ang) * raio;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+}
+
+/** Disco de vinil que sai de trás da capa. @param {CanvasRenderingContext2D} ctx @param {number} cx @param {number} cy @param {number} raio */
+function desenharVinil(ctx, cx, cy, raio) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowBlur = 50;
+  ctx.shadowOffsetY = 18;
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio, 0, Math.PI * 2);
+  ctx.fillStyle = '#07060A';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio, 0, Math.PI * 2);
+  ctx.clip();
+  // Sulcos finos.
+  ctx.lineWidth = 1.2;
+  for (let r = raio * 0.36; r < raio * 0.97; r += 6) {
+    ctx.strokeStyle = `rgba(255, 255, 255, ${Math.round(r) % 24 === 0 ? 0.1 : 0.04})`;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  // Reflexo em cone, como luz de palco sobre o vinil.
+  for (const base of [-Math.PI / 4, (Math.PI * 3) / 4]) {
+    const g = ctx.createRadialGradient(cx, cy, raio * 0.3, cx, cy, raio);
+    g.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    g.addColorStop(1, 'rgba(255, 255, 255, 0.09)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, raio, base - 0.28, base + 0.28);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Borda do disco.
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio - 1, 0, Math.PI * 2);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.stroke();
+
+  // Rótulo com degradê do tema e furo central.
+  const lr = raio * 0.3;
+  const g = ctx.createLinearGradient(cx - lr, cy - lr, cx + lr, cy + lr);
+  g.addColorStop(0, TEMA.destaque);
+  g.addColorStop(1, TEMA.destaque2);
+  ctx.beginPath();
+  ctx.arc(cx, cy, lr, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, lr * 0.82, 0, Math.PI * 2);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = comAlfa('#1A1000', 0.25);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio * 0.045, 0, Math.PI * 2);
+  ctx.fillStyle = TEMA.fundoBase;
   ctx.fill();
 }
 
-/**
- * Quebra texto em até `max` linhas, com reticências.
- * @param {CanvasRenderingContext2D} ctx @param {string} texto @param {number} largura @param {number} max
- */
-function linhas(ctx, texto, largura, max) {
-  const palavras = String(texto).split(/\s+/);
+/** '[r, g, b]' → '#RRGGBB'. @param {[number, number, number]} rgb */
+function paraHex([r, g, b]) {
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** @param {string | null} capa @param {boolean} grande */
+function urlDaCapa(capa, grande) {
+  return grande && capa ? capa.replace('/250x250-', '/500x500-') : capa;
+}
+
+/** Carrega as capas únicas, indexadas pela URL original da música. @param {ItemImagem[]} itens @param {boolean} grande */
+async function carregarCapas(itens, grande) {
+  /** @type {Map<string, HTMLImageElement>} */
+  const imagens = new Map();
+  const originais = [...new Set(itens.map((i) => i.musica.capa).filter((c) => typeof c === 'string'))];
+  await Promise.all(
+    originais.map(async (original) => {
+      const img = await carregarImagem(/** @type {string} */ (urlDaCapa(original, grande)));
+      if (img) imagens.set(/** @type {string} */ (original), img);
+    }),
+  );
+  return imagens;
+}
+
+/** @param {CanvasRenderingContext2D} ctx @param {ItemImagem} item @param {Map<string, HTMLImageElement>} imagens */
+function desenharCampea(ctx, item, imagens) {
+  const centro = LARGURA / 2;
+  const capa = item.musica.capa ? imagens.get(item.musica.capa) : null;
+
+  // Capa desfocada esticada no fundo, em "screen", para o cartaz ganhar a cor da música.
+  if (capa) {
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.globalCompositeOperation = 'screen';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(desfocar(capa), 0, 0, LARGURA, ALTURA);
+    ctx.restore();
+  }
+
+  // Eyebrow com estrelas.
+  ctx.save();
+  ctx.font = `800 40px ${FONTE_TEXTO}`;
+  if ('letterSpacing' in ctx) /** @type {any} */ (ctx).letterSpacing = '8px';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = TEMA.destaque;
+  ctx.shadowColor = comAlfa(TEMA.destaque, 0.6);
+  ctx.shadowBlur = 24;
+  const rotulo = TEXTOS.compartilhar.tituloCampea.toUpperCase();
+  // O espaçamento de letras soma 8 px depois da última letra: compensa para centralizar de verdade.
+  ctx.fillText(rotulo, centro + 4, 410);
+  const meia = ctx.measureText(rotulo).width / 2;
+  for (const lado of [-1, 1]) {
+    caminhoEstrela(ctx, centro + lado * (meia + 56), 397, 17);
+    ctx.fill();
+    caminhoEstrela(ctx, centro + lado * (meia + 100), 385, 9);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Herói: vinil saindo de trás da capa.
+  const lado = 600;
+  const capaX = centro - lado / 2 - 60;
+  const capaY = 470;
+  const vinilCx = capaX + lado / 2 + 150;
+  const vinilCy = capaY + lado / 2;
+  desenharVinil(ctx, vinilCx, vinilCy, 300);
+
+  ctx.save();
+  ctx.translate(capaX + lado / 2, capaY + lado / 2);
+  ctx.rotate((-3 * Math.PI) / 180);
+  const x = -lado / 2;
+  const y = -lado / 2;
+  desenharCapa(ctx, item, x, y, lado, imagens, { raio: 36, sombra: 60, deslocamento: 24 });
+  caminhoArredondado(ctx, x, y, lado, lado, 36);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+  ctx.stroke();
+  ctx.restore();
+
+  // Título e artista.
+  ctx.textAlign = 'center';
+  const largura = LARGURA - MARGEM * 2;
+  const titulo = item.musica.titulo;
+  let tam = 76;
   /** @type {string[]} */
-  const saida = [];
-  let atual = '';
-  for (const p of palavras) {
-    const tentativa = atual ? `${atual} ${p}` : p;
-    if (ctx.measureText(tentativa).width <= largura) atual = tentativa;
-    else {
-      if (atual) saida.push(atual);
-      atual = p;
-    }
+  let linhas = [];
+  for (; tam >= 56; tam -= 4) {
+    ctx.font = `800 ${tam}px ${FONTE_TITULO}`;
+    linhas = quebrarLinhas((t) => ctx.measureText(t).width, titulo, largura, 2);
+    if (!linhas.some((l) => l.endsWith('…')) || tam === 56) break;
   }
-  if (atual) saida.push(atual);
-  if (saida.length > max) {
-    const cortadas = saida.slice(0, max);
-    let ultima = cortadas[max - 1];
-    while (ultima.length > 1 && ctx.measureText(`${ultima}…`).width > largura) ultima = ultima.slice(0, -1);
-    cortadas[max - 1] = `${ultima}…`;
-    return cortadas;
+  ctx.font = `800 ${Math.max(tam, 56)}px ${FONTE_TITULO}`;
+  let base = 1180;
+  for (const l of linhas) {
+    textoAceso(ctx, TEMA, l, centro, base, { brilho: 30, cores: ['#FFFFFF', '#FFE7A3'] });
+    base += Math.round(tam * 1.12);
   }
-  return saida;
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx @param {ItemImagem} item @param {number} x @param {number} y @param {number} lado
- * @param {Map<string, HTMLImageElement>} imagens
- */
-async function desenharCapa(ctx, item, x, y, lado, imagens) {
-  const img = item.musica.capa ? imagens.get(item.musica.capa) : null;
-  if (img) ctx.drawImage(img, x, y, lado, lado);
-  else desenharDisco(ctx, x, y, lado, item.musica.id);
-}
-
-/** @param {CanvasRenderingContext2D} ctx */
-function desenharFundo(ctx) {
-  const g = ctx.createLinearGradient(0, 0, 0, ALTURA);
-  g.addColorStop(0, AZUL);
-  g.addColorStop(1, AZUL_FUNDO);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, LARGURA, ALTURA);
-  ctx.fillStyle = AMBAR;
-  ctx.fillRect(MARGEM, MARGEM, 96, 10);
-}
-
-// Rodapé só com o crédito do Deezer: sem endereço nem marca da HDL (decisão do dev, D23).
-/** @param {CanvasRenderingContext2D} ctx */
-function desenharRodape(ctx) {
-  ctx.textAlign = 'left';
+  ctx.font = `600 40px ${FONTE_TEXTO}`;
   ctx.fillStyle = SUAVE;
-  ctx.font = '500 26px Inter, system-ui, sans-serif';
-  ctx.fillText(`${TEXTOS.creditos.previas} Deezer`, MARGEM, ALTURA - MARGEM);
+  const [subtitulo] = quebrarLinhas((t) => ctx.measureText(t).width, `${item.musica.artista} · ${item.ano}`, largura, 1);
+  ctx.fillText(subtitulo, centro, base + 4);
+}
+
+/** @param {CanvasRenderingContext2D} ctx @param {ItemImagem[]} itens @param {Map<string, HTMLImageElement>} imagens */
+function desenharEscolhas(ctx, itens, imagens) {
+  const centro = LARGURA / 2;
+  const n = itens.length;
+  ctx.textAlign = 'center';
+  ctx.font = `800 88px ${FONTE_TITULO}`;
+  textoAceso(ctx, TEMA, TEXTOS.compartilhar.tituloEscolhas, centro, 430, { brilho: 50 });
+  ctx.font = `600 38px ${FONTE_TEXTO}`;
+  ctx.fillStyle = SUAVE;
+  ctx.fillText(`${n} ${n === 1 ? 'música' : 'músicas'} · uma por ano`, centro, 490);
+
+  const largura = LARGURA - MARGEM * 2;
+  const { colunas, lado, gap, linhas } = layoutGrade(n, largura, GRADE.altura);
+  const alturaGrade = linhas * lado + (linhas - 1) * gap;
+  const y0 = GRADE.topo + Math.floor((GRADE.altura - alturaGrade) / 2);
+  for (let i = 0; i < n; i++) {
+    const linha = Math.floor(i / colunas);
+    const naLinha = linha === linhas - 1 ? n - linha * colunas : colunas;
+    const larguraLinha = naLinha * lado + (naLinha - 1) * gap;
+    const x = MARGEM + Math.floor((largura - larguraLinha) / 2) + (i % colunas) * (lado + gap);
+    const y = y0 + linha * (lado + gap);
+    desenharCapa(ctx, itens[i], x, y, lado, imagens, { sombra: Math.max(8, lado * 0.1), deslocamento: Math.max(3, lado * 0.03) });
+    if (lado >= 70) desenharAno(ctx, itens[i].ano, x, y, lado);
+  }
+}
+
+/** Pílula escura com o ano no canto inferior esquerdo da capa. @param {CanvasRenderingContext2D} ctx @param {number} ano @param {number} x @param {number} y @param {number} lado */
+function desenharAno(ctx, ano, x, y, lado) {
+  const tam = Math.max(16, lado * 0.16);
+  ctx.save();
+  ctx.font = `700 ${tam}px ${FONTE_TEXTO}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const texto = String(ano);
+  const padX = tam * 0.5;
+  const alt = tam * 1.6;
+  const larg = ctx.measureText(texto).width + padX * 2;
+  const margem = Math.max(6, lado * 0.05);
+  const px = x + margem;
+  const py = y + lado - margem - alt;
+  caminhoArredondado(ctx, px, py, larg, alt, alt / 2);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+  ctx.fill();
+  ctx.fillStyle = TINTA;
+  ctx.fillText(texto, px + padX, py + alt / 2 + 1);
+  ctx.restore();
 }
 
 /** @param {OpcoesImagem} opcoes @returns {Promise<Blob>} */
 export async function gerarImagem({ tipo, itens, totalAnos = ANOS.length }) {
-  try {
-    await Promise.all([
-      document.fonts?.load('800 80px Sora'),
-      document.fonts?.load('600 40px Inter'),
-    ]);
-  } catch {
-    // Sem as fontes do site, o canvas usa a fonte do sistema.
-  }
-  const urls = [...new Set(itens.map((i) => (tipo === 'campea' ? i.musica.capa?.replace('/250x250-', '/500x500-') : i.musica.capa)).filter(Boolean))];
-  const carregadas = await Promise.all(urls.map(async (u) => [u, await carregarImagem(/** @type {string} */ (u))]));
-  /** @type {Map<string, HTMLImageElement>} */
-  const imagens = new Map();
-  for (const [u, img] of carregadas) if (img) imagens.set(/** @type {string} */ (u), /** @type {HTMLImageElement} */ (img));
-  if (tipo === 'campea') for (const i of itens) if (i.musica.capa) {
-    const grande = imagens.get(i.musica.capa.replace('/250x250-', '/500x500-'));
-    if (grande) imagens.set(i.musica.capa, grande);
+  void totalAnos;
+  await carregarFontes();
+  const lista = tipo === 'campea' ? itens.slice(0, 1) : itens.slice(0, ANOS.length);
+  const grande = tipo === 'campea' || (lista.length > 0 && layoutGrade(lista.length, LARGURA - MARGEM * 2, GRADE.altura).lado > 250);
+  const imagens = await carregarCapas(lista, grande);
+
+  const { canvas, ctx } = criarCanvas();
+  if (tipo === 'campea') {
+    const capa = lista[0].musica.capa ? imagens.get(lista[0].musica.capa) : null;
+    const rgb = capa ? corMedia(capa) : null;
+    desenharFundo(ctx, TEMA, {
+      semente: 1,
+      brilhosExtras: [{ cor: rgb ? paraHex(rgb) : TEMA.destaque, x: 0.5, y: 0.42, raio: 0.8, forca: 0.55 }],
+    });
+  } else {
+    desenharFundo(ctx, TEMA, { semente: lista.length });
   }
 
-  const canvas = document.createElement('canvas');
-  canvas.width = LARGURA;
-  canvas.height = ALTURA;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('canvas indisponível');
-  desenharFundo(ctx);
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
+  ctx.save();
+  ctx.font = `700 30px ${FONTE_TEXTO}`;
+  desenharPilula(ctx, TEMA, TEXTOS.jogo.nome, LARGURA / 2, 260, { alinhar: 'centro' });
+  ctx.restore();
 
-  if (tipo === 'campea') {
-    const item = itens[0];
-    ctx.fillStyle = AMBAR;
-    ctx.font = '700 40px Inter, system-ui, sans-serif';
-    ctx.fillText(TEXTOS.compartilhar.tituloCampea.toUpperCase(), MARGEM, 200);
-    ctx.fillStyle = TINTA;
-    ctx.font = '800 76px Sora, system-ui, sans-serif';
-    ctx.fillText(TEXTOS.jogo.nome, MARGEM, 290);
-    const lado = LARGURA - MARGEM * 2;
-    await desenharCapa(ctx, item, MARGEM, 360, lado, imagens);
-    let y = 360 + lado + 110;
-    ctx.fillStyle = TINTA;
-    ctx.font = '800 72px Sora, system-ui, sans-serif';
-    for (const l of linhas(ctx, item.musica.titulo, lado, 2)) {
-      ctx.fillText(l, MARGEM, y);
-      y += 84;
-    }
-    ctx.fillStyle = SUAVE;
-    ctx.font = '600 44px Inter, system-ui, sans-serif';
-    ctx.fillText(linhas(ctx, `${item.musica.artista} · ${item.ano}`, lado, 1)[0], MARGEM, y + 10);
-  } else {
-    ctx.fillStyle = TINTA;
-    ctx.font = '800 76px Sora, system-ui, sans-serif';
-    ctx.fillText(TEXTOS.compartilhar.tituloEscolhas, MARGEM, 200);
-    ctx.fillStyle = SUAVE;
-    ctx.font = '600 36px Inter, system-ui, sans-serif';
-    ctx.fillText(TEXTOS.jogo.progresso(itens.length, totalAnos), MARGEM, 262);
-    // Poucas escolhas, capas grandes; muitas, grade mais fina (até 7 colunas para os 57 anos).
-    const n = Math.min(itens.length, ANOS.length);
-    const colunas = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : n <= 30 ? 5 : n <= 42 ? 6 : 7;
-    const espaco = colunas <= 3 ? 24 : 14;
-    const lado = Math.floor((LARGURA - MARGEM * 2 - espaco * (colunas - 1)) / colunas);
-    const alturaCelula = lado + (colunas <= 3 ? 60 : 40);
-    // Com poucas escolhas, a grade fica no meio do espaço livre (sem um buraco embaixo).
-    const linhasGrade = Math.ceil(n / colunas);
-    const alturaGrade = linhasGrade * (alturaCelula + 6);
-    const espacoLivre = ALTURA - MARGEM - 120 - 320;
-    const y0 = 320 + Math.max(0, Math.floor((espacoLivre - alturaGrade) / 2));
-    for (let i = 0; i < itens.length && i < ANOS.length; i++) {
-      const x = MARGEM + (i % colunas) * (lado + espaco);
-      const y = y0 + Math.floor(i / colunas) * (alturaCelula + 6);
-      await desenharCapa(ctx, itens[i], x, y, lado, imagens);
-      ctx.fillStyle = SUAVE;
-      ctx.font = `600 ${colunas <= 3 ? 34 : 24}px Inter, system-ui, sans-serif`;
-      ctx.fillText(String(itens[i].ano), x, y + lado + (colunas <= 3 ? 44 : 30));
-    }
-  }
-  desenharRodape(ctx);
+  if (tipo === 'campea') desenharCampea(ctx, lista[0], imagens);
+  else desenharEscolhas(ctx, lista, imagens);
 
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('imagem vazia'))), 'image/png');
+  desenharChamada(ctx, TEMA, {
+    pergunta: tipo === 'campea' ? 'Qual seria a sua campeã?' : 'Monte o seu Disco de Ouro',
+    endereco: enderecoCurto(ROTAS.jogo),
   });
+  return paraBlob(canvas);
 }
