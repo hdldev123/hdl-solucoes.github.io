@@ -1,8 +1,64 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T22:08:34.521Z",
-  "proximaAtualizacao": "2026-12-05T09:05:00.000Z",
+  "atualizadoEm": "2026-12-05T09:05:57.602Z",
+  "proximaAtualizacao": "2026-12-05T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "tsmc-inicia-obras-de-quinta-fabrica-no-arizona-e-reforca-aposta-20261205",
+      "titulo": "TSMC inicia obras de quinta fábrica no Arizona e reforça aposta bilionária",
+      "subtitulo": "Fabricante de semicondutores expande complexo fabril em Phoenix, projeta chips de 3 nanômetros nos Estados Unidos e atrai gigantes do setor de tecnologia.",
+      "resumo": "A TSMC deu início à construção de sua quinta unidade fabril de semicondutores no Arizona. O evento reuniu lideranças políticas e executivos de grandes companhias de tecnologia, enquanto a fabricante taiwanesa avança nos planos de produzir componentes de ponta com litografia de 3 nanômetros fora de Taiwan.",
+      "categoria": "hardware",
+      "tags": [
+        "tsmc",
+        "semicondutores",
+        "chips",
+        "hardware",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-05T09:05:57.602Z",
+      "tempoLeitura": 3,
+      "destaque": 8.48,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307530.jpg?quality=90&strip=all&crop=0%2C11.170364418641%2C100%2C77.659271162718&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips"
+        }
+      ],
+      "chave": [
+        "tsmc",
+        "arizona",
+        "breaks",
+        "ground",
+        "fifth",
+        "chipmaking",
+        "plant",
+        "adds",
+        "100b",
+        "factory",
+        "because",
+        "everyone",
+        "thirsty",
+        "chips"
+      ],
+      "entidades": [
+        "tsmc",
+        "arizona",
+        "100b"
+      ],
+      "urls": [
+        "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+        "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips"
+      ]
+    },
     {
       "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
       "titulo": "Super El Niño pressiona clima global e eleva preços de alimentos no Brasil",
