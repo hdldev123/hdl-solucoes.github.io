@@ -1,5 +1,15 @@
 // @ts-check
-// Vaga do jogo diário no servidor (docs/jogos/diario/PLANO.md, D-03). O PR do jogo troca `null` pela definição
-// (DefinicaoJogoDiario, em ../diario/definicao.js); enquanto for `null`, a API responde 400 jogo_invalido.
-/** @type {import('../diario/definicao.js').DefinicaoJogoDiario | null} */
-export default null;
+// Definição do Emojionário no servidor (docs/jogos/emojionario/PLANO.md, seção 5). Só monta o objeto: nada executa aqui.
+import { REGRAS } from '../../../../src/jogos/emojionario/regras.js';
+import gerada from './fila.gerada.js';
+import exemplo from './fila.exemplo.js';
+import { paraOAparelho, validarFila } from './validar-fila.js';
+
+/** @type {import('../diario/definicao.js').DefinicaoJogoDiario} */
+export default {
+  slug: 'emojionario',
+  regras: REGRAS,
+  conteudo: { tipo: 'fila', gerada, exemplo, validarFila },
+  paraOAparelho,
+  comunidade: { tipo: 'categorias', codigos: ['1', '2', '3', 'x'] },
+};

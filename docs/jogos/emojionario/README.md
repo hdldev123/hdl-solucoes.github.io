@@ -1,8 +1,8 @@
-# Emojionário — vaga reservada
+# Emojionário
 
-**Status:** vaga reservada. O jogo ainda não foi feito: plano a fazer, sem tela e sem API.
+**Status:** pronto. Fila real de 30 dias gerada e cifrada; entra no ar na estreia conjunta dos jogos diários.
 
-Jogo de adivinhar, a partir de emojis, um filme, novela, série, ditado ou expressão, com pistas que aparecem a cada erro.
+Jogo diário: uma sequência de emojis conta um filme, uma novela, uma série, um ditado popular ou uma expressão popular. A pessoa escolhe entre 4 opções, e cada erro descarta a opção e libera uma pista (primeiro a categoria, depois mais emojis). No 3º erro a partida acaba.
 
 | O quê | Valor |
 |---|---|
@@ -10,23 +10,32 @@ Jogo de adivinhar, a partir de emojis, um filme, novela, série, ditado ou expre
 | Grupo no hub | Brasil e cultura |
 | Ícone (`lucide-react`) | `Smile` |
 | Onda de entrega | 1 |
-| ADR reservada | `adr-005-emojionario.md` |
+| ADR | [adr-005-emojionario.md](../adr-005-emojionario.md) |
+
+## Documentos
+
+- [PLANO.md](PLANO.md): regras, fila, telas, testes e decisões (EM-01 a EM-10, EM-Q1 e EM-Q2).
+- [api.yaml](api.yaml): `conteudo` do desafio e `jogadas` do resultado.
+- [curadoria.md](curadoria.md): como curar a fila e a regra dos emojis.
+- [telas.md](telas.md): telas, textos e acessibilidade.
 
 ## Onde fica o código
 
-- Cliente: `src/jogos/emojionario/` (`meta.js`, `regras.js`, `Jogo.tsx`; hoje são esqueletos com `pronto: false`).
-- Servidor: `api/_lib/jogos/emojionario/jogo.js` (hoje `export default null`).
-- Scripts da fila, se houver: `scripts/jogos/emojionario/fila.mjs` (exporta `executar(argv, deps)`) e `scripts/jogos/emojionario/dados/` (fora do git). Ainda não existem; nascem no PR do jogo.
+- Cliente: `src/jogos/emojionario/` (`meta.js`, `regras.js`, `Jogo.tsx`, `ordem.js`, `textos.js`, `compartilhar.js`, `emojionario.css`).
+- Servidor: `api/_lib/jogos/emojionario/` (`jogo.js`, `validar-fila.js`, `fila.exemplo.js`, `fila.gerada.js`).
+- Gancho da fila: `scripts/jogos/emojionario/fila.mjs` e `dados/` (fora do git).
+- Testes: `src/jogos/emojionario/regras.test.mjs`, `scripts/jogos/emojionario/fila.test.mjs` e `api/_testes/emojionario.test.mjs`.
 
-## Decisões do dev para este jogo
+## Gerar a fila
 
-- Conteúdo do dia: os emojis, a categoria, 4 opções, as pistas em ordem e a revelação, menos de 1 KB.
-- Jogada: `palpite`. Errar descarta a opção e libera a próxima pista. Não se ganha por eliminação.
-- Comunidade em categorias, pelo número de palpites.
-- Só texto, sem cartaz nem logo. O validador limita a versão do Unicode dos emojis.
+```
+npm run jogos:fila -- emojionario --rascunho   # confere e gera um rascunho (nunca vale em produção)
+npm run jogos:fila -- emojionario              # modo final: 30 dias ou mais, tudo revisado
+npm run jogos:fila -- emojionario --verificar  # confere a fila publicada
+```
 
-Detalhes no [esboço por jogo do plano](../diario/PLANO.md#12-esboço-por-jogo). O que a base já decidiu (3 rotas, orçamento, estreia conjunta, sigilo) está em [../README.md](../README.md#jogos-diários) e no [contrato da API](../diario/api.yaml).
+A entrada é `scripts/jogos/emojionario/dados/fila.csv`; o relatório (com conteúdo) fica em `dados/relatorio.md`, fora do git. O terminal só mostra contagens. Veja [curadoria.md](curadoria.md).
 
-## Para o PR do jogo
+## Dados e sigilo
 
-Siga o [checklist](../README.md#novo-jogo-diário-checklist-do-pr). Crie nesta pasta `PLANO.md`, `api.yaml`, `curadoria.md` e `telas.md`, e troque este texto por um README do jogo pronto. Não escreva aqui nenhum desafio, resposta, palavra, preço ou item de fila real.
+Este texto não traz nenhum desafio, resposta, emoji ou opção reais. A fila de exemplo é pública e inventada.
