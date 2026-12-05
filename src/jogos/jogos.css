@@ -1066,10 +1066,12 @@
 .ddo-previa-imagem {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 60vh;
   object-fit: contain;
   border-radius: var(--radius);
   background: var(--brand-navy);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- Créditos ---------- */

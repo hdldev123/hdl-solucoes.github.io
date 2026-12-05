@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { quadradinhos, textoCompartilhar, compartilharTexto } from './compartilhar.js';
 
+const LINK = 'https://www.hdlsolucoes.dev.br/jogos/primeiro-acorde/';
 const V = '\u{1F7E9}', R = '\u{1F7E5}', P = '\u2B1B', B = '\u2B1C';
 
 test('quadradinhos sempre devolvem 4 símbolos', () => {
@@ -13,11 +14,13 @@ test('quadradinhos sempre devolvem 4 símbolos', () => {
   assert.equal(Array.from(quadradinhos([])).length, 4);
 });
 
-test('texto com x e com 2, sem link nem marca', () => {
-  assert.equal(textoCompartilhar({ numero: 12, resultado: '2', historico: ['p', 'a'] }), `Primeiro Acorde #12 · acertei em 2s\n${P}${V}${B}${B}`);
+test('texto com x e com 2, terminando com o link do jogo', () => {
+  assert.equal(textoCompartilhar({ numero: 12, resultado: '2', historico: ['p', 'a'] }), `Primeiro Acorde #12 · acertei em 2s\n${P}${V}${B}${B}
+${LINK}`);
   const x = textoCompartilhar({ numero: 3, resultado: 'x', historico: 'peee' });
-  assert.equal(x, `Primeiro Acorde #3 · não acertei\n${P}${R}${R}${R}`);
-  assert.ok(!/http|hdl/i.test(x));
+  assert.equal(x, `Primeiro Acorde #3 · não acertei\n${P}${R}${R}${R}
+${LINK}`);
+  assert.ok(x.endsWith(LINK));
 });
 
 test('compartilharTexto usa share quando existe', async () => {

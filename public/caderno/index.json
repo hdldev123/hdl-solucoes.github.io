@@ -1,8 +1,126 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T13:05:08.602Z",
-  "proximaAtualizacao": "2026-12-04T17:23:00.000Z",
+  "atualizadoEm": "2026-12-04T22:08:34.521Z",
+  "proximaAtualizacao": "2026-12-05T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
+      "titulo": "Super El Niño pressiona clima global e eleva preços de alimentos no Brasil",
+      "subtitulo": "Considerado o mais intenso desde 1950, fenômeno meteorológico ameaça a segurança alimentar global e encarece itens básicos no mercado interno.",
+      "resumo": "Com projeções da OMM indicando persistência do El Niño até maio, os efeitos climáticos extremos desestabilizam safras globais e provocam fortes altas nos preços de hortaliças e frutas no comércio brasileiro.",
+      "categoria": "ciencia",
+      "tags": [
+        "el nino",
+        "clima",
+        "agricultura",
+        "economia",
+        "meio ambiente"
+      ],
+      "publicadoEm": "2026-12-04T22:08:34.521Z",
+      "tempoLeitura": 3,
+      "destaque": 9.55,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2017/10/12308593123_9123082aa1_k-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/04/ciencia-e-espaco/tomate-cebola-e-limao-como-o-el-nino-afeta-a-producao-de-alimentos"
+        }
+      ],
+      "chave": [
+        "el",
+        "nino",
+        "unprecedented",
+        "making",
+        "bad",
+        "climate",
+        "situation",
+        "worse",
+        "tomate",
+        "cebola",
+        "limao",
+        "afeta",
+        "producao",
+        "alimentos"
+      ],
+      "entidades": [
+        "el",
+        "nino",
+        "brasil"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027",
+        "https://olhardigital.com.br/2026/12/04/ciencia-e-espaco/tomate-cebola-e-limao-como-o-el-nino-afeta-a-producao-de-alimentos"
+      ]
+    },
+    {
+      "slug": "justica-libera-transmissoes-ao-vivo-do-discord-no-brasil-apenas-para-20261204",
+      "titulo": "Justiça libera transmissões ao vivo do Discord no Brasil apenas para maiores de idade",
+      "subtitulo": "Decisão judicial impõe monitoramento policial por seis meses e multas milionárias em caso de novas infrações envolvendo menores",
+      "resumo": "A Justiça Federal autorizou a retomada das transmissões ao vivo no Discord no Brasil com exclusividade para maiores de 18 anos, exigindo verificação de idade, controle rígido e fiscalização contínua por órgãos de segurança pública.",
+      "categoria": "seguranca",
+      "tags": [
+        "discord",
+        "justica",
+        "anpd",
+        "seguranca",
+        "brasil"
+      ],
+      "publicadoEm": "2026-12-04T18:17:03.703Z",
+      "tempoLeitura": 2,
+      "destaque": 14.82,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2023/11/discord-capa-3.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/mercado/justica-libera-lives-do-discord-no-brasil-sob-vigilancia-policial-e-multa-milionaria"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/justica-autoriza-discord-a-retomar-lives-para-adultos-no-brasil"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/03/justica-discord-lives.ghtml"
+        }
+      ],
+      "chave": [
+        "justica",
+        "discord",
+        "lives",
+        "autoriza",
+        "retomar",
+        "brasil",
+        "adultos",
+        "libera",
+        "sob",
+        "vigilancia",
+        "policial",
+        "multa",
+        "milionaria",
+        "maiores",
+        "18",
+        "anos"
+      ],
+      "entidades": [
+        "discord",
+        "brasil"
+      ],
+      "urls": [
+        "https://canaltech.com.br/mercado/justica-libera-lives-do-discord-no-brasil-sob-vigilancia-policial-e-multa-milionaria",
+        "https://tecnoblog.net/noticias/justica-autoriza-discord-a-retomar-lives-para-adultos-no-brasil",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/03/justica-discord-lives.ghtml"
+      ]
+    },
     {
       "slug": "motorola-signature-27-desembarca-no-brasil-com-foco-em-fotografia-e-20261204",
       "titulo": "Motorola Signature 27 desembarca no Brasil com foco em fotografia e hardware de ponta",
@@ -2491,5 +2609,11 @@
         "fonte": "BBC Technology"
       }
     }
-  ]
+  ],
+  "agenda": {
+    "ativa": true,
+    "horaInicio": 6,
+    "horaFim": 22,
+    "intervaloHoras": 3.5
+  }
 }

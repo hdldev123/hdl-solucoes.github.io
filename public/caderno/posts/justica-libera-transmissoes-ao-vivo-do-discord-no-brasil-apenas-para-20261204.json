@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "justica-libera-transmissoes-ao-vivo-do-discord-no-brasil-apenas-para-20261204",
+  "titulo": "Justiça libera transmissões ao vivo do Discord no Brasil apenas para maiores de idade",
+  "subtitulo": "Decisão judicial impõe monitoramento policial por seis meses e multas milionárias em caso de novas infrações envolvendo menores",
+  "resumo": "A Justiça Federal autorizou a retomada das transmissões ao vivo no Discord no Brasil com exclusividade para maiores de 18 anos, exigindo verificação de idade, controle rígido e fiscalização contínua por órgãos de segurança pública.",
+  "categoria": "seguranca",
+  "tags": [
+    "discord",
+    "justica",
+    "anpd",
+    "seguranca",
+    "brasil"
+  ],
+  "publicadoEm": "2026-12-04T18:17:03.703Z",
+  "atualizadoEm": "2026-12-04T18:17:03.703Z",
+  "tempoLeitura": 2,
+  "palavras": 369,
+  "pontosChave": [
+    "Lives liberadas apenas para usuários maiores de 18 anos",
+    "Exigência de verificação rigorosa de idade na plataforma",
+    "Multas de até R$ 10 milhões em caso de morte de menores",
+    "Monitoramento de autoridades policiais por seis meses"
+  ],
+  "secoes": [
+    {
+      "titulo": "Retomada restrita e condições impostas",
+      "paragrafos": [
+        "A Justiça Federal determinou o retorno parcial das transmissões ao vivo e recursos equivalentes de vídeo do Discord em território brasileiro, limitando o acesso exclusivamente a maiores de 18 anos. A medida foi estabelecida após uma audiência de conciliação conduzida pela 14ª Vara Federal Cível do Distrito Federal, envolvendo os operadores da ferramenta, autoridades federais e órgãos fiscalizadores.",
+        "Para cumprir a determinação, a empresa precisa implementar mecanismos eficientes de confirmação de maioridade tanto para quem transmite quanto para quem assiste aos conteúdos. O magist responsável pelo caso pontuou que o bloqueio total anterior era excessivo, visto que a companhia alegou ter desenvolvido ferramentas técnicas capazes de isolar o público adulto."
+      ]
+    },
+    {
+      "titulo": "Vigilância intensiva e penalidades severas",
+      "paragrafos": [
+        "Apesar da permissão de funcionamento, o ambiente virtual permanecerá sob escrutínio rigoroso. Durante o período inicial de seis meses, agências governamentais de ciberoperações e observação digital acompanharão as atividades da empresa, exigindo relatórios periódicos sobre a eficácia das barreiras de segurança.",
+        "Em caso de descumprimento das regras ou ocorrência de crimes transmitidos ao vivo que afetem menores, as multas previstas são elevadas. Cada delito transmitido pode gerar uma penalidade de um milhão de reais, valor que salta para dez milhões de reais se houver registro de morte envolvendo crianças ou adolescentes na ocorrência."
+      ]
+    },
+    {
+      "titulo": "Contexto das restrições e divergências",
+      "paragrafos": [
+        "A suspensão inicial das funções de vídeo havia sido ordenada meses antes por causa de falhas na proteção de jovens e de um aumento expressivo nas denúncias de abusos. A Autoridade Nacional de Proteção de Dados manteve ressalvas quanto à robustez dos novos sistemas de checagem implementados, argumentando que vulnerabilidades anteriores ainda necessitam de correção definitiva.",
+        "Durante as discussões judiciais, a defesa da companhia relatou perdas financeiras expressivas devido à interrupção dos recursos e argumentou que problemas semelhantes ocorrem em outros aplicativos concorrentes. As autoridades avaliarão se o escopo das ações civis públicas em andamento deve ser ampliado para abranger outras redes sociais que operam no país."
+      ]
+    }
+  ],
+  "porQueImporta": "A decisão redefine o nível de responsabilidade e o rigor regulatório aplicados a plataformas de comunicação e redes sociais no Brasil, estabelecendo precedentes rigorosos para a moderação de conteúdos ao vivo e a proteção de menores de idade, o que exige adaptação técnica imediata por parte de empresas do setor e vigilância constante por parte de desenvolvedores e usuários.",
+  "assuntosImagem": [
+    "Discord",
+    "Online safety",
+    "Data privacy"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2023/11/discord-capa-3.jpg",
+    "largura": 1920,
+    "altura": 1080,
+    "tipo": "image/jpeg",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/mercado/justica-libera-lives-do-discord-no-brasil-sob-vigilancia-policial-e-multa-milionaria",
+      "titulo": "Justiça libera lives do Discord no Brasil sob vigilância policial e multa milionária",
+      "publicadoEm": "2026-12-04T17:03:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/justica-autoriza-discord-a-retomar-lives-para-adultos-no-brasil",
+      "titulo": "Justiça autoriza Discord a retomar lives para adultos no Brasil",
+      "publicadoEm": "2026-12-04T12:33:17.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/03/justica-discord-lives.ghtml",
+      "titulo": "Justiça autoriza Discord a retomar lives para maiores de 18 anos",
+      "publicadoEm": "2026-12-04T00:22:06.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-04T18:17:03.703Z"
+  }
+}
