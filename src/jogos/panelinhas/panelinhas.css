@@ -1,0 +1,198 @@
+/* ==========================================================
+   panelinhas.css — telas da Panelinhas (/jogos/panelinhas/)
+   Classes pn-*; usa os tokens do site e as classes de diario.css e jogos.css. Celular primeiro (360 px sem rolagem lateral).
+   ========================================================== */
+
+.pn-tabuleiro {
+  display: grid;
+  gap: 14px;
+}
+
+.pn-achados {
+  --pn-n1: #f9df6d;
+  --pn-n2: #a0c35a;
+  --pn-n3: #b0c4ef;
+  --pn-n4: #ba81c5;
+  --pn-texto: #14181f; /* contraste de pelo menos 4,5:1 sobre as 4 cores, nos dois temas */
+
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Faixa de um grupo ---------- */
+
+.pn-faixa {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--pn-texto);
+  text-align: center;
+  animation: pn-sobe 240ms ease-out;
+}
+
+.pn-nivel-1 { background: var(--pn-n1); }
+.pn-nivel-2 { background: var(--pn-n2); }
+.pn-nivel-3 { background: var(--pn-n3); }
+.pn-nivel-4 { background: var(--pn-n4); }
+
+.pn-faixa--perdida {
+  border: 2px dashed var(--pn-texto);
+}
+
+.pn-faixa-nivel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pn-faixa-tema {
+  font-size: 16px;
+}
+
+.pn-faixa-palavras {
+  font-size: 14px;
+}
+
+.pn-faixa-nao {
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* ---------- Grade de palavras ---------- */
+
+.pn-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pn-palavra {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 56px;
+  padding: 2px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  cursor: pointer;
+}
+
+.pn-palavra--curta { font-size: 14px; }
+.pn-palavra--media { font-size: 11px; }
+.pn-palavra--longa { font-size: 9.5px; letter-spacing: -0.2px; }
+
+.pn-palavra:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Selecionada: fundo escuro, texto claro e borda, para a cor não ser o único sinal. */
+.pn-palavra--marcada {
+  border-color: var(--focus-ring);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ---------- Avisos, erros e botões ---------- */
+
+.pn-aviso {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pn-erros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.pn-marcadores {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pn-marcador {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.pn-marcador--cheio {
+  background: var(--ink);
+}
+
+.pn-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pn-acoes .button {
+  min-height: 44px;
+}
+
+/* ---------- Revelação ---------- */
+
+.pn-subtitulo {
+  margin: 16px 0 8px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.pn-quadrados {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: 2px;
+}
+
+/* ---------- Movimento ---------- */
+
+.pn-grade.pn-tremer .pn-palavra--marcada {
+  animation: pn-treme 300ms;
+}
+
+@keyframes pn-sobe {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pn-treme {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-faixa,
+  .pn-grade.pn-tremer .pn-palavra--marcada {
+    animation: none;
+  }
+}
+
+/* Telas largas: palavras maiores. */
+@media (min-width: 600px) {
+  .pn-palavra--curta { font-size: 18px; }
+  .pn-palavra--media { font-size: 15px; }
+  .pn-palavra--longa { font-size: 13px; letter-spacing: 0; }
+}

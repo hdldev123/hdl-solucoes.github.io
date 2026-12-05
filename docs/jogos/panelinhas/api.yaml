@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: Panelinhas — conteúdo e jogadas
+  version: 1.0.0
+  description: |
+    O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=panelinhas.
+    Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
+    Comunidade em categorias, com os códigos "0", "1", "2", "3" (vitória com N erros) e "x" (derrota).
+    O servidor refaz a partida com as regras puras e responde 400 resultado_invalido a qualquer registro impossível.
+paths: {}
+components:
+  schemas:
+    Conteudo:
+      type: object
+      description: O dia inteiro vai ao aparelho. Nem o número do dia nem o nível do grupo de tecnologia saem do servidor.
+      required: [palavras, grupos]
+      additionalProperties: false
+      properties:
+        palavras:
+          type: array
+          description: As 16 palavras, na mesma ordem para todo mundo. A ordem não dá pista.
+          minItems: 16
+          maxItems: 16
+          items: { type: string, minLength: 1, maxLength: 12 }
+        grupos:
+          type: array
+          description: 4 grupos, em ordem de nível (1 fácil a 4 difícil).
+          minItems: 4
+          maxItems: 4
+          items:
+            type: object
+            required: [nivel, tema, itens]
+            additionalProperties: false
+            properties:
+              nivel: { type: integer, minimum: 1, maximum: 4 }
+              tema: { type: string, minLength: 1, maxLength: 80 }
+              itens:
+                type: array
+                description: Índices em `palavras`; os 4 grupos juntos cobrem de 0 a 15 uma vez cada.
+                minItems: 4
+                maxItems: 4
+                items: { type: integer, minimum: 0, maximum: 15 }
+    Jogada:
+      type: object
+      description: |
+        Uma tentativa. Os índices ficam na ordem em que a pessoa tocou (serve à grade de compartilhar); as regras os comparam como conjunto.
+        Recusadas pelo servidor: tentativa igual a uma errada anterior, palavra de grupo já achado, jogada depois do fim, mais de 7 jogadas e registro sem fim.
+      required: [palavras]
+      properties:
+        palavras:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items: { type: integer, minimum: 0, maximum: 15 }
+          uniqueItems: true
+    Registro:
+      type: array
+      description: Corpo `jogadas` do POST resultado. Entre 4 e 7 itens.
+      minItems: 4
+      maxItems: 7
+      items: { $ref: '#/components/schemas/Jogada' }
