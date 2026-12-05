@@ -1,8 +1,10 @@
 // Tela do fim da partida: resultado, revelação, comunidade, sequência e compartilhar (sem spoiler).
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ArrowRight, Copy, ExternalLink, Pause, Play, Share2 } from 'lucide-react';
 import type { DesafioAtivo } from '../contrato.js';
 import { compartilharTexto, textoCompartilhar } from '../compartilhar.js';
+import { gerarImagem, textoAlternativo } from '../imagem.js';
+import FolhaCompartilhar from '../../compartilhar/FolhaCompartilhar';
 import type { calcularSequencia } from '../sequencia.js';
 import { ROTAS } from '../contrato.js';
 import { TEXTOS } from '../textos.js';
@@ -46,12 +48,16 @@ export default function TelaFim({ desafio, sequencia, trecho, deslocamento, foca
   const acertou = resultado !== null && resultado !== 'x';
   const titulo = useFocoAoMudar<HTMLHeadingElement>(`${desafio.dia}-${resultado}`, focar);
   const [aviso, setAviso] = useState('');
+  const [folhaAberta, setFolhaAberta] = useState(false);
   const texto = resultado ? textoCompartilhar({ numero: desafio.numero, resultado, historico: partida.historico.join('') }) : '';
+  const { numero } = desafio;
+  const historico = partida.historico;
+  const gerar = useCallback(
+    () => gerarImagem({ numero, resultado: resultado ?? 'x', historico, sequencia, comunidade }),
+    [numero, resultado, historico, sequencia, comunidade],
+  );
+  const fecharFolha = useCallback(() => setFolhaAberta(false), []);
 
-  const compartilhar = async () => {
-    const r = await compartilharTexto(texto);
-    setAviso(r === 'compartilhado' ? TEXTOS.fim.compartilhado : r === 'copiado' ? TEXTOS.fim.copiado : r === 'falhou' ? TEXTOS.fim.compartilharFalhou : '');
-  };
   const copiar = async () => {
     const r = await compartilharTexto(texto, { clipboard: navigator.clipboard });
     setAviso(r === 'copiado' ? TEXTOS.fim.copiado : r === 'falhou' ? TEXTOS.fim.compartilharFalhou : '');
@@ -105,7 +111,7 @@ export default function TelaFim({ desafio, sequencia, trecho, deslocamento, foca
       {sequencia.jogados > 0 && <PainelSequencia sequencia={sequencia} />}
 
       <div className="ddo-acoes pa-compartilhar">
-        <button type="button" className="button button-primary" onClick={compartilhar}>
+        <button type="button" className="button button-primary" onClick={() => setFolhaAberta(true)}>
           <Share2 size={18} aria-hidden="true" /> {TEXTOS.fim.compartilhar}
         </button>
         <button type="button" className="button ddo-botao-secundario" onClick={copiar}>
@@ -113,6 +119,17 @@ export default function TelaFim({ desafio, sequencia, trecho, deslocamento, foca
         </button>
       </div>
       <p className="ddo-status pa-status" aria-live="polite">{aviso}</p>
+
+      {folhaAberta && resultado && (
+        <FolhaCompartilhar
+          gerar={gerar}
+          nomeArquivo={`primeiro-acorde-${numero}.png`}
+          alt={textoAlternativo({ numero, resultado, historico, sequencia })}
+          texto={texto}
+          tituloCompartilhamento={TEXTOS.jogo.nome}
+          aoFechar={fecharFolha}
+        />
+      )}
 
       <ContagemProximo proximoEm={desafio.proximoEm} deslocamento={deslocamento} />
 
