@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-05T13:07:05.056Z",
-  "proximaAtualizacao": "2026-12-05T17:05:00.000Z",
+  "atualizadoEm": "2026-12-05T17:05:07.188Z",
+  "proximaAtualizacao": "2026-12-05T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "protesto-em-londres-exige-regulamentacao-urgente-da-inteligencia-20261205",
+      "titulo": "Protesto em Londres exige regulamentação urgente da inteligência artificial",
+      "subtitulo": "Manifestantes, ativistas e grupos comunitários marcham na capital britânica para cobrar o governo e alertar sobre riscos de data centers e chatbots",
+      "resumo": "Milhares de pessoas se reuniram em Londres na manifestação March Against the Machines para exigir que o governo regule a inteligência artificial, unindo cidadãos de diferentes espectros políticos contra a expansão descontrolada de data centers e os riscos da tecnologia.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "regulamentação",
+        "reino unido",
+        "data centers",
+        "protesto"
+      ],
+      "publicadoEm": "2026-12-05T17:05:07.188Z",
+      "tempoLeitura": 3,
+      "destaque": 5.74,
+      "imagem": {
+        "url": "https://media.guim.co.uk/265d229aad9f1a5228e00bd3cd1bda624e4bf3d4/579_0_6693_5357/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation"
+        }
+      ],
+      "chave": [
+        "unified",
+        "across",
+        "political",
+        "spectrum",
+        "protesters",
+        "march",
+        "london",
+        "demand",
+        "ai",
+        "regulation"
+      ],
+      "entidades": [
+        "london",
+        "londres"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation"
+      ]
+    },
     {
       "slug": "samsung-homologa-baterias-do-galaxy-s27-pro-e-ultra-na-anatel-com-20261205",
       "titulo": "Samsung homologa baterias do Galaxy S27 Pro e Ultra na Anatel com ganho de capacidade",
