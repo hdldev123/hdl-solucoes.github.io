@@ -2,7 +2,7 @@
 // carregando, o erro e o aviso.
 import { useEffect, useState } from 'react';
 import type { Comunidade, Ensaio } from './contrato.js';
-import { formatarPercentual, percentualDe, rotuloPadraoDaFatia } from './comunidade.js';
+import { formatarPercentual, intervaloVisivel, percentualDe, rotuloPadraoDaFatia } from './comunidade.js';
 import type { ResumoSequencia } from './sequencia.js';
 import { TEXTOS } from './textos.js';
 import { usePrimeiraVisita, chaveComoJogar } from './hooks';
@@ -24,10 +24,14 @@ export function GraficoComunidade({
   percentil: number | null;
   rotulo?: RotuloDaFatia;
 }) {
-  const fatias = comunidade.pessoas.map((pessoas, i) => ({
+  const todas = comunidade.pessoas.map((pessoas, i) => ({
     codigo: comunidade.tipo === 'faixas' ? String(i) : comunidade.codigos[i],
     pessoas,
   }));
+  // Faixas vazias nas pontas só poluem (jogos com 15 ou 17 faixas); a da própria pessoa fica sempre.
+  const meuIndice = todas.findIndex((f) => f.codigo === meuCodigo);
+  const [de, ate] = intervaloVisivel(comunidade.pessoas, meuIndice === -1 ? null : meuIndice);
+  const fatias = todas.slice(de, ate + 1);
   return (
     <section className="jd-comunidade" aria-labelledby="jd-comunidade-titulo">
       <h3 id="jd-comunidade-titulo">{TEXTOS.fim.comunidade}</h3>
