@@ -1,6 +1,11 @@
 // @ts-check
-// Vaga do jogo diário Quanto Custava? (docs/jogos/diario/PLANO.md, D-03). O PR do jogo preenche `resumo` e `pronto`.
+// Quanto Custava? (docs/jogos/quanto-custava/PLANO.md): metadados do jogo para o hub e a página gerada no build.
 /** @type {import('../diario/contrato.js').MetaJogoDiario} */
 export const META = Object.freeze({
-  slug: 'quanto-custava', titulo: 'Quanto Custava?', resumo: '', grupo: 'brasil', icone: 'Coins', pronto: false,
+  slug: 'quanto-custava',
+  titulo: 'Quanto Custava?',
+  resumo: 'Chute o preço de coisas do dia a dia em outros anos.',
+  grupo: 'brasil',
+  icone: 'Coins',
+  pronto: true,
 });

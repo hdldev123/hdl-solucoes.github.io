@@ -1,8 +1,8 @@
-# Quanto Custava? — vaga reservada
+# Quanto Custava?
 
-**Status:** vaga reservada. O jogo ainda não foi feito: plano a fazer, sem tela e sem API.
+**Status:** pronto. Fila real de 30 dias gerada e cifrada; entra no ar na estreia conjunta dos jogos diários.
 
-Jogo de estimar o preço de um item comum em um ano passado, com dicas de "mais caro" ou "mais barato".
+Jogo diário de estimar o preço de um item comum em um ano passado, em reais. Depois de cada chute o jogo diz "mais caro" ou "mais barato" e mostra a faixa que as dicas já deram. São 6 chutes, e acerta quem chegar a 5% do preço. No fim aparecem o preço, quanto ele seria hoje (corrigido pelo IPCA, do IBGE), uma explicação curta e a fonte, com link.
 
 | O quê | Valor |
 |---|---|
@@ -10,23 +10,28 @@ Jogo de estimar o preço de um item comum em um ano passado, com dicas de "mais 
 | Grupo no hub | Brasil e cultura |
 | Ícone (`lucide-react`) | `Coins` |
 | Onda de entrega | 1 |
-| ADR reservada | `adr-006-quanto-custava.md` |
+| ADR | [adr-006-quanto-custava.md](../adr-006-quanto-custava.md) |
+
+## Documentos
+
+- [PLANO.md](PLANO.md): decisões (QC-01 a QC-15), regras, fila, telas e testes.
+- [api.yaml](api.yaml): conteúdo do desafio e jogadas.
+- [curadoria.md](curadoria.md): como escolher, conferir e registrar um item.
+- [telas.md](telas.md): telas e textos.
 
 ## Onde fica o código
 
-- Cliente: `src/jogos/quanto-custava/` (`meta.js`, `regras.js`, `Jogo.tsx`; hoje são esqueletos com `pronto: false`).
-- Servidor: `api/_lib/jogos/quanto-custava/jogo.js` (hoje `export default null`).
-- Scripts da fila, se houver: `scripts/jogos/quanto-custava/fila.mjs` (exporta `executar(argv, deps)`) e `scripts/jogos/quanto-custava/dados/` (fora do git). Ainda não existem; nascem no PR do jogo.
+- Cliente: `src/jogos/quanto-custava/` (`meta.js`, `regras.js`, `valor.js`, `textos.js`, `compartilhar.js`, `Jogo.tsx` e `quanto-custava.css`, com testes `*.test.mjs`).
+- Servidor: `api/_lib/jogos/quanto-custava/` (`jogo.js`, `validar-fila.js`, `fila.exemplo.js` e `fila.gerada.js`). Testes em `api/_testes/quanto-custava.test.mjs`.
+- Fila: `scripts/jogos/quanto-custava/` (`fila.mjs`, `ipca.mjs`, `ipca.json` e os testes). O CSV, o relatório e qualquer conversor ficam em `dados/`, fora do git.
 
-## Decisões do dev para este jogo
+## Gerar a fila
 
-- Conteúdo do dia: item sem marca, unidade, ano, preço, fonte pública e recorte, menos de 1 KB.
-- Jogada: `chute` em centavos. O jogo acerta a até 5% do preço.
-- Comunidade em categorias, pelo número de chutes.
-- Cada item precisa de fonte pública, com licença e citação.
+1. Atualize o IPCA, se a série estiver velha: `npm run jogos:fila -- quanto-custava --atualizar-ipca` (só busca a série do IBGE e grava `ipca.json`).
+2. Escreva `scripts/jogos/quanto-custava/dados/fila.csv` (colunas em [curadoria.md](curadoria.md)).
+3. `npm run jogos:fila -- quanto-custava --rascunho` para conferir sem exigir os 30 dias; depois sem `--rascunho`.
+4. `npm run jogos:fila -- quanto-custava --verificar` confere a fila publicada e se os links das fontes ainda abrem.
 
-Detalhes no [esboço por jogo do plano](../diario/PLANO.md#12-esboço-por-jogo). O que a base já decidiu (3 rotas, orçamento, estreia conjunta, sigilo) está em [../README.md](../README.md#jogos-diários) e no [contrato da API](../diario/api.yaml).
+O terminal mostra só contagens e números de dia; as mensagens e o conteúdo ficam no relatório (`dados/relatorio.md`).
 
-## Para o PR do jogo
-
-Siga o [checklist](../README.md#novo-jogo-diário-checklist-do-pr). Crie nesta pasta `PLANO.md`, `api.yaml`, `curadoria.md` e `telas.md`, e troque este texto por um README do jogo pronto. Não escreva aqui nenhum desafio, resposta, palavra, preço ou item de fila real.
+Não escreva em nenhum documento versionado item, preço, fonte ou resposta de fila real.

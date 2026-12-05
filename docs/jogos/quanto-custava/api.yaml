@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — Quanto Custava?
+  version: 1.0.0
+  description: |
+    Parte específica do Quanto Custava? (slug `quanto-custava`) das três rotas comuns descritas em ../diario/api.yaml:
+    `GET desafio`, `POST resultado` e `GET comunidade`. Aqui só o que muda: o conteúdo do desafio e as jogadas.
+    Os preços são inteiros em centavos. A conta da inflação é feita na hora de gerar a fila; a API só entrega o resultado.
+servers:
+  - url: /api/jogos
+components:
+  schemas:
+    ConteudoDoDia:
+      description: Conteúdo do desafio de hoje (`conteudo` de DesafioDoDia). Nada de outro dia.
+      type: object
+      additionalProperties: false
+      required: [enunciado, preco, explicacao, fonte, url, corrigidoCentavos, refCorrecao]
+      properties:
+        enunciado: { type: string, minLength: 10, maxLength: 200, description: Item, unidade, local, período e ano, sem preço nem "R$". }
+        preco: { type: integer, minimum: 20, maximum: 900000000, description: Preço da época, em centavos. }
+        explicacao: { type: string, minLength: 1, maxLength: 500 }
+        fonte: { type: string, minLength: 1, maxLength: 160 }
+        url: { type: string, pattern: '^https://', maxLength: 300, description: Link da fonte. Sem usuário nem senha. O aparelho só o usa se começar com https://. }
+        corrigidoCentavos: { type: integer, minimum: 1, description: Preço corrigido pelo IPCA até `refCorrecao`, em centavos. }
+        refCorrecao: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$', description: Mês de referência da correção (último mês do IPCA na hora de gerar a fila). }
+    Jogada:
+      type: object
+      required: [centavos]
+      properties:
+        centavos: { type: integer, minimum: 1, maximum: 999999999, description: Chute, em centavos (até R$ 9.999.999,99). }
+paths:
+  /resultado:
+    post:
+      summary: Registra o resultado (corpo comum; `jogadas` é uma lista de `Jogada`)
+      description: |
+        O servidor refaz a partida. Recusa com 400 `resultado_invalido` (sem tocar no Redis): `centavos` fora de 1 a 999.999.999
+        ou que não seja inteiro, chute repetido, jogada depois do fim, mais de 6 jogadas e registro sem fim.
+        Código de fim: `1` a `6` (acertou no Nº chute) ou `x` (errou os 6). `valor` é o número de chutes quando acerta.
+      responses:
+        '200': { description: Resultado contado ou já contado }
+        '400': { description: resultado_invalido }
+  /comunidade:
+    get:
+      summary: Comunidade em categorias
+      description: Códigos `1`, `2`, `3`, `4`, `5`, `6` e `x`, nessa ordem.
+      responses:
+        '200': { description: Distribuição do dia }
