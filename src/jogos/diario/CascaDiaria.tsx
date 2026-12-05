@@ -176,7 +176,7 @@ function Partida<C>(props: PropsPartida<C>) {
       const r = local.jogar(jogada);
       if (r.ok) {
         interagiu.current = true;
-        const texto = props.textoDaAcao?.(r.ultimaAcao, { ...contexto, fim: r.fim, ultimaAcao: r.ultimaAcao });
+        const texto = props.textoDaAcao?.(r.ultimaAcao, { ...contexto, estado: r.estado, jogadas: r.jogadas, fim: r.fim, ultimaAcao: r.ultimaAcao });
         if (texto) setStatus(texto);
       }
       return r;

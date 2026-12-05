@@ -88,7 +88,10 @@ export function useDesafioDiario(cliente: ClienteDiario) {
 
 // ---------- Partida no aparelho ----------
 
-export type ResultadoDaJogada = { ok: true; ultimaAcao: string; fim: FimDePartida | null } | { ok: false; codigo: string };
+/** No sucesso, `estado` e `jogadas` já são os de depois da jogada (o contexto da casca só muda no próximo render). */
+export type ResultadoDaJogada =
+  | { ok: true; estado: object; jogadas: unknown[]; ultimaAcao: string; fim: FimDePartida | null }
+  | { ok: false; codigo: string };
 
 type PartidaEmCurso = {
   estado: object;
@@ -134,8 +137,9 @@ export function usePartidaLocal(regras: RegrasJogoDiario, conteudo: unknown, { s
         const r = regras.aplicar(p.estado, jogada, conteudo);
         if (!r.ok) return { ok: false, codigo: r.codigo };
         const fim = r.fim ?? null;
-        gravar({ estado: r.estado, jogadas: [...p.jogadas, bruta], fim, envio: fim ? { situacao: 'pendente' } : null, ultimaAcao: r.ultimaAcao });
-        return { ok: true, ultimaAcao: r.ultimaAcao, fim };
+        const jogadas = [...p.jogadas, bruta];
+        gravar({ estado: r.estado, jogadas, fim, envio: fim ? { situacao: 'pendente' } : null, ultimaAcao: r.ultimaAcao });
+        return { ok: true, estado: r.estado, jogadas, ultimaAcao: r.ultimaAcao, fim };
       } catch {
         return { ok: false, codigo: 'erro_nas_regras' };
       }
