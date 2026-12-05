@@ -136,11 +136,6 @@ export const TEXTOS = {
     novo: 'Novo mata-mata',
   },
   compartilhar: {
-    titulo: 'Compartilhar',
-    gerando: 'Gerando a imagem…',
-    compartilhar: 'Compartilhar',
-    baixar: 'Baixar imagem',
-    falhou: 'Não deu para gerar a imagem.',
     tituloEscolhas: 'Meu Disco de Ouro',
     tituloCampea: 'Minha campeã',
     arquivo: 'disco-de-ouro.png',

@@ -1,6 +1,8 @@
 // @ts-check
-// Texto para compartilhar o resultado (PLANO 4.7, PA-D13, PA-D14): sem link, sem marca, sem imagem.
-import { ETAPAS } from './contrato.js';
+// Texto para compartilhar o resultado (PLANO 4.7). PA-D13/PA-D14 revistos pelo dev em 2026-12-05: o compartilhamento
+// agora leva uma imagem 9:16 (imagem.js) e o texto termina com o link do jogo, sem marca da HDL.
+import { linkCompleto } from '../compartilhar/textos.js';
+import { ETAPAS, ROTAS } from './contrato.js';
 
 const SIMBOLOS = Object.freeze({
   a: '\u{1F7E9}', // quadrado verde
@@ -23,7 +25,7 @@ export function quadradinhos(historico) {
 /** @param {{ numero: number, resultado: import('./contrato.js').Resultado, historico: string | readonly string[] }} dados */
 export function textoCompartilhar({ numero, resultado, historico }) {
   const situacao = resultado === 'x' ? 'não acertei' : `acertei em ${resultado}s`;
-  return `Primeiro Acorde #${numero} · ${situacao}\n${quadradinhos(historico)}`;
+  return `Primeiro Acorde #${numero} · ${situacao}\n${quadradinhos(historico)}\n${linkCompleto(ROTAS.jogo)}`;
 }
 
 /**
