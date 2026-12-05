@@ -4,9 +4,9 @@
 // NUNCA mostra título, artista, ano ou capa da música: todo mundo joga a mesma música no dia (spoiler).
 // As funções de texto são puras (testáveis no Node); o desenho só toca em document/window dentro de gerarImagem.
 import {
-  LARGURA, MARGEM, TINTA, SUAVE, APAGADO, FONTE_TITULO, FONTE_TEXTO, TEMAS,
-  comAlfa, sorteador, carregarFontes, criarCanvas, paraBlob, caminhoArredondado,
-  desenharFundo, desenharPilula, textoAceso, desenharChamada,
+  LARGURA, MARGEM, FONTE_TITULO, FONTE_TEXTO, TEMAS,
+  sorteador, carregarFontes, criarCanvas, paraBlob, caminhoArredondado, espacarLetras,
+  desenharFundo, desenharGrao, desenharVinil, desenharCabecalho, desenharChamada,
 } from '../compartilhar/cartaz.js';
 import { enderecoCurto } from '../compartilhar/textos.js';
 import { ETAPAS, ROTAS } from './contrato.js';
@@ -39,7 +39,7 @@ function formatarPercentual(n) {
 }
 
 /**
- * Frase da comunidade em três partes (o destaque sai colorido). Null com poucas jogadas (< 10) ou sem dado.
+ * Frase da comunidade em três partes (o destaque sai em evidência). Null com poucas jogadas (< 10) ou sem dado.
  * @param {Comunidade | null | undefined} comunidade @param {Resultado} resultado
  * @returns {{ antes: string, destaque: string, depois: string } | null}
  */
@@ -68,53 +68,46 @@ export function textoAlternativo({ numero, resultado, sequencia }) {
   return `Imagem do Primeiro Acorde #${numero}: ${situacao}.${dias}`;
 }
 
-// ---------- Desenho ----------
+// ---------- Desenho (cartaz: cor chapada, bordas nítidas, sem brilho nem desfoque) ----------
 
-const VERMELHO = '#FF5A4F';
-const VERMELHO_CLARO = '#FF8A80';
-const BARRAS_POR_ETAPA = [5, 7, 9, 11];
+const TEMA = TEMAS.primeiroAcorde;
 
-/** @param {CanvasRenderingContext2D} ctx @param {string} espaco */
-function espacarLetras(ctx, espaco) {
-  if ('letterSpacing' in ctx) /** @type {any} */ (ctx).letterSpacing = espaco;
-}
+// Grade vertical (linhas de base e topos, em px).
+const Y = Object.freeze({
+  eyebrow: 420,
+  heroi: 930,
+  apoio: 1004,
+  trilha: 1052,
+  alturaTrilha: 128,
+  rotulos: 1224,
+  numeros: 1262,
+});
 
-/** Mini onda sonora de barras arredondadas centrada em (cx, cy). */
-function desenharOnda(/** @type {CanvasRenderingContext2D} */ ctx, /** @type {number} */ cx, /** @type {number} */ cy, /** @type {number} */ barras, /** @type {number} */ semente, /** @type {string} */ cor) {
-  const aleatorio = sorteador(semente);
-  const larg = 8;
-  const gap = 7;
-  const total = barras * larg + (barras - 1) * gap;
-  ctx.fillStyle = cor;
-  for (let i = 0; i < barras; i++) {
-    const alt = 26 + aleatorio() * 70;
-    caminhoArredondado(ctx, cx - total / 2 + i * (larg + gap), cy - alt / 2, larg, alt, larg / 2);
-    ctx.fill();
-  }
-}
-
-/** Selo no canto do cartão: ✓, ✕ ou » desenhados com linhas. */
-function desenharSelo(/** @type {CanvasRenderingContext2D} */ ctx, /** @type {'a' | 'e' | 'p'} */ marca, /** @type {number} */ cx, /** @type {number} */ cy, /** @type {string} */ cor) {
+/**
+ * Símbolo desenhado com linhas: ✓ (acertou), ✕ (errou) ou » (pulou).
+ * @param {CanvasRenderingContext2D} ctx @param {'a' | 'e' | 'p'} marca @param {number} x esquerda @param {number} cy @param {string} cor
+ */
+function desenharSimbolo(ctx, marca, x, cy, cor) {
   ctx.save();
   ctx.strokeStyle = cor;
-  ctx.lineWidth = 6;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'square';
+  ctx.lineJoin = 'miter';
   ctx.beginPath();
   if (marca === 'a') {
-    ctx.moveTo(cx - 11, cy + 1);
-    ctx.lineTo(cx - 3, cy + 9);
-    ctx.lineTo(cx + 12, cy - 9);
+    ctx.moveTo(x, cy);
+    ctx.lineTo(x + 7, cy + 7);
+    ctx.lineTo(x + 20, cy - 8);
   } else if (marca === 'e') {
-    ctx.moveTo(cx - 9, cy - 9);
-    ctx.lineTo(cx + 9, cy + 9);
-    ctx.moveTo(cx + 9, cy - 9);
-    ctx.lineTo(cx - 9, cy + 9);
+    ctx.moveTo(x + 2, cy - 8);
+    ctx.lineTo(x + 18, cy + 8);
+    ctx.moveTo(x + 18, cy - 8);
+    ctx.lineTo(x + 2, cy + 8);
   } else {
-    for (const dx of [-9, 3]) {
-      ctx.moveTo(cx + dx, cy - 9);
-      ctx.lineTo(cx + dx + 9, cy);
-      ctx.lineTo(cx + dx, cy + 9);
+    for (const dx of [0, 10]) {
+      ctx.moveTo(x + dx, cy - 8);
+      ctx.lineTo(x + dx + 8, cy);
+      ctx.lineTo(x + dx, cy + 8);
     }
   }
   ctx.stroke();
@@ -122,121 +115,95 @@ function desenharSelo(/** @type {CanvasRenderingContext2D} */ ctx, /** @type {'a
 }
 
 /**
- * Quatro cartões de etapa lado a lado. Ocupa de `topo` até topo+210 (cartão de 170 + rótulo).
- * @param {CanvasRenderingContext2D} ctx @param {import('../compartilhar/cartaz.js').Tema} tema
- * @param {readonly string[]} marcas @param {number} numero @param {number} topo
+ * Trilha das etapas: 4 blocos com largura proporcional ao trecho (1, 2, 4 e 8 s), cheios de uma onda
+ * sonora de barras retas. A cor diz o que aconteceu em cada etapa.
+ * @param {CanvasRenderingContext2D} ctx @param {readonly string[]} marcas @param {number} numero
  */
-function desenharEtapas(ctx, tema, marcas, numero, topo) {
-  const espaco = 20;
-  const largura = (LARGURA - MARGEM * 2 - espaco * 3) / 4;
-  const altura = 170;
+function desenharTrilha(ctx, marcas, numero) {
+  const espaco = 12;
+  const total = ETAPAS.reduce((s, e) => s + e, 0);
+  const unidade = (LARGURA - MARGEM * 2 - espaco * (ETAPAS.length - 1)) / total;
+  const topo = Y.trilha;
+  const alt = Y.alturaTrilha;
+  const cores = {
+    a: { fundo: TEMA.destaque, barra: TEMA.sobreDestaque },
+    e: { fundo: TEMA.alerta, barra: TEMA.papel },
+    p: { fundo: 'rgba(242, 238, 228, 0.14)', barra: TEMA.suave },
+  };
+  let x = MARGEM;
   ETAPAS.forEach((segundos, i) => {
     const m = marcas[i];
     const marca = m === 'a' || m === 'e' || m === 'p' ? m : null;
-    const x = MARGEM + i * (largura + espaco);
-    const cx = x + largura / 2;
-    const cy = topo + altura / 2 + 10;
+    const larg = segundos * unidade;
     ctx.save();
-    if (marca === 'a') {
-      const g = ctx.createLinearGradient(x, topo, x + largura, topo + altura);
-      g.addColorStop(0, tema.destaque);
-      g.addColorStop(1, tema.destaque2);
-      ctx.shadowColor = comAlfa(tema.destaque, 0.7);
-      ctx.shadowBlur = 44;
-      caminhoArredondado(ctx, x, topo, largura, altura, 32);
-      ctx.fillStyle = g;
+    caminhoArredondado(ctx, x, topo, larg, alt, 6);
+    if (marca) {
+      ctx.fillStyle = cores[marca].fundo;
       ctx.fill();
-      ctx.shadowBlur = 0;
-      desenharOnda(ctx, cx, cy, BARRAS_POR_ETAPA[i], numero * 31 + i, tema.tintaDestaque);
-      desenharSelo(ctx, 'a', x + largura - 34, topo + 34, tema.tintaDestaque);
-    } else if (marca === 'e') {
-      caminhoArredondado(ctx, x, topo, largura, altura, 32);
-      ctx.fillStyle = comAlfa(VERMELHO, 0.22);
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = VERMELHO_CLARO;
-      ctx.stroke();
-      desenharOnda(ctx, cx, cy, BARRAS_POR_ETAPA[i], numero * 31 + i, VERMELHO_CLARO);
-      desenharSelo(ctx, 'e', x + largura - 34, topo + 34, VERMELHO_CLARO);
-    } else if (marca === 'p') {
-      caminhoArredondado(ctx, x, topo, largura, altura, 32);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.fill();
-      desenharOnda(ctx, cx, cy, BARRAS_POR_ETAPA[i], numero * 31 + i, APAGADO);
-      desenharSelo(ctx, 'p', x + largura - 34, topo + 34, APAGADO);
     } else {
-      caminhoArredondado(ctx, x + 1.5, topo + 1.5, largura - 3, altura - 3, 32);
-      ctx.setLineDash([12, 10]);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.setLineDash([10, 8]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = TEMA.linha;
       ctx.stroke();
       ctx.setLineDash([]);
-      desenharOnda(ctx, cx, cy, BARRAS_POR_ETAPA[i], numero * 31 + i, 'rgba(255, 255, 255, 0.12)');
+    }
+    // Onda sonora: barras retas centradas na altura do bloco.
+    const aleatorio = sorteador(numero * 97 + i * 13);
+    const lb = 6;
+    const gb = 5;
+    const n = Math.max(2, Math.floor((larg - 18) / (lb + gb)));
+    const ocupado = n * lb + (n - 1) * gb;
+    const x0 = x + (larg - ocupado) / 2;
+    ctx.fillStyle = marca ? cores[marca].barra : TEMA.linha;
+    for (let b = 0; b < n; b++) {
+      const h = (0.22 + aleatorio() * 0.66) * (alt - 30);
+      ctx.fillRect(Math.round(x0 + b * (lb + gb)), Math.round(topo + (alt - h) / 2), lb, Math.round(h));
     }
     ctx.restore();
 
+    // Rótulo e símbolo embaixo do bloco.
     ctx.save();
-    ctx.font = `700 30px ${FONTE_TEXTO}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = marca === 'a' ? TINTA : SUAVE;
-    ctx.fillText(`${segundos} s`, cx, topo + altura + 40);
+    ctx.font = `700 28px ${FONTE_TEXTO}`;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = marca === 'a' ? TEMA.destaque : marca ? TEMA.tinta : TEMA.suave;
+    const rotulo = `${segundos}s`;
+    ctx.fillText(rotulo, x, Y.rotulos);
+    if (marca) {
+      const corSimbolo = marca === 'a' ? TEMA.destaque : marca === 'e' ? TEMA.alerta : TEMA.suave;
+      desenharSimbolo(ctx, marca, x + ctx.measureText(rotulo).width + 8, Y.rotulos - 10, corSimbolo);
+    }
     ctx.restore();
+    x += larg + espaco;
   });
 }
 
 /**
- * Frase da comunidade centralizada, com o destaque colorido.
- * @param {CanvasRenderingContext2D} ctx @param {import('../compartilhar/cartaz.js').Tema} tema
- * @param {{ antes: string, destaque: string, depois: string }} frase @param {number} y linha de base
+ * Faixa de números (comunidade e sequência), em colunas separadas por filetes.
+ * @param {CanvasRenderingContext2D} ctx @param {{ valor: string, rotulo: string, destaque?: boolean }[]} colunas
  */
-function desenharFraseComunidade(ctx, tema, frase, y) {
+function desenharNumeros(ctx, colunas) {
+  if (colunas.length === 0) return;
+  const topo = Y.numeros;
+  const largura = LARGURA - MARGEM * 2;
+  const larguraColuna = largura / colunas.length;
   ctx.save();
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  const partes = [
-    { t: frase.antes, fonte: `600 38px ${FONTE_TEXTO}`, cor: TINTA },
-    { t: frase.destaque, fonte: `800 38px ${FONTE_TEXTO}`, cor: tema.destaque },
-    { t: frase.depois, fonte: `600 38px ${FONTE_TEXTO}`, cor: TINTA },
-  ].filter((p) => p.t);
-  const larguras = partes.map((p) => {
-    ctx.font = p.fonte;
-    return ctx.measureText(p.t).width;
+  ctx.fillStyle = TEMA.linha;
+  ctx.fillRect(MARGEM, topo, largura, 2);
+  colunas.forEach((c, i) => {
+    const x = MARGEM + i * larguraColuna;
+    const xTexto = i === 0 ? x : x + 28;
+    if (i > 0) {
+      ctx.fillStyle = TEMA.linha;
+      ctx.fillRect(x, topo + 22, 2, 96);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = c.destaque ? TEMA.destaque : TEMA.tinta;
+    ctx.font = `800 72px ${FONTE_TITULO}`;
+    ctx.fillText(c.valor, xTexto, topo + 86);
+    ctx.fillStyle = TEMA.suave;
+    ctx.font = `600 24px ${FONTE_TEXTO}`;
+    ctx.fillText(c.rotulo, xTexto, topo + 122);
   });
-  let x = (LARGURA - larguras.reduce((a, b) => a + b, 0)) / 2;
-  partes.forEach((p, i) => {
-    ctx.font = p.fonte;
-    ctx.fillStyle = p.cor;
-    ctx.fillText(p.t, x, y);
-    x += larguras[i];
-  });
-  ctx.restore();
-}
-
-/**
- * Ficha de vidro com rótulo e valor.
- * @param {CanvasRenderingContext2D} ctx @param {number} x @param {number} y @param {number} largura
- * @param {string} rotulo @param {string} valor
- */
-function desenharFicha(ctx, x, y, largura, rotulo, valor) {
-  ctx.save();
-  caminhoArredondado(ctx, x, y, largura, 72, 24);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.stroke();
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-  ctx.font = `700 24px ${FONTE_TEXTO}`;
-  espacarLetras(ctx, '3px');
-  ctx.fillStyle = SUAVE;
-  ctx.fillText(rotulo, x + 28, y + 45);
-  espacarLetras(ctx, '0px');
-  ctx.font = `800 44px ${FONTE_TITULO}`;
-  ctx.fillStyle = TINTA;
-  ctx.textAlign = 'right';
-  ctx.fillText(valor, x + largura - 28, y + 52);
   ctx.restore();
 }
 
@@ -250,64 +217,83 @@ function desenharFicha(ctx, x, y, largura, rotulo, valor) {
  */
 export async function gerarImagem({ numero, resultado, historico, sequencia, comunidade }) {
   await carregarFontes();
-  const tema = TEMAS.primeiroAcorde;
   const acertou = resultado !== 'x';
   const marcas = Array.from(historico);
   const { canvas, ctx } = criarCanvas();
 
-  desenharFundo(ctx, tema, { semente: numero });
-  desenharPilula(ctx, tema, `Primeiro Acorde · #${numero}`, LARGURA / 2, 260, { alinhar: 'centro' });
+  desenharFundo(ctx, TEMA);
+  // Vinil grande atrás do herói, só no tom do papel: dá profundidade sem roubar a cena.
+  desenharVinil(ctx, 1010, 690, 380, {
+    corpo: TEMA.papel2,
+    sulco: 'rgba(242, 238, 228, 0.045)',
+    rotulo: '#242424',
+    furo: TEMA.papel,
+  });
+  desenharCabecalho(ctx, TEMA, 'Primeiro Acorde', `Nº ${numero}`);
 
   ctx.save();
-  ctx.textAlign = 'center';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  // Eyebrow.
-  ctx.font = `700 40px ${FONTE_TEXTO}`;
-  espacarLetras(ctx, '6px');
-  ctx.fillStyle = comAlfa('#F5F7FB', 0.85);
-  // O espaçamento final deslocaria o texto: compensa meio espaço para centralizar.
-  ctx.fillText(fraseDestaque(resultado), LARGURA / 2 + 3, 470);
-  espacarLetras(ctx, '0px');
+  ctx.font = `700 34px ${FONTE_TEXTO}`;
+  espacarLetras(ctx, 4);
+  ctx.fillStyle = acertou ? TEMA.destaque : TEMA.alerta;
+  ctx.fillText(fraseDestaque(resultado), MARGEM, Y.eyebrow);
+  espacarLetras(ctx, 0);
 
-  // Herói.
   if (acertou) {
-    ctx.font = `800 400px ${FONTE_TITULO}`;
-    textoAceso(ctx, tema, `${resultado}s`, LARGURA / 2, 860, { brilho: 80 });
+    // Número em off-white e "s" em verde, colados, o maior possível até 600 px.
+    const numeroTexto = String(resultado);
+    let tam = 600;
+    for (; tam > 360; tam -= 10) {
+      ctx.font = `800 ${tam}px ${FONTE_TITULO}`;
+      if (ctx.measureText(`${numeroTexto}s`).width <= 780) break;
+    }
+    ctx.font = `800 ${tam}px ${FONTE_TITULO}`;
+    espacarLetras(ctx, -Math.round(tam * 0.04));
+    const x0 = MARGEM - Math.round(tam * 0.04);
+    ctx.fillStyle = TEMA.tinta;
+    ctx.fillText(numeroTexto, x0, Y.heroi);
+    const larguraNumero = ctx.measureText(numeroTexto).width;
+    ctx.fillStyle = TEMA.destaque;
+    ctx.fillText('s', x0 + larguraNumero, Y.heroi);
+    espacarLetras(ctx, 0);
   } else {
-    ctx.font = `800 150px ${FONTE_TITULO}`;
-    const cores = ['#FFFFFF', '#FF8A80', '#8B5CF6'];
-    textoAceso(ctx, tema, 'Não foi', LARGURA / 2, 700, { brilho: 60, cores });
-    textoAceso(ctx, tema, 'dessa vez.', LARGURA / 2, 850, { brilho: 60, cores });
+    ctx.font = `800 176px ${FONTE_TITULO}`;
+    espacarLetras(ctx, -6);
+    ctx.fillStyle = TEMA.tinta;
+    ctx.fillText('Não foi', MARGEM - 6, Y.heroi - 330);
+    ctx.fillText('dessa', MARGEM - 6, Y.heroi - 165);
+    ctx.fillStyle = TEMA.alerta;
+    ctx.fillText('vez.', MARGEM - 6, Y.heroi);
+    espacarLetras(ctx, 0);
   }
 
-  // Apoio.
   ctx.font = `600 40px ${FONTE_TEXTO}`;
-  ctx.fillStyle = SUAVE;
-  ctx.fillText(fraseApoio(resultado), LARGURA / 2, 940);
+  ctx.fillStyle = TEMA.suave;
+  ctx.fillText(fraseApoio(resultado), MARGEM, Y.apoio);
   ctx.restore();
 
-  desenharEtapas(ctx, tema, marcas, numero, 1000);
+  desenharTrilha(ctx, marcas, numero);
 
+  /** @type {{ valor: string, rotulo: string, destaque?: boolean }[]} */
+  const colunas = [];
   const frase = fraseComunidade(comunidade, resultado);
-  if (frase) desenharFraseComunidade(ctx, tema, frase, 1290);
-
+  if (frase) colunas.push({ valor: frase.destaque, rotulo: frase.depois.trim(), destaque: true });
   const atual = sequencia?.atual ?? 0;
   const melhor = sequencia?.melhor ?? 0;
   if (atual > 0 || melhor > 0) {
-    const topoFichas = frase ? 1318 : 1290;
-    const espaco = 20;
-    const largura = (LARGURA - MARGEM * 2 - espaco) / 2;
-    const dias = (/** @type {number} */ n) => `${n} ${n === 1 ? 'dia' : 'dias'}`;
-    desenharFicha(ctx, MARGEM, topoFichas, largura, 'SEQUÊNCIA', dias(atual));
-    desenharFicha(ctx, MARGEM + largura + espaco, topoFichas, largura, 'MELHOR', dias(melhor));
+    colunas.push({ valor: String(atual), rotulo: atual === 1 ? 'dia seguido' : 'dias seguidos' });
+    colunas.push({ valor: String(melhor), rotulo: 'melhor sequência' });
   }
+  desenharNumeros(ctx, colunas);
 
-  desenharChamada(ctx, tema, {
+  desenharChamada(ctx, TEMA, {
     pergunta: acertou ? 'Você acerta mais rápido?' : 'Você acertaria?',
     endereco: enderecoCurto(ROTAS.jogo),
     credito: 'Prévias: Deezer',
   });
+  desenharGrao(ctx, TEMA, numero);
 
   return paraBlob(canvas);
 }

@@ -1,9 +1,10 @@
 // @ts-check
 // Base visual das imagens de compartilhamento dos jogos (9:16, 1080×1920, desenhadas no navegador com <canvas>).
-// Linguagem comum: fundo escuro com brilhos coloridos do tema, sulcos de vinil, grão de papel, pílula com o
-// nome do jogo no topo e um cartão de chamada com o link do jogo embaixo (D23 revisto em 2026-12-05).
+// Linguagem de cartaz impresso: cor chapada, formas com borda nítida, tipografia grande alinhada à esquerda,
+// filetes editoriais e grão de papel. Sem brilho, sem desfoque e sem degradê (pedido do dev em 2026-12-05).
+// Cabeçalho com o nome do jogo no topo e um bloco de chamada com o link do jogo embaixo (D33).
 //
-// Zonas seguras dos stories: o Instagram cobre ~250 px no topo (barra e perfil) e ~340 px na base (resposta).
+// Zonas seguras dos stories: o Instagram cobre ~250 px no topo (barra e perfil) e ~320 px na base (resposta).
 // Tudo que importa fica entre SEGURA.topo e SEGURA.base; o crédito do Deezer pode ficar abaixo.
 import { TEXTOS_COMPARTILHAR } from './textos.js';
 
@@ -12,51 +13,41 @@ export const ALTURA = 1920;
 export const MARGEM = 80;
 export const SEGURA = Object.freeze({ topo: 250, base: 1600 });
 
-export const TINTA = '#F5F7FB';
-export const SUAVE = '#AEB6C5';
-export const APAGADO = 'rgba(245, 247, 251, 0.42)';
-
 export const FONTE_TITULO = 'Sora, system-ui, sans-serif';
 export const FONTE_TEXTO = 'Inter, system-ui, sans-serif';
 
 /**
- * @typedef {{ cor: string, x: number, y: number, raio: number, forca?: number }} Brilho
  * @typedef {{
- *   fundo: string, fundoBase: string, brilhos: Brilho[],
- *   destaque: string, destaque2: string, tintaDestaque: string,
- *   sulcos: { x: number, y: number },
+ *   papel: string, papel2: string, tinta: string, suave: string, linha: string,
+ *   destaque: string, sobreDestaque: string, alerta: string, grao: 'claro' | 'escuro',
  * }} Tema
  */
 
 /** @type {Record<'primeiroAcorde' | 'discoDeOuro', Tema>} */
 export const TEMAS = {
-  // Elétrico: verde-limão e ciano sobre violeta, como um equalizador aceso.
+  // Cartaz de show: grafite, off-white e verde-limão.
   primeiroAcorde: {
-    fundo: '#070B16',
-    fundoBase: '#04060C',
-    brilhos: [
-      { cor: '#22D3EE', x: 0.05, y: 0.12, raio: 0.95, forca: 0.72 },
-      { cor: '#4ADE80', x: 1.02, y: 0.46, raio: 0.9, forca: 0.62 },
-      { cor: '#8B5CF6', x: 0.0, y: 0.98, raio: 1.05, forca: 0.8 },
-    ],
-    destaque: '#4ADE80',
-    destaque2: '#22D3EE',
-    tintaDestaque: '#04130A',
-    sulcos: { x: 1.1, y: -0.05 },
+    papel: '#141414',
+    papel2: '#1D1D1D',
+    tinta: '#F2EEE4',
+    suave: 'rgba(242, 238, 228, 0.62)',
+    linha: 'rgba(242, 238, 228, 0.24)',
+    destaque: '#C8F031',
+    sobreDestaque: '#141414',
+    alerta: '#FF5B3A',
+    grao: 'claro',
   },
-  // Dourado: âmbar e laranja sobre magenta, como luz de palco num disco de ouro.
+  // Capa de disco: papel creme, tinta preta e dourado.
   discoDeOuro: {
-    fundo: '#0E0912',
-    fundoBase: '#060407',
-    brilhos: [
-      { cor: '#F9BC20', x: 0.95, y: 0.08, raio: 0.95, forca: 0.72 },
-      { cor: '#F97316', x: -0.05, y: 0.5, raio: 0.85, forca: 0.6 },
-      { cor: '#EC4899', x: 0.9, y: 1.0, raio: 1.0, forca: 0.72 },
-    ],
-    destaque: '#F9BC20',
-    destaque2: '#F97316',
-    tintaDestaque: '#1A1000',
-    sulcos: { x: -0.1, y: 1.05 },
+    papel: '#F1E8D6',
+    papel2: '#E7DCC6',
+    tinta: '#1B1712',
+    suave: 'rgba(27, 23, 18, 0.64)',
+    linha: 'rgba(27, 23, 18, 0.28)',
+    destaque: '#F2AE14',
+    sobreDestaque: '#1B1712',
+    alerta: '#D8361F',
+    grao: 'escuro',
   },
 };
 
@@ -180,6 +171,11 @@ export function paraBlob(canvas) {
   });
 }
 
+/** Espaçamento entre letras, onde o navegador suporta. @param {CanvasRenderingContext2D} ctx @param {number} px */
+export function espacarLetras(ctx, px) {
+  if ('letterSpacing' in ctx) /** @type {any} */ (ctx).letterSpacing = `${px}px`;
+}
+
 /**
  * Caminho de retângulo arredondado (não preenche nem contorna).
  * @param {CanvasRenderingContext2D} ctx @param {number} x @param {number} y @param {number} l @param {number} a @param {number} r
@@ -211,113 +207,28 @@ export function desenharImagemArredondada(ctx, img, x, y, l, a, r) {
   ctx.restore();
 }
 
-/**
- * Versão desfocada da imagem (reduz e amplia: funciona em todo navegador, sem ctx.filter).
- * @param {CanvasImageSource & { width: number, height: number }} img @param {number} [lado] lado reduzido em px
- */
-export function desfocar(img, lado = 18) {
-  const { canvas, ctx } = criarCanvas(lado, lado);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, lado, lado);
-  return canvas;
+/** Fundo chapado (o grão vem por último, com desenharGrao). @param {CanvasRenderingContext2D} ctx @param {Tema} tema */
+export function desenharFundo(ctx, tema) {
+  ctx.fillStyle = tema.papel;
+  ctx.fillRect(0, 0, LARGURA, ALTURA);
 }
 
 /**
- * Cor média da imagem, ou null se o navegador não deixar ler os pixels.
- * @param {CanvasImageSource & { width: number, height: number }} img @returns {[number, number, number] | null}
+ * Grão fino por cima de tudo (textura de impresso). Chame por último.
+ * @param {CanvasRenderingContext2D} ctx @param {Tema} tema @param {number} [semente]
  */
-export function corMedia(img) {
-  try {
-    const { ctx } = criarCanvas(8, 8);
-    ctx.drawImage(img, 0, 0, 8, 8);
-    const d = ctx.getImageData(0, 0, 8, 8).data;
-    let r = 0, g = 0, b = 0;
-    for (let i = 0; i < d.length; i += 4) {
-      r += d[i];
-      g += d[i + 1];
-      b += d[i + 2];
-    }
-    const n = d.length / 4;
-    return [Math.round(r / n), Math.round(g / n), Math.round(b / n)];
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Fundo completo: base escura, brilhos do tema, sulcos de vinil, faixa de luz, vinheta e grão.
- * @param {CanvasRenderingContext2D} ctx @param {Tema} tema @param {{ semente?: number, brilhosExtras?: Brilho[] }} [opcoes]
- */
-export function desenharFundo(ctx, tema, { semente = 1, brilhosExtras = [] } = {}) {
-  const base = ctx.createLinearGradient(0, 0, 0, ALTURA);
-  base.addColorStop(0, tema.fundo);
-  base.addColorStop(1, tema.fundoBase);
-  ctx.fillStyle = base;
-  ctx.fillRect(0, 0, LARGURA, ALTURA);
-
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  for (const b of [...tema.brilhos, ...brilhosExtras]) {
-    const cx = b.x * LARGURA;
-    const cy = b.y * ALTURA;
-    const r = b.raio * LARGURA;
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    const f = b.forca ?? 0.5;
-    g.addColorStop(0, comAlfa(b.cor, f));
-    g.addColorStop(0.45, comAlfa(b.cor, f * 0.35));
-    g.addColorStop(1, comAlfa(b.cor, 0));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, LARGURA, ALTURA);
-  }
-  ctx.restore();
-
-  // Sulcos de vinil: anéis finos a partir de um centro fora da tela.
-  ctx.save();
-  const sx = tema.sulcos.x * LARGURA;
-  const sy = tema.sulcos.y * ALTURA;
-  ctx.lineWidth = 1.5;
-  for (let r = 180; r < 1500; r += 16) {
-    ctx.strokeStyle = `rgba(255, 255, 255, ${r % 96 === 0 ? 0.075 : 0.035})`;
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Faixa de luz diagonal.
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const faixa = ctx.createLinearGradient(0, ALTURA * 0.3, LARGURA, ALTURA * 0.55);
-  faixa.addColorStop(0, 'rgba(255, 255, 255, 0)');
-  faixa.addColorStop(0.5, 'rgba(255, 255, 255, 0.045)');
-  faixa.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = faixa;
-  ctx.fillRect(0, 0, LARGURA, ALTURA);
-  ctx.restore();
-
-  // Vinheta.
-  const v = ctx.createRadialGradient(LARGURA / 2, ALTURA / 2, ALTURA * 0.3, LARGURA / 2, ALTURA / 2, ALTURA * 0.75);
-  v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-  v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-  ctx.fillStyle = v;
-  ctx.fillRect(0, 0, LARGURA, ALTURA);
-
-  desenharGrao(ctx, semente);
-}
-
-/** Grão fino por cima de tudo (textura de impresso). @param {CanvasRenderingContext2D} ctx @param {number} semente */
-export function desenharGrao(ctx, semente = 1) {
-  const lado = 160;
+export function desenharGrao(ctx, tema, semente = 1) {
+  const lado = 192;
   const { canvas, ctx: c } = criarCanvas(lado, lado);
   const dados = c.createImageData(lado, lado);
   const aleatorio = sorteador(semente);
+  const claro = tema.grao === 'claro';
   for (let i = 0; i < dados.data.length; i += 4) {
-    const v = aleatorio() > 0.5 ? 255 : 0;
+    const v = claro ? (aleatorio() > 0.5 ? 255 : 0) : 0;
     dados.data[i] = v;
     dados.data[i + 1] = v;
     dados.data[i + 2] = v;
-    dados.data[i + 3] = Math.floor(aleatorio() * 16);
+    dados.data[i + 3] = Math.floor(aleatorio() * (claro ? 14 : 18));
   }
   c.putImageData(dados, 0, 0);
   const padrao = ctx.createPattern(canvas, 'repeat');
@@ -329,64 +240,77 @@ export function desenharGrao(ctx, semente = 1) {
 }
 
 /**
- * Pílula com ponto colorido e texto em caixa alta. Devolve a largura desenhada.
- * @param {CanvasRenderingContext2D} ctx @param {Tema} tema @param {string} texto @param {number} x @param {number} y topo
- * @param {{ alinhar?: 'esquerda' | 'centro' }} [opcoes]
+ * Disco de vinil com borda nítida: corpo, sulcos, rótulo e furo.
+ * @param {CanvasRenderingContext2D} ctx @param {number} cx @param {number} cy @param {number} raio
+ * @param {{ corpo?: string, sulco?: string, rotulo?: string, furo?: string }} [cores]
  */
-export function desenharPilula(ctx, tema, texto, x, y, { alinhar = 'esquerda' } = {}) {
-  const altura = 76;
+export function desenharVinil(ctx, cx, cy, raio, { corpo = '#111111', sulco = 'rgba(255, 255, 255, 0.07)', rotulo = '#F2AE14', furo = '#F1E8D6' } = {}) {
   ctx.save();
-  ctx.font = `700 30px ${FONTE_TEXTO}`;
-  if ('letterSpacing' in ctx) /** @type {any} */ (ctx).letterSpacing = '4px';
-  const rotulo = texto.toUpperCase();
-  const largura = ctx.measureText(rotulo).width + 36 + 28 + 34;
-  const x0 = alinhar === 'centro' ? x - largura / 2 : x;
-  caminhoArredondado(ctx, x0, y, largura, altura, altura / 2);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-  ctx.stroke();
-  // Ponto aceso.
-  ctx.shadowColor = tema.destaque;
-  ctx.shadowBlur = 24;
-  ctx.fillStyle = tema.destaque;
   ctx.beginPath();
-  ctx.arc(x0 + 36 + 7, y + altura / 2, 9, 0, Math.PI * 2);
+  ctx.arc(cx, cy, raio, 0, Math.PI * 2);
+  ctx.fillStyle = corpo;
   ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = TINTA;
-  ctx.textBaseline = 'middle';
-  ctx.fillText(rotulo, x0 + 36 + 28, y + altura / 2 + 2);
-  ctx.restore();
-  return largura;
-}
-
-/**
- * Texto com preenchimento em degradê e brilho do tema.
- * @param {CanvasRenderingContext2D} ctx @param {Tema} tema @param {string} texto @param {number} x @param {number} y linha de base
- * @param {{ brilho?: number, cores?: string[] }} [opcoes]
- */
-export function textoAceso(ctx, tema, texto, x, y, { brilho = 60, cores } = {}) {
-  const m = ctx.measureText(texto);
-  const alinhamento = ctx.textAlign;
-  const inicio = alinhamento === 'center' ? x - m.width / 2 : alinhamento === 'right' ? x - m.width : x;
-  const alto = m.actualBoundingBoxAscent || 100;
-  const g = ctx.createLinearGradient(inicio, y - alto, inicio + m.width, y);
-  const lista = cores ?? ['#FFFFFF', tema.destaque, tema.destaque2];
-  lista.forEach((c, i) => g.addColorStop(lista.length === 1 ? 0 : i / (lista.length - 1), c));
-  ctx.save();
-  if (brilho > 0) {
-    ctx.shadowColor = comAlfa(tema.destaque, 0.55);
-    ctx.shadowBlur = brilho;
+  ctx.lineWidth = Math.max(1, raio / 260);
+  ctx.strokeStyle = sulco;
+  for (let r = raio * 0.38; r < raio * 0.96; r += Math.max(4, raio / 60)) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
   }
-  ctx.fillStyle = g;
-  ctx.fillText(texto, x, y);
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio * 0.32, 0, Math.PI * 2);
+  ctx.fillStyle = rotulo;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, raio * 0.04, 0, Math.PI * 2);
+  ctx.fillStyle = furo;
+  ctx.fill();
   ctx.restore();
 }
 
 /**
- * Cartão de chamada com a pergunta e o link do jogo; crédito do Deezer embaixo.
+ * Cabeçalho editorial: nome do jogo à esquerda, complemento à direita e um filete grosso embaixo.
+ * Ocupa de SEGURA.topo até SEGURA.topo + 64.
+ * @param {CanvasRenderingContext2D} ctx @param {Tema} tema @param {string} esquerda @param {string} [direita]
+ */
+export function desenharCabecalho(ctx, tema, esquerda, direita = '') {
+  const base = SEGURA.topo + 34;
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `700 30px ${FONTE_TEXTO}`;
+  espacarLetras(ctx, 5);
+  ctx.fillStyle = tema.tinta;
+  ctx.textAlign = 'left';
+  ctx.fillText(esquerda.toUpperCase(), MARGEM, base);
+  if (direita) {
+    ctx.textAlign = 'right';
+    espacarLetras(ctx, 2);
+    // O espaçamento entra depois da última letra: compensa para alinhar com a margem.
+    ctx.fillText(direita.toUpperCase(), LARGURA - MARGEM + 2, base);
+  }
+  ctx.fillRect(MARGEM, base + 26, LARGURA - MARGEM * 2, 4);
+  ctx.restore();
+}
+
+/** Seta desenhada com linhas, apontando para a direita. */
+function desenharSeta(/** @type {CanvasRenderingContext2D} */ ctx, /** @type {number} */ cx, /** @type {number} */ cy, /** @type {string} */ cor) {
+  ctx.save();
+  ctx.strokeStyle = cor;
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'square';
+  ctx.lineJoin = 'miter';
+  ctx.beginPath();
+  ctx.moveTo(cx - 20, cy);
+  ctx.lineTo(cx + 16, cy);
+  ctx.moveTo(cx + 2, cy - 16);
+  ctx.lineTo(cx + 18, cy);
+  ctx.lineTo(cx + 2, cy + 16);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * Bloco de chamada em cor sólida com a pergunta e o link do jogo; crédito do Deezer embaixo.
  * Ocupa de `topo` até topo+200 (por padrão termina em SEGURA.base).
  * @param {CanvasRenderingContext2D} ctx @param {Tema} tema
  * @param {{ pergunta: string, endereco: string, credito?: string | null, topo?: number }} dados
@@ -395,64 +319,42 @@ export function desenharChamada(ctx, tema, { pergunta, endereco, credito = TEXTO
   const x = MARGEM;
   const largura = LARGURA - MARGEM * 2;
   const altura = 200;
-  const raio = 44;
   ctx.save();
-  // Corpo de vidro.
-  caminhoArredondado(ctx, x, topo, largura, altura, raio);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+  caminhoArredondado(ctx, x, topo, largura, altura, 10);
+  ctx.fillStyle = tema.destaque;
   ctx.fill();
-  const borda = ctx.createLinearGradient(x, topo, x + largura, topo + altura);
-  borda.addColorStop(0, comAlfa(tema.destaque, 0.9));
-  borda.addColorStop(0.5, 'rgba(255, 255, 255, 0.18)');
-  borda.addColorStop(1, comAlfa(tema.destaque2, 0.9));
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = borda;
-  ctx.stroke();
 
   // Botão redondo com seta.
-  const r = 52;
-  const bx = x + largura - 40 - r;
+  const r = 50;
+  const bx = x + largura - 44 - r;
   const by = topo + altura / 2;
-  const fundoBotao = ctx.createLinearGradient(bx - r, by - r, bx + r, by + r);
-  fundoBotao.addColorStop(0, tema.destaque);
-  fundoBotao.addColorStop(1, tema.destaque2);
-  ctx.shadowColor = comAlfa(tema.destaque, 0.6);
-  ctx.shadowBlur = 40;
-  ctx.fillStyle = fundoBotao;
+  ctx.fillStyle = tema.sobreDestaque;
   ctx.beginPath();
   ctx.arc(bx, by, r, 0, Math.PI * 2);
   ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = tema.tintaDestaque;
-  ctx.lineWidth = 7;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(bx - 20, by);
-  ctx.lineTo(bx + 18, by);
-  ctx.moveTo(bx + 4, by - 15);
-  ctx.lineTo(bx + 19, by);
-  ctx.lineTo(bx + 4, by + 15);
-  ctx.stroke();
+  desenharSeta(ctx, bx, by, tema.destaque);
 
   // Textos.
-  const larguraTexto = bx - r - 28 - (x + 48);
+  const xTexto = x + 48;
+  const larguraTexto = bx - r - 32 - xTexto;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.fillStyle = TINTA;
-  const tamPergunta = tamanhoQueCabe((t, s) => ((ctx.font = `700 ${s}px ${FONTE_TITULO}`), ctx.measureText(t).width), pergunta, larguraTexto, 46, 30);
-  ctx.font = `700 ${tamPergunta}px ${FONTE_TITULO}`;
-  ctx.fillText(pergunta, x + 48, topo + 88);
-  const tamEndereco = tamanhoQueCabe((t, s) => ((ctx.font = `600 ${s}px ${FONTE_TEXTO}`), ctx.measureText(t).width), endereco, larguraTexto, 34, 22);
+  ctx.fillStyle = tema.sobreDestaque;
+  const tamPergunta = tamanhoQueCabe((t, s) => ((ctx.font = `800 ${s}px ${FONTE_TITULO}`), ctx.measureText(t).width), pergunta, larguraTexto, 48, 30);
+  ctx.font = `800 ${tamPergunta}px ${FONTE_TITULO}`;
+  ctx.fillText(pergunta, xTexto, topo + 90);
+  const tamEndereco = tamanhoQueCabe((t, s) => ((ctx.font = `600 ${s}px ${FONTE_TEXTO}`), ctx.measureText(t).width), endereco, larguraTexto, 32, 22);
   ctx.font = `600 ${tamEndereco}px ${FONTE_TEXTO}`;
-  ctx.fillStyle = tema.destaque;
-  ctx.fillText(endereco, x + 48, topo + 146);
+  ctx.fillText(endereco, xTexto, topo + 148);
+  // Sublinhado do link.
+  const larguraEndereco = ctx.measureText(endereco).width;
+  ctx.fillRect(xTexto, topo + 158, larguraEndereco, 3);
 
   if (credito) {
-    ctx.textAlign = 'center';
-    ctx.fillStyle = APAGADO;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = tema.suave;
     ctx.font = `500 24px ${FONTE_TEXTO}`;
-    ctx.fillText(credito, LARGURA / 2, topo + altura + 64);
+    ctx.fillText(credito, MARGEM, topo + altura + 56);
   }
   ctx.restore();
 }
