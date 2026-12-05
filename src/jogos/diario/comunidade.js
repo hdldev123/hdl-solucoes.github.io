@@ -23,8 +23,8 @@ export function codigoNaComunidade(comunidade, fim) {
 
 /**
  * Percentil do próprio resultado: a parte das pessoas com resultado pior que o seu, de 0 a 100 (inteiro). Dentro da
- * faixa do resultado a contagem é interpolada pela posição do valor. Devolve null com menos de 2 pessoas, sem
- * faixa que contenha o valor ou na faixa aberta sem como interpolar (aí vale o meio da faixa).
+ * faixa do resultado a contagem é interpolada pela posição do valor. Devolve null com menos de 2 pessoas ou com
+ * a distribuição incompatível com os limites. Na faixa aberta (sem limite superior para interpolar) vale o meio da faixa.
  * @param {import('./contrato.js').ComunidadeFaixas} comunidade @param {number} valor
  * @returns {number | null}
  */
@@ -44,6 +44,17 @@ export function percentilNasFaixas(comunidade, valor) {
 }
 
 /**
+ * Percentil a mostrar na tela do fim: só para quem venceu e só em distribuição de faixas com valor do resultado;
+ * nos demais casos, null (quem não venceu não vê "melhor que N%").
+ * @param {import('./contrato.js').Comunidade} comunidade @param {{ valor?: number }} fim @param {boolean} venceu
+ * @returns {number | null}
+ */
+export function percentilParaMostrar(comunidade, fim, venceu) {
+  if (!venceu || comunidade.tipo !== 'faixas' || typeof fim.valor !== 'number') return null;
+  return percentilNasFaixas(comunidade, fim.valor);
+}
+
+/**
  * Soma o próprio resultado à contagem mostrada, só quando a resposta da CDN é anterior ao envio (D-16): se ela é
  * posterior, o servidor já contou. `enviadoEm` em ms, no relógio do servidor (o `agora` da resposta do envio).
  * Devolve uma resposta nova; código que a distribuição não conhece não muda nada.
@@ -58,6 +69,27 @@ export function somarProprioResultado(resposta, meuCodigo, enviadoEm) {
   if (!Number.isInteger(i) || i < 0 || i >= comunidade.pessoas.length) return resposta;
   const pessoas = comunidade.pessoas.map((n, k) => (k === i ? n + 1 : n));
   return { ...resposta, comunidade: { ...comunidade, total: comunidade.total + 1, pessoas } };
+}
+
+/**
+ * Quais fatias do gráfico mostrar: corta as vazias das pontas (antes da primeira e depois da última com gente), mas
+ * nunca a fatia da própria pessoa, mesmo vazia. As vazias do meio ficam. Sem ninguém e sem fatia própria, mostra tudo.
+ * Devolve o intervalo [de, ate] de índices, inclusive.
+ * @param {readonly number[]} pessoas @param {number | null} meuIndice
+ * @returns {[number, number]}
+ */
+export function intervaloVisivel(pessoas, meuIndice) {
+  let de = pessoas.findIndex((n) => n > 0);
+  let ate = pessoas.length - 1 - [...pessoas].reverse().findIndex((n) => n > 0);
+  if (de === -1) {
+    de = pessoas.length;
+    ate = -1;
+  }
+  if (meuIndice !== null && Number.isInteger(meuIndice) && meuIndice >= 0 && meuIndice < pessoas.length) {
+    de = Math.min(de, meuIndice);
+    ate = Math.max(ate, meuIndice);
+  }
+  return de > ate ? [0, pessoas.length - 1] : [de, ate];
 }
 
 /** Parte das pessoas, em %, com 1 casa decimal. @param {number} pessoas @param {number} total */

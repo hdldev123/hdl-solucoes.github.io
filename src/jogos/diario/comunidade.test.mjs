@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { codigoDaFaixa, codigoNaComunidade, formatarPercentual, percentilNasFaixas, percentualDe, rotuloPadraoDaFaixa, somarProprioResultado } from './comunidade.js';
+import { codigoDaFaixa, codigoNaComunidade, formatarPercentual, intervaloVisivel, percentilNasFaixas, percentilParaMostrar, percentualDe, rotuloPadraoDaFaixa, somarProprioResultado } from './comunidade.js';
 
 const limites = [10, 20, 30];
 
@@ -78,4 +78,28 @@ test('codigoNaComunidade: faixa pelo valor; categoria pelo código do fim', () =
   assert.equal(codigoNaComunidade(faixas, { codigo: '2' }), '2');
   const categorias = { tipo: 'categorias', total: 2, codigos: ['1', 'x'], pessoas: [1, 1] };
   assert.equal(codigoNaComunidade(categorias, { codigo: 'x', valor: 3 }), 'x');
+});
+
+test('intervaloVisivel corta as pontas vazias e mantém as do meio', () => {
+  assert.deepEqual(intervaloVisivel([0, 0, 3, 0, 5, 0, 0], null), [2, 4]);
+  assert.deepEqual(intervaloVisivel([1, 2, 3], null), [0, 2]);
+});
+
+test('intervaloVisivel mantém a faixa da própria pessoa, mesmo vazia', () => {
+  assert.deepEqual(intervaloVisivel([0, 0, 3, 0, 5, 0, 0], 6), [2, 6]);
+  assert.deepEqual(intervaloVisivel([0, 0, 3, 0, 5, 0, 0], 0), [0, 4]);
+  assert.deepEqual(intervaloVisivel([0, 0, 3, 0, 5, 0, 0], 3), [2, 4]);
+  assert.deepEqual(intervaloVisivel([0, 0, 0, 0], 2), [2, 2]);
+});
+
+test('intervaloVisivel sem ninguém e sem fatia própria mostra tudo', () => {
+  assert.deepEqual(intervaloVisivel([0, 0, 0], null), [0, 2]);
+});
+
+test('percentilParaMostrar só aparece para quem venceu, em faixas e com valor', () => {
+  const c = faixas([10, 10, 10, 10]);
+  assert.equal(percentilParaMostrar(c, { valor: 15 }, true), 63);
+  assert.equal(percentilParaMostrar(c, { valor: 15 }, false), null);
+  assert.equal(percentilParaMostrar(c, {}, true), null);
+  assert.equal(percentilParaMostrar({ tipo: 'categorias', total: 5, codigos: ['a'], pessoas: [5] }, { valor: 1 }, true), null);
 });

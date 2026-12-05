@@ -16,7 +16,7 @@ import {
 } from './contrato.js';
 import { criarClienteDiario, type ClienteDiario } from './api.js';
 import { montarTextoCompartilhar, compartilharTexto } from './compartilhar.js';
-import { codigoNaComunidade, percentilNasFaixas } from './comunidade.js';
+import { codigoNaComunidade, percentilParaMostrar } from './comunidade.js';
 import { reenviarPendenteAnterior, rotacionarPartida } from './partida-local.js';
 import { calcularSequencia, gravarHistorico, lerHistorico, registrarResultado } from './sequencia.js';
 import { TEXTOS } from './textos.js';
@@ -241,7 +241,8 @@ function Partida<C>(props: PropsPartida<C>) {
     );
   };
   const resposta = comunidade.carga.estado === 'pronto' ? comunidade.carga.resposta : null;
-  const percentil = resposta && resposta.comunidade.tipo === 'faixas' && fim.valor !== undefined ? percentilNasFaixas(resposta.comunidade, fim.valor) : null;
+  // Percentil só para quem venceu: "melhor que N%" não se diz a quem perdeu.
+  const percentil = resposta ? percentilParaMostrar(resposta.comunidade as Comunidade, fim, ehVitoria(fim)) : null;
 
   return (
     <section className="jd-jogo jd-fim" aria-labelledby="jd-titulo">

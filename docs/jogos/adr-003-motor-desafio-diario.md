@@ -55,6 +55,7 @@ Restrições:
 | 2026-12-04 | `src/jogos/primeiro-acorde/contrato.js` | Funções do dia passam a vir de `src/jogos/diario/dia.js` (reexportação; mesmo comportamento) |
 | 2026-12-04 | `api/_lib/jogos/rotas.js` | Mapa `JOGOS` inclui os jogos diários prontos; a rota pode declarar `usaRedis: false`, `precisaSegredo`, `limiteMemoria`, `limiteCorpo` e cabeçalhos de cache; `corpo_invalido` também para os diários; `deps.diario` para testes e simulação |
 | 2026-12-04 | API dos jogos diários | Versão 1: `GET desafio`, `POST resultado` e `GET comunidade` ([PLANO §4.6](diario/PLANO.md#46-api-comum)) |
+| 2026-12-05 | `src/jogos/diario/` (gráfico e fim) | O gráfico da comunidade esconde faixas vazias nas pontas (a da própria pessoa fica sempre); o percentil só aparece para quem venceu (`ehVitoria`); comentário de `percentilNasFaixas` corrigido (faixa aberta vale o meio). Sem mudança de API |
 | 2026-12-04 | Módulo de fila | Versão 1 das filas novas, com o campo `jogo` e o AAD `<slug>:fila:v1` |
 | 2026-12-04 | `vercel.json` | Cache longo (`immutable`) em `/assets/*` |
 | 2026-12-05 | API dos jogos diários | Revisões: os dois `GET` só aceitam a URL canônica exata (`jogo=<slug>&dia=AAAA-MM-DD`; outra forma, 400 `parametro_invalido`); `GET comunidade` ganha limite em memória por IP (120 por 60 s); no resultado, o limite por IP vale antes do Turnstile, e o par sessão, jogo e dia já registrado na instância responde `registrado: false` sem comando; a marca no Redis guarda `'1'`; `VERCEL_ENV` ausente ou vazio vale produção |
