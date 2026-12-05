@@ -28,26 +28,5 @@ export function textoCompartilhar({ numero, resultado, historico }) {
   return `Primeiro Acorde #${numero} · ${situacao}\n${quadradinhos(historico)}\n${linkCompleto(ROTAS.jogo)}`;
 }
 
-/**
- * @param {string} texto
- * @param {{ share?: (dados: { text: string }) => Promise<void>, clipboard?: { writeText: (t: string) => Promise<void> } }} [nav]
- * @returns {Promise<'compartilhado' | 'copiado' | 'cancelado' | 'falhou'>}
- */
-export async function compartilharTexto(texto, nav = typeof navigator !== 'undefined' ? navigator : {}) {
-  if (typeof nav.share === 'function') {
-    try {
-      await nav.share({ text: texto });
-      return 'compartilhado';
-    } catch (erro) {
-      if (erro && typeof erro === 'object' && /** @type {{ name?: string }} */ (erro).name === 'AbortError') return 'cancelado';
-      // Falha que não foi cancelamento: tenta a área de transferência.
-    }
-  }
-  try {
-    if (!nav.clipboard) return 'falhou';
-    await nav.clipboard.writeText(texto);
-    return 'copiado';
-  } catch {
-    return 'falhou';
-  }
-}
+// Movida para o motor dos jogos diários (docs/jogos/diario/PLANO.md, D-02); o comportamento é o mesmo.
+export { compartilharTexto } from '../diario/compartilhar.js';

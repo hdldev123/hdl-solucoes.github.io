@@ -3,13 +3,16 @@
 // Roda no script que gera a fila e no servidor, que recusa arquivo corrompido em vez de quebrar ou vazar.
 import { chaveTituloArtista, RE_CAPA } from '../../../../src/jogos/disco-de-ouro/contrato.js';
 import {
-  ANO_MINIMO, DIAS_FILA_LANCAMENTO, INICIO_MAXIMO, JOGO, OPCOES_POR_DIA, VERSAO_FILA, diaValido,
+  ANO_MINIMO, DIAS_FILA_LANCAMENTO, INICIO_MAXIMO, JOGO, OPCOES_POR_DIA, VERSAO_FILA,
 } from '../../../../src/jogos/primeiro-acorde/contrato.js';
+import { validarModuloFila } from '../diario/modulo-fila.js';
+
+// A validação do módulo é comum aos jogos diários (mesmas regras e mensagens).
+export { validarModuloFila };
 
 const MAX_TEXTO = 120;
 const MAX_DIAS = 400;
 const ANO_MAXIMO = 2100;
-const RE_BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
 
 /** @param {unknown} v */
 const objeto = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -17,38 +20,6 @@ const objeto = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 const textoValido = (v) => typeof v === 'string' && v.trim() === v && v.length >= 1 && v.length <= MAX_TEXTO;
 /** @param {unknown} v */
 const dataIso = (v) => typeof v === 'string' && Number.isFinite(Date.parse(v)) && new Date(v).toISOString() === v;
-/** @param {unknown} v @param {number} bytes */
-const base64De = (v, bytes) => typeof v === 'string' && RE_BASE64.test(v) && Buffer.from(v, 'base64').length === bytes;
-
-/**
- * @param {unknown} modulo
- * @returns {{ ok: boolean, erros: string[] }}
- */
-export function validarModuloFila(modulo) {
-  /** @type {string[]} */
-  const erros = [];
-  if (!objeto(modulo)) return { ok: false, erros: ['módulo deve ser um objeto'] };
-  const m = /** @type {Record<string, any>} */ (modulo);
-  if (m.versao !== 1) erros.push('versao deve ser 1');
-  if (m.formato !== 'cifrado' && m.formato !== 'aberto') erros.push("formato deve ser 'cifrado' ou 'aberto'");
-  if (m.inicio !== null && !diaValido(m.inicio)) erros.push('inicio deve ser null ou AAAA-MM-DD válido');
-  if (m.formato === 'cifrado') {
-    if (!dataIso(m.geradoEm)) erros.push('geradoEm deve ser data ISO');
-    if (!Number.isInteger(m.totalDias) || m.totalDias < 1) erros.push('totalDias deve ser inteiro >= 1');
-    const c = m.cifra;
-    if (!objeto(c)) erros.push('cifra deve ser um objeto');
-    else {
-      if (!base64De(c.iv, 12)) erros.push('cifra.iv deve ser base64 de 12 bytes');
-      if (!base64De(c.tag, 16)) erros.push('cifra.tag deve ser base64 de 16 bytes');
-      if (typeof c.dados !== 'string' || c.dados === '' || !RE_BASE64.test(c.dados)) {
-        erros.push('cifra.dados deve ser base64 não vazio');
-      }
-    }
-  } else if (m.formato === 'aberto' && !objeto(m.fila)) {
-    erros.push('fila deve ser um objeto');
-  }
-  return { ok: erros.length === 0, erros };
-}
 
 /**
  * @param {unknown} fila

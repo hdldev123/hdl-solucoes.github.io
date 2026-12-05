@@ -1,0 +1,426 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — jogos diários (contrato comum)
+  version: 1.0.0
+  description: |
+    Função única api/jogos/[rota].js. Toda rota exige ?jogo=<slug>, com um dos 8 slugs dos jogos diários que estiver
+    pronto. Vaga ainda não pronta responde 400 jogo_invalido. Três rotas: GET desafio, POST resultado e GET comunidade.
+    Cada jogo descreve o conteúdo do desafio e as jogadas no próprio api.yaml (docs/jogos/<slug>/api.yaml).
+    Erros: { "erro": "mensagem em português", "codigo": "<código>" }. Os 409 de dia trazem o dia certo e "agora".
+    Query fora da lista da rota: 400 parametro_invalido. Os dois GET só aceitam a URL canônica exata:
+    ?jogo=<slug>&dia=AAAA-MM-DD, nessa ordem, sem % e sem chave repetida, sem barra no fim (a Vercel acrescenta rota=<rota>,
+    que é tolerado). Outra forma recebe 400 parametro_invalido, para a CDN não guardar o mesmo conteúdo em chaves diferentes. POST exige Content-Type application/json (415) e Origin do
+    mesmo host (403).
+
+    A partida roda no aparelho. O servidor entrega o desafio de hoje inteiro, recebe o registro das jogadas no fim,
+    refaz a partida com as mesmas regras do cliente e conta o resultado uma vez por sessão e dia. As jogadas não são
+    guardadas. O dia do desafio é a data em Brasília (UTC-3 fixo) e vira às 03:00 UTC. Só o servidor decide o dia, e só
+    entrega o dia de hoje no desafio; dias futuros nunca saem do servidor antes do dia.
+
+    Cache: GET desafio e GET comunidade têm Cache-Control public, max-age=0, s-maxage=<n> nas respostas 200, sem
+    Set-Cookie e sem stale-while-revalidate. O dia vai sempre na URL. Erros e POST resultado têm no-store.
+    Meta de comandos do Redis por partida: no máximo 4 (desafio 0, resultado 3, comunidade até 1).
+
+    Modo ensaio: na prévia e na máquina do dev, antes da estreia conjunta, o desafio traz conteúdo público de exemplo e o
+    campo "ensaio". Produção nunca entra em ensaio.
+    Sessão anônima pelo cookie hdl_jogos (o mesmo dos outros jogos), criado ou renovado no POST resultado.
+servers:
+  - url: /api/jogos
+components:
+  parameters:
+    jogo:
+      name: jogo
+      in: query
+      required: true
+      description: Slug de um jogo diário pronto
+      schema:
+        enum: [panelinhas, emojionario, quanto-custava, rumo-certo, coroas, tarja-preta, colmeia, termometro]
+    dia:
+      name: dia
+      in: query
+      required: true
+      description: Dia de Brasília que a tela está mostrando
+      schema: { type: string, format: date, example: '2026-12-15' }
+  headers:
+    SetCookie:
+      description: hdl_jogos=<sid>.<hmac>; emitido em todo resultado aceito (cria a sessão ou renova o prazo)
+      schema: { type: string }
+    RetryAfter:
+      description: Segundos até poder tentar de novo
+      schema: { type: integer }
+    CacheCdn:
+      description: public, max-age=0, s-maxage=<n>. Para o desafio, n é os segundos inteiros até a virada menos 1 (com menos de 1 s, no-store)
+      schema: { type: string }
+  schemas:
+    Erro:
+      type: object
+      required: [erro]
+      properties:
+        erro: { type: string }
+        codigo:
+          enum: [jogo_invalido, parametro_invalido, corpo_invalido, sem_desafio, dia_diferente, resultado_invalido,
+                 verificacao_necessaria, verificacao_falhou, limite, indisponivel]
+    ErroDiaDiferente:
+      description: Erro 409 dia_diferente. Traz o dia de hoje e o relógio do servidor, para o aparelho se corrigir
+      allOf:
+        - $ref: '#/components/schemas/Erro'
+        - type: object
+          required: [dia, agora]
+          properties:
+            dia: { type: string, format: date, description: O dia de hoje no horário de Brasília, example: '2026-12-16' }
+            agora: { type: string, format: date-time }
+    Ensaio:
+      description: Só em ensaio (prévia ou máquina do dev, antes da estreia). Nunca traz conteúdo da fila real
+      type: object
+      required: [conteudo, filaReal, dias]
+      properties:
+        conteudo:
+          enum: [exemplo, gerado]
+          description: exemplo é a fila pública do jogo; gerado é o tabuleiro da semente de ensaio
+        filaReal:
+          enum: [ok, sem_chave, invalida, ausente, nao_se_aplica]
+          description: Situação da fila real, para o dev conferir a chave e a fila na staging
+        dias:
+          type: [integer, 'null']
+          description: Quantos dias a fila real tem; null quando não se aplica
+    DesafioDoDia:
+      type: object
+      required: [status, jogo, dia, numero, proximoEm, ensaio, conteudo]
+      properties:
+        status: { const: ativo }
+        jogo: { type: string }
+        dia: { type: string, format: date }
+        numero:
+          type: integer
+          minimum: 1
+          description: Número do desafio. Dias desde a estreia conjunta, mais 1. No ensaio, gira pelos dias do exemplo
+        proximoEm: { type: string, format: date-time, description: Próxima meia-noite de Brasília (03:00 UTC) }
+        ensaio:
+          oneOf:
+            - $ref: '#/components/schemas/Ensaio'
+            - type: 'null'
+        conteudo:
+          type: object
+          additionalProperties: true
+          description: O dia inteiro, no formato de cada jogo (ver docs/jogos/<slug>/api.yaml). Até 100 KB comprimidos
+    SemDesafioDiario:
+      type: object
+      required: [status, jogo, motivo, dia, proximoEm, comecaEm, ensaio]
+      properties:
+        status: { const: sem_desafio }
+        jogo: { type: string }
+        motivo:
+          enum: [antes_do_inicio, fila_encerrada, indisponivel, pausado]
+          description: |
+            indisponivel é fila ausente, chave ausente ou fila inválida (o servidor registra o motivo no log, sem conteúdo).
+            pausado vem de JOGOS_PAUSADOS.
+        dia: { type: string, format: date }
+        proximoEm: { type: string, format: date-time }
+        comecaEm:
+          type: [string, 'null']
+          format: date
+          description: Dia da estreia conjunta; null quando ainda não há data
+        ensaio:
+          oneOf:
+            - $ref: '#/components/schemas/Ensaio'
+            - type: 'null'
+    CorpoResultado:
+      type: object
+      required: [dia, jogadas]
+      properties:
+        dia: { type: string, format: date, description: O dia da partida. Aceita hoje ou ontem, example: '2026-12-15' }
+        jogadas:
+          type: array
+          description: Registro das jogadas da partida, no formato de cada jogo. O servidor refaz a partida com elas. Corpo de até 16 KB
+          items: {}
+        turnstile:
+          type: string
+          description: Token do Cloudflare Turnstile. Obrigatório sem cookie de sessão; uso único
+    RespostaResultado:
+      type: object
+      required: [registrado, codigo, valor, agora]
+      properties:
+        registrado:
+          type: boolean
+          description: false quando esta sessão já tinha mandado o resultado deste dia. Não é erro, e nada é somado
+        codigo:
+          type: string
+          description: Código do resultado calculado pelo servidor (categoria ou faixa), um dos previstos pelo jogo
+        valor:
+          type: [number, 'null']
+          description: Valor do resultado quando o jogo usa faixas (tempo, número de palpites); null nas categorias
+        agora: { type: string, format: date-time }
+    ComunidadeCategorias:
+      type: object
+      required: [tipo, total, codigos, pessoas]
+      properties:
+        tipo: { const: categorias }
+        total: { type: integer, minimum: 0 }
+        codigos: { type: array, items: { type: string } }
+        pessoas:
+          type: array
+          items: { type: integer, minimum: 0 }
+          description: pessoas[i] é a contagem do código codigos[i]
+    ComunidadeFaixas:
+      type: object
+      required: [tipo, total, limites, melhorMenor, pessoas]
+      properties:
+        tipo: { const: faixas }
+        total: { type: integer, minimum: 0 }
+        limites:
+          type: array
+          items: { type: number }
+          description: A faixa i vai até limites[i]; a última é aberta
+        melhorMenor: { type: boolean, description: true quando valor menor é melhor (tempo, número de palpites) }
+        pessoas:
+          type: array
+          items: { type: integer, minimum: 0 }
+          description: pessoas[i] é a contagem da faixa i. O tamanho é limites.length + 1
+    RespostaComunidade:
+      type: object
+      required: [jogo, dia, atualizadoEm, comunidade]
+      properties:
+        jogo: { type: string }
+        dia: { type: string, format: date }
+        atualizadoEm:
+          type: string
+          format: date-time
+          description: Quando a contagem foi lida. Se for anterior ao envio, o aparelho soma o próprio resultado
+        comunidade:
+          oneOf:
+            - $ref: '#/components/schemas/ComunidadeCategorias'
+            - $ref: '#/components/schemas/ComunidadeFaixas'
+  responses:
+    Erro:
+      description: Erro
+      headers:
+        Cache-Control: { schema: { const: no-store } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+    DiaDiferente:
+      description: dia_diferente. O dia pedido não é o aceito; o corpo traz o dia de hoje
+      headers:
+        Cache-Control: { schema: { const: no-store } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErroDiaDiferente' }
+          example: { erro: O dia mudou., codigo: dia_diferente, dia: '2026-12-16', agora: '2026-12-16T03:00:05.000Z' }
+    Limite:
+      description: Limite excedido (codigo limite), por sessão ou por IP. O limitador é em memória, por instância da função
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+paths:
+  /desafio:
+    get:
+      summary: Lê o desafio de hoje, inteiro. Público, sem Redis, sem sessão e sem cookie
+      description: |
+        Sem limite de requisições: a CDN responde. Só aceita a URL canônica exata (jogo e dia).
+        Ordem:
+        1. URL fora da forma canônica ou dia inválido: 400 parametro_invalido.
+        2. dia diferente de hoje (relógio do servidor, em Brasília), inclusive amanhã e ontem: 409 dia_diferente com o dia certo.
+        3. Jogo pausado, antes da estreia ou fila encerrada: 200 sem_desafio, com cache até a virada.
+           Conteúdo indisponível: 200 sem_desafio com s-maxage=60.
+        4. Senão: 200 ativo com o conteúdo do dia.
+        O desafio não traz "agora": a resposta fica na CDN, e um relógio guardado estaria errado.
+      parameters:
+        - $ref: '#/components/parameters/jogo'
+        - $ref: '#/components/parameters/dia'
+      responses:
+        '200':
+          description: Desafio do dia ou sem desafio (não é erro)
+          headers:
+            Cache-Control: { $ref: '#/components/headers/CacheCdn' }
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/DesafioDoDia'
+                  - $ref: '#/components/schemas/SemDesafioDiario'
+              examples:
+                ativo:
+                  summary: Desafio ativo (conteúdo fictício, só a forma)
+                  value:
+                    status: ativo
+                    jogo: <slug>
+                    dia: '2026-12-15'
+                    numero: 1
+                    proximoEm: '2026-12-16T03:00:00.000Z'
+                    ensaio: null
+                    conteudo: { '<campos de cada jogo>': '…' }
+                ensaio:
+                  summary: Desafio de ensaio na prévia (conteúdo de exemplo)
+                  value:
+                    status: ativo
+                    jogo: <slug>
+                    dia: '2026-12-10'
+                    numero: 2
+                    proximoEm: '2026-12-11T03:00:00.000Z'
+                    ensaio: { conteudo: exemplo, filaReal: sem_chave, dias: null }
+                    conteudo: { '<campos de cada jogo>': '…' }
+                antesDaEstreia:
+                  summary: Produção antes da estreia
+                  value:
+                    status: sem_desafio
+                    jogo: <slug>
+                    motivo: antes_do_inicio
+                    dia: '2026-12-10'
+                    proximoEm: '2026-12-11T03:00:00.000Z'
+                    comecaEm: '2026-12-15'
+                    ensaio: null
+        '400':
+          description: parametro_invalido (parâmetro fora da lista ou dia inválido) ou jogo_invalido
+          headers:
+            Cache-Control: { schema: { const: no-store } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '405':
+          description: Método não permitido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '409': { $ref: '#/components/responses/DiaDiferente' }
+  /resultado:
+    post:
+      summary: Envia o resultado final da partida (um envio por partida)
+      description: |
+        Corpo de até 16 KB (o jogo pode declarar outro limite). Limitador em memória por sessão e por IP, como melhor esforço
+        (um limitador só para os 8 jogos). O aparelho manda o resultado primeiro sem token e só abre o Turnstile quando
+        recebe 403 com codigo verificacao_necessaria. 413, 409 e 400 descartam o envio pendente no aparelho.
+        Ordem de validação (o token do Turnstile é de uso único, então é conferido por último):
+        1. Corpo inválido (não é objeto, dia inválido ou jogadas fora de lista): 400 corpo_invalido.
+        2. dia diferente de hoje e de ontem: 409 dia_diferente, com o dia de hoje.
+        3. Jogo pausado ou conteúdo indisponível (fila ou chave com problema): 503 indisponivel.
+           Antes da estreia ou fila encerrada: 404 sem_desafio.
+        4. O servidor refaz a partida com as regras do jogo. Registro inválido (jogada ilegível ou recusada, partida sem fim,
+           jogada depois do fim, excesso de jogadas ou resultado implausível): 400 resultado_invalido, sem tocar no Redis.
+        5. Sem sessão: primeiro o limite em memória por IP (429 limite, com Retry-After, antes de qualquer chamada externa).
+           Depois o Turnstile: sem token, 403 verificacao_necessaria; token recusado, 403 verificacao_falhou; sem chave do
+           Turnstile fora da máquina do dev, 503 indisponivel.
+        6. Com sessão: limite por sessão e por IP, 429 limite, com Retry-After.
+        7. Contagem uma vez por sessão e dia. Repetido na mesma instância da função: registrado false com 0 comandos
+           (memória). Novo: 3 comandos; repetido em outra instância: 2. A marca no Redis guarda só '1'.
+        As jogadas não são guardadas nem vão para log.
+      parameters:
+        - $ref: '#/components/parameters/jogo'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CorpoResultado' }
+            examples:
+              comSessao:
+                summary: Com cookie de sessão (jogadas fictícias, só a forma)
+                value: { dia: '2026-12-15', jogadas: ['<jogada de cada jogo>'] }
+              semSessao:
+                summary: Primeiro envio do aparelho
+                value: { dia: '2026-12-15', jogadas: ['<jogada de cada jogo>'], turnstile: '<só sem sessão>' }
+      responses:
+        '200':
+          description: Resultado aceito. registrado é false se a sessão já tinha mandado o deste dia
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+            Cache-Control: { schema: { const: no-store } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespostaResultado' }
+              example: { registrado: true, codigo: '<código do resultado>', valor: null, agora: '2026-12-15T21:30:00.000Z' }
+        '400':
+          description: corpo_invalido, resultado_invalido, parametro_invalido ou jogo_invalido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '403':
+          description: |
+            Origin de outro host, ou Turnstile: verificacao_necessaria (sessão nova sem token)
+            ou verificacao_falhou (token recusado).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '404':
+          description: sem_desafio. Antes da estreia ou fila encerrada naquele dia
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '405':
+          description: Método não permitido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '409': { $ref: '#/components/responses/DiaDiferente' }
+        '413':
+          description: Requisição grande demais (corpo acima do limite da rota; 16 KB por padrão)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '415':
+          description: Content-Type diferente de application/json
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503':
+          description: indisponivel. Jogo pausado, sem JOGOS_SEGREDO_SESSAO, sem Redis ou sem chave do Turnstile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+  /comunidade:
+    get:
+      summary: Lê a distribuição dos resultados do dia. Público, com cache de 300 s na CDN
+      description: |
+        Sem sessão e sem cookie. Limite em memória por IP (120 por 60 s; estourou, 429 limite, sem comando). Lê a distribuição
+        (1 comando) só quando a CDN não tem a resposta.
+        Aceita o dia de hoje ou de ontem; outro dia recebe 409 dia_diferente.
+        Não consulta pausa nem estreia: responde 200 mesmo com o jogo pausado (a contagem do dia pode estar vazia).
+        O aparelho calcula o próprio percentil e soma o próprio resultado quando atualizadoEm é anterior ao envio.
+      parameters:
+        - $ref: '#/components/parameters/jogo'
+        - $ref: '#/components/parameters/dia'
+      responses:
+        '200':
+          description: Distribuição do dia (de 0 pessoas, se ninguém mandou ainda)
+          headers:
+            Cache-Control:
+              description: public, max-age=0, s-maxage=300
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespostaComunidade' }
+              examples:
+                categorias:
+                  summary: Por categorias (números fictícios)
+                  value:
+                    jogo: <slug>
+                    dia: '2026-12-15'
+                    atualizadoEm: '2026-12-15T21:30:00.000Z'
+                    comunidade: { tipo: categorias, total: 100, codigos: ['<código A>', '<código B>'], pessoas: [60, 40] }
+                faixas:
+                  summary: Por faixas (números fictícios)
+                  value:
+                    jogo: <slug>
+                    dia: '2026-12-15'
+                    atualizadoEm: '2026-12-15T21:30:00.000Z'
+                    comunidade: { tipo: faixas, total: 100, limites: [10, 20], melhorMenor: true, pessoas: [30, 50, 20] }
+        '400':
+          description: parametro_invalido ou jogo_invalido
+          headers:
+            Cache-Control: { schema: { const: no-store } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '405':
+          description: Método não permitido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '409': { $ref: '#/components/responses/DiaDiferente' }
+        '429': { $ref: '#/components/responses/Limite' }
+        '503':
+          description: indisponivel. Sem Redis configurado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }

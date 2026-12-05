@@ -36,6 +36,9 @@ docs/*
 # Slides gerados localmente pelo npm run instagram:post
 instagram-posts/
 
-# Primeiro Acorde: a fila em texto puro nunca vai para o git (repositório público)
-scripts/jogos/primeiro-acorde/dados/*
-!scripts/jogos/primeiro-acorde/dados/fila.exemplo.csv
+# Jogos: dados de curadoria, relatórios e downloads nunca vão para o git (repositório público), menos os exemplos.
+# O catálogo do Disco de Ouro é público e já está versionado.
+scripts/jogos/*/dados/*
+!scripts/jogos/*/dados/*.exemplo.*
+!scripts/jogos/disco-de-ouro/dados/*
+scripts/jogos/*/fontes/
