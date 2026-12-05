@@ -1,5 +1,17 @@
 // @ts-check
-// Vaga do jogo diário no servidor (docs/jogos/diario/PLANO.md, D-03). O PR do jogo troca `null` pela definição
-// (DefinicaoJogoDiario, em ../diario/definicao.js); enquanto for `null`, a API responde 400 jogo_invalido.
-/** @type {import('../diario/definicao.js').DefinicaoJogoDiario | null} */
-export default null;
+// Definição do Quanto Custava? no servidor (docs/jogos/quanto-custava/PLANO.md, seção 5). Só monta o objeto: não executa nada.
+import { REGRAS } from '../../../../src/jogos/quanto-custava/regras.js';
+import GERADA from './fila.gerada.js';
+import EXEMPLO from './fila.exemplo.js';
+import { paraOAparelho, validarFila } from './validar-fila.js';
+
+/** @type {import('../diario/definicao.js').DefinicaoJogoDiario} */
+const JOGO = {
+  slug: 'quanto-custava',
+  regras: REGRAS,
+  conteudo: { tipo: 'fila', gerada: GERADA, exemplo: EXEMPLO, validarFila },
+  paraOAparelho,
+  comunidade: { tipo: 'categorias', codigos: ['1', '2', '3', '4', '5', '6', 'x'] },
+};
+
+export default JOGO;
