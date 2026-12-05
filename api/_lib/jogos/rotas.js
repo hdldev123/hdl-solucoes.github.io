@@ -8,6 +8,8 @@ import { JOGO as JOGO_PA } from '../../../src/jogos/primeiro-acorde/contrato.js'
 import { carregarCatalogoServidor, prepararCatalogo } from './catalogo.js';
 import { ROTAS_DISCO_DE_OURO } from './disco-de-ouro.js';
 import { ROTAS_PRIMEIRO_ACORDE } from './primeiro-acorde/rotas.js';
+import { criarLimitadorEmMemoria } from './diario/limite-memoria.js';
+import { rotasDosJogosDiarios } from './diario/registro.js';
 import { criarChaves, lerSid, prefixoDoAmbiente, segredoDaSessao } from './sessao.js';
 
 // Limites por pessoa: pela sessão (cookie assinado, que só nasce depois do Turnstile) ou, sem sessão, pelo IP.
@@ -63,6 +65,30 @@ export const TETO_POR_IP_JOGOS = {
 
 const JOGOS = { [JOGO]: ROTAS_DISCO_DE_OURO, [JOGO_PA]: ROTAS_PRIMEIRO_ACORDE };
 
+// Jogos diários (docs/jogos/diario/PLANO.md): só entram os que têm definição válida; vaga vazia responde jogo_invalido.
+// Pausa de emergência: variável JOGOS_PAUSADOS (slugs separados por vírgula), lida por diario/estreia.js a cada pedido.
+const JOGOS_DIARIOS_ATIVOS = rotasDosJogosDiarios();
+
+// Limitadores em memória por rota (limiteMemoria), por instância da função (D-17). O relógio é o do pedido em curso.
+// A chave é o objeto de limites (cfg.limiteMemoria), não a rota: os 8 jogos dividem o mesmo limitador.
+let LIMITADORES = new WeakMap();
+
+/** Só para testes: zera os limitadores em memória (eles valem para o processo inteiro). */
+export function _limparLimitadoresDiarios() {
+  LIMITADORES = new WeakMap();
+}
+
+function limitadorDaRota(cfg, agora) {
+  let l = LIMITADORES.get(cfg.limiteMemoria);
+  if (!l) {
+    const relogio = { t: agora };
+    l = { relogio, limitador: criarLimitadorEmMemoria(cfg.limiteMemoria, () => relogio.t) };
+    LIMITADORES.set(cfg.limiteMemoria, l);
+  }
+  l.relogio.t = agora;
+  return l.limitador;
+}
+
 // A rota vem só do caminho, nunca de ?rota=… (mesma regra do CMS e do Caderno).
 export function nomeDaRota(req) {
   try {
@@ -87,6 +113,24 @@ function lerQuery(req) {
   return q;
 }
 
+const RE_QUERY_CANONICA = /^jogo=[a-z0-9-]+&dia=\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * URL canônica dos GET públicos dos diários (cacheados na CDN): caminho exato `/api/jogos/<rota>` e query crua
+ * exatamente `jogo=<slug>&dia=AAAA-MM-DD`, nessa ordem, sem `%`, sem chave repetida e sem barra no fim. O único
+ * extra tolerado é um `rota=<rota>` que a Vercel acrescenta pela rota dinâmica [rota], em qualquer posição da query.
+ * Qualquer outra forma teria outra chave de cache na CDN com o mesmo conteúdo.
+ */
+function urlCanonica(req, nome) {
+  const url = String(req.url || '');
+  const i = url.indexOf('?');
+  if (i < 0 || url.slice(0, i) !== `/api/jogos/${nome}`) return false;
+  const partes = url.slice(i + 1).split('&');
+  const j = partes.indexOf(`rota=${nome}`);
+  if (j >= 0) partes.splice(j, 1);
+  return RE_QUERY_CANONICA.test(partes.join('&'));
+}
+
 // Escrita só do próprio site: com Origin, o host precisa ser o mesmo.
 function origemValida(req) {
   const origin = req.headers?.origin;
@@ -108,19 +152,39 @@ function enviar(res, { status, corpo, headers = {} }) {
   return responder(res, status, corpo ?? {}, headers);
 }
 
+// Cache da CDN só em resposta 200 e nunca junto de Set-Cookie: qualquer outra resposta sai sem cache.
+function protegerCache(resposta) {
+  const h = resposta.headers;
+  if (!h) return resposta;
+  const chaves = Object.keys(h);
+  const cache = chaves.find((k) => k.toLowerCase() === 'cache-control');
+  const comCookie = chaves.some((k) => k.toLowerCase() === 'set-cookie');
+  if (cache && /s-maxage|public/i.test(String(h[cache])) && (resposta.status !== 200 || comCookie)) {
+    return { ...resposta, headers: { ...h, [cache]: 'no-store' } };
+  }
+  return resposta;
+}
+
 const falha = (res, status, erro, codigo, headers) => responder(res, status, { erro, codigo }, headers);
 
 /**
- * deps (testes): { redis, env, agora, fetchFn, catalogo, filaPrimeiroAcorde } — catalogo é o JSON cru, preparado aqui;
- * filaPrimeiroAcorde é um ModuloFila (como fila.gerada.js), processado por prepararFila a cada requisição, sem cache.
+ * Cada rota (GET/POST) declara: acao (limite no Redis; sem ela não há), processar, params, precisaSegredo, e, para os
+ * jogos diários, usaRedis: false (nem abre o Redis), limiteMemoria (limitador em memória, entregue em ctx.limitador),
+ * limiteCorpo (bytes do corpo) e os cabeçalhos de cache, que o processar devolve em `headers`.
+ * deps (testes): { redis, env, agora, fetchFn, catalogo, filaPrimeiroAcorde, diario } — catalogo é o JSON cru, preparado aqui;
+ * filaPrimeiroAcorde é um ModuloFila (como fila.gerada.js), processado por prepararFila a cada requisição, sem cache;
+ * diario: { jogos: { <slug>: DefinicaoJogoDiario }, conteudo: (params) => ConteudoDoDia, estreia: 'AAAA-MM-DD' | null }
+ * troca as definições, o conteúdo do dia e a estreia dos jogos diários.
  */
 export function criarHandlerJogos(deps = {}) {
   const catTeste = deps.catalogo !== undefined ? prepararCatalogo(deps.catalogo, deps.env) : undefined;
+  const diarios = deps.diario?.jogos ? rotasDosJogosDiarios(deps.diario.jogos) : JOGOS_DIARIOS_ATIVOS;
   return async function handlerJogos(req, res) {
     let rotasDoJogo = null;
     try {
       const query = lerQuery(req);
-      rotasDoJogo = Object.hasOwn(JOGOS, query.jogo) ? JOGOS[query.jogo] : null;
+      rotasDoJogo = Object.hasOwn(JOGOS, query.jogo) ? JOGOS[query.jogo]
+        : Object.hasOwn(diarios, query.jogo) ? diarios[query.jogo] : null;
       const nome = nomeDaRota(req);
       if (!rotasDoJogo) {
         if (!nome) return falha(res, 404, 'Rota não encontrada.');
@@ -130,6 +194,10 @@ export function criarHandlerJogos(deps = {}) {
       if (!rota) return falha(res, 404, 'Rota não encontrada.');
       const cfg = Object.hasOwn(rota, req.method) ? rota[req.method] : null;
       if (!cfg) return falha(res, 405, 'Método não permitido.', undefined, { Allow: Object.keys(rota).join(', ') });
+
+      if (cfg.urlCanonica && !urlCanonica(req, nome)) {
+        return falha(res, 400, 'Parâmetro inválido.', 'parametro_invalido');
+      }
 
       // Parâmetro fora da lista não passa: evita furar o cache da CDN com query aleatória.
       const permitidos = ['jogo', ...(cfg.params || [])];
@@ -149,20 +217,23 @@ export function criarHandlerJogos(deps = {}) {
         console.error('[jogos] JOGOS_SEGREDO_SESSAO ausente: API dos jogos indisponível neste ambiente.');
         return falha(res, 503, 'O jogo está indisponível no momento.', 'indisponivel');
       }
-      const redis = deps.redis !== undefined ? deps.redis : obterRedis(env);
-      if (!redis) return falha(res, 503, 'O jogo está indisponível no momento.', 'indisponivel');
+      const usaRedis = cfg.usaRedis !== false;
+      const redis = !usaRedis ? null : deps.redis !== undefined ? deps.redis : obterRedis(env);
+      if (usaRedis && !redis) return falha(res, 503, 'O jogo está indisponível no momento.', 'indisponivel');
 
       const agora = typeof deps.agora === 'function' ? deps.agora() : (deps.agora ?? Date.now());
       const ip = extrairIp(req);
       const ipHash = gerarIpHash(ip, env);
       const prefixo = prefixoDoAmbiente(env);
-      const sid = lerSid(req, segredo);
+      // Rota sem segredo (desafio e comunidade dos diários) não lê sessão.
+      const sid = cfg.precisaSegredo === false ? null : lerSid(req, segredo);
       // Com sessão, o limite é da pessoa (sessão); sem sessão, do IP. Nos dois casos, o IP inteiro tem um teto alto
       // contra abuso, que soma as requisições com e sem cookie.
-      let lim = sid
+      let lim = !usaRedis || !cfg.acao ? { ok: true }
+        : sid
         ? await verificarLimite(redis, cfg.acao, `s-${sid}`, LIMITES_JOGOS[cfg.acao], agora, prefixo)
         : await verificarLimite(redis, cfg.acao, ipHash, LIMITES_SEM_SESSAO_JOGOS[cfg.acao], agora, prefixo);
-      if (lim.ok) lim = await verificarLimite(redis, cfg.acao, `ip-${ipHash}`, TETO_POR_IP_JOGOS[cfg.acao], agora, prefixo);
+      if (lim.ok && usaRedis && cfg.acao) lim = await verificarLimite(redis, cfg.acao, `ip-${ipHash}`, TETO_POR_IP_JOGOS[cfg.acao], agora, prefixo);
       if (!lim.ok) {
         return falha(res, 429, 'Muitas tentativas. Tente de novo em instantes.', 'limite', { 'Retry-After': String(lim.retryAfter) });
       }
@@ -174,18 +245,20 @@ export function criarHandlerJogos(deps = {}) {
         if (!cat) return falha(res, 503, 'O catálogo do jogo está indisponível.', 'catalogo_indisponivel');
       }
 
-      const corpo = req.method === 'POST' ? await lerCorpo(req) : {};
+      const corpo = req.method === 'POST' ? await lerCorpo(req, cfg.limiteCorpo) : {};
       const ctx = {
         req, redis, env, query, corpo, ip, ipHash, agora, cat, segredo, chaves: criarChaves(prefixo),
         sid,
+        limitador: cfg.limiteMemoria ? limitadorDaRota(cfg, agora) : null,
         fetchFn: deps.fetchFn || fetch,
         deps,
       };
-      return enviar(res, await cfg.processar(ctx));
+      return enviar(res, protegerCache(await cfg.processar(ctx)));
     } catch (erro) {
       if (erro instanceof ErroHttp) {
-        // Corpo que não é um JSON de objeto: no Primeiro Acorde, o mesmo código de qualquer corpo inválido.
-        const codigo = erro.status === 400 && rotasDoJogo === ROTAS_PRIMEIRO_ACORDE ? 'corpo_invalido' : undefined;
+        // Corpo que não é um JSON de objeto: no Primeiro Acorde e nos diários, o mesmo código de qualquer corpo inválido.
+        const diario = rotasDoJogo !== null && Object.values(diarios).includes(rotasDoJogo);
+        const codigo = erro.status === 400 && (rotasDoJogo === ROTAS_PRIMEIRO_ACORDE || diario) ? 'corpo_invalido' : undefined;
         return falha(res, erro.status, erro.message, codigo);
       }
       console.error('[jogos]', erro);
