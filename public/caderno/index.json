@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-05T09:05:57.602Z",
-  "proximaAtualizacao": "2026-12-05T13:05:00.000Z",
+  "atualizadoEm": "2026-12-05T13:07:05.056Z",
+  "proximaAtualizacao": "2026-12-05T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "samsung-homologa-baterias-do-galaxy-s27-pro-e-ultra-na-anatel-com-20261205",
+      "titulo": "Samsung homologa baterias do Galaxy S27 Pro e Ultra na Anatel com ganho de capacidade",
+      "subtitulo": "Documentos obtidos junto ao órgão regulador revelam módulos de até 5.700 mAh típicos e início do processo para lançamento dos novos smartphones no Brasil.",
+      "resumo": "A Anatel emitiu certificados de homologação para duas baterias da Samsung destinadas aos futuros Galaxy S27 Pro e Galaxy S27 Ultra, apontando capacidade típica de até 5.700 mAh e fabricação dividida entre Manaus e a China.",
+      "categoria": "mobile",
+      "tags": [
+        "samsung",
+        "galaxy s27",
+        "anatel",
+        "bateria",
+        "smartphones"
+      ],
+      "publicadoEm": "2026-12-05T13:07:05.056Z",
+      "tempoLeitura": 3,
+      "destaque": 7.11,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/02/s26-ultra-e-caneta-s-pen.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil"
+        }
+      ],
+      "chave": [
+        "galaxy",
+        "brasil",
+        "samsung",
+        "homologa",
+        "baterias",
+        "s27",
+        "review",
+        "tab",
+        "s12",
+        "ultra",
+        "testamos",
+        "melhor",
+        "tablet",
+        "android"
+      ],
+      "entidades": [
+        "galaxy",
+        "s27",
+        "brasil",
+        "tab",
+        "s12",
+        "ultra",
+        "testamos",
+        "android",
+        "pro",
+        "anatel"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil",
+        "https://canaltech.com.br/tablet/review-galaxy-tab-s12-ultra-o-melhor-tablet-android-do-brasil"
+      ]
+    },
     {
       "slug": "tsmc-inicia-obras-de-quinta-fabrica-no-arizona-e-reforca-aposta-20261205",
       "titulo": "TSMC inicia obras de quinta fábrica no Arizona e reforça aposta bilionária",

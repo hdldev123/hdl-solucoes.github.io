@@ -1,0 +1,81 @@
+{
+  "versao": 1,
+  "slug": "samsung-homologa-baterias-do-galaxy-s27-pro-e-ultra-na-anatel-com-20261205",
+  "titulo": "Samsung homologa baterias do Galaxy S27 Pro e Ultra na Anatel com ganho de capacidade",
+  "subtitulo": "Documentos obtidos junto ao órgão regulador revelam módulos de até 5.700 mAh típicos e início do processo para lançamento dos novos smartphones no Brasil.",
+  "resumo": "A Anatel emitiu certificados de homologação para duas baterias da Samsung destinadas aos futuros Galaxy S27 Pro e Galaxy S27 Ultra, apontando capacidade típica de até 5.700 mAh e fabricação dividida entre Manaus e a China.",
+  "categoria": "mobile",
+  "tags": [
+    "samsung",
+    "galaxy s27",
+    "anatel",
+    "bateria",
+    "smartphones"
+  ],
+  "publicadoEm": "2026-12-05T13:07:05.056Z",
+  "atualizadoEm": "2026-12-05T13:07:05.056Z",
+  "tempoLeitura": 3,
+  "palavras": 537,
+  "pontosChave": [
+    "Certificação na Anatel abrange as baterias EB-BS957CBY e EB-BS958DBY para a linha Galaxy S27.",
+    "Galaxy S27 Ultra deve alcançar 5.700 mAh típicos, um aumento de 700 mAh sobre a geração anterior.",
+    "Galaxy S27 Pro terá bateria com 5.087 mAh nominais e previsão de 5.200 mAh típicos.",
+    "Módulos serão produzidos pela ATL em seis unidades fabris no Brasil e na China.",
+    "Linha deve enfrentar impacto nos preços finais devido à alta dos custos de memórias DRAM e Flash."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Agência Nacional de Telecomunicações emitiu os certificados de homologação de duas novas baterias da Samsung no Brasil, marcando o início dos procedimentos regulatórios locais para a futura geração de celulares topo de linha da empresa. Identificados pelos códigos de modelo EB-BS957CBY e EB-BS958DBY, os componentes destinam-se a equipar o Galaxy S27 Pro e o modelo mais avançado Galaxy S27 Ultra, trazendo indicativos concretos de ganhos na autonomia dos próximos dispositivos."
+      ]
+    },
+    {
+      "titulo": "Especificações técnicas e evolução nas capacidades",
+      "paragrafos": [
+        "Conforme a documentação oficial, a bateria registrada sob o código EB-BS957CBY possui capacidade nominal de 5.087 mAh, valor que no varejo deve ser anunciado comercialmente como 5.200 mAh típicos. Esse patamar demonstra um acréscimo em relação ao Galaxy S26 Plus, cujo componente correspondente oferecia uma capacidade de 4.900 mAh típicos.",
+        "No caso do componente EB-BS958DBY, reservado para o Galaxy S27 Ultra, a capacidade nominal aferida é de 5.534 mAh, correspondendo a cerca de 5.700 mAh típicos. Essa configuração reflete uma elevação de 700 mAh na comparação direta com o modelo predecessor, quebrando um ciclo de estabilidade técnica em que a capacidade máxima de bateria do principal modelo da série Galaxy S permanecia congelada desde 2020."
+      ]
+    },
+    {
+      "titulo": "Estrutura de fabricação e cenário concorrencial",
+      "paragrafos": [
+        "Os registros do órgão regulador indicam que o fornecimento e a montagem das células ficarão a cargo da fabricante ATL, operando em seis complexos industriais próprios ou pertencentes a empresas parceiras, com unidades localizadas na Zona Franca de Manaus e no território chinês. O processo regulatório atual contempla apenas esses suprimentos energéticos, restando pendentes a homologação formal dos aparelhos completos e os trâmites dos modelos de entrada que compõem a linha Galaxy S27.",
+        "O incremento na quantidade de carga atende a uma pressão competitiva contínua no setor de telefonia, no qual fabricantes rivais, principalmente companhias chinesas, vêm implementando baterias com maior densidade graças a ânodos de silício-carbono. Mesmo com a atualização promovida pela Samsung, os valores ficam aquém de outros concorrentes do setor, como o Motorola Signature 27, que traz 7.000 mAh, e o Jovi Y600 Pro, equipado com 10.000 mAh de carga, patamar equivalente a acumuladores portáteis."
+      ]
+    },
+    {
+      "titulo": "Expectativas da linha e tendência de preços",
+      "paragrafos": [
+        "Além do redimensionamento do conjunto de energia, o mercado projeta a introdução de novos processadores produzidos internamente pela sul-coreana ou desenvolvidos pela Qualcomm, cujo chip tradicionalmente é direcionado ao modelo Ultra. As expectativas estruturais também englobam alterações estéticas no acabamento, nova paleta de cores, modificações no conjunto fotográfico e suporte nativo integral ao padrão de recarga por indução Qi2 com alinhamento magnético.",
+        "Em paralelo às melhorias funcionais, a perspectiva para a comercialização aponta para uma elevação de custos no mercado nacional. A Samsung já aplicou aumentos nos preços de celulares atualmente à venda no Brasil em decorrência da escalada global nos valores de módulos de memórias DRAM e Flash, segmentos nos quais a própria corporação atua como uma das maiores produtoras internacionais."
+      ]
+    }
+  ],
+  "porQueImporta": "Para o mercado corporativo e o público consumidor no Brasil, o avanço das homologações assegura a conformidade legal dos futuros lançamentos com os parâmetros técnicos e de segurança exigidos pela regulamentação nacional. Ao mesmo tempo, o aumento na carga das baterias busca suprir a demanda por ciclos de trabalho mais longos sem recarga, embora a conjuntura de alta no preço global de memórias indique valores finais de comercialização mais elevados para renovações de frotas e compras individuais de dispositivos no país.",
+  "assuntosImagem": [
+    "Samsung Galaxy",
+    "Samsung"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2026/02/s26-ultra-e-caneta-s-pen.jpg",
+    "largura": 4000,
+    "altura": 2252,
+    "tipo": "image/jpeg",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil",
+      "titulo": "Samsung homologa baterias do Galaxy S27 no Brasil",
+      "publicadoEm": "2026-12-04T17:49:23.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-05T13:07:05.056Z"
+  }
+}
