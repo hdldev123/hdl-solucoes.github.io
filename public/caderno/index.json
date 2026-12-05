@@ -1,8 +1,84 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-05T17:05:07.188Z",
-  "proximaAtualizacao": "2026-12-05T21:05:00.000Z",
+  "atualizadoEm": "2026-12-05T21:04:26.569Z",
+  "proximaAtualizacao": "2026-12-06T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-e-anthropic-revelam-falhas-matematicas-em-padroes-de-20261205",
+      "titulo": "OpenAI e Anthropic revelam falhas matemáticas em padrões de criptografia",
+      "subtitulo": "Pesquisas independentes com modelos inéditos de inteligência artificial motivaram alertas de agências de segurança dos Estados Unidos e aceleraram planos de proteção pós-quântica.",
+      "resumo": "Pesquisadores da OpenAI e da Anthropic identificaram fraquezas matemáticas na criptografia tradicional durante testes com inteligência artificial. As empresas afirmam que não há perigo imediato, mas anteciparam suas migrações de segurança para o primeiro semestre de 2027 e apoiam padrões pós-quânticos.",
+      "categoria": "seguranca",
+      "tags": [
+        "criptografia",
+        "inteligência artificial",
+        "openai",
+        "anthropic",
+        "segurança digital",
+        "criptografia pós-quântica"
+      ],
+      "publicadoEm": "2026-12-05T21:04:26.569Z",
+      "tempoLeitura": 3,
+      "destaque": 35.98,
+      "imagem": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat"
+        }
+      ],
+      "chave": [
+        "openai",
+        "anthropic",
+        "internet",
+        "cryptography",
+        "found",
+        "weaknesses",
+        "confirm",
+        "encryption",
+        "newfound",
+        "vulnerabilities",
+        "aren",
+        "immediate",
+        "threat",
+        "models",
+        "discovery",
+        "prompted",
+        "us",
+        "warning",
+        "flaws",
+        "securing",
+        "admitem",
+        "ias",
+        "acharam",
+        "brechas"
+      ],
+      "entidades": [
+        "openai",
+        "anthropic",
+        "ias"
+      ],
+      "urls": [
+        "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+        "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat",
+        "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+        "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet",
+        "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption",
+        "https://olhardigital.com.br/2026/12/05/seguranca/openai-e-anthropic-admitem-que-suas-ias-acharam-brechas-na-protecao-da-internet"
+      ]
+    },
     {
       "slug": "protesto-em-londres-exige-regulamentacao-urgente-da-inteligencia-20261205",
       "titulo": "Protesto em Londres exige regulamentação urgente da inteligência artificial",
