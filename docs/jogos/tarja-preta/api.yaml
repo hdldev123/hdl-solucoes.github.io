@@ -1,0 +1,60 @@
+openapi: 3.1.0
+info:
+  title: Tarja Preta — conteúdo e jogadas
+  version: 1.0.0
+  description: |
+    O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=tarja-preta.
+    Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
+    Comunidade em 15 faixas de palpites (`melhorMenor: true`), com limites 10, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300 e 400.
+    A faixa de código "14" é a aberta e só recebe quem não revelou o título (desistência ou 400 palpites): `valor` 401.
+    O servidor refaz a partida com as regras puras e responde 400 resultado_invalido a qualquer registro impossível.
+    O corpo do POST resultado tem no máximo 16 KB (limite da base). No pior caso (400 palavras de 24 letras e um token do Turnstile de 2.048 caracteres) tem cerca de 12,9 KB.
+paths: {}
+components:
+  schemas:
+    Partes:
+      type: array
+      description: |
+        Texto dividido pelo script, alternando separador e palavra. Começa e termina com separador (que pode ser vazio), então o tamanho é sempre ímpar:
+        os índices pares são separadores (sem letra nem dígito) e os ímpares são palavras (só letras, marcas e dígitos Unicode).
+        Quebra de parágrafo é `\n` dentro de um separador.
+      minItems: 3
+      items: { type: string }
+    Conteudo:
+      type: object
+      description: O dia inteiro vai ao aparelho. Nem o número do dia nem dados da curadoria saem do servidor.
+      required: [titulo, partes, pagina, revid, dataRevisao]
+      additionalProperties: false
+      properties:
+        titulo:
+          description: O título do jogo, dividido do mesmo jeito. De 1 a 6 palavras, com pelo menos 1 que não seja comum.
+          $ref: '#/components/schemas/Partes'
+        partes:
+          description: O trecho inicial do artigo, de 60 a 300 palavras. Toda palavra normalizada cabe em `^[a-z0-9]{1,24}$`.
+          $ref: '#/components/schemas/Partes'
+        pagina:
+          type: string
+          description: Título canônico da página na Wikipédia em português (até 200 caracteres, sem `# < > [ ] | { }`). O aparelho monta os links a partir dele e de `revid`.
+          minLength: 1
+          maxLength: 200
+        revid: { type: integer, minimum: 1, description: Revisão do artigo de onde o trecho saiu. }
+        dataRevisao: { type: string, format: date, description: Data da revisão (AAAA-MM-DD). }
+    Jogada:
+      description: |
+        Um palpite: o texto já normalizado (NFKD, sem marcas, minúsculas), de 1 a 24 letras de a a z e dígitos.
+        Ou a desistência, exatamente `{ "desistir": true }`.
+        Recusados pelo servidor: palavra comum, palavra repetida, palpite fora do formato, jogada depois do fim, mais de 400 jogadas e registro sem fim.
+      oneOf:
+        - type: string
+          pattern: '^[a-z0-9]{1,24}$'
+        - type: object
+          required: [desistir]
+          additionalProperties: false
+          properties:
+            desistir: { const: true }
+    Registro:
+      type: array
+      description: Corpo `jogadas` do POST resultado. Até 400 itens.
+      minItems: 1
+      maxItems: 400
+      items: { $ref: '#/components/schemas/Jogada' }

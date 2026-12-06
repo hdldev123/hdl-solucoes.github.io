@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — Emojionário
+  version: 1.0.0
+  description: |
+    Complementa o contrato comum dos jogos diários (../diario/api.yaml): aqui estão só o `conteudo` do desafio e as
+    `jogadas` do resultado do Emojionário (`?jogo=emojionario`). As três rotas, o cache, os erros e o ensaio são os da base.
+
+    A partida roda no aparelho. O conteúdo de hoje vai inteiro, com a resposta como índice `certa` (EM-01), e o servidor
+    refaz a partida com as mesmas regras para contar o resultado. Quem abre as ferramentas do navegador vê a resposta de
+    qualquer jeito (risco R5, aceito).
+paths:
+  /desafio:
+    get:
+      summary: Desafio de hoje (campo `conteudo` da resposta)
+      responses:
+        '200':
+          description: DesafioDoDia, com `conteudo` neste formato
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conteudo' }
+  /resultado:
+    post:
+      summary: Registro da partida (campo `jogadas` do corpo)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [dia, jogadas]
+              properties:
+                dia: { type: string, format: date }
+                turnstile: { type: string }
+                jogadas: { $ref: '#/components/schemas/Jogadas' }
+      responses:
+        '200':
+          description: 'RespostaResultado; `codigo` é "1", "2", "3" ou "x"'
+        '400':
+          description: resultado_invalido (veja as recusas em Jogadas)
+components:
+  schemas:
+    Conteudo:
+      type: object
+      additionalProperties: false
+      required: [emojis, extra, categoria, opcoes, certa, porque]
+      properties:
+        emojis: { type: string, minLength: 1, maxLength: 128, description: Sequência de emojis do desafio (até o Emoji 12.1, sem bandeiras) }
+        extra: { type: string, minLength: 1, maxLength: 64, description: Emojis da pista 2 (depois do 2º erro) }
+        categoria: { enum: [filme, novela, serie, ditado, expressao], description: Pista 1 (depois do 1º erro) }
+        opcoes:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items: { type: string, minLength: 1, maxLength: 60 }
+          description: As 4 opções na ordem do gerador (sorteada com a chave da fila)
+        certa: { type: integer, minimum: 0, maximum: 3, description: Índice da resposta em `opcoes` }
+        porque: { type: string, minLength: 1, maxLength: 300, description: Mostrado só no fim, como "Por que esses emojis" }
+    Jogadas:
+      type: array
+      maxItems: 3
+      description: |
+        Cada jogada é `{ "opcao": i }`, com `i` inteiro de 0 a 3, o índice em `opcoes` (nunca a posição na tela, EM-02).
+        A partida termina no acerto ou no 3º erro. O servidor recusa (400 resultado_invalido): `opcao` fora de 0 a 3 ou
+        não inteira, opção repetida, jogada depois do fim, mais de 3 jogadas e registro sem fim.
+      items:
+        type: object
+        required: [opcao]
+        properties:
+          opcao: { type: integer, minimum: 0, maximum: 3 }
