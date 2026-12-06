@@ -1,5 +1,6 @@
-// Publica cada notícia nova do Caderno HDL como carrossel no Instagram. Roda no GitHub Actions
-// depois da coleta (workflow caderno-instagram.yml).
+// Publica cada notícia nova do Caderno HDL como carrossel no Instagram e também nos Stories
+// (desligável com INSTAGRAM_STORIES=false). Roda no GitHub Actions depois da coleta (workflow
+// caderno-instagram.yml). Adicionar o story ao destaque é manual: a API da Meta não tem endpoint.
 // Uso: node scripts/caderno/instagram.mjs [--dry-run] [--saida=dir] [--slug=xxx]
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -21,6 +22,7 @@ const SAIDA_PADRAO = 'instagram-preview';
 
 const chavePublicado = (slug) => `caderno:instagram:publicado:${slug}`;
 const chaveTrava = (slug) => `caderno:instagram:trava:${slug}`;
+const chaveTravaStory = (slug) => `caderno:instagram:trava-story:${slug}`;
 const CHAVE_TOKEN = 'caderno:instagram:token';
 
 const dormir = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -37,6 +39,24 @@ export function lerArgs(argv) {
 
 export function normalizarSite(env = {}) {
   return (env.SITE_URL || SITE_PADRAO).replace(/\/+$/, '');
+}
+
+/**
+ * Notícias da janela de 12h cuja marca de publicada tem story === 'pendente' (carrossel no ar, story
+ * ainda não). Marcas antigas, sem o campo story, são ignoradas: esses stories foram feitos à mão.
+ * "marcas" é um Map (ou objeto) slug -> marca já interpretada. Da mais antiga para a mais nova.
+ */
+export function selecionarStoriesPendentes(posts, agora, marcas = new Map(), { ignorarJanela = false } = {}) {
+  const fim = agora.getTime();
+  const marcaDe = (slug) => (marcas instanceof Map ? marcas.get(slug) : marcas?.[slug]);
+  return (posts || [])
+    .filter((p) => {
+      if (marcaDe(p.slug)?.story !== 'pendente') return false;
+      if (ignorarJanela) return true;
+      const t = Date.parse(p.publicadoEm);
+      return Number.isFinite(t) && t >= fim - JANELA_MS && t <= fim;
+    })
+    .sort((a, b) => Date.parse(a.publicadoEm) - Date.parse(b.publicadoEm));
 }
 
 /** Notícias das últimas 12h sem marca de publicada, da mais antiga para a mais nova. */
@@ -129,7 +149,7 @@ function lerJson(valor) {
 async function carregarRenderizador(renderizar) {
   if (renderizar) return renderizar;
   const m = await import('../../api/_lib/instagram-slides.js');
-  return { contarSlides: m.contarSlides, renderizarSlide: m.renderizarSlide };
+  return { contarSlides: m.contarSlides, renderizarSlide: m.renderizarSlide, renderizarStory: m.renderizarStory };
 }
 
 async function lerPostCompleto(raiz, slug) {
@@ -178,6 +198,120 @@ function ehLimite(e) {
   return e?.status === 429 || e?.codigo === 4 || e?.codigo === 9;
 }
 
+const MSG_TOKEN_190 = 'o token do Instagram foi revogado ou é inválido (código 190). Gere um novo em Casos de uso > API do Instagram > Gerar token e atualize o secret INSTAGRAM_ACCESS_TOKEN.';
+
+/**
+ * Monta o cliente da API e escolhe/renova o token. Retorna { executar(fn), unificado } ou null
+ * (sem token). executar(fn) chama fn(cliente) e, no modo antigo, cai para o secret se o token do
+ * Redis for rejeitado (190). Compartilhado por carrossel e story, para não duplicar essa lógica.
+ */
+async function abrirSessao({ instagram, redis, env, agora, fetchFn }) {
+  const unificado = env.INSTAGRAM_MODO !== 'instagram';
+  const criarCliente = typeof instagram === 'function'
+    ? instagram
+    : instagram
+      ? () => instagram
+      : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, modo: unificado ? 'unificado' : 'instagram', fetchFn });
+
+  const escolha = unificado
+    // Login unificado: token de usuário do sistema (não expira); o Redis não guarda token.
+    ? { token: env.INSTAGRAM_ACCESS_TOKEN || '', origem: 'secret', precisaRenovar: false }
+    : await escolherToken(redis, env, agora);
+  if (!escolha.token) {
+    console.error('ERRO: nenhum token do Instagram disponível (defina o secret INSTAGRAM_ACCESS_TOKEN).');
+    return null;
+  }
+  let { token, origem } = escolha;
+
+  if (escolha.precisaRenovar) {
+    try {
+      const novo = await criarCliente(token).renovarToken();
+      if (!novo?.access_token) throw new Error('resposta sem access_token');
+      const expiraEm = new Date(agora.getTime() + Number(novo.expires_in || 0) * 1000).toISOString();
+      await redis.set(CHAVE_TOKEN, JSON.stringify({ token: novo.access_token, renovadoEm: new Date(agora).toISOString(), expiraEm }));
+      token = novo.access_token;
+      origem = 'redis';
+      console.log(`Token do Instagram renovado (expira em ${expiraEm}).`);
+    } catch (e) {
+      await aviso(`AVISO: não foi possível renovar o token do Instagram (${e?.mensagem || e?.message}). Seguindo com o token atual.`, env);
+    }
+  }
+
+  const executar = async (fn) => {
+    try {
+      return await fn(criarCliente(token));
+    } catch (e) {
+      if (e?.codigo === 190 && !unificado && origem === 'redis' && env.INSTAGRAM_ACCESS_TOKEN && env.INSTAGRAM_ACCESS_TOKEN !== token) {
+        await aviso('AVISO: token do Redis rejeitado (190). Tentando com o secret INSTAGRAM_ACCESS_TOKEN.', env);
+        await redis.del(CHAVE_TOKEN);
+        token = env.INSTAGRAM_ACCESS_TOKEN;
+        origem = 'secret';
+        return fn(criarCliente(token));
+      }
+      throw e;
+    }
+  };
+  return { executar, unificado };
+}
+
+/** Confirma que o deploy já serve a arte do story (200 image/jpeg). */
+export async function arteStoryPronta(site, slug, fetchFn = fetch) {
+  try {
+    const r = await fetchFn(`${site}/api/caderno/ig/${slug}.story.jpg`, { signal: AbortSignal.timeout(30000) });
+    r.body?.cancel?.().catch?.(() => {});
+    const tipo = r.headers?.get?.('content-type') || '';
+    return r.status === 200 && tipo.toLowerCase().includes('image/jpeg');
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Publica o story de uma notícia já publicada como carrossel (criarStory -> aguardarContainer ->
+ * publicar) e regrava a marca com story: mediaId do story. NUNCA lança nem faz o script falhar:
+ * qualquer erro (inclusive limite da API e token 190) vira AVISO e a marca segue 'pendente' para
+ * a próxima rodada, porque o carrossel já está no ar. Trava própria evita story duplicado.
+ */
+async function publicarStory({ ig, redis, env, agora, site, fetchFn, esperar, slug, marca }) {
+  let travou = false;
+  let publicado = false;
+  try {
+    travou = Boolean(await redis.set(chaveTravaStory(slug), new Date(agora).toISOString(), { nx: true, ex: TRAVA_SEGUNDOS }));
+    if (!travou) {
+      await aviso(`Instagram: o story de "${slug}" já está sendo publicado por outra execução (trava ativa). Pulando.`, env);
+      return;
+    }
+    if (!(await arteStoryPronta(site, slug, fetchFn))) {
+      await aviso(`AVISO: a arte do story de "${slug}" (${site}/api/caderno/ig/${slug}.story.jpg) ainda não está acessível. A próxima rodada tenta de novo.`, env);
+      return;
+    }
+    const storyId = await ig.executar(async (cliente) => {
+      const container = await cliente.criarStory(`${site}/api/caderno/ig/${slug}.story.jpg`);
+      await cliente.aguardarContainer(container, { esperar });
+      return cliente.publicar(container);
+    });
+    publicado = true; // daqui em diante a trava fica até expirar: o story já está no ar
+    await redis.set(chavePublicado(slug), JSON.stringify({ ...marca, story: storyId, storyEm: new Date(agora).toISOString() }));
+    await aviso(`Instagram: story publicado para "${slug}". mediaId: ${storyId}`, env);
+  } catch (e) {
+    if (publicado) {
+      await aviso(`AVISO: story de "${slug}" publicado, mas não foi possível gravar a marca (${e?.message || e}). Confira antes de republicar.`, env);
+    } else if (ehLimite(e)) {
+      await aviso(`AVISO: limite da API do Instagram atingido (${e.codigo ?? e.status}): ${e.mensagem}. Story de "${slug}" fica pendente.`, env);
+    } else if (e instanceof ErroInstagram && e.codigo === 190) {
+      await aviso(`AVISO: ${MSG_TOKEN_190} Story de "${slug}" fica pendente (o carrossel não é afetado).`, env);
+    } else {
+      await aviso(`AVISO: falha ao publicar o story de "${slug}" (${e?.mensagem || e?.message || e}). Segue pendente para a próxima rodada.`, env);
+    }
+  } finally {
+    if (travou && !publicado) {
+      try {
+        await redis.del(chaveTravaStory(slug));
+      } catch { /* a trava expira sozinha em 15 min */ }
+    }
+  }
+}
+
 export async function executarInstagram({
   instagram,
   redis,
@@ -210,13 +344,17 @@ export async function executarInstagram({
     for (let n = 1; n <= total; n++) {
       await writeFile(path.join(dir, `${post.slug}-${n}.jpg`), await render.renderizarSlide(completo, n));
     }
+    const temStory = typeof render.renderizarStory === 'function';
+    if (temStory) await writeFile(path.join(dir, `${post.slug}-story.jpg`), await render.renderizarStory(completo));
     const legenda = montarLegenda(completo, site);
     await writeFile(path.join(dir, `${post.slug}-legenda.txt`), legenda, 'utf8');
-    await aviso(`Instagram (dry-run): "${post.titulo}" | ${total} slide(s) e legenda (${legenda.length} caracteres) em ${dir}`, env);
+    await aviso(`Instagram (dry-run): "${post.titulo}" | ${total} slide(s)${temStory ? ', arte do story (-story.jpg)' : ''} e legenda (${legenda.length} caracteres) em ${dir}`, env);
     return 0;
   }
 
   const ativo = env.INSTAGRAM_ATIVO === 'true';
+  // Stories ligados por padrão; só desligam com INSTAGRAM_STORIES=false.
+  const storiesLigados = env.INSTAGRAM_STORIES !== 'false';
   if (ativo && !redis) {
     console.error('ERRO: Redis (UPSTASH_REDIS_REST_URL/TOKEN) não configurado. Sem ele não há idempotência; nada será publicado.');
     return 1;
@@ -234,12 +372,14 @@ export async function executarInstagram({
 
   // --- Seleção
   const janela = slugForcado ? posts.filter((p) => p.slug === slugForcado) : posts;
-  const publicados = new Set();
+  const marcas = new Map(); // slug -> marca (objeto; vazio se a marca não for JSON válido)
   if (redis) {
     for (const p of janela) {
-      if (await redis.get(chavePublicado(p.slug))) publicados.add(p.slug);
+      const bruto = await redis.get(chavePublicado(p.slug));
+      if (bruto) marcas.set(p.slug, lerJson(bruto) || {});
     }
   }
+  const publicados = new Set(marcas.keys());
   let candidatos;
   if (slugForcado) {
     if (!janela.length) {
@@ -250,15 +390,31 @@ export async function executarInstagram({
   } else {
     candidatos = selecionarCandidatos(posts, agora, publicados);
   }
-  if (!candidatos.length) {
+  const pendentes = storiesLigados ? selecionarStoriesPendentes(janela, agora, marcas, { ignorarJanela: Boolean(slugForcado) }) : [];
+  if (!candidatos.length && !pendentes.length) {
     await aviso('Instagram: nenhuma notícia pendente de publicação. Nada a fazer.', env);
     return 0;
   }
 
   if (!ativo) {
-    const lista = candidatos.map((p) => `- ${p.slug}`).join('\n');
-    await aviso(`Instagram desativado (INSTAGRAM_ATIVO != true). Notícias que seriam publicadas (1 por rodada, a primeira):\n${lista}`, env);
+    const lista = candidatos.length ? candidatos.map((p) => `- ${p.slug}`).join('\n') : '(nenhuma)';
+    const stories = storiesLigados
+      ? `Stories: ligados. Stories pendentes (1 por rodada, o primeiro):\n${pendentes.length ? pendentes.map((p) => `- ${p.slug}`).join('\n') : '(nenhum)'}`
+      : 'Stories: desligados (INSTAGRAM_STORIES=false).';
+    await aviso(`Instagram desativado (INSTAGRAM_ATIVO != true). Notícias que seriam publicadas (1 por rodada, a primeira):\n${lista}\n${stories}`, env);
     return 0;
+  }
+
+  const sessao = { instagram, redis, env, agora, fetchFn, esperar };
+  const contexto = { redis, env, agora, site, fetchFn, esperar, storiesLigados };
+
+  // --- Sem carrossel novo: tenta 1 story pendente (notícia já publicada cujo story falhou antes).
+  if (!candidatos.length) {
+    const pendente = pendentes[0];
+    const ig = await abrirSessao(sessao);
+    if (!ig) return 1;
+    await publicarStory({ ...contexto, ig, slug: pendente.slug, marca: marcas.get(pendente.slug) });
+    return 0; // falha de story só avisa; o carrossel dessa notícia já está no ar
   }
 
   const post = candidatos[0];
@@ -284,66 +440,29 @@ export async function executarInstagram({
     const total = render.contarSlides(completo);
     const legenda = montarLegenda(completo, site);
 
-    const unificado = env.INSTAGRAM_MODO !== 'instagram';
-    const criarCliente = typeof instagram === 'function'
-      ? instagram
-      : instagram
-        ? () => instagram
-        : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, modo: unificado ? 'unificado' : 'instagram', fetchFn });
+    const ig = await abrirSessao(sessao);
+    if (!ig) return 1;
 
-    const escolha = unificado
-      // Login unificado: token de usuário do sistema (não expira); o Redis não guarda token.
-      ? { token: env.INSTAGRAM_ACCESS_TOKEN || '', origem: 'secret', precisaRenovar: false }
-      : await escolherToken(redis, env, agora);
-    if (!escolha.token) {
-      console.error('ERRO: nenhum token do Instagram disponível (defina o secret INSTAGRAM_ACCESS_TOKEN).');
-      return 1;
-    }
-    let { token, origem } = escolha;
-
-    if (escolha.precisaRenovar) {
-      try {
-        const novo = await criarCliente(token).renovarToken();
-        if (!novo?.access_token) throw new Error('resposta sem access_token');
-        const expiraEm = new Date(agora.getTime() + Number(novo.expires_in || 0) * 1000).toISOString();
-        await redis.set(CHAVE_TOKEN, JSON.stringify({ token: novo.access_token, renovadoEm: new Date(agora).toISOString(), expiraEm }));
-        token = novo.access_token;
-        origem = 'redis';
-        console.log(`Token do Instagram renovado (expira em ${expiraEm}).`);
-      } catch (e) {
-        await aviso(`AVISO: não foi possível renovar o token do Instagram (${e?.mensagem || e?.message}). Seguindo com o token atual.`, env);
-      }
-    }
-
-    const publicarCom = async (tokenUso) => {
-      const ig = criarCliente(tokenUso);
+    const mediaId = await ig.executar(async (cliente) => {
       const filhos = [];
       for (let n = 1; n <= total; n++) {
-        filhos.push(await ig.criarItemCarrossel(`${site}/api/caderno/ig/${slug}.${n}.jpg`));
+        filhos.push(await cliente.criarItemCarrossel(`${site}/api/caderno/ig/${slug}.${n}.jpg`));
       }
-      for (const id of filhos) await ig.aguardarContainer(id, { esperar });
-      const carrossel = await ig.criarCarrossel(filhos, legenda);
-      await ig.aguardarContainer(carrossel, { esperar });
-      return ig.publicar(carrossel);
-    };
+      for (const id of filhos) await cliente.aguardarContainer(id, { esperar });
+      const carrossel = await cliente.criarCarrossel(filhos, legenda);
+      await cliente.aguardarContainer(carrossel, { esperar });
+      return cliente.publicar(carrossel);
+    });
 
-    let mediaId;
-    try {
-      mediaId = await publicarCom(token);
-    } catch (e) {
-      if (e?.codigo === 190 && !unificado && origem === 'redis' && env.INSTAGRAM_ACCESS_TOKEN && env.INSTAGRAM_ACCESS_TOKEN !== token) {
-        await aviso('AVISO: token do Redis rejeitado (190). Tentando com o secret INSTAGRAM_ACCESS_TOKEN.', env);
-        await redis.del(CHAVE_TOKEN);
-        mediaId = await publicarCom(env.INSTAGRAM_ACCESS_TOKEN);
-      } else {
-        throw e;
-      }
-    }
-
-    // Marca imediatamente após publicar, para nunca duplicar.
-    await redis.set(chavePublicado(slug), JSON.stringify({ mediaId, publicadoEm: new Date(agora).toISOString() }));
+    // Marca imediatamente após publicar, para nunca duplicar. Com stories ligados, o story fica
+    // 'pendente' até ser publicado (assim uma falha dele é retentada nas rodadas seguintes).
+    const marca = { mediaId, publicadoEm: new Date(agora).toISOString(), ...(storiesLigados ? { story: 'pendente' } : {}) };
+    await redis.set(chavePublicado(slug), JSON.stringify(marca));
     concluido = true;
     await aviso(`Instagram: carrossel publicado para "${slug}" (${total} slides). mediaId: ${mediaId}`, env);
+
+    // Story da mesma notícia: nunca desfaz nem falha o carrossel (publicarStory não lança).
+    if (storiesLigados) await publicarStory({ ...contexto, ig, slug, marca });
     return 0;
   } catch (e) {
     if (ehLimite(e)) {
@@ -352,7 +471,7 @@ export async function executarInstagram({
     }
     if (e instanceof ErroInstagram) {
       if (e.codigo === 190 && env.INSTAGRAM_MODO !== 'instagram') {
-        console.error('ERRO: o token do Instagram foi revogado ou é inválido (código 190). Gere um novo em Casos de uso > API do Instagram > Gerar token e atualize o secret INSTAGRAM_ACCESS_TOKEN.');
+        console.error(`ERRO: ${MSG_TOKEN_190}`);
         return 1;
       }
       console.error(`ERRO: Instagram respondeu ${e.status}${e.codigo != null ? ` (código ${e.codigo})` : ''}${e.codigo === 190 ? ' — token inválido ou expirado' : ''}: ${e.mensagem}`);

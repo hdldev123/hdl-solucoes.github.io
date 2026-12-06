@@ -1,11 +1,14 @@
-# Publica cada notícia nova do Caderno HDL como carrossel no Instagram da HDL Soluções.
+# Publica cada notícia nova do Caderno HDL como carrossel e como story no Instagram da HDL Soluções.
 #
 # Fluxo: o workflow "Caderno HDL — coleta de notícias" publica uma notícia (commit na main) e,
 # ao terminar com sucesso, dispara este. O script escolhe a notícia mais antiga das últimas 12h
 # que ainda não tem marca no Redis (1 por rodada), espera o deploy da Vercel servir o JSON e os
 # slides (/api/caderno/ig/{slug}.{n}.jpg), cria os itens do carrossel e publica via
 # "Instagram API with Unified Login" (graph.facebook.com; INSTAGRAM_MODO=instagram usa o login
-# antigo do Instagram). A idempotência fica no Upstash Redis.
+# antigo do Instagram). Logo depois publica o story da notícia (arte 1080x1920 em
+# /api/caderno/ig/{slug}.story.jpg); se o story falhar, a marca fica com story=pendente e uma das
+# rodadas seguintes retenta (1 por rodada). INSTAGRAM_STORIES=false desliga os stories. Adicionar ao
+# destaque continua manual (a API da Meta não tem endpoint). A idempotência fica no Upstash Redis.
 #
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
 # publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
@@ -52,12 +55,13 @@ jobs:
 
       - run: npm ci
 
-      - name: Publicar carrossel no Instagram
+      - name: Publicar carrossel e story no Instagram
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
           INSTAGRAM_MODO: ${{ vars.INSTAGRAM_MODO }}
           INSTAGRAM_ATIVO: ${{ vars.INSTAGRAM_ATIVO }}
+          INSTAGRAM_STORIES: ${{ vars.INSTAGRAM_STORIES }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
           SITE_URL: ${{ vars.SITE_URL }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}

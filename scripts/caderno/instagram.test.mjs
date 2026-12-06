@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  lerArgs, selecionarCandidatos, montarLegenda, montarHashtags, executarInstagram, deployPronto,
+  lerArgs, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
 } from './instagram.mjs';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 
@@ -47,9 +47,13 @@ function fetchOk() {
   return async (url) => ({ status: 200, headers: { get: () => (String(url).endsWith('.jpg') ? 'image/jpeg' : 'application/json') } });
 }
 
-const renderizar = { contarSlides: () => 3, renderizarSlide: async (p, n) => Buffer.from(`jpg${n}`) };
+const renderizar = {
+  contarSlides: () => 3,
+  renderizarSlide: async (p, n) => Buffer.from(`jpg${n}`),
+  renderizarStory: async (p) => Buffer.from(`story:${p.slug}`),
+};
 
-function igFalso({ falhaPublicar, tokenAceito, renovar } = {}) {
+function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
   const chamadas = [];
   const fabrica = (token) => ({
     async renovarToken() {
@@ -64,8 +68,17 @@ function igFalso({ falhaPublicar, tokenAceito, renovar } = {}) {
     },
     async aguardarContainer(id) { chamadas.push(['aguardar', id]); },
     async criarCarrossel(filhos, legenda) { chamadas.push(['carrossel', filhos, legenda]); return 'car1'; },
+    async criarStory(url) {
+      chamadas.push(['story', url, token]);
+      if (tokenAceito && token !== tokenAceito) throw new ErroInstagram({ status: 400, codigo: 190, mensagem: 'token inválido' });
+      return 'cont-story';
+    },
     async publicar(id) {
       chamadas.push(['publicar', id]);
+      if (id === 'cont-story') {
+        if (falhaStory) throw falhaStory;
+        return 'storyMedia1';
+      }
       if (falhaPublicar) throw falhaPublicar;
       return 'media1';
     },
@@ -108,7 +121,7 @@ test('interruptor desligado não chama a API', async () => {
   assert.equal(ig.chamadas.length, 0);
 });
 
-test('fluxo feliz publica N itens + carrossel e grava a marca', async () => {
+test('fluxo feliz publica N itens + carrossel + story e grava a marca', async () => {
   const raiz = await criarRaiz([post('a', 1)]);
   const ig = igFalso();
   const redis = redisFalso();
@@ -119,8 +132,10 @@ test('fluxo feliz publica N itens + carrossel e grava a marca', async () => {
   assert.equal(itens.length, 3);
   assert.equal(itens[0][1], 'https://site.com/api/caderno/ig/a.1.jpg');
   assert.equal(ig.chamadas.filter((c) => c[0] === 'carrossel').length, 1);
-  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
-  assert.equal(JSON.parse(redis.m.get('caderno:instagram:publicado:a')).mediaId, 'media1');
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 2); // carrossel + story
+  const marca = JSON.parse(redis.m.get('caderno:instagram:publicado:a'));
+  assert.equal(marca.mediaId, 'media1');
+  assert.equal(marca.story, 'storyMedia1');
 });
 
 test('publica no máximo 1 por rodada e ignora já publicadas', async () => {
@@ -130,7 +145,8 @@ test('publica no máximo 1 por rodada e ignora já publicadas', async () => {
   const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
   await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env }));
   assert.ok(redis.m.has('caderno:instagram:publicado:b'));
-  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'carrossel').length, 1);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 2); // 1 carrossel + o story dele
 });
 
 test('--slug força notícia fora da janela, mas respeita a marca', async () => {
@@ -249,7 +265,7 @@ test('dry-run gera slides e legenda sem Redis nem API, usando a mais recente se 
   const r = await executarInstagram(base({ raiz, args: { dryRun: true, saida }, env: {} }));
   assert.equal(r, 0);
   const arqs = (await readdir(saida)).sort();
-  assert.deepEqual(arqs, ['antiga-1.jpg', 'antiga-2.jpg', 'antiga-3.jpg', 'antiga-legenda.txt']);
+  assert.deepEqual(arqs, ['antiga-1.jpg', 'antiga-2.jpg', 'antiga-3.jpg', 'antiga-legenda.txt', 'antiga-story.jpg']);
   assert.match(await readFile(path.join(saida, 'antiga-legenda.txt'), 'utf8'), /#CadernoHDL/);
 });
 
@@ -390,5 +406,201 @@ test('agenda do CMS: dentro da janela publica normalmente', async () => {
   const redis = redisFalso({ 'caderno:agenda:config': JSON.stringify({ instagram: { ativo: true, horaInicio: 8, horaFim: 10 } }) });
   const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
   assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'carrossel').length, 1);
+});
+
+// --- Stories
+
+const envAtivo = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET, SITE_URL: 'https://site.com' };
+const marcaDe = (redis, slug) => JSON.parse(redis.m.get(`caderno:instagram:publicado:${slug}`));
+
+async function capturar(fn) {
+  const saida = [];
+  const original = console.log;
+  console.log = (...a) => saida.push(a.join(' '));
+  try {
+    return { resultado: await fn(), saida: saida.join('\n') };
+  } finally {
+    console.log = original;
+  }
+}
+
+test('selecionarStoriesPendentes: só story pendente na janela; marca antiga (sem story) é ignorada', () => {
+  const posts = [post('pendente', 3), post('antiga', 4), post('feito', 5), post('fora', 13), post('semMarca', 1), post('velhoPendente', 2)];
+  const marcas = new Map([
+    ['pendente', { mediaId: 'm', story: 'pendente' }],
+    ['antiga', { mediaId: 'm' }],
+    ['feito', { mediaId: 'm', story: 'st1' }],
+    ['fora', { mediaId: 'm', story: 'pendente' }],
+    ['velhoPendente', { mediaId: 'm', story: 'pendente' }],
+  ]);
+  assert.deepEqual(selecionarStoriesPendentes(posts, AGORA, marcas).map((p) => p.slug), ['pendente', 'velhoPendente']);
+  assert.deepEqual(selecionarStoriesPendentes(posts, AGORA, marcas, { ignorarJanela: true }).map((p) => p.slug), ['fora', 'pendente', 'velhoPendente']);
+});
+
+test('story: publicado logo após o carrossel e a marca recebe o mediaId do story', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = redisFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  const story = ig.chamadas.find((c) => c[0] === 'story');
+  assert.equal(story[1], 'https://site.com/api/caderno/ig/a.story.jpg');
+  assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'publicar').map((c) => c[1]), ['car1', 'cont-story']);
+  const marca = marcaDe(redis, 'a');
+  assert.equal(marca.mediaId, 'media1');
+  assert.equal(marca.story, 'storyMedia1');
+  assert.ok(marca.storyEm);
+  assert.ok(marca.publicadoEm);
+});
+
+test('story: falha mantém o carrossel, marca fica pendente, avisa e retorna 0', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso({ falhaStory: new ErroInstagram({ status: 400, codigo: 100, mensagem: 'story recusado' }) });
+  const redis = redisFalso();
+  const { resultado, saida } = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })));
+  assert.equal(resultado, 0);
+  const marca = marcaDe(redis, 'a');
+  assert.equal(marca.mediaId, 'media1');
+  assert.equal(marca.story, 'pendente');
+  assert.match(saida, /AVISO: falha ao publicar o story de "a"/);
+  assert.equal(redis.m.has('caderno:instagram:trava-story:a'), false);
+});
+
+test('story: limite da API e erro 190 no story só avisam (retorna 0, carrossel preservado)', async () => {
+  for (const [codigo, padrao] of [[4, /limite da API/], [190, /revogado ou é inválido/]]) {
+    const raiz = await criarRaiz([post('a', 1)]);
+    const ig = igFalso({ falhaStory: new ErroInstagram({ status: 400, codigo, mensagem: 'x' }) });
+    const redis = redisFalso();
+    const { resultado, saida } = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })));
+    assert.equal(resultado, 0);
+    assert.match(saida, padrao);
+    assert.equal(marcaDe(redis, 'a').story, 'pendente');
+  }
+});
+
+test('story: rodada seguinte publica o story pendente (sem novo carrossel) e atualiza a marca', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const redis = redisFalso();
+  const ig1 = igFalso({ falhaStory: new ErroInstagram({ status: 500, mensagem: 'instável' }) });
+  await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig1.fabrica, env: envAtivo })));
+  assert.equal(marcaDe(redis, 'a').story, 'pendente');
+
+  const ig2 = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig2.fabrica, env: envAtivo })), 0);
+  assert.equal(ig2.chamadas.filter((c) => c[0] === 'item').length, 0);
+  assert.equal(ig2.chamadas.filter((c) => c[0] === 'carrossel').length, 0);
+  assert.equal(ig2.chamadas.filter((c) => c[0] === 'story').length, 1);
+  const marca = marcaDe(redis, 'a');
+  assert.equal(marca.story, 'storyMedia1');
+  assert.equal(marca.mediaId, 'media1'); // preserva o carrossel
+
+  const ig3 = igFalso(); // nada mais pendente
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig3.fabrica, env: envAtivo })), 0);
+  assert.equal(ig3.chamadas.length, 0);
+});
+
+test('story pendente: no máximo 1 por rodada, o mais antigo primeiro', async () => {
+  const raiz = await criarRaiz([post('a', 5), post('b', 2)]);
+  const redis = redisFalso({
+    'caderno:instagram:publicado:a': JSON.stringify({ mediaId: 'x', story: 'pendente' }),
+    'caderno:instagram:publicado:b': JSON.stringify({ mediaId: 'y', story: 'pendente' }),
+  });
+  const ig = igFalso();
+  await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo }));
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 1);
+  assert.equal(marcaDe(redis, 'a').story, 'storyMedia1');
+  assert.equal(marcaDe(redis, 'b').story, 'pendente');
+});
+
+test('story pendente: arte inacessível não publica, avisa e mantém pendente; trava de story pula', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const pendente = { 'caderno:instagram:publicado:a': JSON.stringify({ mediaId: 'x', story: 'pendente' }) };
+
+  const redis = redisFalso(pendente);
+  const ig = igFalso();
+  const fetchFn = async () => ({ status: 404, headers: { get: () => 'text/html' } });
+  const { resultado, saida } = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, fetchFn })));
+  assert.equal(resultado, 0);
+  assert.match(saida, /arte do story de "a"/);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 0);
+  assert.equal(marcaDe(redis, 'a').story, 'pendente');
+
+  const redis2 = redisFalso({ ...pendente, 'caderno:instagram:trava-story:a': '1' });
+  const ig2 = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis: redis2, instagram: ig2.fabrica, env: envAtivo })), 0);
+  assert.equal(ig2.chamadas.filter((c) => c[0] === 'story').length, 0);
+});
+
+test('story: marca antiga (sem campo story) não gera story retroativo', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const redis = redisFalso({ 'caderno:instagram:publicado:a': JSON.stringify({ mediaId: 'x', publicadoEm: hAtras(1) }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.length, 0);
+  assert.equal(marcaDe(redis, 'a').story, undefined);
+});
+
+test('INSTAGRAM_STORIES=false: não publica story nem grava story pendente (nem retenta pendentes)', async () => {
+  const env = { ...envAtivo, INSTAGRAM_STORIES: 'false' };
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = redisFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 0);
   assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
+  assert.deepEqual(Object.keys(marcaDe(redis, 'a')).sort(), ['mediaId', 'publicadoEm']);
+
+  const raiz2 = await criarRaiz([post('b', 1)]);
+  const redis2 = redisFalso({ 'caderno:instagram:publicado:b': JSON.stringify({ mediaId: 'x', story: 'pendente' }) });
+  const ig2 = igFalso();
+  assert.equal(await executarInstagram(base({ raiz: raiz2, redis: redis2, instagram: ig2.fabrica, env })), 0);
+  assert.equal(ig2.chamadas.length, 0);
+});
+
+test('modo desativado: lista carrosséis, estado dos stories e stories pendentes', async () => {
+  const raiz = await criarRaiz([post('nova', 1), post('presa', 3)]);
+  const redis = redisFalso({ 'caderno:instagram:publicado:presa': JSON.stringify({ mediaId: 'x', story: 'pendente' }) });
+  const ig = igFalso();
+  const ligado = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: {} })));
+  assert.equal(ligado.resultado, 0);
+  assert.match(ligado.saida, /- nova/);
+  assert.match(ligado.saida, /Stories: ligados/);
+  assert.match(ligado.saida, /- presa/);
+  const desligado = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: { INSTAGRAM_STORIES: 'false' } })));
+  assert.match(desligado.saida, /Stories: desligados/);
+  assert.equal(ig.chamadas.length, 0);
+});
+
+test('dry-run: também gera {slug}-story.jpg com o renderizador de story', async () => {
+  const raiz = await criarRaiz([post('antiga', 40)]);
+  const saida = await mkdtemp(path.join(os.tmpdir(), 'ig-out-'));
+  const { resultado, saida: log } = await capturar(() => executarInstagram(base({ raiz, args: { dryRun: true, saida }, env: {} })));
+  assert.equal(resultado, 0);
+  assert.ok((await readdir(saida)).includes('antiga-story.jpg'));
+  assert.equal((await readFile(path.join(saida, 'antiga-story.jpg'))).toString(), 'story:antiga');
+  assert.match(log, /story/);
+});
+
+test('dry-run: sem renderizarStory no renderizador, só gera slides e legenda', async () => {
+  const raiz = await criarRaiz([post('antiga', 40)]);
+  const saida = await mkdtemp(path.join(os.tmpdir(), 'ig-out-'));
+  const { renderizarStory, ...semStory } = renderizar;
+  void renderizarStory;
+  await executarInstagram(base({ raiz, renderizar: semStory, args: { dryRun: true, saida }, env: {} }));
+  assert.equal((await readdir(saida)).some((a) => a.endsWith('-story.jpg')), false);
+});
+
+test('cliente da API: criarStory envia media_type=STORIES e image_url, sem legenda', async () => {
+  const urls = [];
+  const fetchFn = async (url, init) => {
+    urls.push([String(url), init]);
+    return { ok: true, status: 200, json: async () => ({ id: '77' }) };
+  };
+  const ig = criarInstagram({ token: 'T', userId: '9', fetchFn });
+  assert.equal(await ig.criarStory('https://x/a.story.jpg'), '77');
+  assert.equal(urls[0][0], 'https://graph.facebook.com/v27.0/9/media');
+  const corpo = new URLSearchParams(urls[0][1].body);
+  assert.equal(corpo.get('media_type'), 'STORIES');
+  assert.equal(corpo.get('image_url'), 'https://x/a.story.jpg');
+  assert.equal(corpo.has('caption'), false);
 });
