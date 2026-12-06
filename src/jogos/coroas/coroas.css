@@ -1,0 +1,263 @@
+/* ==========================================================
+   coroas.css — telas de Coroas (/jogos/coroas/)
+   Classes cr-*; usa os tokens do site e as classes de diario.css e jogos.css. Celular primeiro: 10×10 a 360 px sem
+   rolagem lateral, com casas de pelo menos 32 px (CR-15; fica acima dos 24 px do critério 2.5.8 da WCAG 2.2).
+   ========================================================== */
+
+.cr-tabuleiro {
+  display: grid;
+  gap: 14px;
+}
+
+/* Cores das regiões (CR-14), na grade do jogo e na do fim: pasteis com texto escuro no tema claro; tons fundos com texto claro no escuro. */
+.cr-grade {
+  --cr-regiao-a: #f4a5a0;
+  --cr-regiao-b: #f7c873;
+  --cr-regiao-c: #f2e27a;
+  --cr-regiao-d: #a9d98c;
+  --cr-regiao-e: #7fd1c0;
+  --cr-regiao-f: #8cc8f0;
+  --cr-regiao-g: #a3a9f2;
+  --cr-regiao-h: #cfa2ea;
+  --cr-regiao-i: #f3a6d0;
+  --cr-regiao-j: #c9b79c;
+  --cr-texto: #14181f;
+  --cr-fio: rgba(20, 24, 31, 0.35);
+  --cr-grosso: #14181f;
+  --cr-conflito: #b42318;
+}
+
+:root[data-theme='dark'] .cr-grade {
+  --cr-regiao-a: #9b3b36;
+  --cr-regiao-b: #8a5a0f;
+  --cr-regiao-c: #6f6612;
+  --cr-regiao-d: #2f6f2f;
+  --cr-regiao-e: #12695e;
+  --cr-regiao-f: #1f5f8f;
+  --cr-regiao-g: #4a4fb0;
+  --cr-regiao-h: #7a3f9c;
+  --cr-regiao-i: #98386e;
+  --cr-regiao-j: #6b5a3d;
+  --cr-texto: #f5f7fa;
+  --cr-fio: rgba(245, 247, 250, 0.4);
+  --cr-grosso: #f5f7fa;
+  --cr-conflito: #ff8a80;
+}
+
+.cr-titulo-tabuleiro {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Antes de começar e pausado ---------- */
+
+.cr-cobertura {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  align-content: center;
+  min-height: 280px;
+  padding: 24px 16px;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.cr-cobertura-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cr-cobertura-tempo {
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-cobertura-texto {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- Relógio e contagem ---------- */
+
+.cr-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.cr-tempo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grade ---------- */
+
+.cr-grade {
+  display: grid;
+  width: min(100%, calc(var(--cr-n) * 56px));
+  margin: 0 auto;
+  border: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.cr-grade--ver {
+  touch-action: auto;
+}
+
+.cr-linha {
+  display: grid;
+  grid-template-columns: repeat(var(--cr-n), minmax(0, 1fr));
+}
+
+.cr-casa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--cr-grosso);
+  border-top: 1px solid var(--cr-fio);
+  border-left: 1px solid var(--cr-fio);
+  border-radius: 0;
+  background: var(--cr-regiao-a);
+  color: var(--cr-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Bordas grossas entre regiões: cada casa desenha só a de cima e a da esquerda; a de baixo e a da direita ficam no limite do tabuleiro. */
+.cr-b-cima { border-top: 3px solid var(--cr-grosso); }
+.cr-b-esquerda { border-left: 3px solid var(--cr-grosso); }
+.cr-b-direita { border-right: 3px solid var(--cr-grosso); }
+.cr-b-baixo { border-bottom: 3px solid var(--cr-grosso); }
+
+.cr-regiao-a { background-color: var(--cr-regiao-a); }
+.cr-regiao-b { background-color: var(--cr-regiao-b); }
+.cr-regiao-c { background-color: var(--cr-regiao-c); }
+.cr-regiao-d { background-color: var(--cr-regiao-d); }
+.cr-regiao-e { background-color: var(--cr-regiao-e); }
+.cr-regiao-f { background-color: var(--cr-regiao-f); }
+.cr-regiao-g { background-color: var(--cr-regiao-g); }
+.cr-regiao-h { background-color: var(--cr-regiao-h); }
+.cr-regiao-i { background-color: var(--cr-regiao-i); }
+.cr-regiao-j { background-color: var(--cr-regiao-j); }
+
+button.cr-casa:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+/* Conflito: hachura e borda, para não depender só da cor (CR-11). */
+.cr-casa--conflito {
+  background-image: repeating-linear-gradient(45deg, var(--cr-conflito) 0 3px, transparent 3px 8px);
+  box-shadow: inset 0 0 0 2px var(--cr-conflito);
+}
+
+.cr-icone {
+  width: 62%;
+  height: 62%;
+  pointer-events: none;
+}
+
+.cr-icone--x {
+  width: 50%;
+  height: 50%;
+  opacity: 0.85;
+  stroke-width: 3;
+}
+
+.cr-letra {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------- Status e botões ---------- */
+
+.cr-status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cr-status--conflito {
+  color: var(--cr-conflito-texto, #b42318);
+}
+
+:root[data-theme='dark'] .cr-status--conflito {
+  --cr-conflito-texto: #ff8a80;
+}
+
+.cr-acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cr-acoes .button {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.cr-confirma {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cr-confirma p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- Telas pequenas e grandes ---------- */
+
+/* A 360 px o conteúdo tem cerca de 317 px: o tabuleiro invade um pouco a margem para a casa do 10×10 ficar com 32 px ou mais. */
+@media (max-width: 480px) {
+  .cr-grade {
+    width: calc(100% + 20px);
+    max-width: none;
+    margin-inline: -10px;
+  }
+
+  .cr-grade--ver {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .cr-acoes {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+  }
+
+  .cr-confirma .cr-acoes {
+    grid-template-columns: repeat(2, auto);
+  }
+}
