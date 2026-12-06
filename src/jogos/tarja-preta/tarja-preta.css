@@ -1,0 +1,330 @@
+/* ==========================================================
+   tarja-preta.css — telas da Tarja Preta (/jogos/tarja-preta/)
+   Classes tp-*; usa os tokens do site e as classes de diario.css e jogos.css. Celular primeiro (360 px sem rolagem lateral).
+   ========================================================== */
+
+.tp-tabuleiro {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- Situação ---------- */
+
+.tp-situacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tp-restam {
+  margin: 0;
+  color: var(--jd-ruim);
+  font-weight: 700;
+}
+
+.tp-ultimo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0;
+  min-height: 44px;
+}
+
+.tp-ultimo .button {
+  min-height: 44px;
+}
+
+/* ---------- Título e texto ---------- */
+
+.tp-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tp-titulo-rotulo {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.tp-titulo--grande {
+  font-size: clamp(26px, 8vw, 40px);
+  line-height: 1.25;
+}
+
+.tp-texto {
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.tp-texto p {
+  margin: 0;
+}
+
+/* Tarja: bloco escuro com a largura das letras (a cor vem da tinta do tema, então vale nos dois temas). */
+.tp-tarja {
+  position: relative;
+  display: inline-block;
+  height: 0.95em;
+  min-width: 0.7em;
+  max-width: 100%;
+  margin: 0 1px;
+  border-radius: 2px;
+  background: var(--ink);
+  vertical-align: -0.12em;
+  cursor: pointer;
+}
+
+.tp-tarja:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tp-desistir-confirma p:focus {
+  outline: none;
+}
+
+.tp-balao {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tp-balao--esq { left: 0; }
+.tp-balao--dir { right: 0; }
+
+/* Palavra revelada por um palpite: fundo suave. A do último palpite ganha contorno e negrito (não só cor). */
+.tp-revelada {
+  border-radius: 2px;
+  background: rgba(249, 188, 32, 0.22);
+}
+
+.tp-destaque {
+  font-weight: 800;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  animation: tp-pulso 600ms ease-out;
+}
+
+/* Palavra que a pessoa não revelou, mostrada no fim: sublinhado pontilhado, e o leitor de tela lê "não revelada". */
+.tp-nao-revelada {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tp-credito {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tp-credito--fim {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tp-credito a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- Campo de palpite ---------- */
+
+/* Fica colado no pé da tela enquanto o texto passa, e termina junto do tabuleiro: nunca cobre a última linha. */
+.tp-campo {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  gap: 4px;
+  margin: 0 -4px;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.tp-campo-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.tp-campo label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tp-entrada {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16 px ou mais: o iOS não dá zoom ao focar */
+}
+
+.tp-entrada:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.tp-entrada[aria-invalid='true'] {
+  border-color: var(--jd-ruim);
+}
+
+.tp-campo .button {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.tp-erro {
+  margin: 0;
+  color: var(--jd-ruim);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Lista de palpites ---------- */
+
+.tp-palpites {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tp-palpites summary {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tp-palpites-corpo {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.tp-filtro {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.tp-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-lista li {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.tp-lista .tp-lista--vazio {
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+
+.tp-desistir {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.tp-desistir .button {
+  min-height: 44px;
+}
+
+.tp-desistir-confirma {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--jd-ruim);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.tp-desistir-confirma p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tp-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Fim ---------- */
+
+.tp-fim {
+  display: grid;
+  gap: 14px;
+}
+
+.tp-fim h2,
+.tp-fim p {
+  margin: 0;
+}
+
+.tp-ler {
+  justify-self: start;
+}
+
+/* ---------- Movimento ---------- */
+
+@keyframes tp-pulso {
+  from { background: rgba(249, 188, 32, 0.7); }
+  to { background: rgba(249, 188, 32, 0.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-destaque {
+    animation: none;
+  }
+}
+
+/* Telas largas: texto um pouco maior e campo sem faixa. */
+@media (min-width: 600px) {
+  .tp-texto {
+    font-size: 17px;
+  }
+}
