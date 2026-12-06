@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-06T09:05:43.645Z",
-  "proximaAtualizacao": "2026-12-06T13:05:00.000Z",
+  "atualizadoEm": "2026-12-06T13:05:53.097Z",
+  "proximaAtualizacao": "2026-12-06T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "cancelamento-do-steam-next-fest-de-fevereiro-desorganiza-planos-e-20261206",
+      "titulo": "Cancelamento do Steam Next Fest de fevereiro desorganiza planos e finanças de estúdios independentes",
+      "subtitulo": "A Valve suspendeu a edição de demonstrações alegando excesso de projetos para análise, gerando críticas sobre a proliferação de jogos gerados por IA e a vulnerabilidade do setor independente.",
+      "resumo": "A decisão da Valve de cancelar a edição de fevereiro do Steam Next Fest pegou desenvolvedores independentes de surpresa, comprometendo orçamentos e lançamentos em meio ao aumento exponencial de demonstrações enviadas à plataforma.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "steam",
+        "valve",
+        "steam next fest",
+        "desenvolvimento de jogos",
+        "jogos independentes"
+      ],
+      "publicadoEm": "2026-12-06T13:05:53.097Z",
+      "tempoLeitura": 4,
+      "destaque": 5.88,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Steam_machine_front.jpg/1280px-Steam_machine_front.jpg",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive"
+        }
+      ],
+      "chave": [
+        "steam",
+        "canceled",
+        "next",
+        "fest",
+        "leaves",
+        "indie",
+        "developers",
+        "scrambling",
+        "survive"
+      ],
+      "entidades": [
+        "next",
+        "fest",
+        "steam"
+      ],
+      "urls": [
+        "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive"
+      ]
+    },
     {
       "slug": "etsy-enfrenta-debandada-de-artesaos-apos-autorizar-uso-de-conteudos-20261206",
       "titulo": "Etsy enfrenta debandada de artesãos após autorizar uso de conteúdos para treinar IA",
