@@ -13,6 +13,7 @@ import jpeg from 'jpeg-js';
 
 export const LARGURA = 1080;
 export const ALTURA = 1350;
+export const ALTURA_STORY = 1920;
 export const MARGEM = 80;
 
 export const CORES = {
@@ -326,11 +327,11 @@ export function partesMarcadas(titulo) {
 
 /* ---------- Render ---------- */
 
-/** Converte a árvore de vnodes do satori em JPEG LARGURA x ALTURA. */
-export async function renderizarJpeg(vnode, { qualidade = 88 } = {}) {
+/** Converte a árvore de vnodes do satori em JPEG (padrão LARGURA x ALTURA, o feed; o story usa ALTURA_STORY). */
+export async function renderizarJpeg(vnode, { qualidade = 88, largura = LARGURA, altura = ALTURA } = {}) {
   const fontes = await carregarFontes();
-  const svg = await satori(vnode, { width: LARGURA, height: ALTURA, fonts: fontes });
-  const imagem = new Resvg(svg, { fitTo: { mode: 'width', value: LARGURA } }).render();
+  const svg = await satori(vnode, { width: largura, height: altura, fonts: fontes });
+  const imagem = new Resvg(svg, { fitTo: { mode: 'width', value: largura } }).render();
   const jpg = jpeg.encode({ data: imagem.pixels, width: imagem.width, height: imagem.height }, qualidade);
   return Buffer.from(jpg.data);
 }
