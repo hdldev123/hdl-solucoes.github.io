@@ -1,0 +1,80 @@
+{
+  "versao": 1,
+  "slug": "etsy-enfrenta-debandada-de-artesaos-apos-autorizar-uso-de-conteudos-20261206",
+  "titulo": "Etsy enfrenta debandada de artesãos após autorizar uso de conteúdos para treinar IA",
+  "subtitulo": "Novas regras de uso permitem treinar modelos de aprendizado de máquina com criações de vendedores, motivando protestos e fechamento de lojas antes do Natal.",
+  "resumo": "Criadores e pequenas empresas estão encerrando suas lojas no marketplace Etsy após uma atualização contratual permitir que a plataforma e parceiros utilizem seus trabalhos no treinamento de inteligência artificial.",
+  "categoria": "ia",
+  "tags": [
+    "etsy",
+    "inteligencia artificial",
+    "comercio eletronico",
+    "direitos autorais",
+    "artesaos"
+  ],
+  "publicadoEm": "2026-12-06T09:05:43.645Z",
+  "atualizadoEm": "2026-12-06T09:05:43.645Z",
+  "tempoLeitura": 3,
+  "palavras": 596,
+  "pontosChave": [
+    "Atualização dos termos do Etsy concede licença para treinar modelos de IA com dados e criações dos vendedores.",
+    "A nova diretriz passa a valer em 16 de dezembro e provocou o encerramento de lojas em pleno período de vendas natalinas.",
+    "A plataforma afirma que o objetivo é aprimorar ferramentas internas, divulgar itens e combater fraudes, sem substituir a criatividade humana.",
+    "Vendedores apontam que a redação das regras é vaga e contradiz a proposta do marketplace de manter o comércio humanizado."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "Uma alteração recente nos termos e condições do Etsy provocou forte reação de artesãos e pequenos comerciantes, levando diversos profissionais a encerrarem suas atividades no marketplace. A insatisfação decorre de uma cláusula que autoriza a plataforma norte-americana e parceiros terceirizados a usarem os materiais publicados pelos vendedores para desenvolver, treinar, testar e aprimorar sistemas de inteligência artificial e aprendizado de máquina.",
+        "A nova política foi divulgada no mês passado e tem vigência estipulada para 16 de dezembro. A proximidade da data de implementação causou particular descontentamento entre os usuários, já que coincide com o período que antecede o Natal, tradicionalmente o momento de maior faturamento para os criadores independentes cadastrados no serviço."
+      ]
+    },
+    {
+      "titulo": "Debandada de criadores em período decisivo",
+      "paragrafos": [
+        "Artistas de diferentes regiões decidiram abrir mão dos ganhos de fim de ano para não submeter seus portfólios aos novos termos. Entre os que deixaram o portal estão Elizabeth Pich e Jonathan Kunz, autores do quadrinho War and Peas. A dupla, radicada na Alemanha, afirmou que a decisão da empresa representa uma facada nas costas da comunidade criativa, destacando que a escolha da data reduz drasticamente a capacidade de escolha dos lojistas dependentes das vendas natalinas.",
+        "Outros profissionais também anunciaram a migração para plataformas alternativas ou para sites próprios. Relatos de lojistas como o ilustrador canadense Aaron Millard, a designer norte-americana Kaelen Van Cura e a artista britânica Fiona Holmes indicam a percepção de que a linguagem adotada pela empresa é excessivamente ampla e não oferece garantias suficientes contra a cópia de suas obras originais."
+      ]
+    },
+    {
+      "titulo": "A resposta oficial e as preocupações com cópias",
+      "paragrafos": [
+        "Diante das manifestações e dos cancelamentos de contas, o Etsy declarou que a alteração foi elaborada para beneficiar os comerciantes. Segundo o marketplace, o treinamento de tecnologia tem o propósito de otimizar a publicidade dos produtos, criar recursos de suporte operacional e detectar fraudes no sistema. A companhia garantiu que não usará o conteúdo de terceiros para conceber modelos de inteligência artificial destinados a replicar itens ou a substituir a produção criativa de seus parceiros.",
+        "Apesar das explicações, muitos participantes argumentam que a exigência de cessão gratuita de conteúdo para alimentar algoritmos fere o princípio da empresa de manter as transações humanizadas. Criadores apontam que, mesmo com os exemplos de uso fornecidos pela plataforma, a cláusula contratual ainda obriga a concordância irrestrita com o fornecimento de dados para sistemas automatizados."
+      ]
+    },
+    {
+      "titulo": "Histórico de atritos tecnológicos na plataforma",
+      "paragrafos": [
+        "O impasse em torno do treinamento de dados ocorre após outros episódios de atrito entre a administração do site e sua base de usuários. O Etsy, que conta com cerca de 5,8 milhões de lojistas globais e registrou 2,6 bilhões de dólares em mercadorias vendidas no trimestre encerrado em setembro, vinha sendo alvo de críticas devido à proliferação de produtos falsificados e ao uso excessivo de imagens sintéticas em catálogos.",
+        "Em outubro, a empresa já havia modificado diretrizes para exigir ao menos uma fotografia real e sem edição dos produtos comercializados, além de impor transparência quando imagens geradas por computador fossem empregadas. Embora a plataforma afirme estar investindo em ferramentas para barrar estoques fraudulentos e identificar figuras enganosas, a autorização formal para utilizar o catálogo dos lojistas na alimentação de inteligências artificiais ampliou a desconfiança em relação aos rumos do marketplace."
+      ]
+    }
+  ],
+  "porQueImporta": "A controvérsia em torno das diretrizes do Etsy evidencia um dilema cada vez mais frequente no comércio eletrônico e na economia criativa: a cessão involuntária de propriedade intelectual para o treinamento de grandes modelos computacionais. Para profissionais autônomos e pequenas marcas, o episódio reforça a necessidade de avaliar os termos de serviço de grandes intermediários digitais e sinaliza os riscos de dependência de ecossistemas fechados, estimulando debates sobre canais próprios de venda e salvaguardas contratuais para obras autorais.",
+  "assuntosImagem": [
+    "Etsy"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/c717b22b295c8cd9ac9f414fe76eeead52245385/36_26_4024_3221/2000.jpg",
+    "largura": 2000,
+    "altura": 1601,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy",
+      "titulo": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy",
+      "publicadoEm": "2026-12-06T08:00:50.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-06T09:05:43.645Z"
+  }
+}

@@ -1,8 +1,56 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-06T01:05:02.355Z",
-  "proximaAtualizacao": "2026-12-06T09:05:00.000Z",
+  "atualizadoEm": "2026-12-06T09:05:43.645Z",
+  "proximaAtualizacao": "2026-12-06T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "etsy-enfrenta-debandada-de-artesaos-apos-autorizar-uso-de-conteudos-20261206",
+      "titulo": "Etsy enfrenta debandada de artesãos após autorizar uso de conteúdos para treinar IA",
+      "subtitulo": "Novas regras de uso permitem treinar modelos de aprendizado de máquina com criações de vendedores, motivando protestos e fechamento de lojas antes do Natal.",
+      "resumo": "Criadores e pequenas empresas estão encerrando suas lojas no marketplace Etsy após uma atualização contratual permitir que a plataforma e parceiros utilizem seus trabalhos no treinamento de inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "etsy",
+        "inteligencia artificial",
+        "comercio eletronico",
+        "direitos autorais",
+        "artesaos"
+      ],
+      "publicadoEm": "2026-12-06T09:05:43.645Z",
+      "tempoLeitura": 3,
+      "destaque": 5.84,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c717b22b295c8cd9ac9f414fe76eeead52245385/36_26_4024_3221/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+        }
+      ],
+      "chave": [
+        "stab",
+        "back",
+        "sellers",
+        "close",
+        "shops",
+        "etsy",
+        "key",
+        "christmas",
+        "period",
+        "ai",
+        "policy"
+      ],
+      "entidades": [
+        "sellers",
+        "etsy",
+        "christmas"
+      ],
+      "urls": [
+        "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+      ]
+    },
     {
       "slug": "balanco-dos-jogos-em-2026-reune-recordes-disputas-entre-consoles-e-20261205",
       "titulo": "Balanço dos jogos em 2026 reúne recordes, disputas entre consoles e debate sobre IA",
