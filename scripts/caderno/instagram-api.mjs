@@ -1,5 +1,6 @@
-// Cliente mínimo da API do Instagram para publicar carrosséis: cria os itens (imagens), o
-// container do carrossel e publica. Dois modos:
+// Cliente mínimo da API do Instagram para publicar carrosséis e stories: cria os itens (imagens),
+// o container do carrossel (ou do story: media_type=STORIES, só imagem, sem legenda) e publica.
+// Dois modos:
 // - 'unificado' (padrão): "Instagram API with Unified Login" (host graph.facebook.com, v27.0,
 //   token de usuário do sistema que não expira; o ID da conta vem de /me/assigned_instagram_accounts).
 // - 'instagram': "Instagram API with Instagram Login" (host graph.instagram.com, v24.0,
@@ -90,6 +91,13 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
     async criarItemCarrossel(imageUrl) {
       const id = await resolverUserId();
       const r = await chamar('POST', `${base}/${id}/media`, { params: { image_url: imageUrl, is_carousel_item: 'true' } });
+      return r.id;
+    },
+
+    /** Container de story (imagem 1080x1920, sem legenda); depois segue aguardarContainer + publicar. */
+    async criarStory(imageUrl) {
+      const id = await resolverUserId();
+      const r = await chamar('POST', `${base}/${id}/media`, { params: { image_url: imageUrl, media_type: 'STORIES' } });
       return r.id;
     },
 

@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "tsmc-inicia-obras-de-quinta-fabrica-no-arizona-e-reforca-aposta-20261205",
+  "titulo": "TSMC inicia obras de quinta fábrica no Arizona e reforça aposta bilionária",
+  "subtitulo": "Fabricante de semicondutores expande complexo fabril em Phoenix, projeta chips de 3 nanômetros nos Estados Unidos e atrai gigantes do setor de tecnologia.",
+  "resumo": "A TSMC deu início à construção de sua quinta unidade fabril de semicondutores no Arizona. O evento reuniu lideranças políticas e executivos de grandes companhias de tecnologia, enquanto a fabricante taiwanesa avança nos planos de produzir componentes de ponta com litografia de 3 nanômetros fora de Taiwan.",
+  "categoria": "hardware",
+  "tags": [
+    "tsmc",
+    "semicondutores",
+    "chips",
+    "hardware",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-05T09:05:57.602Z",
+  "atualizadoEm": "2026-12-05T09:05:57.602Z",
+  "tempoLeitura": 3,
+  "palavras": 456,
+  "pontosChave": [
+    "Início das obras da quinta fábrica da TSMC em Phoenix, no estado norte-americano do Arizona.",
+    "Expectativa de produção local de componentes com litografia avançada de 3 nanômetros.",
+    "Aporte financeiro no polo fabril atinge cifras bilionárias desde o anúncio inicial em 2020.",
+    "Presença de executivos de companhias como Apple, AMD, Qualcomm e Broadcom, além do presidente Donald Trump."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Taiwan Semiconductor Manufacturing Company deu início oficial às obras de sua quinta fábrica de semicondutores localizada em Phoenix, no estado do Arizona. O marco reforça a estratégia da maior fabricante terceirizada de semicondutores do planeta em estabelecer uma cadeia produtiva robusta em solo norte-americano, avançando para a fabricação de componentes de alta precisão fora de Taiwan.",
+        "A cerimônia reuniu nomes de peso da política e da indústria tecnológica global. Entre os participantes estavam o presidente Donald Trump, o diretor executivo da TSMC, C.C. Wei, além de lideranças corporativas de clientes de grande porte, como Tim Cook, Lisa Su da AMD, Hock Tan da Broadcom e Cristiano Amon da Qualcomm. Uma ausência notável no encontro foi a de Jensen Huang, principal executivo da Nvidia."
+      ]
+    },
+    {
+      "titulo": "Investimentos bilionários e escala do complexo",
+      "paragrafos": [
+        "O projeto no Arizona teve início em 2020 com um planejamento de doze bilhões de dólares e cresceu substancialmente ao longo dos anos. Segundo a própria companhia, o investimento acumulado já alcançou o patamar de duzentos e sessenta e cinco bilhões de dólares.",
+        "Há nuances sobre o aporte financeiro mais recente: enquanto relatos apontam o destaque para um montante de cem bilhões de dólares previamente anunciado em julho para a produção norte-americana, declarações colhidas durante a cerimônia indicam a adição de mais cem bilhões de dólares voltados ao complexo fabril. Durante a transmissão do evento, C.C. Wei afirmou estar comprometido em construir um ecossistema mais avançado nos Estados Unidos, celebrando a expansão das instalações que agora contemplam cinco fábricas planejadas."
+      ]
+    },
+    {
+      "titulo": "Demanda comercial e processos de fabricação",
+      "paragrafos": [
+        "A movimentação em Phoenix ocorre em paralelo aos preparativos para a produção com o processo de 3 nanômetros, um dos mais eficientes e avançados da indústria de semicondutores. A primeira planta de fabricação da companhia no local entrou em operação em 2024, e a previsão confirmada por C.C. Wei é de que a segunda unidade comece a produzir com tecnologia de 3 nanômetros no segundo semestre de 2027, adiantando a meta anterior que apontava para 2028.",
+        "Os compradores desses chips já alinharam seus cronogramas com o novo polo. Tim Cook ressaltou que a Apple é a primeira e maior cliente da TSMC no Arizona e apontou que as instalações locais produzirão mais de cem milhões de semicondutores para os aparelhos da marca neste ano. Já a Qualcomm informou, por meio de Cristiano Amon, que utilizará chips fabricados nos Estados Unidos em seus processadores da linha Snapdragon X, que equiparão computadores portáteis BlueChip da empresa Anduril."
+      ]
+    }
+  ],
+  "porQueImporta": "A descentralização geográfica da fabricação de semicondutores de ponta tem impacto direto na estabilidade do fornecimento global de tecnologia, reduzindo riscos logísticos para fabricantes de dispositivos consumidos no Brasil. Empresas brasileiras que dependem de equipamentos corporativos, celulares e computadores de última geração ganham maior previsibilidade de suprimento e menor vulnerabilidade a gargalos industriais concentrados exclusivamente na Ásia.",
+  "assuntosImagem": [
+    "TSMC",
+    "Semiconductor",
+    "Phoenix, Arizona"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307530.jpg?quality=90&strip=all&crop=0%2C11.170364418641%2C100%2C77.659271162718&w=1200",
+    "largura": 1200,
+    "altura": 623,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+      "titulo": "TSMC breaks ground on fifth Arizona chipmaking plant",
+      "publicadoEm": "2026-12-04T22:57:28.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
+      "titulo": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+      "publicadoEm": "2026-12-04T22:07:35.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-05T09:05:57.602Z"
+  }
+}

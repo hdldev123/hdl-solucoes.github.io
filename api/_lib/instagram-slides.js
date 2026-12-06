@@ -6,7 +6,7 @@
 // O slide final é escuro, para fechar o carrossel com contraste.
 // Pipeline: layout satori (SVG) → resvg (RGBA) → JPEG. O Instagram só aceita JPEG por URL pública.
 import {
-  LARGURA, ALTURA, MARGEM, CORES, editoria, limpar, caixaAlta, baixarFoto,
+  LARGURA, ALTURA, ALTURA_STORY, MARGEM, CORES, editoria, limpar, caixaAlta, baixarFoto,
   div, fotoNaCaixa, imagemInteira, gradiente, logo, selo, chip, rotulo, rodape, manchete, partesUltimaPalavra,
   renderizarJpeg,
 } from './instagram-base.js';
@@ -19,7 +19,7 @@ export function textoCredito(imagem) {
   return `${imagem?.modo === 'logo' ? 'Imagem' : 'Foto'}: ${credito}`;
 }
 
-export { LARGURA, ALTURA };
+export { LARGURA, ALTURA, ALTURA_STORY };
 
 const LINHA_RODAPE = 'Caderno HDL · notícias de tecnologia';
 const ALTURA_FOTO = 760;
@@ -316,4 +316,124 @@ export async function renderizarSlide(post, n, opcoes = {}) {
     imagem,
     categoria: post?.categoria,
   }));
+}
+
+/* ---------- Story (1080x1920) ---------- */
+
+// A interface do Instagram cobre o topo e o pé do story: nada importante nessas faixas
+// (o fundo e a foto podem sangrar por baixo delas).
+const SEGURA_TOPO = 250;
+const SEGURA_BASE = 280;
+const ALTURA_FOTO_STORY = 1000;
+const TOPO_MANCHETE_STORY = ALTURA_FOTO_STORY + 80;
+// A manchete termina aqui; a chamada ocupa o resto da área segura (bottom = SEGURA_BASE).
+const FIM_MANCHETE_STORY = ALTURA_STORY - SEGURA_BASE - 170;
+
+function tamanhoTituloStory(texto, comFoto) {
+  const n = texto.length;
+  if (comFoto) {
+    if (n <= 45) return 84;
+    if (n <= 70) return 70;
+    if (n <= 95) return 60;
+    return 52;
+  }
+  if (n <= 45) return 112;
+  if (n <= 70) return 96;
+  if (n <= 95) return 82;
+  return 68;
+}
+
+// Chamada para a matéria completa, colada no limite inferior da área segura.
+const chamadaStory = (cor) => div(
+  {
+    position: 'absolute', left: MARGEM, right: MARGEM, bottom: SEGURA_BASE, flexDirection: 'column',
+  },
+  div({
+    width: 220, height: 2, backgroundColor: CORES.filete, marginBottom: 26,
+  }),
+  rotulo('Notícia completa no link da bio', { cor: CORES.tinta, corQuadrado: cor, tamanho: 24 }),
+  div({
+    fontFamily: 'Inter', fontWeight: 700, fontSize: 32, color: CORES.tinta, marginTop: 18,
+  }, '@hdlsolucoes'),
+);
+
+// Story com foto: foto sangrada no topo (selo e logo já dentro da área segura), chip na divisa
+// com o creme, crédito, manchete e chamada.
+function layoutStoryComFoto(s, foto, imagem) {
+  const ed = editoria(s.categoria);
+  const modo = imagem?.modo;
+  const ehLogo = imagemInteira(modo);
+  return [
+    fotoNaCaixa(foto, {
+      left: 0, top: 0, width: LARGURA, height: ALTURA_FOTO_STORY,
+    }, modo),
+    ehLogo ? null : gradiente({
+      left: 0, top: 0, width: LARGURA, height: 440,
+    }, 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0)'),
+    ehLogo ? null : gradiente({
+      left: 0, top: ALTURA_FOTO_STORY - 220, width: LARGURA, height: 220,
+    }, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.5)'),
+    ehLogo ? div({
+      position: 'absolute', left: 0, top: ALTURA_FOTO_STORY - 2, width: LARGURA, height: 2, backgroundColor: CORES.filete,
+    }) : null,
+    div({ position: 'absolute', left: MARGEM, top: SEGURA_TOPO + 10 }, seloCaderno()),
+    logo({ cor: ehLogo ? CORES.tinta : CORES.creme, posicao: { right: MARGEM, top: SEGURA_TOPO + 8 } }),
+    credito(textoCredito(imagem), ALTURA_FOTO_STORY + 12, s.rotulo),
+    div(
+      { position: 'absolute', left: MARGEM, top: ALTURA_FOTO_STORY - 33 },
+      chip(s.rotulo, { fundo: ed.cor, cor: ed.textoChip }),
+    ),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: TOPO_MANCHETE_STORY, height: FIM_MANCHETE_STORY - TOPO_MANCHETE_STORY, flexDirection: 'column', justifyContent: 'center', overflow: 'hidden',
+      },
+      manchete(partesUltimaPalavra(s.titulo), {
+        tamanho: tamanhoTituloStory(s.titulo, true), cor: CORES.tinta, corDestaque: ed.cor,
+      }),
+    ),
+    chamadaStory(ed.cor),
+  ];
+}
+
+// Story sem foto: tipográfico, com faixa da editoria no topo.
+function layoutStorySemFoto(s) {
+  const ed = editoria(s.categoria);
+  return [
+    div({
+      position: 'absolute', left: 0, top: 0, width: LARGURA, height: 16, backgroundColor: ed.cor,
+    }),
+    div({ position: 'absolute', left: MARGEM, top: SEGURA_TOPO + 10 }, seloCaderno()),
+    logo({ posicao: { right: MARGEM, top: SEGURA_TOPO + 8 } }),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: SEGURA_TOPO + 130, height: FIM_MANCHETE_STORY - SEGURA_TOPO - 130, flexDirection: 'column', justifyContent: 'center', overflow: 'hidden',
+      },
+      div({ marginBottom: 56 }, chip(s.rotulo, { fundo: ed.cor, cor: ed.textoChip })),
+      manchete(partesUltimaPalavra(s.titulo), {
+        tamanho: tamanhoTituloStory(s.titulo, false), cor: CORES.tinta, corDestaque: ed.cor,
+      }),
+      s.subtitulo ? div({
+        fontFamily: 'Inter', fontWeight: 400, fontSize: 36, lineHeight: 1.35, color: CORES.cinza, marginTop: 40, maxWidth: 920, lineClamp: 3,
+      }, s.subtitulo) : null,
+    ),
+    chamadaStory(ed.cor),
+  ];
+}
+
+/**
+ * Renderiza a arte vertical do story (JPEG 1080x1920) da notícia.
+ * Mesmo contrato de `opcoes` que renderizarSlide: `foto` (Buffer, ou null para forçar o layout sem
+ * foto; se omitido, baixa com carregarFotoPost) e `imagem` (a imagem de fato usada, para crédito e modo).
+ */
+export async function renderizarStory(post, opcoes = {}) {
+  const [capa] = descreverSlides(post);
+  let { foto, imagem = post?.imagem } = opcoes;
+  if (foto === undefined) ({ foto, imagem } = await carregarFotoPost(post, opcoes));
+  const conteudo = foto ? layoutStoryComFoto(capa, foto, imagem) : layoutStorySemFoto(capa);
+  return renderizarJpeg(div(
+    {
+      position: 'relative', width: LARGURA, height: ALTURA_STORY, backgroundColor: CORES.creme, overflow: 'hidden',
+    },
+    ...conteudo,
+  ), { largura: LARGURA, altura: ALTURA_STORY });
 }

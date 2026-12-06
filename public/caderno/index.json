@@ -1,8 +1,285 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-04T22:08:34.521Z",
-  "proximaAtualizacao": "2026-12-05T09:05:00.000Z",
+  "atualizadoEm": "2026-12-06T01:05:02.355Z",
+  "proximaAtualizacao": "2026-12-06T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "balanco-dos-jogos-em-2026-reune-recordes-disputas-entre-consoles-e-20261205",
+      "titulo": "Balanço dos jogos em 2026 reúne recordes, disputas entre consoles e debate sobre IA",
+      "subtitulo": "Com o marco histórico de Grand Theft Auto 6 e a consolidação do Switch 2, setor de games enfrenta transições em estúdios ocidentais e discussões técnicas.",
+      "resumo": "O setor de jogos eletrônicos em 2026 foi marcado pelo lançamento histórico de Grand Theft Auto 6, ajustes de exclusividade na divisão Xbox, o avanço de vendas do Switch 2 e controvérsias em torno do uso de inteligência artificial no desenvolvimento de código.",
+      "categoria": "negocios",
+      "tags": [
+        "games",
+        "negocios",
+        "consoles",
+        "inteligencia artificial",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-06T01:05:02.355Z",
+      "tempoLeitura": 3,
+      "destaque": 5.93,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/a84f/live/d9165b10-ee63-11f1-aca5-a54ec43fd11f.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "hits",
+        "misses",
+        "hidden",
+        "gems",
+        "games",
+        "made",
+        "2026"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "openai-e-anthropic-revelam-falhas-matematicas-em-padroes-de-20261205",
+      "titulo": "OpenAI e Anthropic revelam falhas matemáticas em padrões de criptografia",
+      "subtitulo": "Pesquisas independentes com modelos inéditos de inteligência artificial motivaram alertas de agências de segurança dos Estados Unidos e aceleraram planos de proteção pós-quântica.",
+      "resumo": "Pesquisadores da OpenAI e da Anthropic identificaram fraquezas matemáticas na criptografia tradicional durante testes com inteligência artificial. As empresas afirmam que não há perigo imediato, mas anteciparam suas migrações de segurança para o primeiro semestre de 2027 e apoiam padrões pós-quânticos.",
+      "categoria": "seguranca",
+      "tags": [
+        "criptografia",
+        "inteligência artificial",
+        "openai",
+        "anthropic",
+        "segurança digital",
+        "criptografia pós-quântica"
+      ],
+      "publicadoEm": "2026-12-05T21:04:26.569Z",
+      "tempoLeitura": 3,
+      "destaque": 35.98,
+      "imagem": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat"
+        }
+      ],
+      "chave": [
+        "openai",
+        "anthropic",
+        "internet",
+        "cryptography",
+        "found",
+        "weaknesses",
+        "confirm",
+        "encryption",
+        "newfound",
+        "vulnerabilities",
+        "aren",
+        "immediate",
+        "threat",
+        "models",
+        "discovery",
+        "prompted",
+        "us",
+        "warning",
+        "flaws",
+        "securing",
+        "admitem",
+        "ias",
+        "acharam",
+        "brechas"
+      ],
+      "entidades": [
+        "openai",
+        "anthropic",
+        "ias"
+      ],
+      "urls": [
+        "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+        "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat",
+        "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+        "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet",
+        "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption",
+        "https://olhardigital.com.br/2026/12/05/seguranca/openai-e-anthropic-admitem-que-suas-ias-acharam-brechas-na-protecao-da-internet"
+      ]
+    },
+    {
+      "slug": "protesto-em-londres-exige-regulamentacao-urgente-da-inteligencia-20261205",
+      "titulo": "Protesto em Londres exige regulamentação urgente da inteligência artificial",
+      "subtitulo": "Manifestantes, ativistas e grupos comunitários marcham na capital britânica para cobrar o governo e alertar sobre riscos de data centers e chatbots",
+      "resumo": "Milhares de pessoas se reuniram em Londres na manifestação March Against the Machines para exigir que o governo regule a inteligência artificial, unindo cidadãos de diferentes espectros políticos contra a expansão descontrolada de data centers e os riscos da tecnologia.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "regulamentação",
+        "reino unido",
+        "data centers",
+        "protesto"
+      ],
+      "publicadoEm": "2026-12-05T17:05:07.188Z",
+      "tempoLeitura": 3,
+      "destaque": 5.74,
+      "imagem": {
+        "url": "https://media.guim.co.uk/265d229aad9f1a5228e00bd3cd1bda624e4bf3d4/579_0_6693_5357/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation"
+        }
+      ],
+      "chave": [
+        "unified",
+        "across",
+        "political",
+        "spectrum",
+        "protesters",
+        "march",
+        "london",
+        "demand",
+        "ai",
+        "regulation"
+      ],
+      "entidades": [
+        "london",
+        "londres"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation"
+      ]
+    },
+    {
+      "slug": "samsung-homologa-baterias-do-galaxy-s27-pro-e-ultra-na-anatel-com-20261205",
+      "titulo": "Samsung homologa baterias do Galaxy S27 Pro e Ultra na Anatel com ganho de capacidade",
+      "subtitulo": "Documentos obtidos junto ao órgão regulador revelam módulos de até 5.700 mAh típicos e início do processo para lançamento dos novos smartphones no Brasil.",
+      "resumo": "A Anatel emitiu certificados de homologação para duas baterias da Samsung destinadas aos futuros Galaxy S27 Pro e Galaxy S27 Ultra, apontando capacidade típica de até 5.700 mAh e fabricação dividida entre Manaus e a China.",
+      "categoria": "mobile",
+      "tags": [
+        "samsung",
+        "galaxy s27",
+        "anatel",
+        "bateria",
+        "smartphones"
+      ],
+      "publicadoEm": "2026-12-05T13:07:05.056Z",
+      "tempoLeitura": 3,
+      "destaque": 7.11,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/02/s26-ultra-e-caneta-s-pen.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil"
+        }
+      ],
+      "chave": [
+        "galaxy",
+        "brasil",
+        "samsung",
+        "homologa",
+        "baterias",
+        "s27",
+        "review",
+        "tab",
+        "s12",
+        "ultra",
+        "testamos",
+        "melhor",
+        "tablet",
+        "android"
+      ],
+      "entidades": [
+        "galaxy",
+        "s27",
+        "brasil",
+        "tab",
+        "s12",
+        "ultra",
+        "testamos",
+        "android",
+        "pro",
+        "anatel"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil",
+        "https://canaltech.com.br/tablet/review-galaxy-tab-s12-ultra-o-melhor-tablet-android-do-brasil"
+      ]
+    },
+    {
+      "slug": "tsmc-inicia-obras-de-quinta-fabrica-no-arizona-e-reforca-aposta-20261205",
+      "titulo": "TSMC inicia obras de quinta fábrica no Arizona e reforça aposta bilionária",
+      "subtitulo": "Fabricante de semicondutores expande complexo fabril em Phoenix, projeta chips de 3 nanômetros nos Estados Unidos e atrai gigantes do setor de tecnologia.",
+      "resumo": "A TSMC deu início à construção de sua quinta unidade fabril de semicondutores no Arizona. O evento reuniu lideranças políticas e executivos de grandes companhias de tecnologia, enquanto a fabricante taiwanesa avança nos planos de produzir componentes de ponta com litografia de 3 nanômetros fora de Taiwan.",
+      "categoria": "hardware",
+      "tags": [
+        "tsmc",
+        "semicondutores",
+        "chips",
+        "hardware",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-05T09:05:57.602Z",
+      "tempoLeitura": 3,
+      "destaque": 8.48,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307530.jpg?quality=90&strip=all&crop=0%2C11.170364418641%2C100%2C77.659271162718&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips"
+        }
+      ],
+      "chave": [
+        "tsmc",
+        "arizona",
+        "breaks",
+        "ground",
+        "fifth",
+        "chipmaking",
+        "plant",
+        "adds",
+        "100b",
+        "factory",
+        "because",
+        "everyone",
+        "thirsty",
+        "chips"
+      ],
+      "entidades": [
+        "tsmc",
+        "arizona",
+        "100b"
+      ],
+      "urls": [
+        "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+        "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips"
+      ]
+    },
     {
       "slug": "super-el-nino-pressiona-clima-global-e-eleva-precos-de-alimentos-no-20261204",
       "titulo": "Super El Niño pressiona clima global e eleva preços de alimentos no Brasil",
