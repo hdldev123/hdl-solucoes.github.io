@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: Coroas — conteúdo e jogadas
+  version: 1.0.0
+  description: |
+    O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=coroas.
+    Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
+    O tabuleiro é gerado pela semente do dia (conteudo.tipo "gerado"); não há fila. No ensaio, `ensaio.conteudo` é "gerado" e `ensaio.filaReal` é "nao_se_aplica".
+    A solução nunca vai ao aparelho: com solução única, qualquer posição que cumpre as restrições é a solução, e as regras conferem as restrições sem conhecê-la.
+    Comunidade em faixas de segundos (`melhorMenor: true`), com 17 faixas.
+paths: {}
+components:
+  schemas:
+    Conteudo:
+      type: object
+      description: O tabuleiro do dia, com menos de 150 bytes. O tamanho segue o dia da semana (segunda e terça 7×7, quarta e quinta 8×8, sexta e sábado 9×9, domingo 10×10).
+      required: [n, regioes]
+      additionalProperties: false
+      properties:
+        n:
+          type: integer
+          minimum: 7
+          maximum: 10
+        regioes:
+          type: string
+          description: |
+            n² letras, linha a linha, uma por casa. A região de cada casa é uma letra de A até a n-ésima (A a J), todas presentes.
+            As letras são renomeadas na ordem em que aparecem na leitura: a casa de cima à esquerda é sempre A.
+          minLength: 49
+          maxLength: 100
+          pattern: '^[A-J]+$'
+    Jogada:
+      type: object
+      description: |
+        A partida inteira, em uma só jogada (`maxJogadas` = 1). As marcações intermediárias (X, coroas que mudam) ficam só no aparelho.
+        Recusadas pelo servidor com 400 resultado_invalido: jogada ilegível, coluna fora da grade, lista de tamanho diferente de n,
+        posição que não cumpre as restrições (coluna repetida, coroas encostadas, duas coroas na mesma região), tempo menor que o
+        mínimo (n − 4 segundos: 3 s no 7×7, 4 s no 8×8, 5 s no 9×9, 6 s no 10×10), tempo maior que 24 h, tempo não inteiro e mais de 1 jogada.
+      required: [coroas, ms]
+      additionalProperties: false
+      properties:
+        coroas:
+          type: array
+          description: '`coroas[r]` é a coluna da coroa na linha r (de 0 a n − 1).'
+          minItems: 7
+          maxItems: 10
+          items: { type: integer, minimum: 0, maximum: 9 }
+        ms:
+          type: integer
+          description: Tempo de jogo medido no aparelho, em milissegundos, sem as pausas. O aparelho manda max(tempo medido, mínimo do tamanho).
+          minimum: 3000
+          maximum: 86400000
+    Registro:
+      type: array
+      description: Corpo `jogadas` do POST resultado. Exatamente 1 item.
+      minItems: 1
+      maxItems: 1
+      items: { $ref: '#/components/schemas/Jogada' }
+    Resultado:
+      type: object
+      description: |
+        Resposta do POST resultado em caso de sucesso (o corpo comum é o de diario/api.yaml).
+        `valor` é s = floor(ms / 1000), e `codigo` é o índice da primeira faixa cujo limite alcança s.
+      properties:
+        codigo:
+          type: string
+          description: |
+            Faixa de 0 a 16. Limites em segundos (a faixa i vai até limites[i], inclusive; a 16 é aberta):
+            15, 30, 45, 60, 90, 120, 180, 240, 300, 420, 600, 900, 1200, 1800, 2700, 3600.
+          enum: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']
+        valor: { type: integer, minimum: 3, maximum: 86400 }
