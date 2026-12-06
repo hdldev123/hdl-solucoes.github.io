@@ -1,9 +1,9 @@
-# Carrossel do Caderno HDL no Instagram
+# Carrossel e story do Caderno HDL no Instagram
 
 Cada notícia nova do Caderno vira um carrossel no Instagram da HDL Soluções. O workflow
 `.github/workflows/caderno-instagram.yml` roda depois da coleta, usa a "Instagram API with
 Unified Login" (host `graph.facebook.com`, token de usuário do sistema) e publica no máximo
-1 notícia por rodada. Os slides são servidos pelo site em `/api/caderno/ig/{slug}.{n}.jpg`.
+1 notícia por rodada, e em seguida publica o story da notícia (seção "Stories"). Os slides são servidos pelo site em `/api/caderno/ig/{slug}.{n}.jpg`.
 
 > Os nomes dos menus no painel da Meta mudam com frequência. Se algum nome abaixo não bater
 > com a tela, procure o equivalente: o que importa é o caso de uso (API do Instagram), a
@@ -54,6 +54,7 @@ Em Settings > Secrets and variables > Actions:
 | Secret | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | mesmos valores do Redis na Vercel (lá podem aparecer como `KV_REST_API_URL` / `KV_REST_API_TOKEN`) |
 | Variável | `SITE_URL` | URL pública do site, sem barra final |
 | Variável | `INSTAGRAM_ATIVO` | **`false`** no início |
+| Variável | `INSTAGRAM_STORIES` | opcional: `false` desliga os stories (padrão: ligados) |
 | Variável | `INSTAGRAM_USER_ID` | opcional: se vazio, o ID da conta é descoberto automaticamente |
 | Variável | `INSTAGRAM_API_VERSION` | opcional, padrão `v27.0` |
 | Variável | `INSTAGRAM_MODO` | só defina (`instagram`) se precisar do modo antigo (seção "Modo antigo") |
@@ -62,7 +63,7 @@ Em Settings > Secrets and variables > Actions:
 
 1. Actions > "Caderno HDL — carrossel no Instagram" > Run workflow, marcando `dry_run`
    (opcionalmente informe um `slug`).
-2. Baixe o artifact `instagram-preview`: contém `{slug}-1.jpg` ... e `{slug}-legenda.txt`.
+2. Baixe o artifact `instagram-preview`: contém `{slug}-1.jpg` ..., `{slug}-story.jpg` (arte do story) e `{slug}-legenda.txt`.
    Revise visual, texto, fontes e hashtags. O dry-run não chama o Instagram nem grava no Redis.
 
 ## 6. Ligar
@@ -73,6 +74,40 @@ Em Settings > Secrets and variables > Actions:
 3. Com `INSTAGRAM_ATIVO` diferente de `true`, o workflow só registra no resumo o que seria
    publicado.
 4. O carrossel diz "link na bio": configure o link da bio para `{SITE_URL}/caderno`.
+
+## Stories
+
+Cada notícia publicada como carrossel também vai para os **Stories** da conta, logo em seguida.
+
+- **O que é publicado:** uma arte 1080x1920 (JPEG) servida pelo site em
+  `/api/caderno/ig/{slug}.story.jpg`. Stories não aceitam legenda: só a imagem.
+- **Como:** `POST /{ig-user-id}/media` com `media_type=STORIES` e `image_url`, espera o container
+  ficar `FINISHED` e publica com `/media_publish`. A permissão `instagram_content_publish` já
+  cobre; nada muda no painel da Meta.
+- **Marca e retentativa:** ao publicar o carrossel, a marca vira
+  `{ mediaId, publicadoEm, story: 'pendente' }`. Com o story no ar, ela ganha `story: {mediaId do
+  story}` e `storyEm`. Se o story falhar (arte ainda não acessível, erro da API, limite, token), o
+  carrossel **não é desfeito**: o workflow só registra um AVISO no resumo, sai com sucesso e a marca
+  continua `pendente`. Em cada rodada seguinte (depois do gate do CMS), se não houver carrossel
+  novo, o script publica **1 story pendente** das últimas 12h, depois de confirmar que a arte
+  responde 200 `image/jpeg`. Trava própria: `caderno:instagram:trava-story:{slug}` (15 min).
+- **Token revogado (190) no story:** vira AVISO com a mesma orientação de gerar novo token, mas não
+  faz o workflow falhar se o carrossel já saiu; o próximo carrossel falhará com erro e chamará a atenção.
+- **Marcas antigas:** marcas sem o campo `story` (carrosséis anteriores a este recurso) são
+  ignoradas: esses stories foram feitos à mão e não geram story retroativo.
+- **Dry-run:** além dos slides e da legenda, gera `{slug}-story.jpg` na prévia.
+- **Desligar:** defina a variável do GitHub `INSTAGRAM_STORIES=false`. Sem ela (ou com qualquer
+  outro valor) os stories ficam ligados. Desligado, a marca não recebe o campo `story` e stories
+  pendentes não são retentados.
+- **Limite:** cada notícia passa a gerar **2 publicações** (carrossel + story), cerca de 14 por dia,
+  bem abaixo das 50 por 24h da Meta.
+
+## Destaque Caderno HDL
+
+A API oficial da Meta **não oferece endpoint para destaques** (highlights). Por isso colocar o story
+no destaque "Caderno HDL" continua **manual**: pelo app, com o story ativo, toque em "Destaque" e
+escolha "Caderno HDL"; ou, depois de 24h, pelo Arquivo de stories (Arquivo > abrir o story >
+Destaque).
 
 ## Como pausar
 
@@ -94,10 +129,10 @@ revogado ou inválido" no log do workflow). Nesse caso:
 
 ## Idempotência e limites
 
-- Marca de publicada: `caderno:instagram:publicado:{slug}` (sem TTL). Trava de 15 min:
-  `caderno:instagram:trava:{slug}`. Para republicar uma notícia, apague a marca dela.
-- A Meta limita a **50 publicações por 24h** por conta (um carrossel conta como 1). O volume
-  do Caderno (~7 por dia) fica bem abaixo. Ao atingir limite, o workflow avisa e sai sem erro.
+- Marca de publicada: `caderno:instagram:publicado:{slug}` (sem TTL; JSON `{ mediaId, publicadoEm, story?, storyEm? }`). Travas de 15 min:
+  `caderno:instagram:trava:{slug}` (carrossel) e `caderno:instagram:trava-story:{slug}` (story). Para republicar uma notícia, apague a marca dela; para refazer só o story, troque `story` por `"pendente"` na marca.
+- A Meta limita a **50 publicações por 24h** por conta (um carrossel conta como 1, e cada story também). Com stories, cada
+  notícia gera 2 publicações: ~14 por dia, bem abaixo. Ao atingir limite, o workflow avisa e sai sem erro.
 
 ## Modo antigo (login do Instagram)
 
