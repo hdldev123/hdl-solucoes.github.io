@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-06T13:05:53.097Z",
-  "proximaAtualizacao": "2026-12-06T17:05:00.000Z",
+  "atualizadoEm": "2026-12-06T18:07:46.031Z",
+  "proximaAtualizacao": "2026-12-06T22:05:00.000Z",
   "posts": [
+    {
+      "slug": "chefe-da-cia-aponta-riscos-de-espionagem-chinesa-em-crise-que-atinge-20261206",
+      "titulo": "Chefe da CIA aponta riscos de espionagem chinesa em crise que atinge a Nvidia",
+      "subtitulo": "Em pronunciamento sobre o caso Alice Huang, John Ratcliffe destacou a legislação de cooperação de Pequim e cobrou transparência de Jensen Huang.",
+      "resumo": "Durante fórum de segurança na Califórnia, o chefe da CIA, John Ratcliffe, abordou a crise da Nvidia e declarou que a legislação da China força cooperação com agências estatais. O executivo Jensen Huang foi cobrado por não relatar relacionamento com empresária investigada.",
+      "categoria": "seguranca",
+      "tags": [
+        "nvidia",
+        "espionagem",
+        "inteligência artificial",
+        "cia",
+        "chips",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-06T18:07:46.031Z",
+      "tempoLeitura": 3,
+      "destaque": 8.79,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/Q8XaKXa71mhnkRVhIXWqz_FzPus=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/r/D/oR21DxRBunT0TO42aHYQ/fotojet-44-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/06/nvidia-alice-huang-chefe-da-cia.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/06/pro/chefe-da-cia-cita-lei-chinesa-ao-comentar-suspeitas-no-caso-nvidia"
+        }
+      ],
+      "chave": [
+        "chefe",
+        "cia",
+        "comentar",
+        "caso",
+        "nvidia",
+        "cita",
+        "lei",
+        "chinesa",
+        "suspeitas",
+        "alice",
+        "huang",
+        "chineses",
+        "obrigados",
+        "compartilhar",
+        "informacoes",
+        "pequim"
+      ],
+      "entidades": [
+        "cia",
+        "nvidia",
+        "alice",
+        "huang",
+        "pequim"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/06/nvidia-alice-huang-chefe-da-cia.ghtml",
+        "https://olhardigital.com.br/2026/12/06/pro/chefe-da-cia-cita-lei-chinesa-ao-comentar-suspeitas-no-caso-nvidia"
+      ]
+    },
     {
       "slug": "cancelamento-do-steam-next-fest-de-fevereiro-desorganiza-planos-e-20261206",
       "titulo": "Cancelamento do Steam Next Fest de fevereiro desorganiza planos e finanças de estúdios independentes",
