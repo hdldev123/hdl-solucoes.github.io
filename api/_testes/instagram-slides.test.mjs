@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import jpeg from 'jpeg-js';
 import {
-  LARGURA, ALTURA, descreverSlides, contarSlides, renderizarSlide, carregarFotoPost, textoCredito,
+  LARGURA, ALTURA, ALTURA_STORY, descreverSlides, contarSlides, renderizarSlide, renderizarStory, carregarFotoPost, textoCredito,
 } from '../_lib/instagram-slides.js';
 import { processar, CACHE_LONGO, CACHE_CURTO } from '../caderno/ig/[arquivo].js';
 
@@ -239,5 +239,51 @@ test('logo (modo logo) renderiza inteiro e o crédito diz "Imagem:"', async () =
   for (const n of [1, 2]) {
     const img = jpeg.decode(await renderizarSlide(logoPost, n, { fetchFn: async () => respostaFoto(jpegFalso(600, 600)) }));
     assert.equal(img.width, LARGURA);
+  }
+});
+
+/* ---------- story ---------- */
+
+test('renderizarStory gera JPEG 1080x1920, com e sem foto', async () => {
+  const titulo = 'Um título bem longo para testar o limite da manchete do story sem invadir a chamada para o link da bio do perfil';
+  for (const opcoes of [{ foto: jpegFalso() }, { foto: null }, { foto: jpegFalso(600, 600), imagem: { ...comFoto.imagem, modo: 'logo' } }]) {
+    const buf = await renderizarStory({ ...comFoto, titulo }, opcoes);
+    assert.equal(buf[0], 0xFF);
+    assert.equal(buf[1], 0xD8);
+    const img = jpeg.decode(buf);
+    assert.equal(img.width, LARGURA);
+    assert.equal(img.height, ALTURA_STORY);
+    assert.equal(ALTURA_STORY, 1920);
+  }
+});
+
+test('renderizarStory sem `foto` baixa a imagem do post', async () => {
+  const pedidas = [];
+  const fetchFn = async (url) => { pedidas.push(url); return respostaFoto(jpegFalso()); };
+  const img = jpeg.decode(await renderizarStory(comFoto, { fetchFn }));
+  assert.equal(img.height, ALTURA_STORY);
+  assert.deepEqual(pedidas, [comFoto.imagem.url]);
+});
+
+test('endpoint: .story.jpg retorna JPEG 1080x1920 com cache longo', async () => {
+  const r = await processar({
+    arquivo: 'teste-20261201.story.jpg', fetchFn: async () => respostaJson(comFoto), fetchFoto: async () => respostaFoto(jpegFalso()), env,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Content-Type'], 'image/jpeg');
+  assert.equal(r.headers['Cache-Control'], CACHE_LONGO);
+  const img = jpeg.decode(r.corpo);
+  assert.equal(img.width, LARGURA);
+  assert.equal(img.height, ALTURA_STORY);
+});
+
+test('endpoint: story com foto que falha usa cache curto; nomes inválidos seguem 400', async () => {
+  const r = await processar({
+    arquivo: 'teste-20261201.story.jpg', fetchFn: async () => respostaJson(comFoto), fetchFoto: async () => ({ ok: false, status: 403 }), env,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Cache-Control'], CACHE_CURTO);
+  for (const arquivo of ['a-b.stories.jpg', 'a-b.story.png', 'A-b.story.jpg', '.story.jpg']) {
+    assert.equal((await processar({ arquivo, fetchFn: semRede, env })).status, 400, arquivo);
   }
 });

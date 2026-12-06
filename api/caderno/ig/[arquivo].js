@@ -1,12 +1,15 @@
 // Slides JPEG do carrossel do Instagram, servidos por URL pública:
-//   /api/caderno/ig/{slug}.{n}.jpg   (n = 1..9, 1-based)
+//   /api/caderno/ig/{slug}.{n}.jpg      (n = 1..9, 1-based: slides do carrossel, 1080x1350)
+//   /api/caderno/ig/{slug}.story.jpg    (arte vertical do story, 1080x1920)
 // O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
-import { renderizarSlide, contarSlides, carregarFotoPost } from '../../_lib/instagram-slides.js';
+import {
+  renderizarSlide, renderizarStory, contarSlides, carregarFotoPost,
+} from '../../_lib/instagram-slides.js';
 
 export const CACHE_LONGO = 'public, max-age=86400, s-maxage=31536000, immutable';
 export const CACHE_CURTO = 'public, max-age=60, s-maxage=300';
 
-const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9])\.jpg$/;
+const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9]|story)\.jpg$/;
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
 const TIMEOUT_MS = 8000;
 
@@ -29,7 +32,6 @@ export async function processar({
   const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
   if (!m) return texto(400, 'Nome de arquivo inválido.');
   const [, slug, nTexto] = m;
-  const n = Number(nTexto);
 
   try {
     const resposta = await fetchFn(`${urlSite(env)}/caderno/posts/${slug}.json`, {
@@ -42,6 +44,22 @@ export async function processar({
     const tipo = resposta.headers?.get?.('content-type') || 'application/json';
     if (!/json/i.test(tipo)) return texto(404, 'Notícia não encontrada.');
     const post = await resposta.json();
+
+    if (nTexto === 'story') {
+      // Story: sempre com foto (a do post ou a reserva); se a do post falhou, cache curto.
+      const { foto, imagem, falhou } = await carregarFotoPost(post, { fetchFn: fetchFoto });
+      const corpo = await renderizarStory(post, { foto, imagem });
+      return {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/jpeg',
+          'Cache-Control': falhou ? CACHE_CURTO : CACHE_LONGO,
+        },
+        corpo,
+      };
+    }
+
+    const n = Number(nTexto);
     const total = contarSlides(post);
     if (n > total) return texto(404, 'Slide não encontrado.');
 
