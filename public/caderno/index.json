@@ -1,8 +1,48 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-05T21:04:26.569Z",
-  "proximaAtualizacao": "2026-12-06T01:05:00.000Z",
+  "atualizadoEm": "2026-12-06T01:05:02.355Z",
+  "proximaAtualizacao": "2026-12-06T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "balanco-dos-jogos-em-2026-reune-recordes-disputas-entre-consoles-e-20261205",
+      "titulo": "Balanço dos jogos em 2026 reúne recordes, disputas entre consoles e debate sobre IA",
+      "subtitulo": "Com o marco histórico de Grand Theft Auto 6 e a consolidação do Switch 2, setor de games enfrenta transições em estúdios ocidentais e discussões técnicas.",
+      "resumo": "O setor de jogos eletrônicos em 2026 foi marcado pelo lançamento histórico de Grand Theft Auto 6, ajustes de exclusividade na divisão Xbox, o avanço de vendas do Switch 2 e controvérsias em torno do uso de inteligência artificial no desenvolvimento de código.",
+      "categoria": "negocios",
+      "tags": [
+        "games",
+        "negocios",
+        "consoles",
+        "inteligencia artificial",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-06T01:05:02.355Z",
+      "tempoLeitura": 3,
+      "destaque": 5.93,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/a84f/live/d9165b10-ee63-11f1-aca5-a54ec43fd11f.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "hits",
+        "misses",
+        "hidden",
+        "gems",
+        "games",
+        "made",
+        "2026"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "openai-e-anthropic-revelam-falhas-matematicas-em-padroes-de-20261205",
       "titulo": "OpenAI e Anthropic revelam falhas matemáticas em padrões de criptografia",
