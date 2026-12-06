@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: API dos jogos — Rumo Certo
+  version: 1.0.0
+  description: |
+    Parte específica do Rumo Certo (slug `rumo-certo`) das três rotas comuns descritas em ../diario/api.yaml:
+    `GET desafio`, `POST resultado` e `GET comunidade`. Aqui só o que muda: o conteúdo do desafio e as jogadas.
+    O servidor não conhece a tabela de municípios: ela é pública e fica no aparelho.
+servers:
+  - url: /api/jogos
+components:
+  schemas:
+    ConteudoDoDia:
+      description: Conteúdo do desafio de hoje (`conteudo` de DesafioDoDia). Só o código; nada de outro dia.
+      type: object
+      additionalProperties: false
+      required: [resposta]
+      properties:
+        resposta: { type: integer, description: Código IBGE de 7 dígitos do município do dia (UF existente e dígito verificador conferindo). }
+    Jogada:
+      type: object
+      required: [codigo]
+      properties:
+        codigo: { type: integer, description: Código IBGE de 7 dígitos do município chutado, com UF existente e dígito verificador conferindo (ou entre as 9 exceções conhecidas). }
+paths:
+  /resultado:
+    post:
+      summary: Registra o resultado (corpo comum; `jogadas` é uma lista de `Jogada`)
+      description: |
+        O servidor refaz a partida. Recusa com 400 `resultado_invalido` (sem tocar no Redis): código ilegível ou implausível,
+        palpite repetido, jogada depois do fim, mais de 6 jogadas e registro sem fim.
+        Código de fim: `1` a `6` (acertou no Nº palpite) ou `x` (errou os 6).
+      responses:
+        '200': { description: Resultado contado ou já contado }
+        '400': { description: resultado_invalido }
+  /comunidade:
+    get:
+      summary: Comunidade em categorias
+      description: Códigos `1`, `2`, `3`, `4`, `5`, `6` e `x`, nessa ordem.
+      responses:
+        '200': { description: Distribuição do dia }

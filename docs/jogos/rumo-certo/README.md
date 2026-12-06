@@ -1,8 +1,8 @@
-# Rumo Certo — vaga reservada
+# Rumo Certo
 
-**Status:** vaga reservada. O jogo ainda não foi feito: plano a fazer, sem tela e sem API.
+**Status:** pronto. Fila real de 30 dias gerada e cifrada; entra no ar na estreia conjunta dos jogos diários.
 
-Jogo de descobrir um município brasileiro com pistas de distância, direção, estado, região, população e litoral.
+Jogo diário de descobrir a cidade brasileira do dia. Cada palpite (qualquer município do Brasil, escolhido num campo com autocompletar) mostra a distância em linha reta e a direção até a cidade do dia, se ela fica no mesmo estado e na mesma região, se tem mais ou menos habitantes e se fica no litoral. São 6 palpites. Os dados são públicos, do IBGE.
 
 | O quê | Valor |
 |---|---|
@@ -10,23 +10,29 @@ Jogo de descobrir um município brasileiro com pistas de distância, direção, 
 | Grupo no hub | Brasil e cultura |
 | Ícone (`lucide-react`) | `Compass` |
 | Onda de entrega | 2 |
-| ADR reservada | `adr-007-rumo-certo.md` |
+| ADR | [adr-007-rumo-certo.md](../adr-007-rumo-certo.md) |
+
+## Documentos
+
+- [PLANO.md](PLANO.md): decisões (RC-01 a RC-17), regras, tabela, gancho, telas e testes.
+- [api.yaml](api.yaml): conteúdo do desafio e jogadas.
+- [curadoria.md](curadoria.md): conjunto de respostas, critério de turística, mistura e polos.
+- [telas.md](telas.md): telas e textos.
 
 ## Onde fica o código
 
-- Cliente: `src/jogos/rumo-certo/` (`meta.js`, `regras.js`, `Jogo.tsx`; hoje são esqueletos com `pronto: false`).
-- Servidor: `api/_lib/jogos/rumo-certo/jogo.js` (hoje `export default null`).
-- Scripts da fila, se houver: `scripts/jogos/rumo-certo/fila.mjs` (exporta `executar(argv, deps)`) e `scripts/jogos/rumo-certo/dados/` (fora do git). Ainda não existem; nascem no PR do jogo.
+- Cliente: `src/jogos/rumo-certo/` (`meta.js`, `regras.js`, `geo.js`, `busca.js`, `tabela.js`, `pistas.js`, `textos.js`, `compartilhar.js`, `Jogo.tsx`, `rumo-certo.css` e `municipios.gerado.js`, com testes `*.test.mjs`).
+- Servidor: `api/_lib/jogos/rumo-certo/` (`jogo.js`, `validar-fila.js`, `fila.exemplo.js` e `fila.gerada.js`). Testes em `api/_testes/rumo-certo.test.mjs`. O servidor não importa a tabela de municípios.
+- Scripts: `scripts/jogos/rumo-certo/` (`fila.mjs`, `municipios.mjs`, `leitores.mjs`, `polos.json` e os testes). `dados/` (CSVs e relatório) e `fontes/` (downloads do IBGE) ficam fora do git.
 
-## Decisões do dev para este jogo
+## Comandos
 
-- Conteúdo do dia: só o código IBGE da resposta.
-- A tabela pública de municípios vai no pedaço JS do jogo, por `import()` de um JSON gerado, com cache longo.
-- O servidor confere só o registro de palpites e não precisa da tabela.
-- Comunidade em categorias, pelo número de tentativas.
+```bash
+npm run jogos:fila -- rumo-certo --atualizar-municipios   # baixa as fontes do IBGE e regera a tabela e os polos
+npm run jogos:fila -- rumo-certo --atualizar-municipios --sem-baixar   # usa o que já está em fontes/
+npm run jogos:fila -- rumo-certo --respostas              # só a contagem do conjunto de respostas
+npm run jogos:fila -- rumo-certo --rascunho               # confere a fila sem exigir os 30 dias
+npm run jogos:fila -- rumo-certo                          # final: gera a fila cifrada
+```
 
-Detalhes no [esboço por jogo do plano](../diario/PLANO.md#12-esboço-por-jogo). O que a base já decidiu (3 rotas, orçamento, estreia conjunta, sigilo) está em [../README.md](../README.md#jogos-diários) e no [contrato da API](../diario/api.yaml).
-
-## Para o PR do jogo
-
-Siga o [checklist](../README.md#novo-jogo-diário-checklist-do-pr). Crie nesta pasta `PLANO.md`, `api.yaml`, `curadoria.md` e `telas.md`, e troque este texto por um README do jogo pronto. Não escreva aqui nenhum desafio, resposta, palavra, preço ou item de fila real.
+O terminal mostra só contagens. Mensagens e conteúdo ficam no relatório (`dados/relatorio.md`). Não escreva em nenhum documento versionado município de fila real.
