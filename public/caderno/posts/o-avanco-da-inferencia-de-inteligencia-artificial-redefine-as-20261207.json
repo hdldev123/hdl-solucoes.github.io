@@ -1,0 +1,78 @@
+{
+  "versao": 1,
+  "slug": "o-avanco-da-inferencia-de-inteligencia-artificial-redefine-as-20261207",
+  "titulo": "O avanço da inferência de inteligência artificial redefine as prioridades dos data centers corporativos",
+  "subtitulo": "Com a transição para cargas de trabalho contínuas, empresas buscam eficiência energética e o retorno de servidores baseados em processadores centrais para conter custos operacionais.",
+  "resumo": "A demanda por inteligência artificial corporativa passa por uma mudança estrutural com o foco voltado para a inferência, exigindo maior eficiência energética, reavaliação do uso de processadores centrais e controle de custos operacionais em data centers.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "inferência",
+    "data centers",
+    "eficiência energética",
+    "fujitsu"
+  ],
+  "publicadoEm": "2026-12-07T09:06:30.785Z",
+  "atualizadoEm": "2026-12-07T09:06:30.785Z",
+  "tempoLeitura": 4,
+  "palavras": 676,
+  "pontosChave": [
+    "A inferência substitui o treinamento como a carga de trabalho mais comum em IA.",
+    "Modelos de até 70 bilhões de parâmetros podem rodar em servidores baseados apenas em processadores centrais.",
+    "A busca por eficiência energética ganha força devido a restrições de energia e custos operacionais constantes.",
+    "Novas soluções buscam operar em ambientes já existentes com refrigeração a ar."
+  ],
+  "secoes": [
+    {
+      "titulo": "A mudança de foco para a inferência de inteligência artificial",
+      "paragrafos": [
+        "Durante os últimos anos, o mercado corporativo concentrou seus esforços na corrida por capacidade de aceleradores e no treinamento de grandes modelos. No entanto, essa fase inicial deu espaço a uma nova realidade operacional. De acordo com projeções da McKinsey citadas na indústria, a inferência deve se tornar a carga de trabalho dominante em data centers até o final da década, superando a metade de toda a computação voltada para a inteligência artificial.",
+        "Diferente do treinamento, cujos custos financeiros costumam encerrar com o término do processo, a inferência roda de forma contínua para responder a cada consulta dos usuários. Isso transforma o consumo de energia em uma despesa operacional mensal recorrente. A consultoria Gartner projeta que mais da metade dos gastos com infraestrutura como serviço otimizada para inteligência artificial será direcionada à inferência, tornando essencial o monitoramento rigoroso dos custos e do desperdício de energia por parte das equipes de gestão financeira.",
+        "Além dos aspectos orçamentários, o setor enfrenta gargalos físicos consideráveis. Conforme a Agência Internacional de Energia projeta um forte aumento na capacidade instalada de data centers na Europa até 2030, a escassez de infraestrutura de rede elétrica e as novas regulamentações europeias de relatórios de desempenho energético impõem limites rígidos. O cenário obriga as organizações a priorizarem a parcimônia e a extraírem o máximo de desempenho por watt consumido."
+      ]
+    },
+    {
+      "titulo": "O retorno dos processadores centrais para cargas de IA",
+      "paragrafos": [
+        "Para reduzir os custos associados ao consumo elétrico, empresas do setor tecnológico avaliam alternativas ao uso intensivo de fazendas de aceleradores gráficos em todas as etapas. Embora tais componentes continuem fundamentais para o treinamento e para modelos de grande porte, cargas de trabalho baseadas em modelos pequenos e médios demonstram bom desempenho quando executadas exclusivamente em servidores equipados com processadores centrais.",
+        "A ascensão da inteligência artificial baseada em agentes impulsiona essa abordagem, uma vez que tarefas auxiliares como execução de código, controle de fluxo e despacho de ferramentas não exigem modelos massivos de fronteira. Medições técnicas demonstram que modelos de dezenas de parâmetros conseguem atingir taxas expressivas de processamento de tokens por segundo em arquiteturas dedicadas de processadores centrais, permitindo que essas unidades executem tarefas de raciocínio, recuperação de informação e pré-processamento de forma autônoma.",
+        "Caso haja necessidade de operar com modelos superiores a setenta bilhões de parâmetros, as organizações podem combinar aceleradores por meio de conexões dedicadas, enquanto os processadores centrais gerenciam a orquestração e o fluxo de dados. Essa estratégia diminui a dependência de ciclos prolongados de aquisição de componentes sob restrição de fornecimento."
+      ]
+    },
+    {
+      "titulo": "Inovações em arquitetura de hardware e refrigeração",
+      "paragrafos": [
+        "Para atender a essa demanda por eficiência, fabricantes investem em microarquiteturas proprietárias voltadas ao processamento otimizado de dados. A Fujitsu, por exemplo, desenvolveu núcleos baseados em tecnologias de supercomputação que integram alta contagem de núcleos, canais velozes de memória e circuitos de baixa voltagem para conter o gasto energético. Unidades de extensão vetorial integradas auxiliam na multiplicação de matrizes numéricas comuns em algoritmos neurais.",
+        "Outro desafio crítico enfrentado pelos gestores de infraestrutura diz respeito ao custo duplo gerado pelo consumo elétrico e pela consequente necessidade de refrigeração para dissipar o calor. Enquanto estruturas densas baseadas exclusivamente em aceleradores exigem sistemas complexos de resfriamento líquido que dificultam a atualização de instalações legadas, servidores focados em processadores centrais oferecem tolerância a temperaturas ambientes mais elevadas.",
+        "Essa característica possibilita a operação em ambientes refrigerados a ar já existentes, eliminando a necessidade de reformas estruturais complexas e dispendiosas. A soberania de dados e a rastreabilidade na fabricação dos componentes também ganham relevância em setores altamente regulados, como finanças, saúde e órgãos públicos, onde o controle rigoroso sobre a infraestrutura tecnológica é um requisito material indispensável."
+      ]
+    }
+  ],
+  "porQueImporta": "A transição para o foco em inferência e a adoção de servidores baseados em processadores centrais trazem um impacto prático significativo para empresas e desenvolvedores no Brasil, pois oferecem um caminho viável para reduzir os custos operacionais contínuos com energia e arrefecimento. Ao permitir a execução de modelos de IA de médio porte sem a dependência exclusiva de infraestruturas complexas e caras de refrigeração líquida, as organizações ganham flexibilidade para implementar serviços de inteligência artificial em ambientes legados, otimizando investimentos e acelerando a adoção tecnológica de forma sustentável.",
+  "assuntosImagem": [
+    "Fujitsu",
+    "Central processing unit",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5314592.jpg?imageId=5314592&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+      "titulo": "Power isn't enough — the shift to AI inference means enterprises need to focus on maximum efficiency",
+      "publicadoEm": "2026-12-07T09:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-07T09:06:30.785Z"
+  }
+}
