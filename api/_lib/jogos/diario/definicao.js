@@ -2,6 +2,8 @@
 // Definição de um jogo diário no servidor (docs/jogos/diario/PLANO.md, seção 4.4).
 // O PR de cada jogo troca o `export default null` de api/_lib/jogos/<slug>/jogo.js por um objeto desta forma.
 
+import { diaValido } from '../../../../src/jogos/diario/dia.js';
+
 /**
  * @typedef {Object} DefinicaoJogoDiario
  * @property {string} slug                     chave de JOGOS_DIARIOS
@@ -15,7 +17,7 @@
  *
  * @typedef {{ tipo: 'fila', gerada: unknown, exemplo: unknown,
  *   validarFila: (fila: unknown, o: { modo: 'final' | 'parcial' }) => { ok: boolean, erros: string[] } }} ConteudoFila
- * @typedef {{ tipo: 'gerado',
+ * @typedef {{ tipo: 'gerado', inicio?: string | null,
  *   versoes: { desde: string | null, gerar: (semente: Buffer, info: { dia: string, numero: number }) => any }[] }} ConteudoGerado
  * @typedef {{ tipo: 'categorias', codigos: string[] } | { tipo: 'faixas', limites: number[], melhorMenor: boolean }} ComunidadeDef
  */
@@ -49,6 +51,7 @@ export function validarDefinicao(def) {
     if (!funcao(c.validarFila)) erros.push('conteudo.validarFila deve ser função');
     if (!('gerada' in c) || !('exemplo' in c)) erros.push("conteudo de fila precisa de 'gerada' e 'exemplo'");
   } else if (c.tipo === 'gerado') {
+    if (c.inicio !== undefined && c.inicio !== null && !diaValido(c.inicio)) erros.push('conteudo.inicio deve ser AAAA-MM-DD válido ou null');
     if (!Array.isArray(c.versoes) || c.versoes.length === 0) erros.push('conteudo.versoes deve ter ao menos uma versão');
     else if (c.versoes.some((/** @type {any} */ v) => !objeto(v) || !funcao(v.gerar) || (v.desde !== null && typeof v.desde !== 'string'))) {
       erros.push('cada versão precisa de { desde: string | null, gerar: função }');

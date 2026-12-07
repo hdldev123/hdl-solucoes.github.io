@@ -413,6 +413,28 @@ test('ensaio de jogo gerado: conteúdo da semente de ensaio, com selo e sem cont
   }
 });
 
+test('jogo gerado com `conteudo.inicio`: antes do início produção bloqueia e a prévia ensaia; no dia é o #1', async () => {
+  const jogo = (inicio) => ({ ...JOGO_GERADO, conteudo: { ...JOGO_GERADO.conteudo, inicio } });
+  const chave = gerarChave();
+  // Estreia conjunta já passou (2026-12-01), mas o início do jogo é amanhã.
+  const prod = montar({ jogo: jogo(AMANHA), env: { ...ENV_PRODUCAO, JOGOS_CHAVE_FILAS: chave }, estreia: '2026-12-01' });
+  const antes = await chamar(prod.handler, { rota: 'desafio', query: { dia: HOJE } });
+  assert.equal(antes.corpo.status, 'sem_desafio');
+  assert.equal(antes.corpo.motivo, 'antes_do_inicio');
+  assert.equal(antes.corpo.comecaEm, AMANHA);
+  _limparCacheMotor();
+  const previa = montar({ jogo: jogo(AMANHA), env: envCom('preview', { JOGOS_CHAVE_FILAS: chave }), estreia: '2026-12-01' });
+  const ens = await chamar(previa.handler, { rota: 'desafio', query: { dia: HOJE } });
+  assert.equal(ens.corpo.status, 'ativo');
+  assert.equal(ens.corpo.ensaio.conteudo, 'gerado');
+  _limparCacheMotor();
+  const noDia = montar({ jogo: jogo(HOJE), env: { ...ENV_PRODUCAO, JOGOS_CHAVE_FILAS: chave }, estreia: null });
+  const dia1 = await chamar(noDia.handler, { rota: 'desafio', query: { dia: HOJE } });
+  assert.equal(dia1.corpo.status, 'ativo');
+  assert.equal(dia1.corpo.numero, 1);
+  assert.equal(dia1.corpo.ensaio, null);
+});
+
 test('ensaio de jogo de fila entrega a fila de exemplo, gira pelos dias e nunca traz a fila real', async () => {
   const esperado = (diasEntre('2026-01-01', HOJE) % ALVOS_EXEMPLO.length) + 1;
   const filas = {

@@ -9,7 +9,7 @@ import { validarEnvelopeFila, validarModuloFila } from '../_lib/jogos/diario/mod
 import { validarModuloFila as validarModuloFilaPa } from '../_lib/jogos/primeiro-acorde/validar-fila.js';
 import { cifrar as cifrarPa, decifrar as decifrarPa, AAD_FILA } from '../_lib/jogos/primeiro-acorde/cifra.js';
 import { ambienteDoServidor, modoDoDia, numeroNoModo } from '../_lib/jogos/diario/estreia.js';
-import { _limparCacheConteudo, conteudoDoDia, infoEnsaio } from '../_lib/jogos/diario/conteudo.js';
+import { _limparCacheConteudo, conteudoDoDia, infoEnsaio, inicioDoModulo } from '../_lib/jogos/diario/conteudo.js';
 
 const CHAVE = gerarChave();
 const ESTREIA = '2026-12-10';
@@ -263,8 +263,8 @@ const exemploFila = (slug) => ({
 const defFila = (gerada, slug = 'panelinhas') => ({
   slug, conteudo: { tipo: 'fila', gerada, exemplo: exemploFila(slug), validarFila: validarFilaFicticia },
 });
-const defGerado = (slug = 'coroas', versoes) => ({
-  slug, conteudo: { tipo: 'gerado', versoes: versoes ?? [{ desde: null, gerar: (sem, info) => ({ n: info.numero, a: sem.toString('hex').slice(0, 8) }) }] },
+const defGerado = (slug = 'coroas', versoes, inicio) => ({
+  slug, conteudo: { tipo: 'gerado', ...(inicio === undefined ? {} : { inicio }), versoes: versoes ?? [{ desde: null, gerar: (sem, info) => ({ n: info.numero, a: sem.toString('hex').slice(0, 8) }) }] },
 });
 const pega = (def, dia, env, estreia = ESTREIA) => conteudoDoDia({ def, dia, env, estreia, agora: Date.parse('2026-12-12T12:00:00Z') });
 
@@ -403,6 +403,32 @@ test('conteúdo gerado: produção sem chave é indisponivel; a semente de ensai
   assert.equal(pega(def, DEPOIS, { VERCEL_ENV: 'production', JOGOS_CHAVE_FILAS: 'curta' }).motivo, 'indisponivel');
   assert.equal(pega(def, ANTES, { VERCEL_ENV: 'production' }).motivo, 'antes_do_inicio');
   assert.equal(pega(def, DEPOIS, { VERCEL_ENV: 'staging' }).motivo, 'indisponivel');
+});
+
+test('conteúdo gerado: `conteudo.inicio` vence a estreia conjunta (modo, número e inicioDoModulo)', () => {
+  const prod = { VERCEL_ENV: 'production', JOGOS_CHAVE_FILAS: CHAVE };
+  const prev = { VERCEL_ENV: 'preview', JOGOS_CHAVE_FILAS: CHAVE };
+  const def = defGerado('colmeia', undefined, '2026-12-20');
+  assert.equal(inicioDoModulo(def), '2026-12-20');
+  assert.equal(inicioDoModulo(defGerado('coroas')), null);
+  assert.equal(inicioDoModulo(defGerado('coroas', undefined, null)), null);
+  assert.equal(inicioDoModulo(defGerado('coroas', undefined, '2026-13-40')), null);
+  // Antes do início próprio (mesmo depois da estreia conjunta): produção bloqueia, prévia ensaia.
+  assert.deepEqual(pega(def, DEPOIS, prod), { status: 'sem_desafio', modo: 'antes', motivo: 'antes_do_inicio', comecaEm: '2026-12-20', ensaio: null });
+  const ens = pega(def, DEPOIS, prev);
+  assert.equal(ens.status, 'ativo');
+  assert.equal(ens.modo, 'ensaio');
+  assert.deepEqual(ens.ensaio, { conteudo: 'gerado', filaReal: 'nao_se_aplica', dias: null });
+  // No dia do início é o #1; depois, segue contando.
+  const d1 = pega(def, '2026-12-20', prod);
+  assert.equal(d1.modo, 'real');
+  assert.equal(d1.numero, 1);
+  assert.equal(pega(def, '2026-12-22', prod).numero, 3);
+  assert.equal(pega(def, '2026-12-20', prev).numero, 1);
+  // Sem estreia conjunta, o início próprio basta.
+  assert.equal(pega(def, '2026-12-20', prod, null).numero, 1);
+  // Sem `inicio`, nada muda: vale a estreia conjunta (Coroas).
+  assert.equal(pega(defGerado('coroas'), ESTREIA, prod).numero, 1);
 });
 
 test('conteúdo gerado: a versão do gerador só vale a partir do `desde`', () => {

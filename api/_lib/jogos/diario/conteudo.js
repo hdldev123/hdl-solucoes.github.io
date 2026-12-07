@@ -19,7 +19,7 @@ const RELER_FALHA_MS = 60 * 1000;
  * Parte da definição do jogo (DefinicaoJogoDiario) de que este módulo precisa.
  * @typedef {{ slug: string, conteudo:
  *   { tipo: 'fila', gerada: unknown, exemplo: unknown, validarFila: (f: unknown, o: { modo: 'final' | 'parcial' }) => { ok: boolean, erros: string[] } }
- *   | { tipo: 'gerado', versoes: { desde: string | null, gerar: (semente: Buffer, info: { dia: string, numero: number }) => any }[] } }} DefinicaoConteudo
+ *   | { tipo: 'gerado', inicio?: string | null, versoes: { desde: string | null, gerar: (semente: Buffer, info: { dia: string, numero: number }) => any }[] } }} DefinicaoConteudo
  * @typedef {{ status: 'ativo', modo: 'real' | 'ensaio', numero: number, desafio: any, ensaio: Ensaio | null }
  *   | { status: 'sem_desafio', modo: import('./estreia.js').ModoDoDia, motivo: 'antes_do_inicio' | 'fila_encerrada' | 'indisponivel' | 'pausado',
  *       comecaEm: string | null, ensaio: Ensaio | null }} ConteudoDoDia
@@ -132,11 +132,12 @@ function versaoDoDia(versoes, dia) {
 }
 
 /**
- * `inicio` do módulo da fila real, sem decifrar nada: só vale se o módulo for objeto e o campo for uma data válida.
+ * Início próprio do jogo (D-08), sem decifrar nada. Fila real: `inicio` do módulo, só se for objeto e uma data
+ * válida. Jogo gerado: `conteudo.inicio` da definição (data válida ou null). null = estreia conjunta.
  * @param {DefinicaoConteudo} def @returns {string | null}
  */
-function inicioDoModulo(def) {
-  if (def.conteudo.tipo !== 'fila') return null;
+export function inicioDoModulo(def) {
+  if (def.conteudo.tipo === 'gerado') return diaValido(def.conteudo.inicio) ? /** @type {string} */ (def.conteudo.inicio) : null;
   const m = /** @type {any} */ (def.conteudo.gerada);
   return m && typeof m === 'object' && diaValido(m.inicio) ? m.inicio : null;
 }
@@ -156,7 +157,7 @@ export function conteudoDoDia({ def, dia, env = process.env, estreia = ESTREIA_D
   if (previa.modo === 'antes') return { status: 'sem_desafio', modo: previa.modo, motivo: 'antes_do_inicio', comecaEm: previa.comecaEm, ensaio: null };
 
   const filaReal = estadoDaFilaReal(def, env, agora);
-  const { modo, inicio, comecaEm } = modoDoDia({ env, dia, estreia, inicioDoModulo: filaReal.inicio, slug });
+  const { modo, inicio, comecaEm } = modoDoDia({ env, dia, estreia, inicioDoModulo: def.conteudo.tipo === 'gerado' ? inicioDoModulo(def) : filaReal.inicio, slug });
   if (modo === 'pausado') return { status: 'sem_desafio', modo, motivo: 'pausado', comecaEm, ensaio: null };
   if (modo === 'antes') return { status: 'sem_desafio', modo, motivo: 'antes_do_inicio', comecaEm, ensaio: null };
 

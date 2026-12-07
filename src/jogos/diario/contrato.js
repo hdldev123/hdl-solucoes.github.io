@@ -57,7 +57,8 @@ export const CHAVE_VERIFICADO = 'hdl-jogos:verificado';
 
 /**
  * @typedef {'musica'|'palavras'|'brasil'|'logica'} Grupo
- * @typedef {{ slug: string, titulo: string, resumo: string, grupo: Grupo, icone: string, pronto: boolean }} MetaJogoDiario
+ * @typedef {{ slug: string, titulo: string, resumo: string, grupo: Grupo, icone: string, pronto: boolean, inicio?: string | null }} MetaJogoDiario
+ * `inicio` (AAAA-MM-DD, opcional): estreia própria do jogo (D-08); o PR de release do jogo grava a data, igual ao módulo
  *
  * Regras puras de um jogo (D-11, D-14): as mesmas no aparelho e no servidor.
  * @typedef {{ codigo: string, valor?: number }} FimDePartida
