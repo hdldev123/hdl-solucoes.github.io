@@ -1,8 +1,58 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-06T18:07:46.031Z",
-  "proximaAtualizacao": "2026-12-06T22:05:00.000Z",
+  "atualizadoEm": "2026-12-07T00:07:11.685Z",
+  "proximaAtualizacao": "2026-12-07T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "meta-remove-mais-de-um-milhao-e-meio-de-perfis-jovens-na-australia-20261206",
+      "titulo": "Meta remove mais de um milhão e meio de perfis jovens na Australia",
+      "subtitulo": "Balanço divulgado pela dona do Facebook e do Instagram aponta ações para cumprir lei pioneira que restringe redes sociais para menores de dezesseis anos.",
+      "resumo": "A Meta informou a exclusão de mais de um milhão e meio de contas pertencentes a menores de dezesseis anos na Austrália, após a implementação de uma legislação federal rigorosa no país.",
+      "categoria": "seguranca",
+      "tags": [
+        "meta",
+        "australia",
+        "redes sociais",
+        "legislacao",
+        "seguranca"
+      ],
+      "publicadoEm": "2026-12-07T00:07:11.685Z",
+      "tempoLeitura": 3,
+      "destaque": 8.27,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/o1oDwmd9ZbJX-bBao5TdisSVkdY=/1250x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/T/j/ib6mAdRpGV20EtBUDYjQ/celular.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/06/meta-remove-mais-de-15-milhao-de-contas-de-menores-na-australia-apos-proibicao-de-redes-sociais.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/06/internet-e-redes-sociais/meta-remove-1-5-milhao-de-contas-de-adolescentes-na-australia-apos-proibicao"
+        }
+      ],
+      "chave": [
+        "meta",
+        "remove",
+        "milhao",
+        "contas",
+        "australia",
+        "proibicao",
+        "adolescentes",
+        "menores",
+        "redes",
+        "sociais"
+      ],
+      "entidades": [
+        "australia"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/06/meta-remove-mais-de-15-milhao-de-contas-de-menores-na-australia-apos-proibicao-de-redes-sociais.ghtml",
+        "https://olhardigital.com.br/2026/12/06/internet-e-redes-sociais/meta-remove-1-5-milhao-de-contas-de-adolescentes-na-australia-apos-proibicao"
+      ]
+    },
     {
       "slug": "chefe-da-cia-aponta-riscos-de-espionagem-chinesa-em-crise-que-atinge-20261206",
       "titulo": "Chefe da CIA aponta riscos de espionagem chinesa em crise que atinge a Nvidia",
