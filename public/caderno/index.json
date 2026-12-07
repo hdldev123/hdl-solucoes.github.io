@@ -1,8 +1,75 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-07T18:04:47.532Z",
-  "proximaAtualizacao": "2026-12-07T22:05:00.000Z",
+  "atualizadoEm": "2026-12-07T22:10:51.967Z",
+  "proximaAtualizacao": "2026-12-08T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "new-york-times-anuncia-a-compra-da-rede-social-letterboxd-por-us-330-20261207",
+      "titulo": "New York Times anuncia a compra da rede social Letterboxd por US$ 330 milhões",
+      "subtitulo": "A transação milionária visa ampliar a oferta de produtos de estilo de vida do grupo jornalístico norte-americano, mantendo a autonomia da plataforma de cinema",
+      "resumo": "A empresa dona do jornal The New York Times fechou um acordo para comprar a rede social Letterboxd por US$ 330 milhões. A plataforma continuará operando de forma independente na Nova Zelândia.",
+      "categoria": "negocios",
+      "tags": [
+        "letterboxd",
+        "new york times",
+        "cinema",
+        "aquisicao",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-07T22:10:51.967Z",
+      "tempoLeitura": 2,
+      "destaque": 18.42,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/12/new-york-times-letterboxd.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/new-york-times-compra-o-letterboxd-por-r-19-bilhao"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/mercado/new-york-times-fecha-acordo-para-comprar-letterboxd-por-us-330-milhoes"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m"
+        }
+      ],
+      "chave": [
+        "york",
+        "times",
+        "letterboxd",
+        "330",
+        "acquiring",
+        "330m",
+        "company",
+        "buying",
+        "million",
+        "compra",
+        "bilhao",
+        "fecha",
+        "acordo",
+        "comprar",
+        "us",
+        "milhoes"
+      ],
+      "entidades": [
+        "york",
+        "times",
+        "letterboxd",
+        "330m",
+        "company",
+        "r"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/new-york-times-compra-o-letterboxd-por-r-19-bilhao",
+        "https://canaltech.com.br/mercado/new-york-times-fecha-acordo-para-comprar-letterboxd-por-us-330-milhoes",
+        "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m",
+        "https://www.engadget.com/2337865/the-new-york-times-company-is-buying-letterboxd-for-dollar330-million"
+      ]
+    },
     {
       "slug": "tesla-e-spacex-encerram-conversas-sobre-fusao-multibilionaria-20261207",
       "titulo": "Tesla e SpaceX encerram conversas sobre fusão multibilionária",
