@@ -1,8 +1,70 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-07T09:06:30.785Z",
-  "proximaAtualizacao": "2026-12-07T13:05:00.000Z",
+  "atualizadoEm": "2026-12-07T13:05:37.577Z",
+  "proximaAtualizacao": "2026-12-07T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "escandalo-envolvendo-jensen-huang-e-nvidia-gera-crise-juridica-nos-20261207",
+      "titulo": "Escândalo envolvendo Jensen Huang e Nvidia gera crise jurídica nos Estados Unidos",
+      "subtitulo": "Testemunho no Congresso, atraso em relatório financeiro e laços comerciais sob escrutínio colocam executivo e fabricante de chips em situação delicada",
+      "resumo": "Investigações e depoimentos de Jensen Huang no Congresso dos Estados Unidos revelam falhas graves de controle interno na Nvidia, contratos sob suspeita e riscos de processos criminais e civis.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "eua",
+        "seguranca",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-07T13:05:37.577Z",
+      "tempoLeitura": 2,
+      "destaque": 9.69,
+      "imagem": {
+        "url": "https://media.wired.com/photos/6b161987351dff3df30c7a21/191:100/w_1280,c_limit/WIRED-jensen-elena-lacey.jpg",
+        "fonte": "Wired"
+      },
+      "fontes": [
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "snl",
+        "lampoons",
+        "bipartisan",
+        "whoopass",
+        "senate",
+        "hearing",
+        "potential",
+        "case",
+        "sorry",
+        "cases",
+        "against"
+      ],
+      "entidades": [
+        "snl",
+        "jensen",
+        "huang",
+        "senate",
+        "potential",
+        "case—sorry",
+        "cases—against",
+        "nvidia",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang",
+        "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing"
+      ]
+    },
     {
       "slug": "o-avanco-da-inferencia-de-inteligencia-artificial-redefine-as-20261207",
       "titulo": "O avanço da inferência de inteligência artificial redefine as prioridades dos data centers corporativos",
