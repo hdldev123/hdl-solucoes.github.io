@@ -189,7 +189,7 @@ test('POST agenda: válida grava, registra atividade e GET reflete', async () =>
   const itens = [...amb.redis.listas.values()].flat().map((s) => (typeof s === 'string' ? JSON.parse(s) : s));
   const ato = itens.find((i) => i.acao === 'agenda-salvar');
   assert.ok(ato);
-  assert.equal(ato.detalhe, 'Coleta 06h–22h a cada 3,5h, até 1/rodada; Instagram ligado 08h–21h');
+  assert.equal(ato.detalhe, 'Coleta 06h–22h a cada 3,5h, até 1/rodada; Instagram ligado 08h–21h, stories ligados');
   const g = await amb.chamar(reqFalso());
   assert.equal(g.corpo.config.instagram.horaInicio, 8);
 });

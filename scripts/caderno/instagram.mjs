@@ -6,7 +6,7 @@ import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
-import { lerConfig, podePostarInstagram } from '../../api/_lib/caderno/agenda.js';
+import { lerConfig, podePostarInstagram, storiesLigados as storiesLigadosNaAgenda } from '../../api/_lib/caderno/agenda.js';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
@@ -353,16 +353,18 @@ export async function executarInstagram({
   }
 
   const ativo = env.INSTAGRAM_ATIVO === 'true';
-  // Stories ligados por padrão; só desligam com INSTAGRAM_STORIES=false.
-  const storiesLigados = env.INSTAGRAM_STORIES !== 'false';
   if (ativo && !redis) {
     console.error('ERRO: Redis (UPSTASH_REDIS_REST_URL/TOKEN) não configurado. Sem ele não há idempotência; nada será publicado.');
     return 1;
   }
 
-  // Liga/desliga e janela de horário do CMS (Agendamentos); INSTAGRAM_ATIVO segue como chave-mestra.
+  // Agenda do CMS (Agendamentos): liga/desliga, janela e stories. Sem Redis, vale o padrão.
+  const config = await lerConfig(redis);
+  // Stories: ligados no CMS (instagram.stories) e sem INSTAGRAM_STORIES=false no GitHub.
+  const storiesLigados = storiesLigadosNaAgenda(config, env);
+
+  // INSTAGRAM_ATIVO segue como chave-mestra; o CMS liga/desliga e define a janela.
   if (ativo) {
-    const config = await lerConfig(redis);
     const decisao = podePostarInstagram(config, { agora });
     if (!decisao.pode) {
       await aviso(`Instagram: ${decisao.motivo} Nada publicado nesta rodada.`, env);
@@ -400,7 +402,7 @@ export async function executarInstagram({
     const lista = candidatos.length ? candidatos.map((p) => `- ${p.slug}`).join('\n') : '(nenhuma)';
     const stories = storiesLigados
       ? `Stories: ligados. Stories pendentes (1 por rodada, o primeiro):\n${pendentes.length ? pendentes.map((p) => `- ${p.slug}`).join('\n') : '(nenhum)'}`
-      : 'Stories: desligados (INSTAGRAM_STORIES=false).';
+      : 'Stories: desligados (no CMS, em Agendamentos, ou com INSTAGRAM_STORIES=false).';
     await aviso(`Instagram desativado (INSTAGRAM_ATIVO != true). Notícias que seriam publicadas (1 por rodada, a primeira):\n${lista}\n${stories}`, env);
     return 0;
   }

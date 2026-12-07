@@ -181,6 +181,12 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
             <Erro id="adm-ag-ig-fim-erro" erros={erros['instagram.horaFim']} />
           </div>
         </div>
+        <Liga id="adm-ag-ig-stories" marcado={i.stories !== false} onChange={mudar('instagram', 'stories')}>Stories automáticos</Liga>
+        <p className="adm-ajuda">
+          A API do Instagram só publica nos Stories a arte da notícia, sem link para o post. Para um story
+          clicável, que leva à postagem, compartilhe pelo app (avião de papel → &quot;Adicionar post ao seu
+          story&quot;) e deixe esta opção desligada.
+        </p>
         <ul className="adm-ajuda adm-lista-simples">
           <li>A postagem só acontece se a variável INSTAGRAM_ATIVO do GitHub também estiver ligada.</li>
           <li>O Instagram roda logo depois de cada coleta: horários fora da janela da coleta não têm postagem.</li>
