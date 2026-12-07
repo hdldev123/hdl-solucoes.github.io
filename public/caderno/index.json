@@ -1,8 +1,74 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-07T13:05:37.577Z",
-  "proximaAtualizacao": "2026-12-07T17:05:00.000Z",
+  "atualizadoEm": "2026-12-07T18:04:47.532Z",
+  "proximaAtualizacao": "2026-12-07T22:05:00.000Z",
   "posts": [
+    {
+      "slug": "tesla-e-spacex-encerram-conversas-sobre-fusao-multibilionaria-20261207",
+      "titulo": "Tesla e SpaceX encerram conversas sobre fusão multibilionária",
+      "subtitulo": "Empresas de Elon Musk abandonam planos de união após divergências sobre avaliações de mercado e termos financeiros",
+      "resumo": "As negociações para a fusão entre a montadora Tesla e a aeroespacial SpaceX foram encerradas abruptamente. Comitês especiais foram dissolvidos após as companhias não entrarem em acordo sobre a avaliação de mercado dos negócios.",
+      "categoria": "negocios",
+      "tags": [
+        "tesla",
+        "spacex",
+        "elon musk",
+        "mercado financeiro"
+      ],
+      "publicadoEm": "2026-12-07T18:04:47.532Z",
+      "tempoLeitura": 3,
+      "destaque": 25.99,
+      "imagem": {
+        "url": "https://media.guim.co.uk/5ab2cb0916af2221f2996062a3e1b0ff434e3958/917_0_4583_3667/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation"
+        }
+      ],
+      "chave": [
+        "tesla",
+        "spacex",
+        "merger",
+        "talks",
+        "give",
+        "mega",
+        "abandon",
+        "agree",
+        "much",
+        "worth",
+        "call",
+        "off",
+        "disagreements",
+        "valuation",
+        "ended",
+        "elon",
+        "musk",
+        "end"
+      ],
+      "entidades": [
+        "spacex",
+        "tesla",
+        "musk"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+        "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth",
+        "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation",
+        "https://www.theverge.com/transportation/1051133/tesla-and-spacex-give-up-on-their-mega-merger",
+        "https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks"
+      ]
+    },
     {
       "slug": "escandalo-envolvendo-jensen-huang-e-nvidia-gera-crise-juridica-nos-20261207",
       "titulo": "Escândalo envolvendo Jensen Huang e Nvidia gera crise jurídica nos Estados Unidos",
