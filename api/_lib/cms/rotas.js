@@ -288,7 +288,9 @@ function resumoAgenda({ coleta: c, instagram: i }) {
   const coleta = c.ativa
     ? `Coleta ${hh(c.horaInicio)}–${hh(c.horaFim)} a cada ${rotuloIntervalo(c.intervaloHoras)}h, até ${c.maxPorRodada}/rodada`
     : 'Coleta desligada';
-  const insta = i.ativo ? `Instagram ligado ${hh(i.horaInicio)}–${hh(i.horaFim)}` : 'Instagram desligado';
+  const insta = i.ativo
+    ? `Instagram ligado ${hh(i.horaInicio)}–${hh(i.horaFim)}, stories ${i.stories === false ? 'desligados' : 'ligados'}`
+    : 'Instagram desligado';
   return `${coleta}; ${insta}`;
 }
 

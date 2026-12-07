@@ -32,7 +32,8 @@ test('validarConfig: configuração válida (e campos ausentes assumem o padrão
   assert.equal(r.ok, true);
   assert.deepEqual(r.erros, []);
   assert.deepEqual(r.config.coleta, { ativa: false, horaInicio: 8, horaFim: 20, intervaloHoras: 2, maxPorRodada: 2 });
-  assert.deepEqual(r.config.instagram, { ativo: false, horaInicio: 9, horaFim: 18 });
+  // stories ausente assume o padrão (ligado).
+  assert.deepEqual(r.config.instagram, { ativo: false, horaInicio: 9, horaFim: 18, stories: true });
   const vazia = validarConfig({});
   assert.equal(vazia.ok, true);
   assert.deepEqual(vazia.config, { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram } });
@@ -270,4 +271,16 @@ test('proximasNewsletters: horários fixos 07h-09h30 de Brasília', () => {
   // exatamente no horário: estritamente depois
   assert.equal(proximasNewsletters(new Date('2026-12-02T10:00:00Z'), 1)[0], '2026-12-02T10:30:00.000Z');
   assert.equal(proximasNewsletters(new Date('2026-12-02T09:00:00Z')).length, 3);
+});
+
+test('stories: campo do CMS validado e combinado com INSTAGRAM_STORIES', async () => {
+  const { storiesLigados } = await import('../_lib/caderno/agenda.js');
+  assert.deepEqual(campos(validarConfig({ instagram: { stories: 'sim' } })), ['instagram.stories']);
+  const desligado = validarConfig({ instagram: { stories: false } }).config;
+  assert.equal(desligado.instagram.stories, false);
+  const ligado = validarConfig({}).config;
+  assert.equal(storiesLigados(ligado, {}), true);
+  assert.equal(storiesLigados(ligado, { INSTAGRAM_STORIES: 'false' }), false);
+  assert.equal(storiesLigados(desligado, {}), false);
+  assert.equal(storiesLigados(desligado, { INSTAGRAM_STORIES: 'true' }), false);
 });

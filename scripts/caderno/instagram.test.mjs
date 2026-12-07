@@ -604,3 +604,17 @@ test('cliente da API: criarStory envia media_type=STORIES e image_url, sem legen
   assert.equal(corpo.get('image_url'), 'https://x/a.story.jpg');
   assert.equal(corpo.has('caption'), false);
 });
+
+test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e sem marca pendente', async () => {
+  const agenda = JSON.stringify({
+    coleta: { ativa: true, horaInicio: 0, horaFim: 23, intervaloHoras: 3.5, maxPorRodada: 1 },
+    instagram: { ativo: true, horaInicio: 0, horaFim: 23, stories: false },
+  });
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = redisFalso({ 'caderno:agenda:config': agenda });
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
+  assert.deepEqual(Object.keys(marcaDe(redis, 'a')).sort(), ['mediaId', 'publicadoEm']);
+});

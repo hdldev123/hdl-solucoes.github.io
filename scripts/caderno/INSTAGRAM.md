@@ -54,7 +54,7 @@ Em Settings > Secrets and variables > Actions:
 | Secret | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | mesmos valores do Redis na Vercel (lá podem aparecer como `KV_REST_API_URL` / `KV_REST_API_TOKEN`) |
 | Variável | `SITE_URL` | URL pública do site, sem barra final |
 | Variável | `INSTAGRAM_ATIVO` | **`false`** no início |
-| Variável | `INSTAGRAM_STORIES` | opcional: `false` desliga os stories (padrão: ligados) |
+| Variável | `INSTAGRAM_STORIES` | opcional: `false` desliga os stories (padrão: ligados; também dá para desligar no CMS, em Agendamentos) |
 | Variável | `INSTAGRAM_USER_ID` | opcional: se vazio, o ID da conta é descoberto automaticamente |
 | Variável | `INSTAGRAM_API_VERSION` | opcional, padrão `v27.0` |
 | Variável | `INSTAGRAM_MODO` | só defina (`instagram`) se precisar do modo antigo (seção "Modo antigo") |
@@ -96,9 +96,14 @@ Cada notícia publicada como carrossel também vai para os **Stories** da conta,
 - **Marcas antigas:** marcas sem o campo `story` (carrosséis anteriores a este recurso) são
   ignoradas: esses stories foram feitos à mão e não geram story retroativo.
 - **Dry-run:** além dos slides e da legenda, gera `{slug}-story.jpg` na prévia.
-- **Desligar:** defina a variável do GitHub `INSTAGRAM_STORIES=false`. Sem ela (ou com qualquer
-  outro valor) os stories ficam ligados. Desligado, a marca não recebe o campo `story` e stories
-  pendentes não são retentados.
+- **Desligar:** no CMS, em **Agendamentos → Postagem no Instagram → Stories automáticos**, ou com
+  a variável do GitHub `INSTAGRAM_STORIES=false`. Os stories só saem com as duas ligadas (CMS
+  ligado e variável ausente ou diferente de `false`). Desligado, a marca não recebe o campo `story`
+  e stories pendentes não são retentados.
+- **Limite da API:** a API de publicação só cria um story novo com a arte (imagem solta, sem
+  sticker), sem link para o post. Compartilhar a própria postagem no story, com o post clicável,
+  só é possível pelo app: avião de papel → "Adicionar post ao seu story". Quem quiser esse formato
+  deve desligar os stories automáticos e compartilhar à mão.
 - **Limite:** cada notícia passa a gerar **2 publicações** (carrossel + story), cerca de 14 por dia,
   bem abaixo das 50 por 24h da Meta.
 

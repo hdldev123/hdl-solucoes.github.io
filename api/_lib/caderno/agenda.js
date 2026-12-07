@@ -26,7 +26,11 @@ export const PADRAO = Object.freeze({
   coleta: Object.freeze({
     ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1,
   }),
-  instagram: Object.freeze({ ativo: true, horaInicio: 6, horaFim: 22 }),
+  // stories: publica também a arte da notícia nos Stories (a API da Meta não compartilha o post
+  // em si: isso só pelo app, em "Adicionar post ao seu story").
+  instagram: Object.freeze({
+    ativo: true, horaInicio: 6, horaFim: 22, stories: true,
+  }),
 });
 
 export const LIMITES = Object.freeze({
@@ -62,6 +66,7 @@ export function validarConfig(entrada) {
 
   if (typeof c.ativa !== 'boolean') erros.push({ campo: 'coleta.ativa', mensagem: 'Use verdadeiro ou falso.' });
   if (typeof i.ativo !== 'boolean') erros.push({ campo: 'instagram.ativo', mensagem: 'Use verdadeiro ou falso.' });
+  if (typeof i.stories !== 'boolean') erros.push({ campo: 'instagram.stories', mensagem: 'Use verdadeiro ou falso.' });
   const ci = hora(c.horaInicio, 'coleta.horaInicio', erros);
   const cf = hora(c.horaFim, 'coleta.horaFim', erros);
   if (ci !== null && cf !== null && ci > cf) erros.push({ campo: 'coleta.horaFim', mensagem: 'O fim precisa ser igual ou depois do início.' });
@@ -82,7 +87,9 @@ export function validarConfig(entrada) {
     coleta: {
       ativa: c.ativa, horaInicio: c.horaInicio, horaFim: c.horaFim, intervaloHoras: c.intervaloHoras, maxPorRodada: c.maxPorRodada,
     },
-    instagram: { ativo: i.ativo, horaInicio: i.horaInicio, horaFim: i.horaFim },
+    instagram: {
+      ativo: i.ativo, horaInicio: i.horaInicio, horaFim: i.horaFim, stories: i.stories,
+    },
   };
   return { ok: erros.length === 0, erros, config };
 }
@@ -230,6 +237,14 @@ export function proximasPostagens(config, { agora = new Date(), ultimaPublicacao
     ultima = t;
   }
   return saida;
+}
+
+/**
+ * Stories automáticos ligados? Valem as duas chaves: a do CMS (instagram.stories) e a variável
+ * INSTAGRAM_STORIES do GitHub (só desliga com 'false').
+ */
+export function storiesLigados(config, env = {}) {
+  return config.instagram.stories !== false && env.INSTAGRAM_STORIES !== 'false';
 }
 
 /** O Instagram pode publicar agora? */
