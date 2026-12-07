@@ -1,8 +1,386 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-06T01:05:02.355Z",
-  "proximaAtualizacao": "2026-12-06T09:05:00.000Z",
+  "atualizadoEm": "2026-12-07T18:04:47.532Z",
+  "proximaAtualizacao": "2026-12-07T22:05:00.000Z",
   "posts": [
+    {
+      "slug": "tesla-e-spacex-encerram-conversas-sobre-fusao-multibilionaria-20261207",
+      "titulo": "Tesla e SpaceX encerram conversas sobre fusão multibilionária",
+      "subtitulo": "Empresas de Elon Musk abandonam planos de união após divergências sobre avaliações de mercado e termos financeiros",
+      "resumo": "As negociações para a fusão entre a montadora Tesla e a aeroespacial SpaceX foram encerradas abruptamente. Comitês especiais foram dissolvidos após as companhias não entrarem em acordo sobre a avaliação de mercado dos negócios.",
+      "categoria": "negocios",
+      "tags": [
+        "tesla",
+        "spacex",
+        "elon musk",
+        "mercado financeiro"
+      ],
+      "publicadoEm": "2026-12-07T18:04:47.532Z",
+      "tempoLeitura": 3,
+      "destaque": 25.99,
+      "imagem": {
+        "url": "https://media.guim.co.uk/5ab2cb0916af2221f2996062a3e1b0ff434e3958/917_0_4583_3667/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation"
+        }
+      ],
+      "chave": [
+        "tesla",
+        "spacex",
+        "merger",
+        "talks",
+        "give",
+        "mega",
+        "abandon",
+        "agree",
+        "much",
+        "worth",
+        "call",
+        "off",
+        "disagreements",
+        "valuation",
+        "ended",
+        "elon",
+        "musk",
+        "end"
+      ],
+      "entidades": [
+        "spacex",
+        "tesla",
+        "musk"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+        "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth",
+        "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation",
+        "https://www.theverge.com/transportation/1051133/tesla-and-spacex-give-up-on-their-mega-merger",
+        "https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks"
+      ]
+    },
+    {
+      "slug": "escandalo-envolvendo-jensen-huang-e-nvidia-gera-crise-juridica-nos-20261207",
+      "titulo": "Escândalo envolvendo Jensen Huang e Nvidia gera crise jurídica nos Estados Unidos",
+      "subtitulo": "Testemunho no Congresso, atraso em relatório financeiro e laços comerciais sob escrutínio colocam executivo e fabricante de chips em situação delicada",
+      "resumo": "Investigações e depoimentos de Jensen Huang no Congresso dos Estados Unidos revelam falhas graves de controle interno na Nvidia, contratos sob suspeita e riscos de processos criminais e civis.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "eua",
+        "seguranca",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-07T13:05:37.577Z",
+      "tempoLeitura": 2,
+      "destaque": 9.69,
+      "imagem": {
+        "url": "https://media.wired.com/photos/6b161987351dff3df30c7a21/191:100/w_1280,c_limit/WIRED-jensen-elena-lacey.jpg",
+        "fonte": "Wired"
+      },
+      "fontes": [
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "snl",
+        "lampoons",
+        "bipartisan",
+        "whoopass",
+        "senate",
+        "hearing",
+        "potential",
+        "case",
+        "sorry",
+        "cases",
+        "against"
+      ],
+      "entidades": [
+        "snl",
+        "jensen",
+        "huang",
+        "senate",
+        "potential",
+        "case—sorry",
+        "cases—against",
+        "nvidia",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.wired.com/story/the-potential-case-sorry-cases-against-jensen-huang",
+        "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing"
+      ]
+    },
+    {
+      "slug": "o-avanco-da-inferencia-de-inteligencia-artificial-redefine-as-20261207",
+      "titulo": "O avanço da inferência de inteligência artificial redefine as prioridades dos data centers corporativos",
+      "subtitulo": "Com a transição para cargas de trabalho contínuas, empresas buscam eficiência energética e o retorno de servidores baseados em processadores centrais para conter custos operacionais.",
+      "resumo": "A demanda por inteligência artificial corporativa passa por uma mudança estrutural com o foco voltado para a inferência, exigindo maior eficiência energética, reavaliação do uso de processadores centrais e controle de custos operacionais em data centers.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "inferência",
+        "data centers",
+        "eficiência energética",
+        "fujitsu"
+      ],
+      "publicadoEm": "2026-12-07T09:06:30.785Z",
+      "tempoLeitura": 4,
+      "destaque": 4.99,
+      "imagem": {
+        "url": "https://image.theregister.com/5314592.jpg?imageId=5314592&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579"
+        }
+      ],
+      "chave": [
+        "power",
+        "isn",
+        "enough",
+        "shift",
+        "ai",
+        "inference",
+        "means",
+        "enterprises",
+        "need",
+        "focus",
+        "maximum",
+        "efficiency"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579"
+      ]
+    },
+    {
+      "slug": "meta-remove-mais-de-um-milhao-e-meio-de-perfis-jovens-na-australia-20261206",
+      "titulo": "Meta remove mais de um milhão e meio de perfis jovens na Australia",
+      "subtitulo": "Balanço divulgado pela dona do Facebook e do Instagram aponta ações para cumprir lei pioneira que restringe redes sociais para menores de dezesseis anos.",
+      "resumo": "A Meta informou a exclusão de mais de um milhão e meio de contas pertencentes a menores de dezesseis anos na Austrália, após a implementação de uma legislação federal rigorosa no país.",
+      "categoria": "seguranca",
+      "tags": [
+        "meta",
+        "australia",
+        "redes sociais",
+        "legislacao",
+        "seguranca"
+      ],
+      "publicadoEm": "2026-12-07T00:07:11.685Z",
+      "tempoLeitura": 3,
+      "destaque": 8.27,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/o1oDwmd9ZbJX-bBao5TdisSVkdY=/1250x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/T/j/ib6mAdRpGV20EtBUDYjQ/celular.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/06/meta-remove-mais-de-15-milhao-de-contas-de-menores-na-australia-apos-proibicao-de-redes-sociais.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/06/internet-e-redes-sociais/meta-remove-1-5-milhao-de-contas-de-adolescentes-na-australia-apos-proibicao"
+        }
+      ],
+      "chave": [
+        "meta",
+        "remove",
+        "milhao",
+        "contas",
+        "australia",
+        "proibicao",
+        "adolescentes",
+        "menores",
+        "redes",
+        "sociais"
+      ],
+      "entidades": [
+        "australia"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/06/meta-remove-mais-de-15-milhao-de-contas-de-menores-na-australia-apos-proibicao-de-redes-sociais.ghtml",
+        "https://olhardigital.com.br/2026/12/06/internet-e-redes-sociais/meta-remove-1-5-milhao-de-contas-de-adolescentes-na-australia-apos-proibicao"
+      ]
+    },
+    {
+      "slug": "chefe-da-cia-aponta-riscos-de-espionagem-chinesa-em-crise-que-atinge-20261206",
+      "titulo": "Chefe da CIA aponta riscos de espionagem chinesa em crise que atinge a Nvidia",
+      "subtitulo": "Em pronunciamento sobre o caso Alice Huang, John Ratcliffe destacou a legislação de cooperação de Pequim e cobrou transparência de Jensen Huang.",
+      "resumo": "Durante fórum de segurança na Califórnia, o chefe da CIA, John Ratcliffe, abordou a crise da Nvidia e declarou que a legislação da China força cooperação com agências estatais. O executivo Jensen Huang foi cobrado por não relatar relacionamento com empresária investigada.",
+      "categoria": "seguranca",
+      "tags": [
+        "nvidia",
+        "espionagem",
+        "inteligência artificial",
+        "cia",
+        "chips",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-06T18:07:46.031Z",
+      "tempoLeitura": 3,
+      "destaque": 8.79,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/Q8XaKXa71mhnkRVhIXWqz_FzPus=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/r/D/oR21DxRBunT0TO42aHYQ/fotojet-44-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/06/nvidia-alice-huang-chefe-da-cia.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/06/pro/chefe-da-cia-cita-lei-chinesa-ao-comentar-suspeitas-no-caso-nvidia"
+        }
+      ],
+      "chave": [
+        "chefe",
+        "cia",
+        "comentar",
+        "caso",
+        "nvidia",
+        "cita",
+        "lei",
+        "chinesa",
+        "suspeitas",
+        "alice",
+        "huang",
+        "chineses",
+        "obrigados",
+        "compartilhar",
+        "informacoes",
+        "pequim"
+      ],
+      "entidades": [
+        "cia",
+        "nvidia",
+        "alice",
+        "huang",
+        "pequim"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/06/nvidia-alice-huang-chefe-da-cia.ghtml",
+        "https://olhardigital.com.br/2026/12/06/pro/chefe-da-cia-cita-lei-chinesa-ao-comentar-suspeitas-no-caso-nvidia"
+      ]
+    },
+    {
+      "slug": "cancelamento-do-steam-next-fest-de-fevereiro-desorganiza-planos-e-20261206",
+      "titulo": "Cancelamento do Steam Next Fest de fevereiro desorganiza planos e finanças de estúdios independentes",
+      "subtitulo": "A Valve suspendeu a edição de demonstrações alegando excesso de projetos para análise, gerando críticas sobre a proliferação de jogos gerados por IA e a vulnerabilidade do setor independente.",
+      "resumo": "A decisão da Valve de cancelar a edição de fevereiro do Steam Next Fest pegou desenvolvedores independentes de surpresa, comprometendo orçamentos e lançamentos em meio ao aumento exponencial de demonstrações enviadas à plataforma.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "steam",
+        "valve",
+        "steam next fest",
+        "desenvolvimento de jogos",
+        "jogos independentes"
+      ],
+      "publicadoEm": "2026-12-06T13:05:53.097Z",
+      "tempoLeitura": 4,
+      "destaque": 5.88,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Steam_machine_front.jpg/1280px-Steam_machine_front.jpg",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive"
+        }
+      ],
+      "chave": [
+        "steam",
+        "canceled",
+        "next",
+        "fest",
+        "leaves",
+        "indie",
+        "developers",
+        "scrambling",
+        "survive"
+      ],
+      "entidades": [
+        "next",
+        "fest",
+        "steam"
+      ],
+      "urls": [
+        "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive"
+      ]
+    },
+    {
+      "slug": "etsy-enfrenta-debandada-de-artesaos-apos-autorizar-uso-de-conteudos-20261206",
+      "titulo": "Etsy enfrenta debandada de artesãos após autorizar uso de conteúdos para treinar IA",
+      "subtitulo": "Novas regras de uso permitem treinar modelos de aprendizado de máquina com criações de vendedores, motivando protestos e fechamento de lojas antes do Natal.",
+      "resumo": "Criadores e pequenas empresas estão encerrando suas lojas no marketplace Etsy após uma atualização contratual permitir que a plataforma e parceiros utilizem seus trabalhos no treinamento de inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "etsy",
+        "inteligencia artificial",
+        "comercio eletronico",
+        "direitos autorais",
+        "artesaos"
+      ],
+      "publicadoEm": "2026-12-06T09:05:43.645Z",
+      "tempoLeitura": 3,
+      "destaque": 5.84,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c717b22b295c8cd9ac9f414fe76eeead52245385/36_26_4024_3221/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+        }
+      ],
+      "chave": [
+        "stab",
+        "back",
+        "sellers",
+        "close",
+        "shops",
+        "etsy",
+        "key",
+        "christmas",
+        "period",
+        "ai",
+        "policy"
+      ],
+      "entidades": [
+        "sellers",
+        "etsy",
+        "christmas"
+      ],
+      "urls": [
+        "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+      ]
+    },
     {
       "slug": "balanco-dos-jogos-em-2026-reune-recordes-disputas-entre-consoles-e-20261205",
       "titulo": "Balanço dos jogos em 2026 reúne recordes, disputas entre consoles e debate sobre IA",

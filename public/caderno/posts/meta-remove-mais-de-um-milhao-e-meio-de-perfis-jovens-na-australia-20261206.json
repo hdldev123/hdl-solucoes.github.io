@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "meta-remove-mais-de-um-milhao-e-meio-de-perfis-jovens-na-australia-20261206",
+  "titulo": "Meta remove mais de um milhão e meio de perfis jovens na Australia",
+  "subtitulo": "Balanço divulgado pela dona do Facebook e do Instagram aponta ações para cumprir lei pioneira que restringe redes sociais para menores de dezesseis anos.",
+  "resumo": "A Meta informou a exclusão de mais de um milhão e meio de contas pertencentes a menores de dezesseis anos na Austrália, após a implementação de uma legislação federal rigorosa no país.",
+  "categoria": "seguranca",
+  "tags": [
+    "meta",
+    "australia",
+    "redes sociais",
+    "legislacao",
+    "seguranca"
+  ],
+  "publicadoEm": "2026-12-07T00:07:11.685Z",
+  "atualizadoEm": "2026-12-07T00:07:11.685Z",
+  "tempoLeitura": 3,
+  "palavras": 405,
+  "pontosChave": [
+    "Mais de um milhão e meio de perfis foram bloqueados.",
+    "A lei australiana exige idade mínima de dezesseis anos.",
+    "A Meta utilizou inteligência artificial para detecção.",
+    "Governos de outras regiões acompanham o desfecho."
+  ],
+  "secoes": [
+    {
+      "titulo": "Balanço de remoções na Oceania",
+      "paragrafos": [
+        "A proprietária do Facebook e do Instagram comunicou a eliminação de um montante superior a um milhão e meio de perfis ligados a jovens com menos de dezesseis anos em território australiano. O relatório oficial da corporação detalha que o bloqueio massivo ocorreu desde o início da vigência de uma normativa governamental inédita no mundo, estabelecida para limitar o acesso digital de menores de idade.",
+        "A legislação em questão entrou em vigor no mês de dezembro do ano anterior. Desde então, o governo local tem cobrado das corporações de tecnologia um posicionamento mais enérgico para impedir o uso contínuo das plataformas digitais por essa parcela etária, motivado por debates sobre o impacto prejudicial dos algoritmos no bem-estar físico e mental de crianças e adolescentes."
+      ]
+    },
+    {
+      "titulo": "Estratégias tecnológicas e pressões",
+      "paragrafos": [
+        "Para cumprir as exigências legais, a companhia declarou ter intensificado o emprego de ferramentas baseadas em inteligência artificial com o objetivo de identificar proativamente os usuários que desrespeitam o limite de idade. Além disso, foram introduzidos canais simplificados para que os responsáveis possam relatar infrações, somados a barreiras destinadas a dificultar a criação de novas contas por indivíduos recém-excluídos.",
+        "Segundo Antigone Davis, executiva global de segurança da corporação, a empresa continuará executando melhorias operacionais e mantendo a transparência em relação aos avanços obtidos. A medida na Austrália transfere inteiramente a responsabilidade de fiscalização para as companhias detentoras dos serviços, isentando pais e filhos de penalidades financeiras caso as regras sejam burladas."
+      ]
+    },
+    {
+      "titulo": "Cenário internacional de regulação",
+      "paragrafos": [
+        "O movimento regulatório australiano atrai a atenção de diversas nações que avaliam impor restrições semelhantes em seus mercados internos. Enquanto autoridades defendem a necessidade de blindar os mais jovens contra conteúdos inadequados e mecanismos nocivos, as corporações de tecnologia questionam a real eficácia e a viabilidade técnica de impor barreiras etárias rígidas no ambiente digital.",
+        "Em contrapartida, tribunais de outras regiões começam a analisar os limites constitucionais de proibições similares. Na França, por exemplo, magistrados barraram parcialmente uma proposta voltada a restringir o acesso digital de menores de quinze anos, apontando conflitos com garantias fundamentais como a liberdade de expressão e a privacidade dos cidadãos."
+      ]
+    }
+  ],
+  "porQueImporta": "O rigor regulatório implementado na Austrália e a resposta das gigantes tecnológicas estabelecem um precedente relevante para a discussão global sobre a proteção de menores na internet. Para o mercado corporativo e desenvolvedores de software, o cenário exige o aprimoramento constante de tecnologias de verificação de identidade e conformidade legal, antecipando tendências que podem influenciar futuras diretrizes regulatórias em solo brasileiro e em outras jurisdições.",
+  "assuntosImagem": [
+    "Meta (company)",
+    "Social media",
+    "Regulation of algorithms"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/o1oDwmd9ZbJX-bBao5TdisSVkdY=/1250x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/T/j/ib6mAdRpGV20EtBUDYjQ/celular.jpg",
+    "largura": 1250,
+    "altura": 702,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/06/meta-remove-mais-de-15-milhao-de-contas-de-menores-na-australia-apos-proibicao-de-redes-sociais.ghtml",
+      "titulo": "Meta remove mais de 1,5 milhão de contas de menores na Austrália após proibição de redes sociais",
+      "publicadoEm": "2026-12-06T10:54:21.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/06/internet-e-redes-sociais/meta-remove-1-5-milhao-de-contas-de-adolescentes-na-australia-apos-proibicao",
+      "titulo": "Meta remove 1,5 milhão de contas de adolescentes na Austrália após proibição",
+      "publicadoEm": "2026-12-06T19:13:27.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-07T00:07:11.685Z"
+  }
+}
