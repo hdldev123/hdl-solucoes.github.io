@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-08T11:04:22.357Z",
-  "proximaAtualizacao": "2026-12-08T15:05:00.000Z",
+  "atualizadoEm": "2026-12-08T15:04:56.760Z",
+  "proximaAtualizacao": "2026-12-08T19:05:00.000Z",
   "posts": [
+    {
+      "slug": "reino-unido-define-data-para-proibir-redes-sociais-para-menores-de-20261208",
+      "titulo": "Reino Unido define data para proibir redes sociais para menores de dezesseis anos",
+      "subtitulo": "Governo britânico fixa prazo para grandes plataformas bloquearem usuários mais jovens, transferindo a responsabilidade de fiscalização para as empresas de tecnologia.",
+      "resumo": "O governo do Reino Unido estabeleceu que a proibição do uso de redes sociais por menores de dezesseis anos entrará em vigor em vinte e seis de maio do próximo ano, sob a supervisão do regulador Ofcom.",
+      "categoria": "negocios",
+      "tags": [
+        "redes sociais",
+        "regulamentação",
+        "reino unido",
+        "segurança online"
+      ],
+      "publicadoEm": "2026-12-08T15:04:56.760Z",
+      "tempoLeitura": 2,
+      "destaque": 10.4,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/14e9/live/a2dfedd0-f300-11f1-99a1-253766e7ad8b.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248"
+        }
+      ],
+      "chave": [
+        "social",
+        "media",
+        "under-16s",
+        "uk",
+        "gives",
+        "giants",
+        "until",
+        "26",
+        "boot",
+        "seven",
+        "key",
+        "questions",
+        "ban",
+        "banned"
+      ],
+      "entidades": [
+        "under-16s",
+        "unido"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+        "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248"
+      ]
+    },
     {
       "slug": "telescopio-espacial-roman-da-nasa-revela-primeiras-imagens-cosmicas-20261208",
       "titulo": "Telescópio Espacial Roman da NASA revela primeiras imagens cósmicas de alta resolução",
