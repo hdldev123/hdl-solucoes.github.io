@@ -1,8 +1,90 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-08T15:04:56.760Z",
-  "proximaAtualizacao": "2026-12-08T19:05:00.000Z",
+  "atualizadoEm": "2026-12-08T19:07:14.298Z",
+  "proximaAtualizacao": "2026-12-08T23:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-lanca-modelo-nano-banana-3-com-edicao-precisa-e-fundos-20261208",
+      "titulo": "Google lança modelo Nano Banana 3 com edição precisa e fundos transparentes",
+      "subtitulo": "Nova tecnologia de geração visual chega ao Gemini, à Busca e ao Google Flow, trazendo exportação em camadas, suporte a tipografia e ampliação em até 8K.",
+      "resumo": "O Google anunciou o modelo de imagem Nano Banana 3, integrado ao Gemini, à Busca e ao Google Flow, oferecendo edição precisa de objetos, fundos transparentes e controle de consistência visual.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google",
+        "gemini",
+        "google flow",
+        "design visual",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-08T19:07:14.298Z",
+      "tempoLeitura": 3,
+      "destaque": 40.92,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/NB3Flow_Thumbnail.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3"
+        },
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search"
+        },
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app"
+        }
+      ],
+      "chave": [
+        "nano",
+        "banana",
+        "google",
+        "image",
+        "lanca",
+        "model",
+        "layers",
+        "images",
+        "imagens",
+        "ai",
+        "generator",
+        "match",
+        "custom",
+        "style",
+        "unveils",
+        "supporting",
+        "transparency",
+        "adds",
+        "take",
+        "pro",
+        "editing",
+        "generate",
+        "transparent",
+        "permite"
+      ],
+      "entidades": [
+        "nano",
+        "banana",
+        "google",
+        "flow",
+        "search",
+        "gemini"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3",
+        "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+        "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app",
+        "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers",
+        "https://tecnoblog.net/noticias/google-lanca-nano-banana-3-que-agora-permite-editar-objetos-separadamente",
+        "https://canaltech.com.br/inteligencia-artificial/google-lanca-nano-banana-3-com-edicao-de-imagens-mais-precisa-e-novos-recursos",
+        "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+        "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers",
+        "https://olhardigital.com.br/2026/12/08/inteligencia-artificial/google-lanca-nano-banana-3-ia-que-tambem-edita-imagens",
+        "https://www.engadget.com/2339490/google-nano-banana-3-can-generate-transparent-images"
+      ]
+    },
     {
       "slug": "reino-unido-define-data-para-proibir-redes-sociais-para-menores-de-20261208",
       "titulo": "Reino Unido define data para proibir redes sociais para menores de dezesseis anos",
