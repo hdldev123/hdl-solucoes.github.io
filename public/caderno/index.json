@@ -1,8 +1,84 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-08T19:07:14.298Z",
-  "proximaAtualizacao": "2026-12-08T23:05:00.000Z",
+  "atualizadoEm": "2026-12-08T23:04:57.616Z",
+  "proximaAtualizacao": "2026-12-09T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "eua-ampliam-acusacao-de-contrabando-bilionario-de-chips-da-nvidia-20261208",
+      "titulo": "EUA ampliam acusação de contrabando bilionário de chips da Nvidia para a China",
+      "subtitulo": "Departamento de Justiça inclui novo empresário em processo que envolve cofundador da Supermicro e desvio de servidores com GPUs de ponta para a Megaspeed.",
+      "resumo": "Promotores dos Estados Unidos incluíram um novo réu no caso sobre o desvio de aproximadamente 2,5 bilhões de dólares em servidores equipados com chips da Nvidia para a China, intensificando a crise que envolve fornecedores e a empresa de Cingapura Megaspeed.",
+      "categoria": "hardware",
+      "tags": [
+        "nvidia",
+        "supermicro",
+        "hardware",
+        "inteligencia artificial",
+        "estados unidos",
+        "chips"
+      ],
+      "publicadoEm": "2026-12-08T23:04:57.616Z",
+      "tempoLeitura": 3,
+      "destaque": 18.57,
+      "imagem": {
+        "url": "https://image.theregister.com/5315404.jpg?imageId=5315404&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed"
+        }
+      ],
+      "chave": [
+        "megaspeed",
+        "doj",
+        "nvidia",
+        "chip",
+        "smuggling",
+        "charges",
+        "links",
+        "alleged",
+        "us",
+        "men",
+        "diverting",
+        "gpus",
+        "sell",
+        "exec",
+        "worked",
+        "allegedly",
+        "redirecting",
+        "chips",
+        "china",
+        "adds",
+        "associate",
+        "supermicro",
+        "case"
+      ],
+      "entidades": [
+        "doj",
+        "megaspeed",
+        "nvidia",
+        "gpus",
+        "china",
+        "supermicro",
+        "eua"
+      ],
+      "urls": [
+        "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388",
+        "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+        "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed",
+        "https://www.engadget.com/2339856/doj-charges-exec-who-worked-with-megaspeed-for-allegedly-redirecting-nvidia-chips-to-china"
+      ]
+    },
     {
       "slug": "google-lanca-modelo-nano-banana-3-com-edicao-precisa-e-fundos-20261208",
       "titulo": "Google lança modelo Nano Banana 3 com edição precisa e fundos transparentes",
