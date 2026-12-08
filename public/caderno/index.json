@@ -1,8 +1,89 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-07T22:10:51.967Z",
-  "proximaAtualizacao": "2026-12-08T09:05:00.000Z",
+  "atualizadoEm": "2026-12-08T11:04:22.357Z",
+  "proximaAtualizacao": "2026-12-08T15:05:00.000Z",
   "posts": [
+    {
+      "slug": "telescopio-espacial-roman-da-nasa-revela-primeiras-imagens-cosmicas-20261208",
+      "titulo": "Telescópio Espacial Roman da NASA revela primeiras imagens cósmicas de alta resolução",
+      "subtitulo": "Novo observatório espacial combina campo de visão ultraplo e alta profundidade para revolucionar a astronomia e a busca por exoplanetas",
+      "resumo": "A NASA divulgou as primeiras sete imagens capturadas pelo Telescópio Espacial Nancy Grace Roman, demonstrando sua capacidade única de abranger grandes áreas do céu com alta definição e iniciar investigações sobre matéria escura e energia escura.",
+      "categoria": "ciencia",
+      "tags": [
+        "nasa",
+        "telescópio",
+        "astronomia",
+        "espaço",
+        "ciência"
+      ],
+      "publicadoEm": "2026-12-08T11:04:22.357Z",
+      "tempoLeitura": 3,
+      "destaque": 24.28,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/2000x1244-1152x648-1796695395.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/nasas-roman-telescope-opens-its-eyes-to-an-infinitude-of-galactic-wonders"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/science/2026/12/08/nasas-nancy-grace-roman-space-telescope-already-works-really-really-well/5315189"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos"
+        }
+      ],
+      "chave": [
+        "roman",
+        "telescope",
+        "nasa",
+        "space",
+        "first",
+        "images",
+        "nancy",
+        "grace",
+        "here",
+        "photos",
+        "opens",
+        "eyes",
+        "infinitude",
+        "galactic",
+        "wonders",
+        "usher",
+        "era",
+        "astronomy",
+        "incredible",
+        "already",
+        "works",
+        "really",
+        "well"
+      ],
+      "entidades": [
+        "nasa",
+        "roman",
+        "space",
+        "telescope",
+        "first",
+        "images",
+        "usher",
+        "era",
+        "astronomy",
+        "nancy",
+        "grace",
+        "espacial"
+      ],
+      "urls": [
+        "https://arstechnica.com/space/2026/12/nasas-roman-telescope-opens-its-eyes-to-an-infinitude-of-galactic-wonders",
+        "https://www.theregister.com/science/2026/12/08/nasas-nancy-grace-roman-space-telescope-already-works-really-really-well/5315189",
+        "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+        "https://www.wired.com/story/nasas-first-roman-space-telescope-images-new-era-astronomy",
+        "https://www.engadget.com/2338864/the-first-images-from-the-nancy-grace-roman-space-telescope-are-incredible"
+      ]
+    },
     {
       "slug": "new-york-times-anuncia-a-compra-da-rede-social-letterboxd-por-us-330-20261207",
       "titulo": "New York Times anuncia a compra da rede social Letterboxd por US$ 330 milhões",
