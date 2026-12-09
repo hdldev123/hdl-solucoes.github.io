@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-09T14:06:57.051Z",
-  "proximaAtualizacao": "2026-12-09T18:05:00.000Z",
+  "atualizadoEm": "2026-12-09T19:05:47.351Z",
+  "proximaAtualizacao": "2026-12-09T23:05:00.000Z",
   "posts": [
+    {
+      "slug": "assinatura-eletronica-do-gov-br-alcanca-300-milhoes-de-documentos-em-20261209",
+      "titulo": "Assinatura eletrônica do Gov.br alcança 300 milhões de documentos em 2026",
+      "subtitulo": "Ferramenta gratuita do governo federal registrou avanço de quase 40% em relação ao ano anterior e acumula mais de 700 milhões de validações desde 2021.",
+      "resumo": "A ferramenta de assinatura digital do Gov.br atingiu a marca de 300 milhões de documentos assinados em 2026. Gratuito e com validade jurídica, o recurso já acumula mais de 700 milhões de utilizações desde 2021, consolidando-se como o serviço mais demandado da plataforma federal.",
+      "categoria": "seguranca",
+      "tags": [
+        "gov.br",
+        "assinatura digital",
+        "governo digital",
+        "seguranca digital",
+        "servicos publicos"
+      ],
+      "publicadoEm": "2026-12-09T19:05:47.351Z",
+      "tempoLeitura": 4,
+      "destaque": 13.9,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/09/como-criar-uma-conta-gov-com-nivel-aumentado-pelo-celular.jpeg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/gov-br-registra-300-milhoes-de-documentos-assinados-so-em-2026"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/servico-digital-do-governo-mais-utilizado-assinatura-govbr-bate-recorde-e-chega-a-300-milhoes-de-documentos-assinados-em-2026.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/assinatura-gov-br-ja-chega-a-300-milhoes-de-documentos-em-2026"
+        }
+      ],
+      "chave": [
+        "gov",
+        "br",
+        "300",
+        "milhoes",
+        "documentos",
+        "2026",
+        "assinados",
+        "assinatura",
+        "chega",
+        "registra",
+        "servico",
+        "digital",
+        "governo",
+        "utilizado",
+        "bate",
+        "recorde"
+      ],
+      "entidades": [
+        "gov.br"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/gov-br-registra-300-milhoes-de-documentos-assinados-so-em-2026",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/servico-digital-do-governo-mais-utilizado-assinatura-govbr-bate-recorde-e-chega-a-300-milhoes-de-documentos-assinados-em-2026.ghtml",
+        "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/assinatura-gov-br-ja-chega-a-300-milhoes-de-documentos-em-2026"
+      ]
+    },
     {
       "slug": "google-revela-buscas-em-alta-em-2026-no-brasil-com-destaque-para-copa-20261209",
       "titulo": "Google revela buscas em alta em 2026 no Brasil com destaque para Copa, eleições e Claude",
