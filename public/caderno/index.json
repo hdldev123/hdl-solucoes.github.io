@@ -1,8 +1,74 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-09T19:05:47.351Z",
-  "proximaAtualizacao": "2026-12-09T23:05:00.000Z",
+  "atualizadoEm": "2026-12-09T23:05:25.999Z",
+  "proximaAtualizacao": "2026-12-10T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "estoque-do-iphone-duo-se-normaliza-no-varejo-em-meio-a-provocacoes-da-20261209",
+      "titulo": "Estoque do iPhone Duo se normaliza no varejo em meio a provocações da Samsung",
+      "subtitulo": "Após atrasos na estreia e relatos de telas trincadas, fornecimento do dobrável da Apple dá sinais de melhora enquanto a rival ironiza o aparelho em anúncios.",
+      "resumo": "A disponibilidade do iPhone Duo começa a crescer no varejo após semanas de escassez e queixas de telas rachadas. Ao mesmo tempo, a Samsung intensifica a disputa comercial ao divulgar peças publicitárias que exploram os defeitos do celular dobrável da Apple para promover o Galaxy Z Fold 8.",
+      "categoria": "mobile",
+      "tags": [
+        "iphone duo",
+        "apple",
+        "samsung",
+        "galaxy z fold 8",
+        "smartphones dobraveis"
+      ],
+      "publicadoEm": "2026-12-09T23:05:25.999Z",
+      "tempoLeitura": 4,
+      "destaque": 14.59,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Samsung_Galaxy_Fold.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "inteira"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/samsung-provoca-apple-ao-mostrar-tela-do-iphone-duo-rachando-em-comerciais-do-fold-8"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/samsung-tira-sarro-de-tela-rachada-do-iphone-duo-em-novo-comercial"
+        }
+      ],
+      "chave": [
+        "iphone",
+        "duo",
+        "samsung",
+        "able",
+        "get",
+        "holidays",
+        "tira",
+        "sarro",
+        "comercial",
+        "provoca",
+        "apple",
+        "mostrar",
+        "tela",
+        "rachando",
+        "comerciais",
+        "fold"
+      ],
+      "entidades": [
+        "iphone",
+        "duo",
+        "apple",
+        "fold",
+        "samsung"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all",
+        "https://canaltech.com.br/smartphone/samsung-provoca-apple-ao-mostrar-tela-do-iphone-duo-rachando-em-comerciais-do-fold-8",
+        "https://tecnoblog.net/noticias/samsung-tira-sarro-de-tela-rachada-do-iphone-duo-em-novo-comercial"
+      ]
+    },
     {
       "slug": "assinatura-eletronica-do-gov-br-alcanca-300-milhoes-de-documentos-em-20261209",
       "titulo": "Assinatura eletrônica do Gov.br alcança 300 milhões de documentos em 2026",
