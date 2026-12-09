@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-09T09:08:47.789Z",
-  "proximaAtualizacao": "2026-12-09T13:05:00.000Z",
+  "atualizadoEm": "2026-12-09T14:06:57.051Z",
+  "proximaAtualizacao": "2026-12-09T18:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-revela-buscas-em-alta-em-2026-no-brasil-com-destaque-para-copa-20261209",
+      "titulo": "Google revela buscas em alta em 2026 no Brasil com destaque para Copa, eleições e Claude",
+      "subtitulo": "Retrospectiva do buscador mapeia tópicos com maior aceleração de interesse no país, destacando disputas políticas, torneio esportivo e o avanço da inteligência artificial da Anthropic.",
+      "resumo": "Levantamento anual do Google aponta os termos que mais ganharam interesse dos brasileiros em 2026, com Copa do Mundo no topo e a IA Claude entre os principais assuntos.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "claude",
+        "inteligência artificial",
+        "tendências",
+        "anthropic"
+      ],
+      "publicadoEm": "2026-12-09T14:06:57.051Z",
+      "tempoLeitura": 4,
+      "destaque": 8.8,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/LsktSlXwZI7rCnEKx4M9V9nUS5E=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/A/DThtp8T627cdckUwniXA/fotojet-31-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/copa-do-mundo-eleicoes-claude-e-six-seven-google-divulga-os-assuntos-que-bombaram-no-brasil-em-2026.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/eleicoes-claude-e-meme-six-seven-estao-entre-buscas-em-alta-no-google-em-2026"
+        }
+      ],
+      "chave": [
+        "eleicoes",
+        "claude",
+        "google",
+        "2026",
+        "meme",
+        "six-seven",
+        "estao",
+        "buscas",
+        "alta",
+        "copa",
+        "mundo",
+        "six",
+        "seven",
+        "divulga",
+        "assuntos",
+        "bombaram",
+        "brasil"
+      ],
+      "entidades": [
+        "claude",
+        "google",
+        "mundo",
+        "brasil",
+        "copa"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/copa-do-mundo-eleicoes-claude-e-six-seven-google-divulga-os-assuntos-que-bombaram-no-brasil-em-2026.ghtml",
+        "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/eleicoes-claude-e-meme-six-seven-estao-entre-buscas-em-alta-no-google-em-2026"
+      ]
+    },
     {
       "slug": "anthropic-bloqueia-o-claude-para-impedir-pesquisas-sobre-quebra-de-20261209",
       "titulo": "Anthropic bloqueia o Claude para impedir pesquisas sobre quebra de criptografia",
