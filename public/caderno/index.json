@@ -1,8 +1,71 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-08T23:04:57.616Z",
-  "proximaAtualizacao": "2026-12-09T09:05:00.000Z",
+  "atualizadoEm": "2026-12-09T09:08:47.789Z",
+  "proximaAtualizacao": "2026-12-09T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "anthropic-bloqueia-o-claude-para-impedir-pesquisas-sobre-quebra-de-20261209",
+      "titulo": "Anthropic bloqueia o Claude para impedir pesquisas sobre quebra de criptografia",
+      "subtitulo": "Empresa atualiza diretrizes e modelos para barrar o uso da inteligência artificial na exploração de vulnerabilidades de segurança na internet",
+      "resumo": "A Anthropic implementou novas travas de segurança em seus modelos Claude para proibir o uso da inteligência artificial na pesquisa e criação de métodos para quebrar sistemas de criptografia na internet, após alertas emitidos em conjunto com a OpenAI e agências governamentais.",
+      "categoria": "seguranca",
+      "tags": [
+        "anthropic",
+        "claude",
+        "segurança",
+        "criptografia",
+        "inteligência artificial"
+      ],
+      "publicadoEm": "2026-12-09T09:08:47.789Z",
+      "tempoLeitura": 3,
+      "destaque": 21.63,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/731a/live/ccf61890-f366-11f1-b5f2-afd0b4b64059.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+        }
+      ],
+      "chave": [
+        "anthropic",
+        "claude",
+        "crack",
+        "encryption",
+        "blocks",
+        "research",
+        "bans",
+        "used",
+        "systems",
+        "cybersecurity",
+        "use",
+        "vulnerabilities",
+        "widely",
+        "ai",
+        "security",
+        "using",
+        "chatbot"
+      ],
+      "entidades": [
+        "claude"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption",
+        "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+        "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption"
+      ]
+    },
     {
       "slug": "eua-ampliam-acusacao-de-contrabando-bilionario-de-chips-da-nvidia-20261208",
       "titulo": "EUA ampliam acusação de contrabando bilionário de chips da Nvidia para a China",
