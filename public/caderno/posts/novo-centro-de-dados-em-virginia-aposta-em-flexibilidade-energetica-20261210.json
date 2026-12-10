@@ -1,0 +1,75 @@
+{
+  "versao": 1,
+  "slug": "novo-centro-de-dados-em-virginia-aposta-em-flexibilidade-energetica-20261210",
+  "titulo": "Novo centro de dados em Virgínia aposta em flexibilidade energética",
+  "subtitulo": "Projeto conjunto da Nvidia e da Emerald AI planeja reduzir demanda elétrica em momentos de pico na rede.",
+  "resumo": "Um centro de dados em Manassas, Virgínia, desenvolvido por Nvidia e Emerald AI, testará um modo de economia de energia para aliviar a rede elétrica em momentos de pico operacional.",
+  "categoria": "ia",
+  "tags": [
+    "energia",
+    "inteligência artificial",
+    "infraestrutura",
+    "sustentabilidade"
+  ],
+  "publicadoEm": "2026-12-10T13:04:33.857Z",
+  "atualizadoEm": "2026-12-10T13:04:33.857Z",
+  "tempoLeitura": 3,
+  "palavras": 490,
+  "pontosChave": [
+    "Centro de dados Aurora reduzirá eletricidade em 20% quando a rede estiver sobrecarregada.",
+    "Software da Emerald AI gerencia cargas de computação em vez de acionar geradores a diesel.",
+    "Iniciativa busca amenizar o impacto de instalações de inteligência artificial na infraestrutura elétrica."
+  ],
+  "secoes": [
+    {
+      "titulo": "Inovação na gestão de energia",
+      "paragrafos": [
+        "Com previsão de funcionamento total para 2027, o centro de dados Aurora, localizado em Manassas, no estado norte-americano da Virgínia, foi projetado para diminuir sua demanda elétrica em aproximadamente vinte por cento sempre que a rede da região enfrentar sobrecarga. Ao contrário de instalações tradicionais de inteligência artificial que mantêm o consumo no limite máximo para gerar o maior volume de tokens por segundo, esta unidade busca operar em sincronia com as necessidades das concessionárias de energia.",
+        "O projeto é fruto de uma colaboração entre a Nvidia e a startup Emerald AI, baseada em Washington. Quando o operador regional da rede elétrica emitir sinais de estresse no sistema, a instalação diminuirá o consumo automaticamente. Em vez de recorrer a geradores a diesel de backup, a estratégia consiste em retardar, pausar ou atrasar cargas de trabalho computacionais específicas.",
+        "Christopher Callaghan, chefe de inovação aplicada da operadora PJM Interconnection, afirmou que a região precisa de todos os megawatts disponíveis e que iniciativas piloto como esta são incentivadas para comprovar a viabilidade técnica em larga escala."
+      ]
+    },
+    {
+      "titulo": "Orquestração inteligente de cargas",
+      "paragrafos": [
+        "Para reduzir o consumo sem prejudicar o desempenho esperado pelos usuários, o sistema utiliza um software desenvolvido pela Emerald AI chamado Conductor. A ferramenta atua de forma semelhante a um maestro, categorizando e prevendo a sensibilidade de cada tipo de carga computacional antes de decidir quais processos devem ser desacelerados.",
+        "Tarefas sensíveis ao fator tempo, como interações com chatbots que exigem respostas instantâneas, não sofrem paralisações. Por outro lado, cargas consideradas flexíveis, a exemplo de treinamentos de modelos, ajustes finos e inferências em lotes, podem ser temporariamente pausadas ou ter o fornecimento de energia limitado em determinadas unidades de processamento gráfico.",
+        "Ayse Coskun, cientista-chefe da Emerald AI, explicou que o objetivo é equilibrar a redução de potência com o mínimo de impacto na performance computacional, mantendo tanto o cliente quanto a concessionária de energia satisfeitos."
+      ]
+    },
+    {
+      "titulo": "Cenário e desafios locais",
+      "paragrafos": [
+        "A escolha da Virgínia para o teste não ocorreu por acaso. A região abriga a maior concentração de centros de dados dos Estados Unidos, setor responsável por uma parcela expressiva do consumo elétrico estadual. A expansão acelerada dessas instalações tem gerado debates e preocupações entre moradores e organizações comunitárias locais, que apontam problemas relacionados ao uso de recursos, ruído e pressões sobre as tarifas de eletricidade.",
+        "Representantes de conselhos de uso do solo enxergam a flexibilidade energética como um avanço importante em comparação com o uso tradicional de geradores ruidosos e poluentes durante os picos de demanda. O desempenho do centro de dados Aurora será monitorado de perto por autoridades e especialistas para avaliar se o modelo poderá servir de referência para futuros empreendimentos do setor tecnológico."
+      ]
+    }
+  ],
+  "porQueImporta": "A iniciativa demonstra uma abordagem alternativa para o fornecimento de energia em infraestruturas de inteligência artificial, conciliando a alta demanda computacional com a estabilidade das redes elétricas. Para o mercado e desenvolvedores, o sucesso de testes de flexibilidade pode influenciar futuras diretrizes de conexão à rede e mitigar impactos locais associados ao crescimento do setor.",
+  "assuntosImagem": [
+    "Data center",
+    "Nvidia",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://spectrum.ieee.org/media-library/two-large-industrial-buildings-with-flat-roofs-and-a-row-of-diesel-generators-running-the-length-of-one-of-the-buildings.jpg?id=68830549&width=1200&height=600&coordinates=0%2C168%2C0%2C169",
+    "largura": 1200,
+    "altura": 600,
+    "tipo": "image/jpeg",
+    "fonte": "IEEE Spectrum"
+  },
+  "fontes": [
+    {
+      "nome": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+      "titulo": "New Data Center Demos an Energy-Saving Mode",
+      "publicadoEm": "2026-12-09T14:00:01.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-10T13:04:33.857Z"
+  }
+}

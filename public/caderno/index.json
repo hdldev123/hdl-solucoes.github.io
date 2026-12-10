@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-10T09:04:24.683Z",
-  "proximaAtualizacao": "2026-12-10T13:05:00.000Z",
+  "atualizadoEm": "2026-12-10T13:04:33.857Z",
+  "proximaAtualizacao": "2026-12-10T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "novo-centro-de-dados-em-virginia-aposta-em-flexibilidade-energetica-20261210",
+      "titulo": "Novo centro de dados em Virgínia aposta em flexibilidade energética",
+      "subtitulo": "Projeto conjunto da Nvidia e da Emerald AI planeja reduzir demanda elétrica em momentos de pico na rede.",
+      "resumo": "Um centro de dados em Manassas, Virgínia, desenvolvido por Nvidia e Emerald AI, testará um modo de economia de energia para aliviar a rede elétrica em momentos de pico operacional.",
+      "categoria": "ia",
+      "tags": [
+        "energia",
+        "inteligência artificial",
+        "infraestrutura",
+        "sustentabilidade"
+      ],
+      "publicadoEm": "2026-12-10T13:04:33.857Z",
+      "tempoLeitura": 3,
+      "destaque": 10.84,
+      "imagem": {
+        "url": "https://spectrum.ieee.org/media-library/two-large-industrial-buildings-with-flat-roofs-and-a-row-of-diesel-generators-running-the-length-of-one-of-the-buildings.jpg?id=68830549&width=1200&height=600&coordinates=0%2C168%2C0%2C169",
+        "fonte": "IEEE Spectrum"
+      },
+      "fontes": [
+        {
+          "nome": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center"
+        }
+      ],
+      "chave": [
+        "data",
+        "center",
+        "capture",
+        "demos",
+        "energy-saving",
+        "mode"
+      ],
+      "entidades": [
+        "data",
+        "center",
+        "demos",
+        "energy-saving",
+        "mode",
+        "virginia"
+      ],
+      "urls": [
+        "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+        "https://www.theverge.com/tech/1048448/data-center-photography-stephen-voss"
+      ]
+    },
     {
       "slug": "openai-revela-consumo-de-recursos-do-chatgpt-e-novas-ferramentas-para-20261210",
       "titulo": "OpenAI revela consumo de recursos do ChatGPT e novas ferramentas para agentes e segurança",
