@@ -1,8 +1,80 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-10T13:04:33.857Z",
-  "proximaAtualizacao": "2026-12-10T17:05:00.000Z",
+  "atualizadoEm": "2026-12-10T17:06:02.931Z",
+  "proximaAtualizacao": "2026-12-10T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "the-game-awards-2026-movimenta-a-industria-com-expectativas-de-20261210",
+      "titulo": "The Game Awards 2026 movimenta a indústria com expectativas de grandes anúncios e trailers",
+      "subtitulo": "Cerimônia desta quinta-feira reúne disputas intensas pelo prêmio máximo e expectativa por novidades de franquias renomadas da indústria de jogos eletrônicos",
+      "resumo": "A edição de 2026 do The Game Awards promete revelar trailers inéditos, atualizações de projetos de peso e disputas acirradas pelo título de Jogo do Ano em Los Angeles.",
+      "categoria": "ia",
+      "tags": [
+        "the game awards",
+        "jogos",
+        "industria",
+        "trailers",
+        "lancamentos"
+      ],
+      "publicadoEm": "2026-12-10T17:06:02.931Z",
+      "tempoLeitura": 2,
+      "destaque": 12.84,
+      "imagem": {
+        "url": "https://img.odcdn.com.br/wp-content/uploads/2026/12/Kingdom-Hearts-4-Square-Enix-1.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/the-game-awards-2026-jogos-novos-que-devem-aparecer"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/10/games-e-consoles/kingdom-hearts-4-marvel-rivals-trailers-tga-2026"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2341735/the-game-awards-2026-live-blog"
+        }
+      ],
+      "chave": [
+        "game",
+        "awards",
+        "2026",
+        "live",
+        "updates",
+        "winners",
+        "whether",
+        "gta",
+        "nab",
+        "goty",
+        "jogos",
+        "devem",
+        "aparecer",
+        "kingdom",
+        "hearts",
+        "marvel",
+        "rivals",
+        "podem",
+        "ganhar",
+        "trailers"
+      ],
+      "entidades": [
+        "game",
+        "awards",
+        "live",
+        "gta",
+        "goty",
+        "hearts",
+        "marvel",
+        "rivals"
+      ],
+      "urls": [
+        "https://canaltech.com.br/games/the-game-awards-2026-jogos-novos-que-devem-aparecer",
+        "https://olhardigital.com.br/2026/12/10/games-e-consoles/kingdom-hearts-4-marvel-rivals-trailers-tga-2026",
+        "https://www.engadget.com/2341735/the-game-awards-2026-live-blog"
+      ]
+    },
     {
       "slug": "novo-centro-de-dados-em-virginia-aposta-em-flexibilidade-energetica-20261210",
       "titulo": "Novo centro de dados em Virgínia aposta em flexibilidade energética",

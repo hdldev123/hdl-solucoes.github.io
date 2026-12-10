@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "the-game-awards-2026-movimenta-a-industria-com-expectativas-de-20261210",
+  "titulo": "The Game Awards 2026 movimenta a indústria com expectativas de grandes anúncios e trailers",
+  "subtitulo": "Cerimônia desta quinta-feira reúne disputas intensas pelo prêmio máximo e expectativa por novidades de franquias renomadas da indústria de jogos eletrônicos",
+  "resumo": "A edição de 2026 do The Game Awards promete revelar trailers inéditos, atualizações de projetos de peso e disputas acirradas pelo título de Jogo do Ano em Los Angeles.",
+  "categoria": "ia",
+  "tags": [
+    "the game awards",
+    "jogos",
+    "industria",
+    "trailers",
+    "lancamentos"
+  ],
+  "publicadoEm": "2026-12-10T17:06:02.931Z",
+  "atualizadoEm": "2026-12-10T17:06:02.931Z",
+  "tempoLeitura": 2,
+  "palavras": 362,
+  "pontosChave": [
+    "Cerimônia acontece nesta quinta-feira em Los Angeles com transmissão gratuita",
+    "Grand Theft Auto VI lidera as indicações gerais com nove nomeações",
+    "Registros indicam possíveis trailers de Kingdom Hearts 4 e Marvel Rivals",
+    "Expectativa por novidades de estúdios como CD Projekt RED e FromSoftware"
+  ],
+  "secoes": [
+    {
+      "titulo": "Disputa acirrada pelo prêmio principal e grande volume de indicações",
+      "paragrafos": [
+        "A edição de 2026 do evento comandado por Geoff Keighley traz uma competição intensa entre diversos títulos de peso na categoria máxima da noite. Entre os concorrentes ao prêmio de Jogo do Ano estão produções de grande destaque, colocando nomes consagrados e novas apostas lado a lado na decisão que coroa o melhor título do período.",
+        "O volume de indicações gerais é liderado por uma das produções mais aguardadas do mercado, que acumulou dezenas de nomeações em categorias variadas. Outros títulos de estúdios renomados também aparecem com força na premiação, refletindo a diversidade e o investimento pesado de desenvolvedoras em projetos de grande escala ao longo do ano."
+      ]
+    },
+    {
+      "titulo": "Registros oficiais alimentam expectativas por trailers inéditos",
+      "paragrafos": [
+        "Além da entrega dos troféus aos vencedores das trinta categorias, a principal atração da cerimônia costuma ser a exibição de materiais promocionais e prévias de produções futuras. Informações obtidas em sistemas internacionais de catalogação audiovisual apontam que propriedades ligadas a grandes marcas do entretenimento podem ganhar espaço na transmissão com conteúdos inéditos.",
+        "Entre os materiais identificados estão prévias relacionadas a sequências muito aguardadas por fãs de RPGs japoneses, além de atualizações de conteúdo para jogos competitivos multijogador. Registros de remakes de clássicos do passado também figuram entre os dados que movimentam as discussões nas comunidades virtuais antes mesmo do início do evento."
+      ]
+    },
+    {
+      "titulo": "Anúncios e projetos de estúdios renomados no radar",
+      "paragrafos": [
+        "Grandes estúdios poloneses e japoneses também entram nas apostas do público e da imprensa especializada para aparições surpresa durante o espetáculo. Há expectativas em torno de estúdios que desenvolvem continuações de trilogias famosas e novos projetos de propriedades intelectuais inéditas, que misturam elementos de combates desafiadores com universos futuristas ou mecânicas diferenciadas.",
+        "A transmissão oficial do evento ocorre no Peacock Theater, em Los Angeles, com opções de visualização em alta definição por meio de plataformas digitais na internet. A promessa é de uma noite repleta de exibições promocionais financiadas por grandes empresas do setor para divulgar seus próximos investimentos ao público global."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas, desenvolvedores e usuários no Brasil, a premiação serve como termômetro das principais tendências mercadológicas e tecnológicas do setor de entretenimento digital. A revelação de novos projetos e cronogramas de lançamento orienta o planejamento de estúdios e o interesse dos consumidores por hardware e software avançados nos próximos anos.",
+  "assuntosImagem": [
+    "The Game Awards",
+    "Geoff Keighley",
+    "Video game industry"
+  ],
+  "imagem": {
+    "url": "https://img.odcdn.com.br/wp-content/uploads/2026/12/Kingdom-Hearts-4-Square-Enix-1.jpg",
+    "largura": 2001,
+    "altura": 1127,
+    "tipo": "image/jpeg",
+    "fonte": "Olhar Digital"
+  },
+  "fontes": [
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/games/the-game-awards-2026-jogos-novos-que-devem-aparecer",
+      "titulo": "7 jogos novos que devem aparecer no The Game Awards 2026",
+      "publicadoEm": "2026-12-10T13:30:21.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/10/games-e-consoles/kingdom-hearts-4-marvel-rivals-trailers-tga-2026",
+      "titulo": "Kingdom Hearts 4 e Marvel Rivals podem ganhar novos trailers no The Game Awards 2026",
+      "publicadoEm": "2026-12-10T16:00:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2341735/the-game-awards-2026-live-blog",
+      "titulo": "The Game Awards 2026: Live updates on winners and whether GTA 6 will nab GOTY",
+      "publicadoEm": "2026-12-10T15:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-10T17:06:02.931Z"
+  }
+}
