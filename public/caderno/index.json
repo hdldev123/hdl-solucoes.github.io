@@ -1,8 +1,78 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-09T23:05:25.999Z",
-  "proximaAtualizacao": "2026-12-10T09:05:00.000Z",
+  "atualizadoEm": "2026-12-10T09:04:24.683Z",
+  "proximaAtualizacao": "2026-12-10T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-revela-consumo-de-recursos-do-chatgpt-e-novas-ferramentas-para-20261210",
+      "titulo": "OpenAI revela consumo de recursos do ChatGPT e novas ferramentas para agentes e segurança",
+      "subtitulo": "Estudo detalha gastos de energia e água por consulta, enquanto empresa lança endereços de e-mail para agentes e barreiras contra conteúdos violentos",
+      "resumo": "A OpenAI divulgou dados sobre o impacto ambiental do ChatGPT, apontando consumos médios de energia e água por resposta. Em paralelo, a companhia introduziu novas barreiras automatizadas para conversas com riscos de violência e liberou endereços de e-mail exclusivos para os agentes Dots.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "sustentabilidade",
+        "inteligencia artificial"
+      ],
+      "publicadoEm": "2026-12-10T09:04:24.683Z",
+      "tempoLeitura": 2,
+      "destaque": 13.88,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/0DF8JvbZYk2dFXopn_3FZQ5R65w=/1280x0/filters:format(jpeg)/https://thumbor.globoi.com/unsafe/fit-in/1280x720/s04.video.glbimg.com/deo/vi/55/20/992055",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/openai-chatgpt-consumo-agua-energia.ghtml"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/openai-cria-e-mail-proprio-para-agentes-chatgpt-dots-receberem-tarefas"
+        }
+      ],
+      "chave": [
+        "openai",
+        "chatgpt",
+        "interventions",
+        "conversations",
+        "involving",
+        "risk",
+        "violence",
+        "others",
+        "cria",
+        "e-mail",
+        "proprio",
+        "agentes",
+        "dots",
+        "receberem",
+        "tarefas",
+        "quanta",
+        "agua",
+        "energia",
+        "gasta",
+        "divulga",
+        "dados",
+        "impacto",
+        "ambiental",
+        "ia"
+      ],
+      "entidades": [
+        "openai",
+        "chatgpt",
+        "dots"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/openai-chatgpt-consumo-agua-energia.ghtml",
+        "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+        "https://canaltech.com.br/inteligencia-artificial/openai-cria-e-mail-proprio-para-agentes-chatgpt-dots-receberem-tarefas"
+      ]
+    },
     {
       "slug": "estoque-do-iphone-duo-se-normaliza-no-varejo-em-meio-a-provocacoes-da-20261209",
       "titulo": "Estoque do iPhone Duo se normaliza no varejo em meio a provocações da Samsung",
