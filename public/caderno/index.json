@@ -1,8 +1,80 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-10T17:06:02.931Z",
-  "proximaAtualizacao": "2026-12-10T21:05:00.000Z",
+  "atualizadoEm": "2026-12-10T21:06:02.804Z",
+  "proximaAtualizacao": "2026-12-11T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "jensen-huang-reduz-salario-a-us-1-apos-renuncia-e-nvidia-alerta-para-20261210",
+      "titulo": "Jensen Huang reduz salário a US$ 1 após renúncia e Nvidia alerta para multas por exportações",
+      "subtitulo": "Executivo abriu mão de US$ 189 milhões em ações para reassumir o comando, enquanto fabricante de chips enfrenta investigações nos Estados Unidos por suposto desvio de tecnologia.",
+      "resumo": "Em documentos regulatórios, a Nvidia formalizou o retorno de Jensen Huang com salário simbólico de 1 dólar e alertou sobre o risco de penalidades financeiras materiais em investigações sobre o controle de exportação de chips.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "semicondutores",
+        "regulamentacao",
+        "exportacoes"
+      ],
+      "publicadoEm": "2026-12-10T21:06:02.804Z",
+      "tempoLeitura": 4,
+      "destaque": 12.66,
+      "imagem": {
+        "url": "https://image.theregister.com/260128.jpg?imageId=260128&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "nvidia",
+        "ceo",
+        "salary",
+        "reduced",
+        "warns",
+        "investors",
+        "potential",
+        "financial",
+        "fallout",
+        "scandal",
+        "kissed",
+        "189",
+        "million",
+        "goodbye",
+        "quit",
+        "embraced",
+        "return"
+      ],
+      "entidades": [
+        "jensen",
+        "huang",
+        "warns",
+        "investors",
+        "potential",
+        "financial",
+        "fallout",
+        "scandal",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772",
+        "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal",
+        "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1"
+      ]
+    },
     {
       "slug": "the-game-awards-2026-movimenta-a-industria-com-expectativas-de-20261210",
       "titulo": "The Game Awards 2026 movimenta a indústria com expectativas de grandes anúncios e trailers",
