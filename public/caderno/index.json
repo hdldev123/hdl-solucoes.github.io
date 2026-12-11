@@ -1,8 +1,78 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-11T01:04:29.173Z",
-  "proximaAtualizacao": "2026-12-11T09:05:00.000Z",
+  "atualizadoEm": "2026-12-11T09:04:16.848Z",
+  "proximaAtualizacao": "2026-12-11T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "dario-amodei-ceo-da-anthropic-e-eleito-a-pessoa-do-ano-de-2026-pela-20261211",
+      "titulo": "Dario Amodei, CEO da Anthropic, é eleito a Pessoa do Ano de 2026 pela revista Time",
+      "subtitulo": "Reconhecimento destaca a trajetória do executivo à frente da criadora do chatbot Claude e suas recorrentes advertências sobre os riscos da inteligência artificial",
+      "resumo": "A revista Time nomeou Dario Amodei, presidente-executivo da Anthropic, como a Pessoa do Ano de 2026, destacando seu papel central no avanço acelerado da inteligência artificial e seus alertas sobre riscos catastróficos.",
+      "categoria": "ia",
+      "tags": [
+        "anthropic",
+        "dario amodei",
+        "inteligencia artificial",
+        "seguranca de ia",
+        "openai"
+      ],
+      "publicadoEm": "2026-12-11T09:04:16.848Z",
+      "tempoLeitura": 2,
+      "destaque": 16.35,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/6f21/live/e87a72a0-f500-11f1-9150-619ae925e2e7.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/10/dario-amodei-e-eleito-a-pessoa-do-ano-pela-revista-time.ghtml"
+        }
+      ],
+      "chave": [
+        "time",
+        "dario",
+        "amodei",
+        "person",
+        "year",
+        "magazine",
+        "names",
+        "anthropic",
+        "ceo",
+        "criador",
+        "ia",
+        "claude",
+        "eleito",
+        "pessoa",
+        "ano",
+        "pela",
+        "revista"
+      ],
+      "entidades": [
+        "time",
+        "person",
+        "year",
+        "dario",
+        "amodei",
+        "anthropic",
+        "claude",
+        "pessoa",
+        "ano"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/10/dario-amodei-e-eleito-a-pessoa-do-ano-pela-revista-time.ghtml"
+      ]
+    },
     {
       "slug": "google-atualiza-gemini-notebook-com-modelos-gemini-4-e-reduz-20261210",
       "titulo": "Google atualiza Gemini Notebook com modelos Gemini 4 e reduz alucinações em 93%",

@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "dario-amodei-ceo-da-anthropic-e-eleito-a-pessoa-do-ano-de-2026-pela-20261211",
+  "titulo": "Dario Amodei, CEO da Anthropic, é eleito a Pessoa do Ano de 2026 pela revista Time",
+  "subtitulo": "Reconhecimento destaca a trajetória do executivo à frente da criadora do chatbot Claude e suas recorrentes advertências sobre os riscos da inteligência artificial",
+  "resumo": "A revista Time nomeou Dario Amodei, presidente-executivo da Anthropic, como a Pessoa do Ano de 2026, destacando seu papel central no avanço acelerado da inteligência artificial e seus alertas sobre riscos catastróficos.",
+  "categoria": "ia",
+  "tags": [
+    "anthropic",
+    "dario amodei",
+    "inteligencia artificial",
+    "seguranca de ia",
+    "openai"
+  ],
+  "publicadoEm": "2026-12-11T09:04:16.848Z",
+  "atualizadoEm": "2026-12-11T09:04:16.848Z",
+  "tempoLeitura": 2,
+  "palavras": 368,
+  "pontosChave": [
+    "Dario Amodei foi escolhido pela revista Time como Pessoa do Ano em 2026.",
+    "A Anthropic se tornou uma das startups mais valiosas do mundo com o chatbot Claude.",
+    "O executivo defende regulamentações rígidas e adverte sobre riscos catastróficos da IA."
+  ],
+  "secoes": [
+    {
+      "titulo": "Trajetória e destaque na revista Time",
+      "paragrafos": [
+        "A revista Time escolheu Dario Amodei, presidente-executivo da gigante de inteligência artificial Anthropic, como a Pessoa do Ano de 2026. A publicação apontou o executivo como o principal autor do momento vertiginoso vivido pelo setor tecnológico, equilibrando grandes ambições e alertas constantes sobre o futuro da humanidade.",
+        "A escolha ocorre em um cenário de crescentes apreensões globais sobre os impactos da tecnologia no emprego, no meio ambiente e na segurança digital. Amodei é visto por analistas de diferentes formas, variando entre um líder responsável e um crítico severo dos rumos adotados pelo próprio mercado que lidera."
+      ]
+    },
+    {
+      "titulo": "Passagem pela OpenAI e a fundação da Anthropic",
+      "paragrafos": [
+        "Antes de criar a Anthropic, Amodei construiu sua carreira em empresas como Baidu, Google Brain e OpenAI. Na OpenAI, atuou como vice-presidente de pesquisa e liderou equipes focadas em segurança e leis de escala, trabalhando no desenvolvimento de modelos de linguagem como o GPT-2 e o GPT-3.",
+        "Em 2020, Amodei e sua irmã Daniela deixaram a OpenAI após divergências com o CEO Sam Altman, especialmente em relação às prioridades de segurança no desenvolvimento de IAs. No ano seguinte, fundaram a Anthropic em São Francisco, lançando o chatbot Claude e consolidando a empresa entre as companhias mais valiosas do mercado global após uma oferta pública inicial de ações."
+      ]
+    },
+    {
+      "titulo": "Alertas de segurança e o debate regulatório",
+      "paragrafos": [
+        "O executivo tem se destacado publicamente por cobrar regulamentações mais rígidas e frear o desenvolvimento descontrolado de modelos avançados. Enquanto líderes como Donald Trump descartam barreiras rigorosas por conta da concorrência internacional, Amodei argumenta que a tecnologia apresenta riscos complexos e imprevisíveis que exigem profundo rigor ético.",
+        "A própria Anthropic elevou recentemente suas estimativas internas sobre riscos catastróficos associados a pesquisas automatizadas e sistemas que possam agir contra intenções humanas. Para Amodei, a indústria precisa adotar uma postura de extrema cautela para garantir que a sociedade participe das decisões sobre o impacto da inteligência artificial."
+      ]
+    }
+  ],
+  "porQueImporta": "A consagração de Dario Amodei e o crescimento vertiginoso da Anthropic evidenciam a urgência do debate sobre segurança e regulação no ecossistema de inteligência artificial. Para desenvolvedores, empresas e usuários no Brasil, o avanço desses modelos e o acirramento das discussões sobre riscos catastróficos sinalizam que futuras diretrizes governamentais e padrões de conformidade técnica poderão transformar drasticamente a forma como soluções de IA são criadas, comercializadas e aplicadas no cotidiano.",
+  "assuntosImagem": [
+    "Dario Amodei",
+    "Anthropic",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/6f21/live/e87a72a0-f500-11f1-9150-619ae925e2e7.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Who is Time Person of The Year Dario Amodei?",
+      "publicadoEm": "2026-12-11T04:44:15.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic",
+      "titulo": "Time magazine names Anthropic CEO Dario Amodei ‘Person of the Year’",
+      "publicadoEm": "2026-12-10T17:32:13.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/10/dario-amodei-e-eleito-a-pessoa-do-ano-pela-revista-time.ghtml",
+      "titulo": "Dario Amodei, criador da IA Claude, é eleito a Pessoa do Ano pela revista 'Time'",
+      "publicadoEm": "2026-12-10T12:50:50.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-11T09:04:16.848Z"
+  }
+}
