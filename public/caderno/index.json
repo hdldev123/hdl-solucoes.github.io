@@ -1,8 +1,71 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-11T13:06:00.642Z",
-  "proximaAtualizacao": "2026-12-11T17:05:00.000Z",
+  "atualizadoEm": "2026-12-11T17:05:22.397Z",
+  "proximaAtualizacao": "2026-12-11T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataque-cibernetico-contra-o-fbi-comprometeu-dados-de-mais-de-100-mil-20261211",
+      "titulo": "Ataque cibernético contra o FBI comprometeu dados de mais de 100 mil pessoas",
+      "subtitulo": "Invasão explorou brecha não corrigida em portal de recrutamento e atingiu registros confidenciais de agentes e autoridades nos Estados Unidos",
+      "resumo": "Uma investigação parlamentar nos Estados Unidos revelou que um ataque cibernético ao FBI em setembro expôs dados pessoais e relatórios confidenciais de segurança de pelo menos 100 mil pessoas, em meio a acusações de negligência na aplicação de correções e tentativas de omitir novos incidentes.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "fbi",
+        "vazamento de dados",
+        "shinyhunters",
+        "segurança da informação"
+      ],
+      "publicadoEm": "2026-12-11T17:05:22.397Z",
+      "tempoLeitura": 4,
+      "destaque": 14.81,
+      "imagem": {
+        "url": "https://image.theregister.com/5316165.jpg?imageId=5316165&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people"
+        }
+      ],
+      "chave": [
+        "fbi",
+        "data",
+        "100",
+        "000",
+        "people",
+        "breach",
+        "exposed",
+        "shinyhunters",
+        "personal",
+        "information",
+        "lawmaker",
+        "raid",
+        "affected",
+        "congressman",
+        "reveals",
+        "sensitive",
+        "least"
+      ],
+      "entidades": [
+        "fbi",
+        "shinyhunters"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143",
+        "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says",
+        "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people"
+      ]
+    },
     {
       "slug": "falhas-em-sistemas-de-fronteira-de-seis-paises-expoem-passaportes-de-20261211",
       "titulo": "Falhas em sistemas de fronteira de seis países expõem passaportes de líderes globais",

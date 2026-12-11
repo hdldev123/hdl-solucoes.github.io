@@ -1,0 +1,95 @@
+{
+  "versao": 1,
+  "slug": "ataque-cibernetico-contra-o-fbi-comprometeu-dados-de-mais-de-100-mil-20261211",
+  "titulo": "Ataque cibernético contra o FBI comprometeu dados de mais de 100 mil pessoas",
+  "subtitulo": "Invasão explorou brecha não corrigida em portal de recrutamento e atingiu registros confidenciais de agentes e autoridades nos Estados Unidos",
+  "resumo": "Uma investigação parlamentar nos Estados Unidos revelou que um ataque cibernético ao FBI em setembro expôs dados pessoais e relatórios confidenciais de segurança de pelo menos 100 mil pessoas, em meio a acusações de negligência na aplicação de correções e tentativas de omitir novos incidentes.",
+  "categoria": "seguranca",
+  "tags": [
+    "cibersegurança",
+    "fbi",
+    "vazamento de dados",
+    "shinyhunters",
+    "segurança da informação"
+  ],
+  "publicadoEm": "2026-12-11T17:05:22.397Z",
+  "atualizadoEm": "2026-12-11T17:05:22.397Z",
+  "tempoLeitura": 4,
+  "palavras": 707,
+  "pontosChave": [
+    "Invasão ao portal FBIJobs.gov pelo grupo ShinyHunters comprometeu dados de mais de 100 mil pessoas.",
+    "Registros expostos incluem credenciais de segurança de juízes federais, funcionários da Casa Branca e agentes policiais.",
+    "A falha decorreu da falta de aplicação de uma atualização crítica da Oracle recomendada meses antes.",
+    "Diretor do FBI enfrenta pressão do Congresso após acusações de encobrir uma segunda violação no banco de dados criminal NCIC."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O deputado Jamie Raskin, principal integrante democrata no Comitê Judiciário da Câmara dos Deputados dos Estados Unidos, revelou que um ataque cibernético sofrido pelo FBI em setembro comprometeu as informações pessoais de pelo menos 100 mil indivíduos. Segundo dados repassados pelo próprio órgão de investigação ao Congresso norte-americano, a expectativa é de que o número definitivo de afetados seja significativamente superior ao cálculo inicial. A violação ocorreu por meio do portal de recrutamento de pessoal da agência, o FBIJobs.gov.",
+        "A ofensiva foi reivindicada pelo grupo criminoso ShinyHunters, conhecido por extorsões virtuais. Os invasores afirmaram ter extraído entre 2 e 3 terabytes de arquivos institucionais e movimentaram-se lateralmente para a infraestrutura em nuvem AWS GovCloud gerenciada pelo departamento. Diferente de investidas anteriores com motivação puramente financeira, o grupo sustentou que a operação teve o propósito de desmentir comunicados emitidos previamente pelo FBI sobre as suas atividades."
+      ]
+    },
+    {
+      "titulo": "Falhas no gerenciamento de correções críticas",
+      "paragrafos": [
+        "De acordo com os detalhes apresentados por Raskin ao diretor do FBI, Kash Patel, a invasão decorreu da falta de aplicação de uma atualização de segurança em um sistema gerenciado por fornecedor terceirizado. O alvo foi uma vulnerabilidade de execução remota de código no software corporativo Oracle PeopleSoft. A desenvolvedora disponibilizou a respectiva correção técnica em junho, e a Agência de Cibersegurança e Segurança de Infraestrutura dos Estados Unidos, a CISA, determinou que todas as instituições governamentais federais aplicassem a atualização dentro de uma janela mandatória de três dias.",
+        "Apesar do alerta explícito das autoridades de proteção cibernética, a brecha permaneceu aberta por mais de dois meses. A liderança do FBI e a empresa contratada chegaram a retirar o portal do ar temporariamente, mas o restabeleceram cerca de um mês depois utilizando outra versão que permaneceu vulnerável. A lacuna defensiva só foi remediada de maneira definitiva após a constatação de que os dados já haviam sido copiados pelos criminosos, expondo uma grave deficiência estrutural de controle de segurança."
+      ]
+    },
+    {
+      "titulo": "Vazamento de arquivos confidenciais e repercussões judiciais",
+      "paragrafos": [
+        "A análise de amostras e relatórios preliminares confirmou que os cibercriminosos obtiveram acesso a uma vasta gama de conteúdos sensíveis. O material roubado abrange investigações de credenciamento de segurança de funcionários da Casa Branca, magistrados da Justiça Federal, membros do Congresso e agentes do próprio FBI. Entre as informações capturadas estavam nomes, endereços residenciais, designações operacionais reservadas, números de seguridade social e referências sobre familiares de servidores públicos.",
+        "O parlamentar descreveu o incidente como \"uma falha de segurança massiva, embaraçosa e inteiramente evitável\", alertando para os riscos operacionais decorrentes da posse desses dados por adversários estrangeiros ou chantagistas profissionais. Como desdobramento do caso, operações policiais internacionais resultaram na detenção de suspeitos ligados ao ShinyHunters, incluindo a captura de um investigado na Jordânia e a detenção posterior de um executivo canadense da área de cibersegurança nos Estados Unidos."
+      ]
+    },
+    {
+      "titulo": "Nova violação de dados e conflito político",
+      "paragrafos": [
+        "A controvérsia sobre a governança de tecnologia do órgão ampliou-se com a menção a uma segunda invasão ocorrida em novembro. A investida atingiu o Centro Nacional de Informações sobre Crimes, o NCIC, plataforma central que armazena mais de 18 milhões de registros de mandados de prisão, pessoas procuradas, veículos roubados e crianças desaparecidas, sendo consultada diariamente por corporações policiais do país. Raskin acusou Patel de ter orientado subordinados a não registrar nada por escrito a respeito da apuração sobre a quebra de segurança do NCIC.",
+        "Em contrapartida, o FBI publicou posicionamento na rede social X rechaçando qualquer tentativa de ocultação e sustentando que cumpriu os prazos legais de notificação parlamentar antes do limite estabelecido por lei. Paralelamente, o documento legislativo apontou fragilidades decorrentes de cortes orçamentários e demissões na CISA, além da perda de centenas de agentes na polícia federal americana sob a atual administração Trump, exigindo o comparecimento de Patel ao comitê legislativo até o fim do ano."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas, desenvolvedores e profissionais de infraestrutura no Brasil, o incidente no FBI destaca a gravidade crítica de negligenciar a gestão de vulnerabilidades e os riscos inerentes à cadeia de suprimentos de tecnologia. O episódio comprova que falhas em softwares corporativos amplamente utilizados e a falta de aplicação tempestiva de correções já disponibilizadas abrem brechas devastadoras, mesmo em instituições com orçamentos vultosos. Esse cenário reforça para as organizações locais a urgência de manter inventários atualizados de ativos, auditar criteriosamente os serviços prestados por terceiros e cumprir cronogramas rígidos de correção antes que invasores explorem falhas já documentadas publicamente.",
+  "assuntosImagem": [
+    "Federal Bureau of Investigation",
+    "ShinyHunters"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5316165.jpg?imageId=5316165&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143",
+      "titulo": "ShinyHunters FBI data raid affected 100,000+ people, congressman reveals",
+      "publicadoEm": "2026-12-11T15:48:14.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says",
+      "titulo": "FBI data breach exposed personal information of 100,000 people, lawmaker says",
+      "publicadoEm": "2026-12-10T21:09:39.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people",
+      "titulo": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+      "publicadoEm": "2026-12-10T19:39:59.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-11T17:05:22.397Z"
+  }
+}
