@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-11T17:05:22.397Z",
-  "proximaAtualizacao": "2026-12-11T21:05:00.000Z",
+  "atualizadoEm": "2026-12-11T21:05:08.249Z",
+  "proximaAtualizacao": "2026-12-12T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "morre-chris-curry-pioneiro-da-computacao-britanica-e-cofundador-da-20261211",
+      "titulo": "Morre Chris Curry, pioneiro da computação britânica e cofundador da Acorn Computers",
+      "subtitulo": "Empreendedor que ajudou a criar o clássico computador BBC Micro e viabilizou a arquitetura dos processadores Arm faleceu aos 80 anos.",
+      "resumo": "Chris Curry, cofundador da Acorn Computers e figura essencial na criação do BBC Micro e na origem da arquitetura de chips Arm, faleceu aos 80 anos. Seu trabalho influenciou a revolução dos computadores pessoais e sustenta grande parte dos dispositivos modernos.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "arm",
+        "acorn computers",
+        "processadores",
+        "história da computação"
+      ],
+      "publicadoEm": "2026-12-11T21:05:08.249Z",
+      "tempoLeitura": 3,
+      "destaque": 10.25,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3db4/live/37c74ee0-f57a-11f1-bfbb-f7af3aca34ba.png",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952"
+        }
+      ],
+      "chave": [
+        "acorn",
+        "computers",
+        "co-founder",
+        "chris",
+        "curry",
+        "ushered",
+        "arm",
+        "processor",
+        "dies",
+        "aged",
+        "80"
+      ],
+      "entidades": [
+        "computers",
+        "chris",
+        "curry",
+        "arm",
+        "acorn"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw62p1pevy79o?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952"
+      ]
+    },
     {
       "slug": "ataque-cibernetico-contra-o-fbi-comprometeu-dados-de-mais-de-100-mil-20261211",
       "titulo": "Ataque cibernético contra o FBI comprometeu dados de mais de 100 mil pessoas",
