@@ -1,8 +1,59 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-10T21:06:02.804Z",
-  "proximaAtualizacao": "2026-12-11T01:05:00.000Z",
+  "atualizadoEm": "2026-12-11T01:04:29.173Z",
+  "proximaAtualizacao": "2026-12-11T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-atualiza-gemini-notebook-com-modelos-gemini-4-e-reduz-20261210",
+      "titulo": "Google atualiza Gemini Notebook com modelos Gemini 4 e reduz alucinações em 93%",
+      "subtitulo": "Nova geração de inteligência artificial eleva a precisão das respostas, acelera o processamento de pesquisas complexas e aprimora a análise de dados em grandes bibliotecas de arquivos.",
+      "resumo": "O Google implementou os modelos Gemini 4 no Gemini Notebook, reduzindo as alucinações da inteligência artificial em 93% e acelerando o tempo de resposta em pesquisas com até 600 documentos simultâneos.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligência artificial",
+        "produtividade",
+        "gemini notebook"
+      ],
+      "publicadoEm": "2026-12-11T01:04:29.173Z",
+      "tempoLeitura": 3,
+      "destaque": 11.09,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/01_Hero_Agentic_RAG_Four_Stage_Trace_2784x156.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/gemini-notebook-ganha-gemini-4-com-93-menos-alucinacoes-e-respostas-mais-rapidas"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "notebook",
+        "ganha",
+        "93",
+        "alucinacoes",
+        "respostas",
+        "rapidas",
+        "raising",
+        "bar",
+        "quality"
+      ],
+      "entidades": [
+        "notebook",
+        "gemini"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook",
+        "https://canaltech.com.br/inteligencia-artificial/gemini-notebook-ganha-gemini-4-com-93-menos-alucinacoes-e-respostas-mais-rapidas"
+      ]
+    },
     {
       "slug": "jensen-huang-reduz-salario-a-us-1-apos-renuncia-e-nvidia-alerta-para-20261210",
       "titulo": "Jensen Huang reduz salário a US$ 1 após renúncia e Nvidia alerta para multas por exportações",
