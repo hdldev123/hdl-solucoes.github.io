@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-11T09:04:16.848Z",
-  "proximaAtualizacao": "2026-12-11T13:05:00.000Z",
+  "atualizadoEm": "2026-12-11T13:06:00.642Z",
+  "proximaAtualizacao": "2026-12-11T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "falhas-em-sistemas-de-fronteira-de-seis-paises-expoem-passaportes-de-20261211",
+      "titulo": "Falhas em sistemas de fronteira de seis países expõem passaportes de líderes globais",
+      "subtitulo": "Brechas de segurança em plataformas de imigração revelaram dados de milhões de viajantes, incluindo diplomatas e executivos de tecnologia.",
+      "resumo": "Vulnerabilidades graves em sistemas de imigração e emissão de vistos da Etiópia, Fiji, Gana, Nigéria, Sri Lanka e Zâmbia expuseram dados de milhões de cidadãos e líderes mundiais, apontando fragilidades básicas na proteção de fronteiras digitais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "vazamento de dados",
+        "cibersegurança",
+        "imigração",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-11T13:06:00.642Z",
+      "tempoLeitura": 4,
+      "destaque": 10.69,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-74618124-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems"
+        }
+      ],
+      "chave": [
+        "passport",
+        "data",
+        "world",
+        "leaders",
+        "exposed",
+        "flaws",
+        "border",
+        "systems"
+      ],
+      "entidades": [
+        "passport",
+        "data",
+        "world",
+        "leaders",
+        "exposed",
+        "flaws",
+        "border",
+        "systems"
+      ],
+      "urls": [
+        "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems",
+        "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems"
+      ]
+    },
     {
       "slug": "dario-amodei-ceo-da-anthropic-e-eleito-a-pessoa-do-ano-de-2026-pela-20261211",
       "titulo": "Dario Amodei, CEO da Anthropic, é eleito a Pessoa do Ano de 2026 pela revista Time",
