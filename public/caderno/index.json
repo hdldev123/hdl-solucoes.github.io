@@ -1,8 +1,50 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-12T17:06:55.376Z",
-  "proximaAtualizacao": "2026-12-12T21:05:00.000Z",
+  "atualizadoEm": "2026-12-12T21:05:43.549Z",
+  "proximaAtualizacao": "2026-12-13T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-suspende-parceria-com-startup-de-rotulagem-de-dados-mercor-20261212",
+      "titulo": "Google suspende parceria com startup de rotulagem de dados Mercor",
+      "subtitulo": "Decisão ocorre em meio a acusações de fornecimento de dados para empresas chinesas, embora fontes afirmem que medida não tem relação com o caso.",
+      "resumo": "O Google pausou os trabalhos com a startup de dados Mercor após controvérsias sobre o suposto atendimento a empresas chinesas de IA. A fornecedora rejeitou as acusações de irregularidades e informou que está encerrando suas operações na China.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "mercor",
+        "google",
+        "rotulagem de dados",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-12T21:05:43.549Z",
+      "tempoLeitura": 3,
+      "destaque": 4.97,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1280px-Googleplex_HQ_%28cropped%29.jpg",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+        }
+      ],
+      "chave": [
+        "google",
+        "paused",
+        "work",
+        "data",
+        "labeling",
+        "startup",
+        "mercor"
+      ],
+      "entidades": [
+        "mercor"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+      ]
+    },
     {
       "slug": "ataques-ciberneticos-contra-fornecedora-expoem-dados-de-passageiros-20261212",
       "titulo": "Ataques cibernéticos contra fornecedora expõem dados de passageiros de aéreas na Europa",
