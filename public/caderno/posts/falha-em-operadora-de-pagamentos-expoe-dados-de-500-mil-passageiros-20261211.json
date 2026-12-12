@@ -1,0 +1,84 @@
+{
+  "versao": 1,
+  "slug": "falha-em-operadora-de-pagamentos-expoe-dados-de-500-mil-passageiros-20261211",
+  "titulo": "Falha em operadora de pagamentos expõe dados de 500 mil passageiros da Ryanair",
+  "subtitulo": "Incidente na plataforma parceira APEXX comprometeu nomes e códigos de reserva; caso integra onda recente de violações em empresas internacionais.",
+  "resumo": "A companhia aérea Ryanair confirmou que a invasão aos sistemas da processadora de pagamentos APEXX expôs informações de 500 mil clientes. O caso ocorre em meio a uma série de ataques cibernéticos contra serviços globais.",
+  "categoria": "seguranca",
+  "tags": [
+    "segurança",
+    "cibercrime",
+    "vazamento de dados",
+    "ryanair",
+    "privacidade"
+  ],
+  "publicadoEm": "2026-12-12T01:04:42.306Z",
+  "atualizadoEm": "2026-12-12T01:04:42.306Z",
+  "tempoLeitura": 3,
+  "palavras": 502,
+  "pontosChave": [
+    "Vazamento na fornecedora APEXX atingiu nomes, contatos e códigos de reserva de meio milhão de viajantes da Ryanair.",
+    "Dados financeiros e senhas não foram acessados, e os sistemas internos da companhia aérea permaneceram intactos.",
+    "A empresa suspendeu operações com a APEXX e restringiu alterações em bilhetes para evitar fraudes.",
+    "Outras companhias, incluindo Wizz Air, Gumtree e o aeroporto de Changi, também relataram incidentes recentes."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A companhia aérea irlandesa Ryanair informou que um incidente de segurança cibernética ocorrido em uma fornecedora terceirizada de serviços de pagamento comprometeu os dados pessoais de cerca de 500 mil clientes. O acesso não autorizado aconteceu na infraestrutura da APEXX Global por volta do início de dezembro e afetou informações cadastrais e códigos de reserva de voos, sem atingir detalhes bancários ou cartões de crédito.",
+        "Em comunicados enviados aos passageiros atingidos, a empresa esclareceu que suas próprias redes internas não foram invadidas e que as transações financeiras intermediadas pela fornecedora foram imediatamente suspensas até que a situação seja plenamente solucionada. O episódio já foi formalmente notificado à Comissão de Proteção de Dados da Irlanda."
+      ]
+    },
+    {
+      "titulo": "Medidas de contenção e precaução contra fraudes",
+      "paragrafos": [
+        "Como salvaguarda imediata, a Ryanair desativou temporariamente alguns recursos digitais de alteração de passagens para os perfis atingidos. Mudanças de rotas, nomes de passageiros, datas e horários de voos agora dependem de contato direto com a equipe de suporte da empresa, embora inclusões de assentos e bagagens continuem operando normalmente pelo site.",
+        "A transportadora alertou os consumidores sobre o risco potencial de ataques direcionados de phishing, nos quais fraudadores usam os dados reais de reserva para forjar mensagens de texto, telefonemas ou e-mails convincentes. A companhia reforçou que não solicita números completos de cartões nem códigos de segurança em abordagens não solicitadas.",
+        "Por sua vez, a APEXX Global declarou ter identificado a ocorrência rapidamente e colocado em prática protocolos de resposta que isolaram a falha, validação que teria sido confirmada por peritos de segurança independentes. A operadora indicou que a rotina de seus serviços permanece ativa enquanto apura a extensão total do comprometimento."
+      ]
+    },
+    {
+      "titulo": "Sequência de invasões atinge setores variados",
+      "paragrafos": [
+        "O anúncio da Ryanair coincide com uma série expressiva de problemas de segurança digital relatados por organizações de grande porte ao redor do mundo. A companhia aérea húngara Wizz Air confirmou acesso não autorizado a endereços de e-mail associados a contas de usuários em sua plataforma, orientando os viajantes a redefinirem credenciais e a desconfiarem de mensagens inesperadas.",
+        "No mesmo período, a plataforma britânica de classificados Gumtree notificou seus clientes sobre uma violação que atingiu contatos e senhas armazenadas sob criptografia, sem envolver dados financeiros. Outros casos recentes envolveram o acesso indevido a dados de funcionários e clientes da multinacional Nestlé, o furto de registros de 1,7 milhão de pessoas no aeroporto de Changi, em Singapura, além de ataques no varejo e nos correios da Austrália.",
+        "Especialistas em tecnologia destacam que, mesmo quando dados financeiros e senhas não vazam diretamente, o acúmulo de informações cadastrais básicas amplia severamente a eficácia de táticas de engenharia social. A posse de itinerários e dados de contato permite a criminosos estruturar abordagens extremamente precisas de personificação para extorquir vítimas ou enganar familiares."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso reforça como a cadeia de fornecedores terceirizados se tornou um dos elos mais vulneráveis na segurança corporativa global. Para organizações brasileiras que integram gateways de pagamento externos, o episódio demonstra a necessidade de auditar dependências de software e restringir preventivamente privilégios de automação cadastral quando ocorrem incidentes, reduzindo riscos de personificação e danos a usuários.",
+  "assuntosImagem": [
+    "Ryanair",
+    "Wizz Air",
+    "Computer security"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3f13/live/83464970-8414-11f1-b3ec-1d7f0502d196.png",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/png",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Ryanair reports data breach, affecting half a million passengers",
+      "publicadoEm": "2026-12-12T00:28:04.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers",
+      "titulo": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "publicadoEm": "2026-12-11T20:16:48.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-12T01:04:42.306Z"
+  }
+}

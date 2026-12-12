@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-11T21:05:08.249Z",
-  "proximaAtualizacao": "2026-12-12T01:05:00.000Z",
+  "atualizadoEm": "2026-12-12T01:04:42.306Z",
+  "proximaAtualizacao": "2026-12-12T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "falha-em-operadora-de-pagamentos-expoe-dados-de-500-mil-passageiros-20261211",
+      "titulo": "Falha em operadora de pagamentos expõe dados de 500 mil passageiros da Ryanair",
+      "subtitulo": "Incidente na plataforma parceira APEXX comprometeu nomes e códigos de reserva; caso integra onda recente de violações em empresas internacionais.",
+      "resumo": "A companhia aérea Ryanair confirmou que a invasão aos sistemas da processadora de pagamentos APEXX expôs informações de 500 mil clientes. O caso ocorre em meio a uma série de ataques cibernéticos contra serviços globais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "cibercrime",
+        "vazamento de dados",
+        "ryanair",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-12T01:04:42.306Z",
+      "tempoLeitura": 3,
+      "destaque": 10.91,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3f13/live/83464970-8414-11f1-b3ec-1d7f0502d196.png",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers"
+        }
+      ],
+      "chave": [
+        "ryanair",
+        "data",
+        "breach",
+        "passengers",
+        "reports",
+        "affecting",
+        "half",
+        "million",
+        "payment",
+        "provider",
+        "impacts",
+        "500",
+        "000"
+      ],
+      "entidades": [
+        "ryanair"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+        "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers"
+      ]
+    },
     {
       "slug": "morre-chris-curry-pioneiro-da-computacao-britanica-e-cofundador-da-20261211",
       "titulo": "Morre Chris Curry, pioneiro da computação britânica e cofundador da Acorn Computers",
