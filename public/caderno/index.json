@@ -1,8 +1,50 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-12T01:04:42.306Z",
-  "proximaAtualizacao": "2026-12-12T09:05:00.000Z",
+  "atualizadoEm": "2026-12-12T09:05:10.721Z",
+  "proximaAtualizacao": "2026-12-12T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-lanca-gpt-6-3-astra-com-processamento-nativo-de-audio-e-video-20261212",
+      "titulo": "OpenAI lança GPT-6.3 Astra com processamento nativo de áudio e vídeo",
+      "subtitulo": "Novo modelo de fronteira traz modo de execução prolongada para tarefas complexas e mantém os preços cobrados na API.",
+      "resumo": "A OpenAI apresentou o GPT-6.3 Astra, seu novo modelo topo de linha voltado para programação e engenharia. O sistema processa som e movimento diretamente em nível de tokens, inclui um modo persistente capaz de trabalhar de forma autônoma por horas e amplia limites de uso sem elevar tarifas na API.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "gpt-6.3 astra",
+        "inteligência artificial",
+        "codex",
+        "api"
+      ],
+      "publicadoEm": "2026-12-12T09:05:10.721Z",
+      "tempoLeitura": 4,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        }
+      ],
+      "chave": [
+        "introducing",
+        "gpt",
+        "6.3",
+        "astra"
+      ],
+      "entidades": [
+        "gpt‑6.3",
+        "astra",
+        "openai",
+        "gpt-6.3"
+      ],
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra"
+      ]
+    },
     {
       "slug": "falha-em-operadora-de-pagamentos-expoe-dados-de-500-mil-passageiros-20261211",
       "titulo": "Falha em operadora de pagamentos expõe dados de 500 mil passageiros da Ryanair",
