@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-12T09:05:10.721Z",
-  "proximaAtualizacao": "2026-12-12T13:05:00.000Z",
+  "atualizadoEm": "2026-12-12T13:04:46.133Z",
+  "proximaAtualizacao": "2026-12-12T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "avanco-da-ia-amplia-riscos-ciberneticos-e-ameaca-criptografia-20261212",
+      "titulo": "Avanço da IA amplia riscos cibernéticos e ameaça criptografia tradicional",
+      "subtitulo": "Em entrevista, ex-diretora da CISA Jen Easterly alerta para a democratização de ataques automatizados e defende regulação vinculativa para modelos de inteligência artificial.",
+      "resumo": "A disseminação de ferramentas de inteligência artificial aplicadas ao ataque cibernético colocou a infraestrutura digital em uma janela crítica de risco. Jen Easterly defende padrões mandatórios de segurança para modelos e adverte sobre o enfraquecimento da criptografia convencional em até um ano.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "inteligência artificial",
+        "criptografia",
+        "cisa",
+        "infraestrutura crítica"
+      ],
+      "publicadoEm": "2026-12-12T13:04:46.133Z",
+      "tempoLeitura": 3,
+      "destaque": 9.99,
+      "imagem": {
+        "url": "https://media.wired.com/photos/67925ac5052044c5d6f2eda1/191:100/w_1280,c_limit/JENEASTERLY-DSC01886cl-3grn-4-2clcropsep.jpg",
+        "fonte": "Wired"
+      },
+      "fontes": [
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security"
+        }
+      ],
+      "chave": [
+        "security",
+        "closing",
+        "ai",
+        "risks",
+        "created",
+        "window",
+        "peril",
+        "telecom",
+        "production",
+        "system",
+        "enterprise",
+        "blind",
+        "spot"
+      ],
+      "entidades": [
+        "security",
+        "risks",
+        "created",
+        "closing",
+        "window",
+        "peril",
+        "production",
+        "system",
+        "enterprise",
+        "blind",
+        "spot"
+      ],
+      "urls": [
+        "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security",
+        "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot"
+      ]
+    },
     {
       "slug": "openai-lanca-gpt-6-3-astra-com-processamento-nativo-de-audio-e-video-20261212",
       "titulo": "OpenAI lança GPT-6.3 Astra com processamento nativo de áudio e vídeo",
