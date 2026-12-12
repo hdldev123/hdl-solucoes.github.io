@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-12T13:04:46.133Z",
-  "proximaAtualizacao": "2026-12-12T17:05:00.000Z",
+  "atualizadoEm": "2026-12-12T17:06:55.376Z",
+  "proximaAtualizacao": "2026-12-12T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataques-ciberneticos-contra-fornecedora-expoem-dados-de-passageiros-20261212",
+      "titulo": "Ataques cibernéticos contra fornecedora expõem dados de passageiros de aéreas na Europa",
+      "subtitulo": "Falha de segurança na processadora de pagamentos Apexx Global atingiu Ryanair, Jet2 e Virgin Atlantic, enquanto Wizz Air sofreu incidente separado.",
+      "resumo": "Uma brecha de segurança na processadora Apexx Global comprometeu dados de mais de 575 mil passageiros da Ryanair e da Jet2. O setor aéreo europeu também registrou incidente na Wizz Air e impacto reduzido na Virgin Atlantic.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança da informação",
+        "aviação",
+        "vazamento de dados",
+        "ciberataque",
+        "ryanair",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-12T17:06:55.376Z",
+      "tempoLeitura": 4,
+      "destaque": 8.93,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/AsMWZ9XquZvp7RMaiRiWBp1q2Dg=/3500x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/j/K/QAVjdnSOKGhyrAGvaj4Q/2018-08-10t075828z-613097498-rc1c45429890-rtrmadp-3-ryanair-unions-germany.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/12/seguranca/virgin-atlantic-e-outras-tres-empresas-aereas-sofrem-ataques-digitais-que-expoem-mais-de-575-mil-passageiros"
+        }
+      ],
+      "chave": [
+        "aereas",
+        "ataques",
+        "expoem",
+        "575",
+        "mil",
+        "passageiros",
+        "virgin",
+        "atlantic",
+        "outras",
+        "tres",
+        "empresas",
+        "sofrem",
+        "digitais",
+        "hackers",
+        "dados",
+        "companhias",
+        "europa"
+      ],
+      "entidades": [
+        "atlantic",
+        "europa"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml",
+        "https://olhardigital.com.br/2026/12/12/seguranca/virgin-atlantic-e-outras-tres-empresas-aereas-sofrem-ataques-digitais-que-expoem-mais-de-575-mil-passageiros"
+      ]
+    },
     {
       "slug": "avanco-da-ia-amplia-riscos-ciberneticos-e-ameaca-criptografia-20261212",
       "titulo": "Avanço da IA amplia riscos cibernéticos e ameaça criptografia tradicional",
