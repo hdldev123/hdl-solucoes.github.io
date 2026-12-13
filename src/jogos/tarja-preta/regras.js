@@ -12,12 +12,19 @@ export { normalizar } from './texto.js';
 export const MAX_PALPITES = 400;
 /** `valor` de quem não revelou o título (desistência ou teto): cai na última faixa, a aberta (TP-09). */
 export const VALOR_NAO_REVELOU = MAX_PALPITES + 1;
+/** Dicas por dia, abertas sempre na ordem (TPD-01, TPD-02). */
+export const MAX_DICAS = 5;
+/** Quanto cada dica soma à contagem, em palpites (TPD-03). */
+export const CUSTO_DICA = 5;
+/** Maior contagem em que ainda cabe uma dica: depois dela sobra pelo menos 1 palpite (TPD-03). */
+export const MAX_CONTAGEM_PARA_DICA = MAX_PALPITES - CUSTO_DICA - 1;
 /** Faixas da comunidade, em palpites: 15 faixas, a última aberta ("Não revelou"). */
 export const LIMITES = Object.freeze([10, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300, 400]);
 
 /**
- * @typedef {{ titulo: string[], partes: string[], pagina: string, revid: number, dataRevisao: string }} ConteudoTarjaPreta
- * @typedef {{ palpites: string[] }} EstadoTarjaPreta
+ * @typedef {{ titulo: string[], partes: string[], pagina: string, revid: number, dataRevisao: string, dicas?: string[] }} ConteudoTarjaPreta
+ * @typedef {{ palpites: string[], dicas: number }} EstadoTarjaPreta
+ * @typedef {'sem_dicas' | 'dicas_acabaram' | 'dica_sem_saldo'} MotivoSemDica
  * @typedef {{ titulo: Map<string, number>, texto: Map<string, number>, doTitulo: Set<string> }} IndiceTarjaPreta
  *   contagem de cada forma normalizada no título e no texto, e as palavras do título que não são comuns
  */
@@ -54,21 +61,53 @@ export function indiceDoConteudo(conteudo) {
 /** Quantas vezes a forma normalizada aparece no título e no texto (o que um palpite revela). @param {IndiceTarjaPreta} indice @param {string} forma */
 export const ocorrencias = (indice, forma) => (indice.titulo.get(forma) ?? 0) + (indice.texto.get(forma) ?? 0);
 
-/** @returns {EstadoTarjaPreta} */
-function estadoInicial() {
-  return { palpites: [] };
+/**
+ * As dicas do dia: a lista, se for um array de exatamente 5 textos; senão nenhuma (TPD-01).
+ * @param {Partial<ConteudoTarjaPreta> | null | undefined} conteudo
+ * @returns {string[]}
+ */
+export function dicasDoConteudo(conteudo) {
+  const dicas = conteudo?.dicas;
+  return Array.isArray(dicas) && dicas.length === MAX_DICAS && dicas.every((d) => typeof d === 'string') ? dicas : [];
 }
 
 /**
- * Aceita o palpite já normalizado (`^[a-z0-9]{1,24}$`) ou exatamente `{ desistir: true }` (TP-08).
+ * Contagem que define a faixa: palpites aceitos mais 5 por dica aberta (TPD-03).
+ * @param {{ palpites: readonly string[], dicas?: number }} estado
+ */
+export function contagem(estado) {
+  return estado.palpites.length + CUSTO_DICA * (estado.dicas ?? 0);
+}
+
+/**
+ * Por que não dá para abrir outra dica agora, ou `null` se dá (TPD-04).
+ * @param {{ palpites: readonly string[], dicas?: number }} estado
+ * @param {Partial<ConteudoTarjaPreta> | null | undefined} conteudo
+ * @returns {MotivoSemDica | null}
+ */
+export function motivoSemDica(estado, conteudo) {
+  if (dicasDoConteudo(conteudo).length === 0) return 'sem_dicas';
+  if ((estado.dicas ?? 0) >= MAX_DICAS) return 'dicas_acabaram';
+  if (contagem(estado) > MAX_CONTAGEM_PARA_DICA) return 'dica_sem_saldo';
+  return null;
+}
+
+/** @returns {EstadoTarjaPreta} */
+function estadoInicial() {
+  return { palpites: [], dicas: 0 };
+}
+
+/**
+ * Aceita o palpite já normalizado (`^[a-z0-9]{1,24}$`) ou exatamente `{ desistir: true }` (TP-08) ou `{ dica: true }` (TPD-02).
  * @param {unknown} bruta
- * @returns {{ palavra: string } | { desistir: true } | null}
+ * @returns {{ palavra: string } | { desistir: true } | { dica: true } | null}
  */
 function lerJogada(bruta) {
   if (typeof bruta === 'string') return RE_NORMALIZADA.test(bruta) ? { palavra: bruta } : null;
   if (typeof bruta !== 'object' || bruta === null || Array.isArray(bruta)) return null;
   const chaves = Object.keys(bruta);
   if (chaves.length === 1 && chaves[0] === 'desistir' && /** @type {{ desistir?: unknown }} */ (bruta).desistir === true) return { desistir: true };
+  if (chaves.length === 1 && chaves[0] === 'dica' && /** @type {{ dica?: unknown }} */ (bruta).dica === true) return { dica: true };
   return null;
 }
 
@@ -83,7 +122,12 @@ const FIM_NAO_REVELOU = Object.freeze({ codigo: codigoDaFaixa(LIMITES, VALOR_NAO
  */
 function aplicar(estadoAtual, jogadaLida, conteudo) {
   const estado = /** @type {EstadoTarjaPreta} */ (estadoAtual);
-  if ('desistir' in jogadaLida) return { ok: true, estado: { palpites: [...estado.palpites] }, fim: { ...FIM_NAO_REVELOU }, ultimaAcao: 'desistiu' };
+  if ('desistir' in jogadaLida) return { ok: true, estado: { palpites: [...estado.palpites], dicas: estado.dicas ?? 0 }, fim: { ...FIM_NAO_REVELOU }, ultimaAcao: 'desistiu' };
+  if ('dica' in jogadaLida) {
+    const motivo = motivoSemDica(estado, conteudo);
+    if (motivo) return { ok: false, codigo: motivo };
+    return { ok: true, estado: { palpites: [...estado.palpites], dicas: (estado.dicas ?? 0) + 1 }, fim: null, ultimaAcao: 'dica' };
+  }
 
   const { palavra } = /** @type {{ palavra: string }} */ (jogadaLida);
   if (COMUNS.has(palavra)) return { ok: false, codigo: 'comum' };
@@ -91,8 +135,8 @@ function aplicar(estadoAtual, jogadaLida, conteudo) {
 
   const indice = indiceDoConteudo(conteudo);
   const palpites = [...estado.palpites, palavra];
-  const novo = { palpites };
-  const n = palpites.length;
+  const novo = { palpites, dicas: estado.dicas ?? 0 };
+  const n = contagem(novo);
   const revelouTitulo = indice.doTitulo.size > 0 && [...indice.doTitulo].every((forma) => palpites.includes(forma));
   if (revelouTitulo) return { ok: true, estado: novo, fim: { codigo: codigoDaFaixa(LIMITES, n), valor: n }, ultimaAcao: 'titulo' };
   if (n >= MAX_PALPITES) return { ok: true, estado: novo, fim: { ...FIM_NAO_REVELOU }, ultimaAcao: 'limite' };

@@ -1,10 +1,12 @@
 // Tarja Preta (docs/jogos/tarja-preta/PLANO.md, seção 8): o começo de um artigo da Wikipédia com as palavras tapadas.
 // A casca comum cuida de carga, envio, comunidade, sequência e compartilhar; aqui ficam o tabuleiro e a revelação.
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { Lightbulb } from 'lucide-react';
 import CascaDiaria, { type ContextoDoJogo } from '../diario/CascaDiaria';
 import { COMUNS } from './comuns.js';
 import {
-  MAX_PALPITES, REGRAS, VALOR_NAO_REVELOU, indiceDoConteudo, normalizar, ocorrencias, resumoDaPartida,
+  MAX_PALPITES, REGRAS, VALOR_NAO_REVELOU, contagem, dicasDoConteudo, indiceDoConteudo, motivoSemDica, normalizar, ocorrencias,
+  resumoDaPartida,
   type ConteudoTarjaPreta, type EstadoTarjaPreta,
 } from './regras.js';
 import { MAX_LETRAS, RE_NORMALIZADA, dividir, tamanhoDaPalavra } from './texto.js';
@@ -23,7 +25,8 @@ function textoDaAcao(acao: string, ctx: Pick<Ctx, 'conteudo' | 'estado'>): strin
   if (acao === 'titulo') return TEXTOS.avisos.titulo;
   if (acao === 'limite') return TEXTOS.avisos.limite;
   if (acao === 'desistiu') return TEXTOS.avisos.desistiu;
-  const palpites = (ctx.estado as EstadoTarjaPreta).palpites;
+  const { palpites, dicas } = ctx.estado as EstadoTarjaPreta;
+  if (acao === 'dica') return TEXTOS.avisos.dica(dicas, dicasDoConteudo(ctx.conteudo)[dicas - 1] ?? '');
   const palavra = palpites[palpites.length - 1] ?? '';
   const n = ocorrencias(indiceDoConteudo(ctx.conteudo), palavra);
   return acao === 'achou' ? TEXTOS.avisos.achou(palavra, n) : TEXTOS.avisos.naoAchou(palavra);
@@ -184,9 +187,22 @@ function CampoDePalpite({ aoEnviar }: { aoEnviar: (bruto: string) => string }) {
   );
 }
 
+/** Lista numerada das dicas abertas. Texto puro (nunca HTML). `ultima` recebe o foco quando o botão some. */
+function ListaDeDicas({ dicas, ultima }: { dicas: readonly string[]; ultima?: RefObject<HTMLLIElement> }) {
+  return (
+    <ol className="tp-dicas-lista">
+      {dicas.map((texto, k) => <li key={k} ref={k === dicas.length - 1 ? ultima : undefined} tabIndex={k === dicas.length - 1 && ultima ? -1 : undefined}>{texto}</li>)}
+    </ol>
+  );
+}
+
 function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
   const estado = estadoBruto as EstadoTarjaPreta;
   const palpites = estado.palpites;
+  const total = contagem(estado);
+  const todasAsDicas = dicasDoConteudo(conteudo);
+  const abertas = todasAsDicas.slice(0, estado.dicas);
+  const motivo = todasAsDicas.length > 0 ? motivoSemDica(estado, conteudo) : null;
   const indice = indiceDoConteudo(conteudo);
   const resumo = resumoDaPartida(conteudo, palpites);
   const feitos = useMemo(() => new Set(palpites), [palpites]);
@@ -201,6 +217,17 @@ function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
   const pergunta = useRef<HTMLParagraphElement>(null);
   const botaoDesistir = useRef<HTMLButtonElement>(null);
   const devolverFoco = useRef(false);
+  const botaoDica = useRef<HTMLButtonElement>(null);
+  const ultimaDica = useRef<HTMLLIElement>(null);
+  const focarDica = useRef(false);
+  const [erroDica, setErroDica] = useState(false);
+
+  // Depois de abrir uma dica o foco fica no botão; se ele sumiu (5ª dica ou sem saldo), vai para a última dica.
+  useEffect(() => {
+    if (!focarDica.current) return;
+    focarDica.current = false;
+    (botaoDica.current ?? ultimaDica.current)?.focus();
+  }, [estado.dicas]);
 
   // Ao abrir a confirmação o foco vai à pergunta; ao cancelar, volta ao botão que a abriu.
   useEffect(() => {
@@ -210,6 +237,11 @@ function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
       botaoDesistir.current?.focus();
     }
   }, [confirmando]);
+
+  // O erro da dica some quando o botão some (5ª dica ou sem saldo).
+  useEffect(() => {
+    if (motivo !== null) setErroDica(false);
+  }, [motivo]);
 
   // A próxima ocorrência recomeça no primeiro destaque a cada palpite novo.
   useEffect(() => {
@@ -236,6 +268,7 @@ function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
 
   /** Confere e joga o palpite digitado. Devolve a mensagem de erro, ou '' se foi aceito. */
   const palpitar = (digitado: string): string => {
+    setErroDica(false);
     const bruto = digitado.trim();
     if (bruto === '') return TEXTOS.erros.vazio;
     const partes = dividir(bruto);
@@ -253,16 +286,22 @@ function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
     jogar({ desistir: true });
   };
 
+  const pedirDica = () => {
+    const r = jogar({ dica: true });
+    setErroDica(!r.ok);
+    if (r.ok) focarDica.current = true;
+  };
+
   const lista = [...palpites].reverse().map((p) => ({ palavra: p, n: ocorrencias(indice, p) })).filter((x) => !soAchou || x.n > 0);
 
   return (
     <div className="tp-tabuleiro">
       <p className="tp-situacao" role="status">
-        <span>{TEXTOS.tabuleiro.palpites(resumo.palpites)}</span>
+        <span>{TEXTOS.tabuleiro.palpites(total, estado.dicas)}</span>
         <span>{TEXTOS.tabuleiro.tituloPlacar(resumo.tituloReveladas, resumo.tituloTotal)}</span>
         <span>{TEXTOS.tabuleiro.textoPlacar(resumo.textoPorcento)}</span>
       </p>
-      {palpites.length >= AVISO_A_PARTIR_DE && <p className="tp-restam">{TEXTOS.tabuleiro.restam(MAX_PALPITES - palpites.length)}</p>}
+      {total >= AVISO_A_PARTIR_DE && <p className="tp-restam">{TEXTOS.tabuleiro.restam(MAX_PALPITES - total)}</p>}
       {ultimo && (
         <p className="tp-ultimo">
           <span>{TEXTOS.tabuleiro.itemPalpiteFalado(ultimo, ocorrenciasDoUltimo)}</span>
@@ -270,6 +309,21 @@ function Tabuleiro({ conteudo, estado: estadoBruto, jogar, ensaio }: Ctx) {
             <button type="button" className="button ddo-botao-secundario" onClick={irParaProxima}>{TEXTOS.tabuleiro.proxima}</button>
           )}
         </p>
+      )}
+
+      {todasAsDicas.length > 0 && (
+        <section className="tp-dicas" aria-labelledby="tp-dicas-titulo">
+          <h2 id="tp-dicas-titulo" className="tp-dicas-titulo">{TEXTOS.tabuleiro.dicasTitulo(estado.dicas)}</h2>
+          {abertas.length > 0 && <ListaDeDicas dicas={abertas} ultima={ultimaDica} />}
+          {motivo === null ? (
+            <button ref={botaoDica} type="button" className="button ddo-botao-secundario tp-dicas-botao" onClick={pedirDica}>
+              <Lightbulb size={16} aria-hidden="true" /> {TEXTOS.tabuleiro.pedirDica}
+            </button>
+          ) : (
+            <p className="tp-dicas-aviso">{motivo === 'dica_sem_saldo' ? TEXTOS.tabuleiro.dicaSemSaldo : TEXTOS.tabuleiro.dicasAcabaram}</p>
+          )}
+          {erroDica && <p className="tp-erro" role="alert">{TEXTOS.erros.dica}</p>}
+        </section>
       )}
 
       <div ref={area} className="tp-area">
@@ -333,14 +387,21 @@ function Revelacao({ conteudo, estado: estadoBruto, fim, ensaio }: Ctx) {
   // No ensaio com a fila de exemplo, o texto é inventado: sem link nem atribuição da Wikipédia.
   const inventado = ensaio?.conteudo === 'exemplo';
   const links = linksDoArtigo(conteudo);
+  const abertas = dicasDoConteudo(conteudo).slice(0, estado.dicas);
   return (
     <div className="tp-fim">
-      <h2>{venceu ? TEXTOS.fim.venceu(estado.palpites.length) : TEXTOS.fim.perdeu}</h2>
-      {!venceu && <p>{estado.palpites.length >= MAX_PALPITES ? TEXTOS.fim.perdeuLimite : TEXTOS.fim.perdeuDesistiu}</p>}
+      <h2>{venceu ? TEXTOS.fim.venceu(fim.valor as number, estado.dicas) : TEXTOS.fim.perdeu}</h2>
+      {!venceu && <p>{contagem(estado) >= MAX_PALPITES ? TEXTOS.fim.perdeuLimite : TEXTOS.fim.perdeuDesistiu}</p>}
       <TituloDoJogo partes={conteudo.titulo} grande feitos={feitos} ultimo={null} tudoAberto />
       <div aria-live="off">
         <TrechoDoJogo className="tp-texto" partes={conteudo.partes} prefixo="x" feitos={feitos} ultimo={null} tudoAberto />
       </div>
+      {estado.dicas > 0 && (
+        <div className="tp-dicas-fim" aria-live="off">
+          <p>{TEXTOS.fim.dicasUsadas(estado.dicas)}</p>
+          {abertas.length > 0 && <ListaDeDicas dicas={abertas} />}
+        </div>
+      )}
       {!inventado && <LinkExterno className="tp-ler" href={links.revisao}>{TEXTOS.fim.ler}</LinkExterno>}
       <p className="tp-credito tp-credito--fim">
         {inventado ? TEXTOS.credito.ensaio : (
