@@ -13,7 +13,7 @@ import { cookieDaSessao, novaSessao } from '../sessao.js';
 import { verificarTurnstile } from '../turnstile.js';
 import { cacheAteAVirada, cacheComunidade, semCache } from './cache.js';
 import { lerDistribuicao, montarRespostaComunidade } from './comunidade.js';
-import { conteudoDoDia } from './conteudo.js';
+import { conteudoDoDia, inicioDoModulo } from './conteudo.js';
 import { modoDoDia } from './estreia.js';
 import { LIMITE_COMUNIDADE, LIMITE_RESULTADO } from './limite-memoria.js';
 import { registrarResultado } from './resultado.js';
@@ -62,8 +62,8 @@ function resolverConteudo(def, dia, ctx) {
   const p = { def, dia, env: ctx.env, agora: ctx.agora, estreia };
   if (typeof injetado === 'function') return injetado(p);
   if (def.conteudo.tipo !== 'gerado') return conteudoDoDia(p);
-  // Jogo gerado não tem início próprio (D-08): o modo sai só do ambiente e da estreia.
-  const { modo } = modoDoDia({ env: ctx.env, dia, estreia, inicioDoModulo: null, slug: def.slug });
+  // O modo sai do ambiente, da estreia e do início próprio do jogo gerado (`conteudo.inicio`, D-08).
+  const { modo } = modoDoDia({ env: ctx.env, dia, estreia, inicioDoModulo: inicioDoModulo(def), slug: def.slug });
   const chave = `${def.slug}:${modo}:${dia}`;
   if (cacheGerado.has(chave)) return cacheGerado.get(chave);
   const r = conteudoDoDia(p);

@@ -19,7 +19,7 @@ import { META as META_TERMOMETRO } from './termometro/meta.js';
 /**
  * @typedef {{
  *   slug: string, titulo: string, resumo: string, rota: string, grupo: import('./diario/contrato.js').Grupo, icone: string,
- *   diario: boolean, estreiaConjunta: boolean, pronto: boolean, chaveHistorico: string | null, status: 'disponivel' | 'em-breve',
+ *   diario: boolean, estreiaConjunta: boolean, inicio?: string | null, pronto: boolean, chaveHistorico: string | null, status: 'disponivel' | 'em-breve',
  * }} Minigame
  */
 
@@ -34,6 +34,7 @@ function jogoDiario(meta) {
     icone: meta.icone,
     diario: true,
     estreiaConjunta: true,
+    inicio: meta.inicio ?? null,
     pronto: meta.pronto,
     chaveHistorico: chaveLocal(JOGOS_DIARIOS[/** @type {keyof typeof JOGOS_DIARIOS} */ (meta.slug)], 'historico'),
     status: meta.pronto ? 'disponivel' : 'em-breve',
