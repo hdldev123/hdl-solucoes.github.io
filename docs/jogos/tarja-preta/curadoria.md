@@ -75,7 +75,7 @@ Constante de `scripts/jogos/tarja-preta/fila.mjs`: uma data `AAAA-MM-DD` ou `nul
 | Dia com data igual ou posterior | Sai **com** as 5 dicas. No modo final, falta de dicas ou `dicas_revisadas` diferente de `sim` é erro; em `--rascunho`, aviso |
 | Reserva (com `DICAS_DESDE` definida) | Sem as 5 dicas, ou sem `dicas_revisadas=sim`, é aviso |
 
-Até o release 1.20.0, `DICAS_DESDE` vale `null`. O PR de release 1.20.0 grava o dia seguinte ao merge na `main` e gera a fila com a chave (veja o [README](README.md#como-as-dicas-entram-no-ar)).
+O PR de release 1.20.0 (merge na `main` em 13/12/2026) gravou `DICAS_DESDE = 2026-12-14` e gerou a fila com a chave. Ao estender a fila, os dias novos precisam das 5 dicas revisadas (veja o [README](README.md#como-as-dicas-entram-no-ar)).
 
 ### Conferir sem a chave
 

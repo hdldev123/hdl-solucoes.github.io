@@ -1,6 +1,6 @@
 # Tarja Preta
 
-**Status:** no ar desde 2026-12-06, com fila real de 30 dias cifrada. As dicas (até 5 por dia) estão prontas no código, mas **nenhum dia tem dica ainda**: a fila com dicas é gerada no PR de release 1.20.0 (seção "Como as dicas entram no ar").
+**Status:** no ar desde 2026-12-06, com fila real de 30 dias cifrada. Desde a versão 1.20.0, os dias a partir de 14/12/2026 (dia 9) têm até 5 dicas, até o fim da fila em 04/01/2027. Os dias 1 a 8 ficaram sem dica.
 
 Jogo diário de descobrir o título de um artigo da Wikipédia em português a partir do trecho inicial, com todas as palavras tapadas, menos as muito comuns. A pessoa digita uma palavra por vez, e cada palpite revela todas as ocorrências dela. Vence quem revela todas as palavras do título.
 
@@ -60,7 +60,7 @@ Em cada dia que tem dicas, a pessoa pode pedir até 5, uma por vez, da mais vaga
 |---|---|
 | Onde ficam | Campo opcional `dicas` no dia da fila: 5 textos de 10 a 100 caracteres ([api.yaml](api.yaml)) |
 | Quem escreve | A curadoria, 5 colunas `dica1` a `dica5` no CSV, conferidas por dois revisores ([curadoria.md](curadoria.md)) |
-| Quando valem | A partir da `DICAS_DESDE` (`AAAA-MM-DD`), constante de `scripts/jogos/tarja-preta/fila.mjs`. Dia anterior a ela sai sem dicas, mesmo que o CSV tenha. Até o release 1.20.0, vale `null`: nenhuma dica entra |
+| Quando valem | A partir da `DICAS_DESDE` (`AAAA-MM-DD`), constante de `scripts/jogos/tarja-preta/fila.mjs`. Dia anterior a ela sai sem dicas, mesmo que o CSV tenha. Desde o release 1.20.0, vale `2026-12-14`. Com `null`, nenhuma dica entra |
 
 ### Como as dicas entram no ar
 
