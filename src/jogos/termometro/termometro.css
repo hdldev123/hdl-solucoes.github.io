@@ -1,0 +1,265 @@
+/* ==========================================================
+   termometro.css — telas do Termômetro (/jogos/termometro/)
+   Classes tm-*; usa os tokens do site e as classes de diario.css e jogos.css. Celular primeiro (360 px sem rolagem lateral).
+   A cor nunca é o único sinal: o rótulo e a posição aparecem em texto em toda linha.
+   ========================================================== */
+
+.tm-tabuleiro,
+.tm-fim {
+  --tm-fervendo: #c0261b;
+  /* Tema claro: cada cor tem pelo menos 4,5:1 sobre --surface (#ffffff) e a ordem quente -> frio se mantém. */
+  --tm-muito-quente: #bc5a0d;
+  --tm-quente: #947000;
+  --tm-morno: #2d8548;
+  --tm-frio: #2a6fc4;
+  --tm-gelado: #68778c;
+  --tm-acertou: #1b7a3a;
+
+  display: grid;
+  gap: 14px;
+}
+
+:root[data-theme='dark'] .tm-tabuleiro,
+:root[data-theme='dark'] .tm-fim {
+  --tm-fervendo: #ff7a6b;
+  --tm-muito-quente: #ffa04d;
+  --tm-quente: #f0c640;
+  --tm-morno: #5fd07f;
+  --tm-frio: #6fb0ff;
+  --tm-gelado: #a3afc2;
+  --tm-acertou: #4ade80;
+}
+
+.tm-aviso {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tm-contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tm-restam {
+  color: var(--jd-ruim);
+}
+
+.tm-subtitulo {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+/* ---------- Campo ---------- */
+
+.tm-campo {
+  display: grid;
+  gap: 4px;
+}
+
+.tm-campo label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tm-campo-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.tm-entrada {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16 px ou mais: o iOS não dá zoom ao focar */
+}
+
+.tm-entrada:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.tm-entrada[aria-invalid='true'] {
+  border-color: var(--jd-ruim);
+}
+
+.tm-campo .button,
+.tm-acoes .button,
+.tm-tabuleiro > section > .button {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.tm-erro,
+.tm-contou {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tm-erro {
+  color: var(--jd-ruim);
+}
+
+.tm-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tm-desistir {
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tm-desistir p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+/* ---------- Lista de palpites ---------- */
+
+.tm-lista {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'palavra posicao rotulo' 'barra barra barra';
+  gap: 2px 10px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.tm-linha--destaque {
+  border-width: 2px;
+  border-color: var(--line-strong);
+}
+
+.tm-linha-palavra {
+  grid-area: palavra;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis; /* palavra longa corta com reticências */
+  white-space: nowrap;
+}
+
+.tm-linha-palavra small {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.tm-linha-posicao {
+  grid-area: posicao;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tm-linha-rotulo {
+  grid-area: rotulo;
+  min-width: 6.5em;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tm-barra {
+  grid-area: barra;
+  display: block;
+  height: 8px; /* altura fixa */
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.tm-barra-cheia {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--tm-gelado);
+  transition: width 0.25s ease;
+}
+
+.tm-t-acertou .tm-linha-rotulo,
+.tm-barra-cheia.tm-t-acertou { color: var(--tm-acertou); background: var(--tm-acertou); }
+.tm-t-fervendo .tm-linha-rotulo { color: var(--tm-fervendo); }
+.tm-t-muito-quente .tm-linha-rotulo { color: var(--tm-muito-quente); }
+.tm-t-quente .tm-linha-rotulo { color: var(--tm-quente); }
+.tm-t-morno .tm-linha-rotulo { color: var(--tm-morno); }
+.tm-t-frio .tm-linha-rotulo { color: var(--tm-frio); }
+.tm-t-gelado .tm-linha-rotulo { color: var(--tm-gelado); }
+.tm-barra-cheia.tm-t-fervendo { background: var(--tm-fervendo); }
+.tm-barra-cheia.tm-t-muito-quente { background: var(--tm-muito-quente); }
+.tm-barra-cheia.tm-t-quente { background: var(--tm-quente); }
+.tm-barra-cheia.tm-t-morno { background: var(--tm-morno); }
+.tm-barra-cheia.tm-t-frio { background: var(--tm-frio); }
+.tm-barra-cheia.tm-t-gelado { background: var(--tm-gelado); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-barra-cheia {
+    transition: none;
+  }
+}
+
+/* ---------- Fim ---------- */
+
+.tm-palavra-do-dia {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.tm-palavra-do-dia strong {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 8vw, 40px);
+}
+
+.tm-mais summary,
+.tm-creditos summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tm-mais {
+  display: grid;
+  gap: 8px;
+}
+
+.tm-creditos {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.tm-licencas {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  font: inherit;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
