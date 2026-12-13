@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-13T09:05:18.203Z",
-  "proximaAtualizacao": "2026-12-13T13:05:00.000Z",
+  "atualizadoEm": "2026-12-13T13:05:14.247Z",
+  "proximaAtualizacao": "2026-12-13T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisadores-recorrem-a-inteligencia-artificial-para-prever-surtos-20261213",
+      "titulo": "Pesquisadores recorrem à inteligência artificial para prever surtos de doenças ligados ao El Niño",
+      "subtitulo": "Uso de ferramentas automatizadas visa organizar dados dispersos e contornar a descontinuidade no monitoramento epidemiológico global.",
+      "resumo": "Cientistas utilizam modelos de inteligência artificial para compilar dados fragmentados sobre doenças e aprimorar sistemas de alerta precoce durante eventos climáticos como o El Niño, cuja resposta depende da agilidade governamental e de fatores locais.",
+      "categoria": "ciencia",
+      "tags": [
+        "inteligencia artificial",
+        "el nino",
+        "epidemiologia",
+        "saude publica",
+        "clima"
+      ],
+      "publicadoEm": "2026-12-13T13:05:14.247Z",
+      "tempoLeitura": 4,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2308813126-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it"
+        }
+      ],
+      "chave": [
+        "el",
+        "ninos",
+        "trigger",
+        "disease",
+        "outbreaks",
+        "surveillance",
+        "get",
+        "ahead"
+      ],
+      "entidades": [
+        "ninos",
+        "el",
+        "nino"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it"
+      ]
+    },
     {
       "slug": "campanha-com-1-900-aplicativos-falsos-na-play-store-atinge-500-mil-20261213",
       "titulo": "Campanha com 1.900 aplicativos falsos na Play Store atinge 500 mil aparelhos",
