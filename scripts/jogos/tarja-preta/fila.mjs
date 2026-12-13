@@ -22,10 +22,10 @@ export const CAMINHO_ARTIGOS = `scripts/jogos/${SLUG}/dados/artigos.json`;
 export const CAMINHO_RELATORIO_BUSCA = `scripts/jogos/${SLUG}/dados/relatorio-busca.md`;
 /**
  * Data (AAAA-MM-DD) a partir da qual o dia da fila leva as 5 dicas, ou null (nenhuma dica entra). TPD-09: o PR de release
- * grava aqui o dia seguinte ao merge na main. Neste PR fica null.
+ * grava aqui o dia seguinte ao merge na main. Release 1.20.0: merge na main em 2026-12-13, dicas a partir de 2026-12-14.
  * @type {string | null}
  */
-export const DICAS_DESDE = null;
+export const DICAS_DESDE = '2026-12-14';
 const RE_DICAS_DESDE = /^--dicas-desde=(.*)$/;
 
 /** @param {unknown} v @returns {v is string | null} */

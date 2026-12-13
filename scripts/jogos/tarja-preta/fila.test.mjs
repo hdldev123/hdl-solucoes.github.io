@@ -48,6 +48,8 @@ function rodar(csv, { argv = [], chave = gerarChave(), artigos = artigosDe(40), 
     gravarArquivo: async (p, c) => { gravados.set(p, c); },
     carregarExemplo: async () => exemplo,
     log: (m) => logs.push(m),
+    // Os testes não dependem da DICAS_DESDE gravada no módulo (o PR de release grava uma data): cada um diz a sua.
+    dicasDesde: null,
     ...extra,
   };
   const saida = 'saida.js';
@@ -482,8 +484,8 @@ const moduloDe = (r, inicio = INICIO) => {
   return { versao: 1, formato: 'cifrado', jogo: 'tarja-preta', inicio, geradoEm: '2026-12-05T00:00:00.000Z', totalDias: 30, cifra: { iv: g('iv'), tag: g('tag'), dados: g('dados') } };
 };
 
-test('dicas: DICAS_DESDE vem null neste PR', () => {
-  assert.equal(DICAS_DESDE, null);
+test('dicas: DICAS_DESDE é null ou a data (AAAA-MM-DD) gravada pelo PR de release', () => {
+  assert.ok(DICAS_DESDE === null || /^\d{4}-\d{2}-\d{2}$/.test(DICAS_DESDE));
   assert.deepEqual(COLUNAS_DICAS, ['dica1', 'dica2', 'dica3', 'dica4', 'dica5']);
 });
 
