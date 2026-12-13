@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-12T21:05:43.549Z",
-  "proximaAtualizacao": "2026-12-13T01:05:00.000Z",
+  "atualizadoEm": "2026-12-13T01:05:33.549Z",
+  "proximaAtualizacao": "2026-12-13T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "espaco-cultural-de-nova-york-fecha-as-portas-apos-polemica-com-festa-20261212",
+      "titulo": "Espaço cultural de Nova York fecha as portas após polêmica com festa da Palantir",
+      "subtitulo": "A instituição Pioneer Works pediu desculpas públicas, cancelou festivais e prometeu doar 85 mil dólares recebidos da empresa de tecnologia militar.",
+      "resumo": "A organização cultural Pioneer Works suspendeu atividades e pediu desculpas públicas por sediar uma festa da empresa de vigilância Palantir. O caso provocou demissões, cancelamento de festivais, a prisão de um segurança e o repasse integral do cachê de 85 mil dólares a entidades sem fins lucrativos.",
+      "categoria": "negocios",
+      "tags": [
+        "palantir",
+        "pioneer works",
+        "cultura",
+        "vigilancia",
+        "governanca corporativa"
+      ],
+      "publicadoEm": "2026-12-13T01:05:33.549Z",
+      "tempoLeitura": 3,
+      "destaque": 4.57,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Bunkyo_green_court_honkomagome.JPG/1280px-Bunkyo_green_court_honkomagome.JPG",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party"
+        }
+      ],
+      "chave": [
+        "brooklyn",
+        "pioneer",
+        "works",
+        "deeply",
+        "sorry",
+        "hosting",
+        "palantir",
+        "party"
+      ],
+      "entidades": [
+        "pioneer",
+        "works",
+        "palantir",
+        "york"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party"
+      ]
+    },
     {
       "slug": "google-suspende-parceria-com-startup-de-rotulagem-de-dados-mercor-20261212",
       "titulo": "Google suspende parceria com startup de rotulagem de dados Mercor",
