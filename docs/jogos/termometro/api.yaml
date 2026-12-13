@@ -1,0 +1,74 @@
+openapi: 3.1.0
+info:
+  title: Termômetro — conteúdo e jogadas
+  version: 1.0.0
+  description: |
+    O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=termometro.
+    Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
+    O dia vem da fila cifrada (conteudo.tipo "fila"). A palavra secreta não vai em texto na fila. Como o ranking a revela (ela é a posição 1), o ranking de um dia futuro é tão secreto quanto ela e só existe cifrado. Cada dia traz só a posição de cada palavra do vocabulário.
+    A palavra do dia é a que está na posição 1. O aparelho a acha no vocabulário público (pedaço JS do jogo); nenhuma resposta traz a palavra em texto.
+    A estreia vem do `inicio` do módulo da fila (e de `inicio` no meta.js). Antes do início, a produção responde "sem desafio" e a prévia mostra o ensaio.
+    O aparelho recebe o ranking inteiro de hoje (risco R5 da base, aceito) e acha a posição de um palpite sem pedir nada ao servidor. Dias futuros nunca saem do servidor.
+    Comunidade em 15 faixas de palpites (`melhorMenor: true`), com limites 5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500 e 1000.
+    A faixa de código "14" é a aberta e só recebe quem não acertou (desistência ou 1.000 palpites): `valor` 1001.
+    O servidor refaz a partida com as regras puras e responde 400 resultado_invalido a qualquer registro impossível.
+    O corpo do POST resultado tem no máximo 16 KB (limite da base). No pior caso (1.000 palpites de 5 dígitos e um token do Turnstile de 2.048 caracteres) tem cerca de 8,1 KB. O jogo não define `limiteCorpo`.
+paths: {}
+components:
+  schemas:
+    Conteudo:
+      type: object
+      description: |
+        O dia que vai ao aparelho. O `total` vem do vocabulário da versão, e o servidor o confere.
+        Conteúdo inválido (vocabulário desconhecido, total errado, ranking que não é permutação) faz o servidor recusar toda jogada.
+      required: [vocab, total, ranking]
+      additionalProperties: false
+      properties:
+        vocab:
+          type: integer
+          description: Versão do vocabulário que o dia usa (1 em diante; 0 é o vocabulário inventado do ensaio). O id de cada palavra é a posição dela no vocabulário. O aparelho que não conhece a versão pede para atualizar a página.
+          minimum: 0
+        total:
+          type: integer
+          description: Número de palavras do vocabulário da versão. É também o tamanho do ranking.
+          minimum: 2
+          maximum: 65535
+        ranking:
+          type: string
+          description: |
+            A posição de cada id do vocabulário em relação à palavra secreta, de 1 a `total`, em inteiros de 16 bits little-endian, em base64.
+            Tem `total` posições e forma uma permutação de 1 a `total`: a posição 1 é a secreta, a 2 é a mais próxima, e assim por diante.
+            O tamanho do texto é 4 × teto(2 × total ÷ 3) caracteres. Nenhuma posição se repete.
+          pattern: '^[A-Za-z0-9+/]+={0,2}$'
+    Jogada:
+      type: integer
+      description: |
+        Um inteiro. Um id de 0 a total − 1 é um palpite. `-1` é uma dica. `-2` é desistir.
+        A dica dá o id da primeira palavra ainda não tentada a partir da posição max(2, floor(ref ÷ 2)), em que `ref` é a menor posição já vista, limitada a 1.000 (sem palpite, 1.000). Nunca dá a secreta. Conta como palpite.
+        O servidor calcula o id da dica; ele não vai no registro, só o `-1`.
+        Recusados pelo servidor com 400 resultado_invalido: id fora da faixa ou repetido, quarta dica, dica impossível (sem posição livre entre 2 e a anterior à melhor),
+        jogada ilegível, jogada depois do fim, mais de 1.001 jogadas e registro sem fim.
+      minimum: -2
+      maximum: 65534
+    Registro:
+      type: array
+      description: |
+        Corpo `jogadas` do POST resultado: de 1 a 1.001 itens (até 1.000 palpites, contando as dicas, e a desistência).
+        O registro termina no acerto (o id da secreta), em `-2` (desistir) ou no milésimo palpite sem acerto. Não há jogada depois do fim.
+      minItems: 1
+      maxItems: 1001
+      items: { $ref: '#/components/schemas/Jogada' }
+    Resultado:
+      type: object
+      description: |
+        Resposta do POST resultado em caso de sucesso (o corpo comum é o de diario/api.yaml).
+        Quem acertou tem `valor` igual ao número de palpites (as dicas contam) e `codigo` igual ao índice da primeira faixa cujo limite alcança o valor.
+        Quem desistiu ou chegou a 1.000 palpites sem acertar tem `valor` 1001 e `codigo` "14", a faixa aberta, que fica sozinha.
+      properties:
+        codigo:
+          type: string
+          description: |
+            Faixa de 0 a 14. Limites em palpites (a faixa i vai até limites[i], inclusive; a 14 é aberta):
+            5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1000.
+          enum: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+        valor: { type: integer, minimum: 1, maximum: 1001 }

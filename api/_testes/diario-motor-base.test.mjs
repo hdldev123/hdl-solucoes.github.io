@@ -83,6 +83,9 @@ test('validarDefinicao aceita o jogo falso e recusa formas erradas', () => {
   assert.equal(validarDefinicao(null).ok, false);
   assert.equal(validarDefinicao({ ...FALSO, comunidade: { tipo: 'faixas', limites: [5, 3], melhorMenor: true } }).ok, false);
   assert.equal(validarDefinicao({ ...FALSO, conteudo: { tipo: 'gerado', versoes: [] } }).ok, false);
+  const gerado = { tipo: 'gerado', versoes: [{ desde: null, gerar: () => ({}) }] };
+  for (const inicio of [undefined, null, '2026-12-20']) assert.equal(validarDefinicao({ ...FALSO, conteudo: { ...gerado, inicio } }).ok, true);
+  for (const inicio of ['2026-02-30', 'amanhã', 20261220]) assert.equal(validarDefinicao({ ...FALSO, conteudo: { ...gerado, inicio } }).ok, false);
 });
 
 test('GET desafio: sem Redis, com cache até a virada e sem Set-Cookie', async () => {

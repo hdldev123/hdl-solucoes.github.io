@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: Colmeia — conteúdo e jogadas
+  version: 1.0.0
+  description: |
+    O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=colmeia.
+    Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
+    O dia é gerado pela semente do dia (conteudo.tipo "gerado"); não há fila. No ensaio, `ensaio.conteudo` é "gerado" e `ensaio.filaReal` é "nao_se_aplica".
+    A estreia vem de `conteudo.inicio` na definição do jogo (e de `inicio` no meta.js). Antes do início, a produção responde "sem desafio" e a prévia mostra o ensaio.
+    O aparelho recebe a lista do dia em claro (risco R5 da base, aceito). O dicionário inteiro e os dias futuros nunca saem do servidor.
+    Comunidade em faixas do percentual da pontuação máxima (`melhorMenor: false`), com 10 faixas, uma por nível.
+    O servidor refaz a partida com as regras puras e responde 400 resultado_invalido a qualquer registro impossível.
+    O corpo do POST resultado tem menos de 300 bytes sem o token do Turnstile, bem abaixo dos 16 KB da base. O jogo não define `limiteCorpo`.
+paths: {}
+components:
+  schemas:
+    Conteudo:
+      type: object
+      description: |
+        O dia que vai ao aparelho, com menos de 1 KB. Quem o recebe confere cada palavra pela chave (sem acento e sem cedilha, em minúsculas).
+        Conteúdo inválido (letras fora de ordem, centro fora das letras, palavra sem a central, palavra repetida pela chave, sem pangrama) faz o servidor recusar toda jogada.
+      required: [letras, centro, palavras]
+      additionalProperties: false
+      properties:
+        letras:
+          type: string
+          description: As 7 letras do dia, distintas, de a a z, fora k, w e y, em ordem alfabética. Sem acento.
+          minLength: 7
+          maxLength: 7
+          pattern: '^[a-jl-vxz]{7}$'
+        centro:
+          type: string
+          description: A letra central. Uma das 7 letras. Entra em todas as palavras.
+          minLength: 1
+          maxLength: 1
+          pattern: '^[a-z]$'
+        palavras:
+          type: array
+          description: |
+            A lista do dia, na forma de dicionário e com acento, em ordem da chave (sem acento). De 1 a 70 palavras (o gerador v1 só aceita dias de 20 a 70).
+            Cada uma tem 4 letras ou mais na chave, usa só as letras do dia e tem a central. Não há duas com a mesma chave. Pelo menos uma usa as 7 letras (pangrama).
+          minItems: 1
+          maxItems: 70
+          items: { type: string, minLength: 4, maxLength: 40 }
+    Jogada:
+      description: |
+        Uma palavra achada, pelo índice dela em `palavras` (inteiro de 0 a tamanho da lista − 1).
+        Ou o encerramento do dia, exatamente `{ "encerrar": true }`. O encerramento exige pelo menos 1 palavra achada e é definitivo.
+        A tentativa inválida (curta, letra fora, sem a central, fora da lista, repetida) não é jogada: o aparelho a avalia e mostra a mensagem, sem enviar nada.
+        Recusados pelo servidor com 400 resultado_invalido: índice fora da lista ou repetido, encerramento sem palavra, jogada ilegível,
+        jogada depois do fim, mais de 71 jogadas e registro sem fim.
+      oneOf:
+        - type: integer
+          minimum: 0
+          maximum: 69
+        - type: object
+          required: [encerrar]
+          additionalProperties: false
+          properties:
+            encerrar: { const: true }
+    Registro:
+      type: array
+      description: |
+        Corpo `jogadas` do POST resultado: de 1 a 71 itens (até 70 palavras e o encerramento). O registro precisa terminar em fim:
+        o encerramento, ou a última palavra que faltava (a partida acaba sozinha, no nível Rainha, e não há jogada depois).
+      minItems: 1
+      maxItems: 71
+      items: { $ref: '#/components/schemas/Jogada' }
+    Resultado:
+      type: object
+      description: |
+        Resposta do POST resultado em caso de sucesso (o corpo comum é o de diario/api.yaml).
+        `valor` é o percentual v = floor(100 × pontos ÷ máximo do dia), com os pontos da lista achada. `codigo` é o índice da primeira faixa cujo limite alcança v.
+        Pontos: palavra de 4 letras vale 1; da 5ª letra em diante, 1 por letra; o pangrama vale 7 a mais (letras contadas na chave).
+        Percentual mínimo de cada nível: Começando 0, Bom começo 2, Avançando 5, Bom 8, Firme 15, Muito bom 25, Ótimo 40, Incrível 50, Genial 70 e Rainha 100.
+        O código da faixa é o do nível: "0" Começando, "1" Bom começo, "2" Avançando, "3" Bom, "4" Firme, "5" Muito bom, "6" Ótimo, "7" Incrível, "8" Genial e "9" Rainha.
+      properties:
+        codigo:
+          type: string
+          description: |
+            Faixa de 0 a 9. Limites em % da pontuação máxima (a faixa i vai até limites[i], inclusive; a 9 é aberta e só recebe 100):
+            1, 4, 7, 14, 24, 39, 49, 69, 99.
+          enum: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+        valor: { type: integer, minimum: 0, maximum: 100 }
