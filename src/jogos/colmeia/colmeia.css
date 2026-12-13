@@ -1,0 +1,423 @@
+/* ==========================================================
+   colmeia.css — telas de Colmeia (/jogos/colmeia/)
+   Classes cm-*; usa os tokens do site (claro e escuro) e as classes de diario.css e jogos.css. Celular primeiro: a 360 px a
+   colmeia tem cerca de 212 px, os hexágonos têm 68 px de largura (mais de 64 px), os botões têm 44 px ou mais e nada rola
+   na horizontal.
+   ========================================================== */
+
+.cm-tabuleiro {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.cm-tabuleiro > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- Palavra montada ---------- */
+
+.cm-palavra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 8px;
+  border-bottom: 2px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cm-palavra-central {
+  color: var(--accent-text);
+}
+
+.cm-palavra-vazia {
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Colmeia ---------- */
+
+.cm-colmeia {
+  --cm-w: 68px;
+  --cm-h: calc(var(--cm-w) * 1.1547);
+  --cm-d: calc(var(--cm-w) + 4px);
+  --cm-borda: var(--ink-muted);
+  --cm-fundo: var(--surface-2, var(--surface));
+  --cm-fundo-hover: var(--surface);
+  --cm-centro-fundo: var(--accent);
+  --cm-centro-texto: var(--accent-ink);
+
+  position: relative;
+  width: calc(var(--cm-d) * 2 + var(--cm-w));
+  height: calc(var(--cm-d) * 1.7321 + var(--cm-h));
+  margin: 4px 0;
+}
+
+:root[data-theme='dark'] .cm-colmeia {
+  --cm-borda: var(--ink-soft);
+  --cm-fundo: var(--surface);
+  --cm-fundo-hover: var(--surface-2);
+}
+
+.cm-hex {
+  --cm-dx: 0;
+  --cm-dy: 0;
+  --cm-anel: var(--cm-borda);
+
+  position: absolute;
+  left: calc(50% - var(--cm-w) / 2 + var(--cm-dx) * var(--cm-d));
+  top: calc(50% - var(--cm-h) / 2 + var(--cm-dy) * var(--cm-d));
+  width: var(--cm-w);
+  height: var(--cm-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cm-anel);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: left 0.25s ease, top 0.25s ease;
+}
+
+/* Posição de cada uma das 6 letras de fora, ao redor da central (em unidades da distância entre centros). */
+.cm-pos-0 { --cm-dx: -0.5; --cm-dy: -0.866; }
+.cm-pos-1 { --cm-dx: 0.5; --cm-dy: -0.866; }
+.cm-pos-2 { --cm-dx: 1; --cm-dy: 0; }
+.cm-pos-3 { --cm-dx: 0.5; --cm-dy: 0.866; }
+.cm-pos-4 { --cm-dx: -0.5; --cm-dy: 0.866; }
+.cm-pos-5 { --cm-dx: -1; --cm-dy: 0; }
+
+.cm-hex-miolo {
+  position: absolute;
+  inset: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cm-fundo);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  font-family: var(--font-display);
+  font-size: calc(var(--cm-w) * 0.42);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.cm-hex:hover:not(:focus-visible) .cm-hex-miolo {
+  background: var(--cm-fundo-hover);
+}
+
+.cm-hex:active .cm-hex-miolo {
+  filter: brightness(0.92);
+}
+
+/* Central: outra cor e borda dupla (anel de fora, vão, anel de dentro). */
+.cm-hex--centro {
+  --cm-anel: var(--ink);
+}
+
+.cm-hex--centro::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--surface);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.cm-hex--centro .cm-hex-miolo {
+  inset: 6px;
+  background: var(--cm-centro-fundo);
+  color: var(--cm-centro-texto);
+}
+
+.cm-hex--centro:hover:not(:focus-visible) .cm-hex-miolo {
+  background: var(--accent-strong);
+}
+
+/* O contorno do foco seria cortado pelo recorte do hexágono: o foco engrossa o anel e muda a cor. */
+.cm-hex:focus-visible {
+  --cm-anel: var(--focus-ring);
+
+  outline: none;
+}
+
+.cm-hex:focus-visible .cm-hex-miolo {
+  inset: 7px;
+}
+
+.cm-hex--centro:focus-visible .cm-hex-miolo {
+  inset: 9px;
+}
+
+.cm-hex--centro:focus-visible::before {
+  inset: 6px;
+  background: var(--ink);
+}
+
+/* ---------- Botões ---------- */
+
+.cm-acoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.cm-acoes .button {
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 15px;
+}
+
+/* "Apagar" com a palavra vazia: aria-disabled mantém o foco no botão. */
+.cm-acoes .button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Mensagens ---------- */
+
+.cm-mensagens {
+  display: grid;
+  width: 100%;
+  min-height: 1.5em;
+  text-align: center;
+}
+
+.cm-status {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cm-status--erro {
+  color: var(--jd-ruim, #b42318);
+}
+
+.cm-status--ok {
+  color: var(--jd-bom, #1b7a3a);
+}
+
+/* ---------- Nível ---------- */
+
+.cm-nivel {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.cm-nivel-texto,
+.cm-nivel-falta {
+  margin: 0;
+}
+
+.cm-nivel-texto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-weight: 700;
+}
+
+.cm-nivel-falta {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.cm-barra {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-2, var(--surface));
+}
+
+.cm-barra-cheia {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.cm-barra-marca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink-muted);
+  opacity: 0.6;
+}
+
+/* ---------- Palavras achadas ---------- */
+
+.cm-achadas {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.cm-achadas-titulo {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cm-achadas details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cm-achadas summary {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cm-palavras,
+.cm-lista-fim {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0 14px 14px;
+  list-style: none;
+}
+
+.cm-palavras li,
+.cm-lista-fim li {
+  overflow-wrap: anywhere;
+}
+
+.cm-estrela {
+  color: var(--accent-text);
+}
+
+/* ---------- Encerrar o dia ---------- */
+
+.cm-encerrar {
+  width: 100%;
+  max-width: 360px;
+}
+
+.cm-confirma {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cm-confirma p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cm-confirma .cm-acoes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+}
+
+/* ---------- Créditos ---------- */
+
+.cm-creditos {
+  width: 100%;
+  font-size: 14px;
+}
+
+.cm-creditos summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--ink-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cm-creditos p {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Fim ---------- */
+
+.cm-fim {
+  display: grid;
+  gap: 6px;
+}
+
+.cm-fim h2,
+.cm-fim p {
+  margin: 0;
+}
+
+.cm-fim-lista {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.cm-lista-fim {
+  padding: 8px 0 0;
+}
+
+.cm-lista-fim li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.cm-marca {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.cm-achou .cm-marca {
+  color: var(--jd-bom, #1b7a3a);
+  font-weight: 700;
+}
+
+.cm-nao-achou {
+  color: var(--ink-soft);
+}
+
+/* ---------- Telas grandes e movimento reduzido ---------- */
+
+@media (min-width: 640px) {
+  .cm-colmeia {
+    --cm-w: 84px;
+  }
+
+  .cm-palavras,
+  .cm-lista-fim {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-hex,
+  .cm-barra-cheia {
+    transition: none !important;
+    animation: none !important;
+  }
+}
