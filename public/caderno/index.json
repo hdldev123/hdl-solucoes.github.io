@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-13T01:05:33.549Z",
-  "proximaAtualizacao": "2026-12-13T09:05:00.000Z",
+  "atualizadoEm": "2026-12-13T09:05:18.203Z",
+  "proximaAtualizacao": "2026-12-13T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "campanha-com-1-900-aplicativos-falsos-na-play-store-atinge-500-mil-20261213",
+      "titulo": "Campanha com 1.900 aplicativos falsos na Play Store atinge 500 mil aparelhos",
+      "subtitulo": "Investigação da McAfee revela clones de jogos e serviços conhecidos que exploravam a confiança de usuários para aplicar cobranças indevidas.",
+      "resumo": "Uma rede criminosa publicou quase 2 mil aplicativos clonados no Google Play Store, imitando títulos como Roblox e serviços financeiros, gerando cobranças indevidas e anúncios abusivos em 500 mil dispositivos.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "google play",
+        "golpes virtuais",
+        "aplicativos móveis",
+        "mcafee"
+      ],
+      "publicadoEm": "2026-12-13T09:05:18.203Z",
+      "tempoLeitura": 4,
+      "destaque": 5.69,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c04fe207ec7c779f74130cd3c1ee1d624dde1649/1349_715_4090_3271/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/13/download-fake-google-play-store-apps-cost-scam-roblox-paypal-netflix"
+        }
+      ],
+      "chave": [
+        "download",
+        "care",
+        "fake",
+        "mobile",
+        "apps",
+        "cost",
+        "dear"
+      ],
+      "entidades": [
+        "1.900",
+        "play",
+        "store"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/13/download-fake-google-play-store-apps-cost-scam-roblox-paypal-netflix"
+      ]
+    },
     {
       "slug": "espaco-cultural-de-nova-york-fecha-as-portas-apos-polemica-com-festa-20261212",
       "titulo": "Espaço cultural de Nova York fecha as portas após polêmica com festa da Palantir",
