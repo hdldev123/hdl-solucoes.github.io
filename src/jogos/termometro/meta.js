@@ -11,5 +11,5 @@ export const META = Object.freeze({
   grupo: 'palavras',
   icone: 'Thermometer',
   pronto: true,
-  inicio: '2099-01-01',
+  inicio: '2026-12-13',
 });
