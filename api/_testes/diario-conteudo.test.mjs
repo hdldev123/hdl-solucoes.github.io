@@ -415,10 +415,16 @@ test('conteúdo gerado: `conteudo.inicio` vence a estreia conjunta (modo, númer
   assert.equal(inicioDoModulo(defGerado('coroas', undefined, '2026-13-40')), null);
   // Antes do início próprio (mesmo depois da estreia conjunta): produção bloqueia, prévia ensaia.
   assert.deepEqual(pega(def, DEPOIS, prod), { status: 'sem_desafio', modo: 'antes', motivo: 'antes_do_inicio', comecaEm: '2026-12-20', ensaio: null });
-  const ens = pega(def, DEPOIS, prev);
-  assert.equal(ens.status, 'ativo');
-  assert.equal(ens.modo, 'ensaio');
-  assert.deepEqual(ens.ensaio, { conteudo: 'gerado', filaReal: 'nao_se_aplica', dias: null });
+  const realDia1 = pega(def, '2026-12-20', prod).desafio;
+  for (const ambiente of [prev, { VERCEL_ENV: 'development', JOGOS_CHAVE_FILAS: CHAVE }]) {
+    const ens = pega(def, DEPOIS, ambiente);
+    assert.equal(ens.status, 'ativo', ambiente.VERCEL_ENV);
+    assert.equal(ens.modo, 'ensaio', ambiente.VERCEL_ENV);
+    assert.deepEqual(ens.ensaio, { conteudo: 'gerado', filaReal: 'nao_se_aplica', dias: null });
+    // Semente de ensaio: igual com outra chave e diferente do desafio real do dia 1.
+    assert.deepEqual(ens.desafio, pega(def, DEPOIS, { ...ambiente, JOGOS_CHAVE_FILAS: gerarChave() }).desafio);
+    assert.notDeepEqual(ens.desafio, realDia1);
+  }
   // No dia do início é o #1; depois, segue contando.
   const d1 = pega(def, '2026-12-20', prod);
   assert.equal(d1.modo, 'real');

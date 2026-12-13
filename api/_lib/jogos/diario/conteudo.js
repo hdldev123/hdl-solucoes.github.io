@@ -150,7 +150,8 @@ export function inicioDoModulo(def) {
  */
 export function conteudoDoDia({ def, dia, env = process.env, estreia = ESTREIA_DIARIOS, agora = Date.now() }) {
   const { slug } = def;
-  // O início do módulo da fila real (D-08) vale só para este jogo; null = estreia conjunta. Nos modos `antes` e
+  // O início próprio (D-08) vale só para este jogo: o `inicio` do módulo da fila real ou o `conteudo.inicio` do jogo
+  // gerado; null = estreia conjunta. Nos modos `antes` e
   // `pausado` basta o `inicio` do módulo, lido sem decifrar (sem ler a fila nem logar chave ausente a cada minuto).
   const previa = modoDoDia({ env, dia, estreia, inicioDoModulo: inicioDoModulo(def), slug });
   if (previa.modo === 'pausado') return { status: 'sem_desafio', modo: previa.modo, motivo: 'pausado', comecaEm: previa.comecaEm, ensaio: null };

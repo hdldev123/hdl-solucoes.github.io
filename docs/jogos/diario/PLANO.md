@@ -51,7 +51,7 @@ O Primeiro Acorde e o Disco de Ouro não mudam.
 | D-07 | **Semente secreta** dos jogos gerados (Coroas, Colmeia): `HMAC-SHA256(HKDF-SHA256(JOGOS_CHAVE_FILAS, info = "hdl-jogos:semente:<slug>:<real\|ensaio>:v1"), "<dia>")`, 32 bytes. O ensaio e a máquina do dev sem chave usam uma chave de ensaio pública e fixa; a produção nunca. O gerador é versionado: cada versão tem `desde` (AAAA-MM-DD), e uma mudança só vale de um dia futuro em diante | **Dev (resposta 3)** | Sem a chave ninguém calcula tabuleiros futuros. A HKDF separa os usos e os jogos. A versão impede que uma correção troque o tabuleiro de hoje |
 | D-08 | **Estreia conjunta.** `ESTREIA_DIARIOS` em `src/jogos/diario/estreia.js` (AAAA-MM-DD ou `null`); só o PR de release 1.17.0 define a data. Número do desafio = dias desde a estreia + 1. **Revisão de 2026-12-06 (dev):** cada jogo estreia no dia em que chega à `main`; os 6 primeiros estrearam juntos em `ESTREIA_DIARIOS = '2026-12-06'`, e os demais trazem data própria, gravada pelo PR de release do jogo: fila, `inicio` do módulo; gerado, `conteudo.inicio` na definição; hub, `inicio` do `meta.js` da vaga. Data própria vence a conjunta; sem ela, vale `ESTREIA_DIARIOS` | Dev | Uma linha, revisável no PR, lida pelo servidor e pelo hub. A virada para o dia 1 acontece sozinha à meia-noite de Brasília |
 | D-09 | **Modo ensaio.** Na prévia da Vercel e na máquina do dev, antes da estreia (ou sem data), o servidor entrega o conteúdo de ensaio: a fila de exemplo pública do jogo (o número gira pelos dias do exemplo) ou o tabuleiro da semente de ensaio. A resposta traz `ensaio: { conteudo, filaReal, dias }`, com a situação da fila real (`ok`, `sem_chave`, `invalida`, `ausente`, `nao_se_aplica`) e quantos dias ela tem, sem conteúdo. A tela mostra o selo "Ensaio". Produção nunca entra em ensaio: só `development` vale máquina do dev e só `preview` vale prévia; `VERCEL_ENV` ausente, vazio ou desconhecido vale produção (falha fechada) | **Dev (resposta 4)** | O dev testa a mecânica sem ver resposta real e sabe se a fila real e a chave funcionam na staging |
-| D-10 | **Hub antes da estreia:** em produção, os 8 jogos ficam fora do hub até `ESTREIA_DIARIOS` (pelo relógio do aparelho; quem garante é o servidor, D-08). Na prévia e na máquina do dev aparecem com o selo "Ensaio". O cliente detecta o ambiente por `import.meta.env.DEV` e `VITE_VERCEL_ENV`; sem `VITE_VERCEL_ENV` num build de produção, trata como produção | **Dev (resposta 4)** | Se a staging for promovida à `main` no meio das ondas, nada aparece antes da hora |
+| D-10 | **Hub antes da estreia:** em produção, os 8 jogos ficam fora do hub até o início de cada um (`inicio` do `meta.js`, senão `ESTREIA_DIARIOS`; pelo relógio do aparelho; quem garante é o servidor, D-08). Na prévia e na máquina do dev aparecem com o selo "Ensaio". O cliente detecta o ambiente por `import.meta.env.DEV` e `VITE_VERCEL_ENV`; sem `VITE_VERCEL_ENV` num build de produção, trata como produção | **Dev (resposta 4)** | Se a staging for promovida à `main` no meio das ondas, nada aparece antes da hora |
 | D-11 | **Partida no aparelho.** O conteúdo de hoje vai inteiro para o aparelho. As regras de cada jogo são **funções puras** em `src/jogos/<slug>/regras.js`, no formato `RegrasJogoDiario` (seção 4.2), usadas pelo cliente para jogar e pelo servidor para refazer a partida. O estado fica no `localStorage` (`hdl-jogos:<sigla>:partida`, só o dia corrente), sem partida no Redis. Não há `palpite` por jogada, compare-and-set nem limite por jogada nos jogos novos. Partidas em aparelhos diferentes não se sincronizam | **Dev (resposta 1)** | Corta quase todo o Redis e as invocações. Risco aceito pelo dev: trapaça com o desafio de hoje. Dias futuros continuam só no servidor |
 | D-12 | **Três rotas por jogo diário:** `GET desafio` (conteúdo do dia, público, sem Redis, sem sessão, CDN até a virada), `POST resultado` (um por partida, D-14 e D-15) e `GET comunidade` (distribuição, CDN, D-16). Contrato na seção 4.6 | **Dev (respostas 1 e 2)** | Todo o resto acontece no aparelho |
 | D-13 | **Cache sem erro de dia.** O `dia` vai sempre na URL (`?jogo=<slug>&dia=AAAA-MM-DD`). O servidor só entrega o dia de hoje pelo relógio dele; outro dia, inclusive o de amanhã, recebe 409 `dia_diferente` com o dia certo e `no-store`. A resposta boa leva `s-maxage` igual aos segundos inteiros que faltam para a virada **menos 1**; com menos de 1 segundo, `no-store`. Sem `stale-while-revalidate`. O aparelho calcula o dia pelo próprio relógio e corrige pelo 409 (uma requisição a mais só para quem está com o relógio errado perto da meia-noite) | **Dev (resposta 2)** | A CDN só guarda o conteúdo de um dia na URL desse dia, e a entrada vence antes da meia-noite. O servidor nunca produz o dia de amanhã antes da hora. Assim o cache não serve amanhã antes da meia-noite nem ontem depois dela |
@@ -239,9 +239,10 @@ Todos os ícones existem no `lucide-react` 0.344 instalado (conferido).
 
 ```js
 // @ts-check
-// Estreia conjunta dos jogos diários (docs/jogos/diario/PLANO.md, D-08). Só o PR de release muda esta linha.
+// Estreia conjunta dos jogos diários (docs/jogos/diario/PLANO.md, D-08): vale para os jogos sem data própria.
+// Jogo com `inicio` no meta.js (cliente) e no módulo da fila ou em `conteudo.inicio` (servidor) estreia nessa data.
 /** @type {string | null} AAAA-MM-DD, dia de Brasília. null = ainda sem data. */
-export const ESTREIA_DIARIOS = null;
+export const ESTREIA_DIARIOS = '2026-12-06';
 ```
 
 O servidor decide o modo de cada pedido em `modoDoDia({ env, dia, estreia, inicioDoModulo, slug })`. Abaixo, "estreia" é o início do jogo: `inicioDoModulo(def)` (`inicio` do módulo da fila ou `conteudo.inicio` do gerado) se houver, senão `ESTREIA_DIARIOS`:
@@ -385,7 +386,7 @@ export default {
   versao: 1,
   formato: 'cifrado',
   jogo: '<slug>',
-  inicio: null,            // D-08: null = vale a estreia conjunta; o PR de release grava a data do jogo
+  inicio: '2099-01-01',    // D-08: data provisória de jogo novo; o PR de release grava a data real do jogo
   geradoEm: '<ISO>',
   totalDias: 30,
   cifra: { iv: '<base64 12 bytes>', tag: '<base64 16 bytes>', dados: '<base64>' },
@@ -404,7 +405,7 @@ export default {
 
 **Cliente.** `src/jogos/registro.js` fica sem React, porque o Node o lê nos testes e no build das páginas.
 
-- `JOGOS`: lista na ordem da D-22, com `{ slug, titulo, resumo, rota, grupo, icone, diario, estreiaConjunta, pronto, chaveHistorico, status }`.
+- `JOGOS`: lista na ordem da D-22, com `{ slug, titulo, resumo, rota, grupo, icone, diario, estreiaConjunta, inicio, pronto, chaveHistorico, status }`.
   - Disco de Ouro e PA entram como hoje: `estreiaConjunta` é `false` nos dois, e o `chaveHistorico` do PA é `hdl-jogos:pa:historico`.
   - Os 8 vêm de `src/jogos/<slug>/meta.js`.
 - `JOGOS_PRONTOS`: os que têm `pronto: true`.
@@ -813,7 +814,7 @@ Orientação para o plano de cada jogo, que fixa os detalhes, o número de tenta
    - Nada além disso. Mudança no motor vai em PR próprio (D-29).
 3. Nenhuma dependência npm nova sem o "sim" do dev.
 4. Testes das regras puras. `refazerPartida` precisa aceitar toda partida legal e recusar a impossível. `paraOAparelho` não pode levar nada de outro dia, e o desafio precisa ficar em até 100 KB comprimidos (D-32).
-5. Fila real gerada por `npm run jogos:fila -- <slug>`: cifrada, com o `inicio` do dia do release (D-08), sem item do exemplo, revisada pelos dois agentes. PR, commits e descrição não citam conteúdo.
+5. Cada jogo estreia no dia em que chega à `main`, e o PR de release do jogo é quem grava essa data (D-08): jogo de fila, o `inicio` do módulo; jogo gerado, `conteudo.inicio` na definição (`api/_lib/jogos/<slug>/jogo.js`); e, nos dois, o campo `inicio` do `src/jogos/<slug>/meta.js` (o hub lê dele). As duas datas (o início do servidor, que é o `inicio` do módulo ou o `conteudo.inicio`, e o do `meta.js`) são a mesma (um teste confere). No PR do jogo, antes do release, as duas ficam em `2099-01-01` (provisória: a staging segue em ensaio e a produção não mostra o jogo). Fila real gerada por `npm run jogos:fila -- <slug>`: cifrada, sem item do exemplo, revisada pelos dois agentes. PR, commits e descrição não citam conteúdo.
 6. `npm run lint`, `npx tsc -p tsconfig.app.json --noEmit`, `npm test` e `npm run build` passam. Os testes de consistência, imports e orçamento (T8) passam sem mudança.
 7. Na staging, em ensaio:
    - `/jogos/<slug>/` abre direto;

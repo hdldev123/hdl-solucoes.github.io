@@ -422,13 +422,16 @@ test('jogo gerado com `conteudo.inicio`: antes do início produção bloqueia e 
   assert.equal(antes.corpo.status, 'sem_desafio');
   assert.equal(antes.corpo.motivo, 'antes_do_inicio');
   assert.equal(antes.corpo.comecaEm, AMANHA);
+  for (const valor of AMBIENTES_QUE_ENSAIAM) {
+    _limparCacheMotor();
+    const previa = montar({ jogo: jogo(AMANHA), env: envCom(valor, { JOGOS_CHAVE_FILAS: chave }), estreia: '2026-12-01' });
+    const ens = await chamar(previa.handler, { rota: 'desafio', query: { dia: HOJE } });
+    assert.equal(ens.corpo.status, 'ativo', String(valor));
+    assert.equal(ens.corpo.ensaio.conteudo, 'gerado', String(valor));
+  }
   _limparCacheMotor();
-  const previa = montar({ jogo: jogo(AMANHA), env: envCom('preview', { JOGOS_CHAVE_FILAS: chave }), estreia: '2026-12-01' });
-  const ens = await chamar(previa.handler, { rota: 'desafio', query: { dia: HOJE } });
-  assert.equal(ens.corpo.status, 'ativo');
-  assert.equal(ens.corpo.ensaio.conteudo, 'gerado');
-  _limparCacheMotor();
-  const noDia = montar({ jogo: jogo(HOJE), env: { ...ENV_PRODUCAO, JOGOS_CHAVE_FILAS: chave }, estreia: null });
+  // O início próprio vence a estreia conjunta anterior: no dia dele é o #1.
+  const noDia = montar({ jogo: jogo(HOJE), env: { ...ENV_PRODUCAO, JOGOS_CHAVE_FILAS: chave }, estreia: '2026-12-01' });
   const dia1 = await chamar(noDia.handler, { rota: 'desafio', query: { dia: HOJE } });
   assert.equal(dia1.corpo.status, 'ativo');
   assert.equal(dia1.corpo.numero, 1);

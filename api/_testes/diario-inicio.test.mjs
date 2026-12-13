@@ -19,3 +19,38 @@ for (const jogo of JOGOS_PRONTOS.filter((j) => j.diario)) {
     assert.equal(cliente, servidor);
   });
 }
+
+// Jogo diário novo não pode herdar a estreia conjunta por esquecimento: fora desta lista fixa (os que estrearam
+// juntos), o `inicio` do meta.js e o do servidor são obrigatórios e no formato AAAA-MM-DD.
+const ESTREARAM_JUNTOS = ['panelinhas', 'emojionario', 'quanto-custava', 'rumo-certo', 'coroas', 'tarja-preta'];
+const FORMATO_DIA = /^\d{4}-\d{2}-\d{2}$/;
+
+function problemasDeInicioProprio(inicioMeta, inicioServidor) {
+  const problemas = [];
+  for (const [onde, valor] of [['meta.js', inicioMeta], ['servidor', inicioServidor]]) {
+    if (valor === null || valor === undefined) problemas.push(`\`inicio\` ausente (${onde})`);
+    else if (!FORMATO_DIA.test(valor) || !diaValido(valor)) problemas.push(`\`inicio\` fora de AAAA-MM-DD (${onde})`);
+  }
+  return problemas;
+}
+
+for (const jogo of JOGOS_PRONTOS.filter((j) => j.diario && !ESTREARAM_JUNTOS.includes(j.slug))) {
+  test(`${jogo.slug}: jogo novo tem início próprio no meta.js e no servidor`, () => {
+    const def = DEFINICOES_DIARIAS[jogo.slug];
+    assert.ok(def, 'jogo pronto precisa de definição no servidor');
+    assert.deepEqual(problemasDeInicioProprio(jogo.inicio, inicioDoModulo(def)), []);
+  });
+}
+
+test('regra do início próprio recusa null, ausente e formato inválido; aceita data válida', () => {
+  assert.equal(problemasDeInicioProprio(null, '2026-12-20').length, 1);
+  assert.equal(problemasDeInicioProprio('2026-12-20', null).length, 1);
+  assert.equal(problemasDeInicioProprio(undefined, undefined).length, 2);
+  assert.equal(problemasDeInicioProprio('2026-13-40', '2026-12-20').length, 1);
+  assert.equal(problemasDeInicioProprio('2026-12-20', '2026-12-20'.replace(/-/g, '/')).length, 1);
+  assert.deepEqual(problemasDeInicioProprio('2026-12-20', '2026-12-20'), []);
+  // Com uma definição falsa sem `conteudo.inicio`, o servidor devolve null e a regra recusa.
+  const falsa = { slug: 'falso', conteudo: { tipo: 'gerado' } };
+  assert.equal(inicioDoModulo(falsa), null);
+  assert.ok(problemasDeInicioProprio('2026-12-20', inicioDoModulo(falsa)).length > 0);
+});
