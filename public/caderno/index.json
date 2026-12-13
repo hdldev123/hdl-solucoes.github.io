@@ -1,8 +1,55 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-13T17:04:39.841Z",
-  "proximaAtualizacao": "2026-12-13T21:05:00.000Z",
+  "atualizadoEm": "2026-12-13T21:04:58.395Z",
+  "proximaAtualizacao": "2026-12-14T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "fcc-autoriza-spacex-a-operar-rede-de-um-milhao-de-data-centers-20261213",
+      "titulo": "FCC autoriza SpaceX a operar rede de um milhão de data centers orbitais",
+      "subtitulo": "Agência reguladora dos Estados Unidos concedeu licença de 15 anos para o projeto Starmind sem exigir estudos de impacto ambiental.",
+      "resumo": "A FCC aprovou a licença para a SpaceX lançar até um milhão de data centers orbitais no projeto Starmind. A decisão de dispensar avaliações ambientais gerou críticas de especialistas sobre a poluição na estratosfera e o lixo espacial.",
+      "categoria": "nuvem",
+      "tags": [
+        "spacex",
+        "data centers",
+        "satélites",
+        "fcc",
+        "espaço",
+        "computação em nuvem"
+      ],
+      "publicadoEm": "2026-12-13T21:04:58.395Z",
+      "tempoLeitura": 4,
+      "destaque": 5.22,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c73e8082de267e924dff4cc25ce35251dec32145/394_0_3035_2429/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/13/trump-approval-1m-space-datacenters-reckless-experts-say"
+        }
+      ],
+      "chave": [
+        "plan",
+        "1m",
+        "datacenters",
+        "space",
+        "come",
+        "significant",
+        "cost",
+        "humans",
+        "environment"
+      ],
+      "entidades": [
+        "1m",
+        "fcc",
+        "spacex"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/13/trump-approval-1m-space-datacenters-reckless-experts-say"
+      ]
+    },
     {
       "slug": "pesquisadores-usam-jogos-classicos-como-tetris-para-frear-20261213",
       "titulo": "Pesquisadores usam jogos clássicos como Tetris para frear ciberataques de IA",
