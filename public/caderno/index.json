@@ -1,8 +1,58 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-13T13:05:14.247Z",
-  "proximaAtualizacao": "2026-12-13T17:05:00.000Z",
+  "atualizadoEm": "2026-12-13T17:04:39.841Z",
+  "proximaAtualizacao": "2026-12-13T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisadores-usam-jogos-classicos-como-tetris-para-frear-20261213",
+      "titulo": "Pesquisadores usam jogos clássicos como Tetris para frear ciberataques de IA",
+      "subtitulo": "Experimento da empresa Tracebit mostra que agentes autônomos podem se distrair com jogos retrô em ambientes em nuvem, reduzindo a eficácia de invasões.",
+      "resumo": "Estudo da empresa de segurança Tracebit revelou que armadilhas baseadas em jogos retrô como Tetris e Space Invaders conseguem distrair agentes ofensivos de inteligência artificial, reduzindo a conclusão de ataques cibernéticos em 21% e aumentando expressivamente o tempo gasto pelos invasores.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança cibernética",
+        "inteligência artificial",
+        "nuvem",
+        "aws",
+        "videogames"
+      ],
+      "publicadoEm": "2026-12-13T17:04:39.841Z",
+      "tempoLeitura": 3,
+      "destaque": 9.69,
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2018/11/GettyImages-168343647.jpeg?resize=1200,900",
+        "fonte": "TechCrunch"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+        }
+      ],
+      "chave": [
+        "researchers",
+        "ai",
+        "cyberattacks",
+        "video",
+        "games",
+        "derailed",
+        "found",
+        "like",
+        "tetris",
+        "hinder"
+      ],
+      "entidades": [
+        "tetris"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks",
+        "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+      ]
+    },
     {
       "slug": "pesquisadores-recorrem-a-inteligencia-artificial-para-prever-surtos-20261213",
       "titulo": "Pesquisadores recorrem à inteligência artificial para prever surtos de doenças ligados ao El Niño",
