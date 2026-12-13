@@ -1,14 +1,17 @@
 openapi: 3.1.0
 info:
   title: Tarja Preta — conteúdo e jogadas
-  version: 1.0.0
+  version: 1.1.0
   description: |
     O jogo usa as 3 rotas comuns dos jogos diários (diario/api.yaml): GET desafio, POST resultado e GET comunidade, com ?jogo=tarja-preta.
     Este arquivo descreve só o que é do jogo: o `conteudo` do desafio e cada item de `jogadas`.
     Comunidade em 15 faixas de palpites (`melhorMenor: true`), com limites 10, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300 e 400.
     A faixa de código "14" é a aberta e só recebe quem não revelou o título (desistência ou 400 palpites): `valor` 401.
     O servidor refaz a partida com as regras puras e responde 400 resultado_invalido a qualquer registro impossível.
-    O corpo do POST resultado tem no máximo 16 KB (limite da base). No pior caso (400 palavras de 24 letras e um token do Turnstile de 2.048 caracteres) tem cerca de 12,9 KB.
+    O corpo do POST resultado tem no máximo 16 KB (limite da base). No pior caso (400 palavras de 24 letras e um token do Turnstile de 2.048 caracteres) tem cerca de 12,9 KB. Cada dica diminui o pior caso, então o limite não muda.
+    Dicas (1.1.0): o dia pode trazer `dicas`, 5 textos que a pessoa abre um por vez com a jogada `{ "dica": true }`.
+    A contagem que define a faixa é palpites + 5 × dicas abertas. O teto de 400 vale para a contagem, e a dica só é aceita se depois dela sobrar pelo menos 1 palpite (contagem atual de no máximo 394).
+    Por isso nenhum vencedor passa de 400 e ninguém que revelou o título cai na faixa "14". Dia sem `dicas` continua como era.
 paths: {}
 components:
   schemas:
@@ -39,11 +42,35 @@ components:
           maxLength: 200
         revid: { type: integer, minimum: 1, description: Revisão do artigo de onde o trecho saiu. }
         dataRevisao: { type: string, format: date, description: Data da revisão (AAAA-MM-DD). }
+        dicas:
+          type: array
+          description: |
+            Opcional. Exatamente 5 dicas, na ordem em que se abrem (da mais vaga à mais específica). Dia sem o campo é dia sem dicas.
+            O `validarFila` confere cada texto. A tela mostra a dica como texto, nunca como HTML.
+            - Texto em NFC, sem espaço nas pontas nem espaço duplo, de 10 a 100 caracteres (pontos de código), em uma linha só.
+            - Só letras latinas (com acento), algarismos, espaço e a pontuação `. , ; : ! ? ( ) ' " “ ” ‘ ’ « » - – — / % ° º ª $ € + &`.
+            - Nada que pareça link (`http:`, `https:`, `://`, `www.` ou nome de domínio).
+            - As 5 diferentes entre si (comparadas sem acento, sem maiúscula e sem pontuação).
+            - Nenhuma palavra do título, na forma normalizada, fora das palavras comuns.
+          minItems: 5
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 10
+            maxLength: 100
     Jogada:
       description: |
         Um palpite: o texto já normalizado (NFKD, sem marcas, minúsculas), de 1 a 24 letras de a a z e dígitos.
         Ou a desistência, exatamente `{ "desistir": true }`.
+        Ou a abertura de uma dica, exatamente `{ "dica": true }`. Ela abre sempre a próxima (a de número `dicas + 1`), então não leva índice. Custa 5 palpites na contagem e não conta como palpite.
         Recusados pelo servidor: palavra comum, palavra repetida, palpite fora do formato, jogada depois do fim, mais de 400 jogadas e registro sem fim.
+        Recusas da dica (cada uma vira 400 `resultado_invalido`, sem tocar o Redis):
+        - `sem_dicas`: o dia não tem `dicas`.
+        - `dicas_acabaram`: as 5 já foram abertas (uma sexta dica).
+        - `dica_sem_saldo`: a contagem atual passa de 394, então não sobraria palpite.
+        Também são recusadas as formas `{ "dica": false }`, `{ "dica": 1 }`, `{ "dica": "true" }` e `{ "dica": true, "x": 1 }`.
+        `REGRAS.versao` continua 1: um registro sem dica dá o mesmo resultado nas regras de antes e nas de agora.
       oneOf:
         - type: string
           pattern: '^[a-z0-9]{1,24}$'
@@ -52,9 +79,14 @@ components:
           additionalProperties: false
           properties:
             desistir: { const: true }
+        - type: object
+          required: [dica]
+          additionalProperties: false
+          properties:
+            dica: { const: true }
     Registro:
       type: array
-      description: Corpo `jogadas` do POST resultado. Até 400 itens.
+      description: Corpo `jogadas` do POST resultado. Até 400 itens (o máximo só acontece sem dicas, porque cada dica tira 5 palpites do teto).
       minItems: 1
       maxItems: 400
       items: { $ref: '#/components/schemas/Jogada' }

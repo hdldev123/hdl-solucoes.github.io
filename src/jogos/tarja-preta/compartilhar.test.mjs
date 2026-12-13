@@ -71,3 +71,57 @@ test('a porcentagem ignora jogadas que não são palpite e chega a 100% quando t
   assert.equal(TEXTOS.tabuleiro.restam(1), 'Resta 1 palpite.');
   assert.equal(TEXTOS.tabuleiro.restam(20), 'Restam 20 palpites.');
 });
+
+// Dicas (docs/jogos/tarja-preta/PLANO-dicas.md, seção 9.2): o compartilhar só conta as dicas, nunca leva o texto delas.
+const DICAS = ['Vive em águas rasas.', 'Aparece em lendas antigas.', 'Tem asas e nada.', 'Colorido e raro.', 'Quase um peixe voador.'];
+const CD = { ...C, dicas: DICAS };
+const LIMPO = (linhas) => linhas.join('\n').toLowerCase();
+
+test('sem dica, as linhas ficam como antes', () => {
+  assert.deepEqual(linhasDoCompartilhar({ conteudo: CD, jogadas: ['peixe', 'zorbo', 'alado'], fim: { codigo: '0', valor: 3 } }).slice(0, 1), ['Revelei o título em 3 palpites']);
+  assert.equal(linhasDoCompartilhar({ conteudo: CD, jogadas: ['peixe', { desistir: true }], fim: { codigo: '14', valor: 401 } })[0], 'Não revelei o título');
+  assert.equal(TEXTOS.compartilhar.perdeu(0), 'Não revelei o título');
+});
+
+test('vitória com 1 dica usa o singular e com 2 usa o plural; o valor já traz as dicas', () => {
+  const um = linhasDoCompartilhar({ conteudo: CD, jogadas: [{ dica: true }, 'peixe', 'zorbo', 'alado'], fim: { codigo: '0', valor: 8 } });
+  assert.equal(um[0], 'Revelei o título em 8 palpites, com 1 dica');
+  const dois = linhasDoCompartilhar({ conteudo: CD, jogadas: [{ dica: true }, 'peixe', { dica: true }, 'zorbo', 'alado'], fim: { codigo: '0', valor: 13 } });
+  assert.equal(dois[0], 'Revelei o título em 13 palpites, com 2 dicas');
+  assert.match(dois[1], /^Texto revelado: \d+%$/);
+});
+
+test('derrota com dicas diz quantas foram usadas; vitória com 1 dica fica no singular', () => {
+  const um = linhasDoCompartilhar({ conteudo: CD, jogadas: [{ dica: true }, { desistir: true }], fim: { codigo: '14', valor: 401 } });
+  assert.equal(um[0], 'Não revelei o título (usei 1 dica)');
+  const dois = linhasDoCompartilhar({ conteudo: CD, jogadas: [{ dica: true }, 'peixe', { dica: true }, { desistir: true }], fim: { codigo: '14', valor: 401 } });
+  assert.equal(dois[0], 'Não revelei o título (usei 2 dicas)');
+  assert.equal(linhasDoCompartilhar({ conteudo: CD, jogadas: [{ dica: true }, 'zorbo'], fim: { codigo: '0', valor: 6 } })[0], 'Revelei o título em 6 palpites, com 1 dica');
+});
+
+test('com dicas, o compartilhar não traz título, trecho nem texto de dica', () => {
+  const casos = [
+    { jogadas: [{ dica: true }, { dica: true }, 'peixe', 'zorbo', 'alado'], fim: { codigo: '0', valor: 13 } },
+    { jogadas: [{ dica: true }, { dica: true }, 'peixe', { desistir: true }], fim: { codigo: '14', valor: 401 } },
+  ];
+  for (const { jogadas, fim } of casos) {
+    const corpo = LIMPO(linhasDoCompartilhar({ conteudo: CD, jogadas, fim }));
+    for (const p of [...palavrasDe(CD.titulo), ...indiceDoConteudo(CD).texto.keys(), ...jogadas.filter((j) => typeof j === 'string')]) {
+      if (p.length > 3) assert.ok(!corpo.includes(p.toLowerCase()), `vazou "${p}"`);
+    }
+    for (const d of DICAS) assert.ok(!corpo.includes(d.toLowerCase().slice(0, 12)), 'vazou texto de dica');
+  }
+});
+
+test('textos das dicas na tela', () => {
+  assert.equal(TEXTOS.tabuleiro.palpites(37), 'Palpites: 37 de 400');
+  assert.equal(TEXTOS.tabuleiro.palpites(47, 2), 'Palpites: 47 de 400 (37 + 10 das dicas)');
+  assert.equal(TEXTOS.tabuleiro.dicasTitulo(2), 'Dicas: 2 de 5');
+  assert.equal(TEXTOS.tabuleiro.pedirDica, 'Pedir dica (+5 palpites)');
+  assert.equal(TEXTOS.avisos.dica(3, 'Texto inventado.'), 'Dica 3 de 5: Texto inventado.');
+  assert.equal(TEXTOS.fim.venceu(47, 2), 'Você revelou o título em 47 palpites, com 2 dicas!');
+  assert.equal(TEXTOS.fim.venceu(47, 1), 'Você revelou o título em 47 palpites, com 1 dica!');
+  assert.equal(TEXTOS.fim.venceu(47), 'Você revelou o título em 47 palpites!');
+  assert.equal(TEXTOS.fim.dicasUsadas(2), 'Dicas usadas: 2 de 5 (+10 palpites).');
+  assert.equal(TEXTOS.comoJogar.length, 5);
+});

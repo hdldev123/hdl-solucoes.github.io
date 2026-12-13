@@ -1,6 +1,6 @@
 # Tarja Preta — curadoria da fila
 
-A fila tem 30 dias, mais reservas. Dois revisores leem o **trecho final** de cada dia (e não só o título). **Este documento não traz artigo, título nem trecho real**: o conteúdo fica só no CSV, no `artigos.json` e nos relatórios, todos fora do git.
+A fila tem 30 dias, mais reservas. Dois revisores leem o **trecho final** de cada dia (e não só o título) e, nos dias com dicas, as 5 dicas. **Este documento não traz artigo, título, trecho nem dica real**: o conteúdo fica só no CSV, no `artigos.json` e nos relatórios, todos fora do git.
 
 ## Critérios
 
@@ -37,8 +37,67 @@ Arquivo `scripts/jogos/tarja-preta/dados/fila.csv`, UTF-8, uma linha por dia.
 | `revisado` | `sim` ou `nao`; o modo final exige `sim` nos dias da fila |
 | `revid_revisado` | Opcional. Revisão do artigo que os revisores leram. Se a busca `--atualizar` achar uma revisão nova, o modo final recusa a linha até esta coluna ser preenchida com a revisão nova (depois de reler o trecho). Se estiver preenchida e diferente da revisão buscada, também recusa |
 | `nota` | Opcional e livre; o gancho a ignora |
+| `dica1` a `dica5` | Opcionais. As 5 preenchidas ou as 5 vazias. Cada uma, depois de NFC e sem espaço nas pontas: de 10 a 100 caracteres, em uma linha, sem espaço duplo, só letras latinas, algarismos, espaço e a pontuação comum (sem emoji, HTML nem link). Duas iguais (sem acento, maiúscula e pontuação) é erro. Nenhuma pode ter palavra do título |
+| `dicas_revisadas` | Vazio, `sim` ou `nao`. É a marca dos dois revisores das dicas; `revisado` continua sendo do trecho |
 
-Regras entre linhas: a mesma página (pelo título canônico) em duas linhas é erro; dias de 1 a N sem lacuna, com N de pelo menos 30 no modo final. Avisos: palavra do título que não aparece no trecho, menos de 3.000 visitas por mês, revisão com mais de 2 anos, menos de 50% dos dias com `tema = brasil` e a mesma `area` em 3 dias seguidos.
+O CSV sem as colunas de dica continua lido. Regras entre linhas: a mesma página (pelo título canônico) em duas linhas é erro; dias de 1 a N sem lacuna, com N de pelo menos 30 no modo final. Avisos: palavra do título que não aparece no trecho, menos de 3.000 visitas por mês, revisão com mais de 2 anos, menos de 50% dos dias com `tema = brasil` e a mesma `area` em 3 dias seguidos.
+
+## Dicas
+
+Cada dia da fila pode ter 5 dicas, que a pessoa abre uma por vez (cada uma soma 5 palpites). O texto das dicas fica só no CSV da curadoria (`dica1` a `dica5`).
+
+### Critério de escrita
+
+1. **5 frases curtas** sobre o artigo do dia, em português, de 10 a 100 caracteres, uma linha cada, com ponto final.
+2. **Da mais vaga à mais específica.** Escada sugerida: 1, a grande área; 2, época ou região ampla; 3, uma característica marcante; 4, um fato conhecido; 5, quase entrega, sem dizer o título.
+3. **Nunca** usar palavra do título. O gancho recusa a forma exata (sem acento e sem maiúscula). Plural, derivada, gentílico, sigla, tradução e a palavra-chave que entrega a resposta sozinha também ficam de fora: o gancho avisa o que consegue, e os revisores decidem o resto.
+4. **Cultura geral:** a dica ajuda quem não é especialista. Sem número ou dado que só especialista sabe. Neutra, sem opinião, com os mesmos temas proibidos dos critérios acima (política partidária atual, tragédia recente etc.).
+5. **Fiel ao artigo:** os fatos batem com a revisão congelada em `artigos.json` e não contradizem o trecho.
+6. **Não copia o trecho:** frase do trecho na dica abre palavras tapadas de graça. O gancho avisa a cópia de 4 ou mais palavras seguidas.
+7. Sem link, HTML, emoji, citação longa entre aspas ou nome de fonte.
+8. **Quais linhas:** todo dia que ainda não foi ao ar no momento da curadoria e todas as reservas. Linha que ficar antes da `DICAS_DESDE` é ignorada, com aviso. Custa pouco e evita escrever de novo se o release atrasar.
+
+### Revisão por dois revisores
+
+- Dois revisores independentes leem no relatório o título, o trecho e as 5 dicas de cada linha e conferem os itens 1 a 7.
+- Eles relatam ao orquestrador só "linha N, coluna dicaK: motivo em categoria". Nunca o texto da dica.
+- Com os dois de acordo, a linha recebe `dicas_revisadas=sim`. Enquanto isso, fica `nao`.
+- Se a busca `--buscar --atualizar` achar revisão nova do artigo (`mudouRevisao`), os revisores releem também as dicas dessa linha, junto com o trecho.
+
+### `DICAS_DESDE`
+
+Constante de `scripts/jogos/tarja-preta/fila.mjs`: uma data `AAAA-MM-DD` ou `null`. A data de cada dia é o `inicio` da fila mais `dia - 1`.
+
+| Situação | O que o gancho faz |
+|---|---|
+| `DICAS_DESDE = null` | Nenhuma dica entra na fila. Linha com dicas no CSV gera um aviso com a contagem |
+| Dia com data anterior à `DICAS_DESDE` | Sai **sem** dicas, mesmo que o CSV tenha. As dicas dessa linha continuam conferidas e viram aviso ("as dicas desta linha não entram na fila") |
+| Dia com data igual ou posterior | Sai **com** as 5 dicas. No modo final, falta de dicas ou `dicas_revisadas` diferente de `sim` é erro; em `--rascunho`, aviso |
+| Reserva (com `DICAS_DESDE` definida) | Sem as 5 dicas, ou sem `dicas_revisadas=sim`, é aviso |
+
+Até o release 1.20.0, `DICAS_DESDE` vale `null`. O PR de release 1.20.0 grava o dia seguinte ao merge na `main` e gera a fila com a chave (veja o [README](README.md#como-as-dicas-entram-no-ar)).
+
+### Conferir sem a chave
+
+```bash
+npm run jogos:fila -- tarja-preta --conferir --dicas-desde=AAAA-MM-DD   # use o dia seguinte ao previsto para o merge
+npm run jogos:fila -- tarja-preta --conferir --rascunho                  # aceita fila incompleta
+```
+
+O `--conferir` valida o CSV inteiro (dias e reservas), grava `dados/relatorio.md` e **não lê a chave nem grava a fila**. O relatório traz, em cada dia e em cada reserva, "Dica 1" a "Dica 5" e se elas entram na fila. O terminal mostra só contagens (dias, reservas, dias com dicas, erros e avisos) e o caminho do relatório. Sai com 1 se houver erro. A curadoria nunca passa `--relatorio=`: o script só grava o relatório dentro de `scripts/jogos/tarja-preta/dados/` e recusa qualquer outro caminho.
+
+Mensagens de erro e aviso das dicas citam linha e coluna, nunca o texto:
+
+| Caso | Tipo |
+|---|---|
+| Tamanho fora de 10 a 100 caracteres, quebra de linha, espaço duplo, caractere fora do permitido ou cara de link | Erro |
+| Menos de 5 dicas preenchidas, ou duas dicas iguais | Erro |
+| Palavra do título na dica | Erro |
+| Palavra parecida com uma do título (4 letras ou mais, uma contém a outra ou começam pelas mesmas 5 letras) | Aviso |
+| Cópia de 4 ou mais palavras seguidas do trecho | Aviso |
+| Dia antes da `DICAS_DESDE` com dicas no CSV, ou reserva sem dicas | Aviso |
+
+Meta da curadoria: `--conferir` com 0 erro e 0 aviso de dica antes do release.
 
 ## Busca na Wikipédia
 
@@ -63,8 +122,9 @@ O gancho monta o trecho do extrato: tira trechos entre colchetes (notas "[1]" e 
 
 ```bash
 npm run jogos:fila -- tarja-preta --rascunho   # aceita menos dias e revisado = nao
+npm run jogos:fila -- tarja-preta --conferir   # só confere o CSV e grava o relatório, sem a chave
 npm run jogos:fila -- tarja-preta              # final: 30 dias, tudo revisado, fila cifrada
-npm run jogos:fila -- tarja-preta --verificar  # confere a fila publicada
+npm run jogos:fila -- tarja-preta --verificar  # confere a fila publicada e informa os dias com dicas
 ```
 
-As mensagens de erro citam linha e coluna e vão para o relatório (`dados/relatorio.md`), que traz, para cada dia, o título, a página, a revisão, o número de palavras e o trecho com o título destacado. O terminal mostra só contagens. Se o gancho acusar repetição com o exemplo, troque o dia real por uma reserva.
+As mensagens de erro citam linha e coluna e vão para o relatório (`dados/relatorio.md`), que traz, para cada dia, o título, a página, a revisão, o número de palavras e o trecho com o título destacado. O terminal mostra só contagens, nunca o texto de uma dica. Se o gancho acusar repetição com o exemplo, troque o dia real por uma reserva.
