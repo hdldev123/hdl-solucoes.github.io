@@ -9,9 +9,9 @@ export default {
   slug: 'colmeia',
   regras: REGRAS,
   // Mudança que altere a saída do gerador (dicionário ou algoritmo) = versão nova, com `desde` num dia futuro (CM-07).
-  // `inicio` (CM-15): marcador "ainda sem estreia" (staging em ensaio, produção sem o jogo). O PR de release troca pela
-  // data do merge na `main` e grava a mesma data em src/jogos/colmeia/meta.js. Depois do início, a data não muda mais.
-  conteudo: { tipo: 'gerado', inicio: '2099-01-01', versoes: [{ desde: null, gerar: gerarV1 }] },
+  // `inicio` (CM-15): estreia em 2026-12-13, gravada pelo PR de release 1.19.0 (a mesma data de src/jogos/colmeia/meta.js).
+  // Depois do início, a data não muda mais.
+  conteudo: { tipo: 'gerado', inicio: '2026-12-13', versoes: [{ desde: null, gerar: gerarV1 }] },
   // O aparelho recebe as letras e a lista do dia em claro (risco R5, aceito); nunca o dicionário nem outro dia.
   paraOAparelho: (d) => ({ letras: d.letras, centro: d.centro, palavras: d.palavras }),
   comunidade: { tipo: 'faixas', limites: [...LIMITES], melhorMenor: false },

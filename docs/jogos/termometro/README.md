@@ -1,6 +1,6 @@
 # Termômetro
 
-**Status:** pronto, aguardando o PR de release. A fila real de 30 dias já foi gerada e cifrada na branch do jogo, com a chave, depois da revisão dos dois revisores ([curadoria](curadoria.md)). O jogo estreia como #1 no dia em que o PR de release o levar à `main`; até lá o `inicio` fica no marcador `2099-01-01`.
+**Status:** no ar a partir de 13/12/2026 (versão 1.19.0), como #1 nesse dia. A fila real tem 30 dias (até 11/01/2027), gerada e cifrada depois da revisão dos dois revisores ([curadoria](curadoria.md)). Estenda a fila antes do fim: o `--verificar` avisa quando faltam 7 dias ou menos.
 
 Jogo diário de descobrir a palavra secreta do dia, um substantivo comum, a mesma para todo mundo. A pessoa digita palpites, e cada palpite mostra a **posição de proximidade de sentido** em relação à secreta, numa lista com todas as palavras do jogo: 1 é a própria secreta, 2 é a mais próxima, e assim por diante. A proximidade é calculada antes, fora do site, com um modelo aberto de vetores de palavras em português. Não há IA por partida. O resultado é o número de palpites, comparado com o de quem jogou no dia.
 

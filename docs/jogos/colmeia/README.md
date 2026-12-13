@@ -1,6 +1,6 @@
 # Colmeia
 
-**Status:** pronto, aguardando o PR de release. Não tem fila: as letras e a lista de palavras de cada dia saem da semente do dia. O jogo estreia como #1 no dia em que o PR de release levar a Colmeia à `main`; até lá o `inicio` fica no marcador `2099-01-01`.
+**Status:** no ar a partir de 13/12/2026 (versão 1.19.0), como #1 nesse dia. Não tem fila: as letras e a lista de palavras de cada dia saem da semente do dia. O dicionário v1 está congelado (`scripts/jogos/colmeia/publicado.mjs`): qualquer mudança nele vira v2 com `desde` num dia futuro.
 
 Jogo diário de palavras. A colmeia tem 7 letras, uma delas no centro. A pessoa forma palavras de 4 letras ou mais, sempre com a letra do centro, e pode repetir letra. Valem só formas de dicionário (substantivo e adjetivo no masculino singular, verbo no infinitivo), sem nome próprio. Acento e cedilha não contam. A palavra que usa as 7 letras é o **pangrama** e vale mais. A pontuação sobe por níveis, e o resultado é o percentual da pontuação máxima do dia, comparado com o de quem jogou.
 
