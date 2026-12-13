@@ -282,3 +282,7 @@ Sem bump (D-33). Entra na 1.17.0 (minor) do PR de release.
 - **Link e aviso de ensaio:** a tela troca o crédito (durante a partida e na revelação) por "Texto inventado para o ensaio." só quando o ensaio serve a fila de exemplo (`ensaio.conteudo === 'exemplo'`); o ensaio com a fila real mostra o crédito de verdade.
 - **Pior caso do corpo:** o teste do servidor manda 400 palpites de 24 letras e um token de 2.048 caracteres pelo handler real e recebe 200 (cerca de 12,9 KB, abaixo dos 16 KB).
 - **Fila real:** `fila.gerada.js` continua `export default null`; o dev a gera cifrada, com a chave, depois da curadoria.
+
+## 15. Dicas (2026-12-13)
+
+O jogo ganhou até 5 dicas por dia, abertas uma por vez, cada uma somando 5 palpites. O planejamento, as decisões (TPD-01 a TPD-17), a publicação e os testes estão em [PLANO-dicas.md](PLANO-dicas.md). O registro da decisão está na seção "Dicas (2026-12-13)" da [ADR-009](../adr-009-tarja-preta.md). Este plano continua valendo para tudo o que as dicas não mudam.

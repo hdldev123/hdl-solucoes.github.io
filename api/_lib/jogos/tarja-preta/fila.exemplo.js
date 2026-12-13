@@ -2,6 +2,7 @@
 // Fila de exemplo da Tarja Preta (docs/jogos/tarja-preta/PLANO.md, seção 7): 3 dias com texto inventado, só para testar a tela.
 // Vale na máquina do dev sem chave e, fora de produção, enquanto fila.gerada.js estiver vazio. Em produção, nunca.
 // Nada aqui vem da Wikipédia: os títulos têm 1, 2 e 3 palavras, com acento, número e palavra comum ("do").
+// Os dias 1 e 3 têm `dicas` (5 frases inventadas, sem palavra do título); o dia 2 não tem, para ensaiar o dia sem dicas.
 // As partes (separador, palavra, separador, ...) foram geradas com dividir() de src/jogos/tarja-preta/texto.js.
 
 /** @type {{ versao: 1, formato: 'aberto', jogo: 'tarja-preta', inicio: null, fila: unknown }} */
@@ -59,6 +60,13 @@ export default {
         pagina: "Exemplo inventado 1",
         revid: 1,
         dataRevisao: "2026-01-01",
+        dicas: [
+          "Tem a ver com plantas.",
+          "Costuma enfeitar jardins e vasos.",
+          "Floresce uma vez por ano, quando chove.",
+          "Cresce em vales úmidos e escondidos.",
+          "É uma flor que só existe em histórias.",
+        ],
       },
       {
         dia: 2,
@@ -146,6 +154,13 @@ export default {
         pagina: "Exemplo inventado 3",
         revid: 3,
         dataRevisao: "2026-01-01",
+        dicas: [
+          "Fala de uma comemoração.",
+          "Acontece num lugar inventado.",
+          "Reúne muita gente perto de uma árvore.",
+          "Fica no meio do ano, com música e comida.",
+          "Chega quando a fruta amadurece.",
+        ],
       },
     ],
   },

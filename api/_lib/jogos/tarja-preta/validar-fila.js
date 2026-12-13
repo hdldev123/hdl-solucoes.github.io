@@ -2,13 +2,18 @@
 // Forma da fila da Tarja Preta (docs/jogos/tarja-preta/PLANO.md, seção 5). Roda no servidor e no gancho da fila.
 // Confere só a forma; as mensagens citam o dia e o campo, nunca o conteúdo.
 import { COMUNS } from '../../../../src/jogos/tarja-preta/comuns.js';
-import { RE_NORMALIZADA, normalizar } from '../../../../src/jogos/tarja-preta/texto.js';
+import { RE_NORMALIZADA, dividir, normalizar, palavrasDe } from '../../../../src/jogos/tarja-preta/texto.js';
 
 export const MIN_DIAS_FINAL = 30;
 export const MIN_PALAVRAS_TEXTO = 60;
 export const MAX_PALAVRAS_TEXTO = 300;
 export const MAX_PALAVRAS_TITULO = 6;
 export const MAX_PAGINA = 200;
+/** Tamanho da dica, em pontos de código, depois de NFC (TPD-07). */
+export const MIN_CARACTERES_DICA = 10;
+export const MAX_CARACTERES_DICA = 100;
+/** Quantas dicas um dia com dicas tem (TPD-01). */
+export const QTD_DICAS = 5;
 /** Separador mais longo aceito: o texto já vem limpo do script, então um separador enorme é sinal de defeito. */
 export const MAX_SEPARADOR = 80;
 
@@ -17,6 +22,10 @@ const RE_TEM_PALAVRA = /[\p{L}\p{M}\p{N}]/u;
 /** Controles (menos a quebra de linha) e caracteres de formato (soft hyphen, zero width, marcas de direção). */
 const RE_INVISIVEL = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/u;
 const RE_PAGINA_RUIM = /[#<>[\]|{}\p{Cc}\p{Cf}]/u;
+/** Dica: letras latinas, algarismos, espaço e a pontuação da TPD-07. Sem `<`, `>`, emoji, quebra de linha nem marcas soltas. */
+const RE_DICA = /^[\p{Script=Latin}0-9 .,;:!?()'"“”‘’«»\-–—/%°ºª$€+&]+$/u;
+/** Parece endereço, na forma normalizada (TPD-07). */
+const RE_LINK = /https?:|:\/\/|www\.|[a-z0-9]\.(?:com|net|org|br|gov|edu|io|info|tv|me|app|dev|pt)(?![a-z0-9])|[a-z0-9]{2,}\.[a-z]{2,}(?![a-z0-9])/;
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 /** @param {unknown} v */
@@ -63,6 +72,66 @@ export function conferirPartes(partes, nome) {
   return { erros, palavras };
 }
 
+/** Forma de comparação entre dicas: as palavras normalizadas, sem pontuação. @param {string} dica */
+export const formaDaDica = (dica) => palavrasDe(dividir(dica)).map(normalizar).join(' ');
+
+/** A dica parece um endereço? @param {string} dica */
+export const pareceLink = (dica) => RE_LINK.test(normalizar(dica));
+
+/** Forma da dica (TPD-07): NFC, sem espaço nas pontas nem duplo, de 10 a 100 caracteres, uma linha, só os caracteres permitidos. @param {unknown} dica */
+export function formaValidaDaDica(dica) {
+  if (typeof dica !== 'string' || dica !== dica.normalize('NFC') || dica.trim() !== dica || dica.includes('  ')) return false;
+  const tamanho = [...dica].length;
+  return tamanho >= MIN_CARACTERES_DICA && tamanho <= MAX_CARACTERES_DICA && RE_DICA.test(dica);
+}
+
+/**
+ * Problemas das dicas de um dia, sem conteúdo. `numero` é a posição da dica (1 a 5), ou null quando o problema é da lista;
+ * `outra` é a dica que a repetida copia. O gancho da fila usa esta forma para citar linha e coluna.
+ * @param {unknown} dicas
+ * @param {unknown} titulo partes do título do dia
+ * @returns {{ numero: number | null, motivo: 'lista' | 'forma' | 'link' | 'repete' | 'titulo', outra?: number }[]}
+ */
+export function problemasDasDicas(dicas, titulo) {
+  if (!Array.isArray(dicas) || dicas.length !== QTD_DICAS || dicas.some((d) => typeof d !== 'string')) return [{ numero: null, motivo: 'lista' }];
+  /** @type {{ numero: number | null, motivo: 'lista' | 'forma' | 'link' | 'repete' | 'titulo', outra?: number }[]} */
+  const problemas = [];
+  const doTitulo = new Set(
+    Array.isArray(titulo) && titulo.every((p) => typeof p === 'string') ? palavrasDe(titulo).map(normalizar).filter((f) => !COMUNS.has(f)) : [],
+  );
+  /** @type {Map<string, number>} */
+  const formas = new Map();
+  dicas.forEach((/** @type {string} */ dica, /** @type {number} */ i) => {
+    const numero = i + 1;
+    if (!formaValidaDaDica(dica)) return void problemas.push({ numero, motivo: 'forma' });
+    if (pareceLink(dica)) problemas.push({ numero, motivo: 'link' });
+    const forma = formaDaDica(dica);
+    const antes = formas.get(forma);
+    if (antes !== undefined) problemas.push({ numero, motivo: 'repete', outra: antes });
+    else formas.set(forma, numero);
+    if (palavrasDe(dividir(dica)).some((p) => doTitulo.has(normalizar(p)))) problemas.push({ numero, motivo: 'titulo' });
+  });
+  return problemas;
+}
+
+/**
+ * Mensagens (sem o rótulo do dia) para as dicas de um dia: a forma da TPD-07. Nunca o texto da dica.
+ * @param {unknown} dicas
+ * @param {unknown} titulo partes do título do dia
+ * @returns {string[]}
+ */
+export function conferirDicas(dicas, titulo) {
+  return problemasDasDicas(dicas, titulo).map((p) => {
+    if (p.motivo === 'lista') return `dicas deve ser uma lista de ${QTD_DICAS} textos`;
+    if (p.motivo === 'forma') {
+      return `dica ${p.numero} deve ter de ${MIN_CARACTERES_DICA} a ${MAX_CARACTERES_DICA} caracteres, numa linha, só com letras, números, espaço e pontuação comum`;
+    }
+    if (p.motivo === 'link') return `dica ${p.numero} parece um link`;
+    if (p.motivo === 'repete') return `dica ${p.numero} repete a dica ${p.outra}`;
+    return `dica ${p.numero} tem palavra do título`;
+  });
+}
+
 /**
  * @param {unknown} fila
  * @param {{ modo: 'final' | 'parcial' }} opcoes
@@ -102,6 +171,7 @@ export function validarFila(fila, { modo }) {
       if (antes !== undefined) erro(`pagina repete a do dia ${antes}`);
       else paginas.set(chave, i + 1);
     }
+    if (d.dicas !== undefined) conferirDicas(d.dicas, d.titulo).forEach(erro);
     if (!Number.isInteger(d.revid) || d.revid < 1) erro('revid deve ser inteiro maior ou igual a 1');
     if (typeof d.dataRevisao !== 'string' || !dataValida(d.dataRevisao)) erro('dataRevisao deve ser AAAA-MM-DD');
   });
@@ -109,9 +179,10 @@ export function validarFila(fila, { modo }) {
 }
 
 /**
- * Só estes campos vão ao aparelho (PLANO, seção 5): nem `dia` nem nada da curadoria.
- * @param {{ titulo: string[], partes: string[], pagina: string, revid: number, dataRevisao: string }} d
+ * Só estes campos vão ao aparelho (PLANO, seção 5): nem `dia` nem nada da curadoria. As dicas vão só se o dia tiver (TPD-01).
+ * @param {{ titulo: string[], partes: string[], pagina: string, revid: number, dataRevisao: string, dicas?: string[] }} d
  */
 export function paraOAparelho(d) {
-  return { titulo: [...d.titulo], partes: [...d.partes], pagina: d.pagina, revid: d.revid, dataRevisao: d.dataRevisao };
+  const saida = { titulo: [...d.titulo], partes: [...d.partes], pagina: d.pagina, revid: d.revid, dataRevisao: d.dataRevisao };
+  return d.dicas === undefined ? saida : { ...saida, dicas: [...d.dicas] };
 }

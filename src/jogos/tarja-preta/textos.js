@@ -1,6 +1,6 @@
 // @ts-check
 // Textos da interface da Tarja Preta (docs/jogos/tarja-preta/PLANO.md, seção 8).
-import { LIMITES, MAX_PALPITES } from './regras.js';
+import { CUSTO_DICA, LIMITES, MAX_DICAS, MAX_PALPITES } from './regras.js';
 
 /** Endereço da licença do conteúdo (TP-13). */
 export const URL_LICENCA = 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br';
@@ -37,12 +37,20 @@ export const TEXTOS = {
     'Digite uma palavra: todas as vezes que ela aparece são reveladas. Acento e maiúscula não contam.',
     'As palavras mais comuns, como “de”, “o” e “que”, já vêm abertas.',
     'Você vence quando revela todas as palavras do título.',
+    `Nos dias com dicas, você pode pedir até ${MAX_DICAS}, uma por vez, da mais vaga à mais específica. Cada dica soma ${CUSTO_DICA} palpites à sua contagem.`,
   ],
   tabuleiro: {
     titulo: 'Título:',
     campo: 'Seu palpite',
     revelar: 'Revelar',
-    palpites: (/** @type {number} */ n) => `Palpites: ${n} de ${MAX_PALPITES}`,
+    /** `n` é a contagem (palpites + custo das dicas); com dicas, mostra de onde vem a conta. */
+    palpites: (/** @type {number} */ n, /** @type {number} */ dicas = 0) => (dicas > 0
+      ? `Palpites: ${n} de ${MAX_PALPITES} (${n - CUSTO_DICA * dicas} + ${CUSTO_DICA * dicas} das dicas)`
+      : `Palpites: ${n} de ${MAX_PALPITES}`),
+    dicasTitulo: (/** @type {number} */ n) => `Dicas: ${n} de ${MAX_DICAS}`,
+    pedirDica: `Pedir dica (+${CUSTO_DICA} palpites)`,
+    dicasAcabaram: `Você já abriu as ${MAX_DICAS} dicas.`,
+    dicaSemSaldo: `Restam menos de ${CUSTO_DICA + 1} palpites: não cabe outra dica.`,
     tituloPlacar: (/** @type {number} */ feitas, /** @type {number} */ total) => `Título: ${feitas} de ${total} ${total === 1 ? 'palavra' : 'palavras'}`,
     textoPlacar: (/** @type {number} */ pct) => `Texto: ${pct}% revelado`,
     restam: (/** @type {number} */ n) => (n === 1 ? 'Resta 1 palpite.' : `Restam ${n} palpites.`),
@@ -68,6 +76,7 @@ export const TEXTOS = {
     comum: 'Essa palavra já vem aberta.',
     repetido: 'Você já tentou essa palavra.',
     generico: 'Não deu para aceitar esse palpite.',
+    dica: 'Não deu para abrir a dica.',
   },
   avisos: {
     achou: (/** @type {string} */ palavra, /** @type {number} */ n) => `${palavra}: ${plural(n, 'ocorrência', 'ocorrências')}.`,
@@ -75,6 +84,7 @@ export const TEXTOS = {
     titulo: 'Você revelou o título!',
     limite: 'Acabaram os palpites. O artigo vai aparecer.',
     desistiu: 'Você desistiu. O artigo vai aparecer.',
+    dica: (/** @type {number} */ k, /** @type {string} */ texto) => `Dica ${k} de ${MAX_DICAS}: ${texto}`,
   },
   credito: {
     durante: 'Trecho de um artigo da Wikipédia em português (CC BY-SA 4.0). Título, autores e link aparecem no fim.',
@@ -90,7 +100,8 @@ export const TEXTOS = {
     mudancas: 'Mudanças: trecho cortado, palavras tapadas, notas, marcas de manutenção e parênteses de pronúncia ou de variante removidos, e espaços ajustados.',
   },
   fim: {
-    venceu: (/** @type {number} */ n) => `Você revelou o título em ${plural(n, 'palpite', 'palpites')}!`,
+    venceu: (/** @type {number} */ n, /** @type {number} */ dicas = 0) => `Você revelou o título em ${plural(n, 'palpite', 'palpites')}${dicas > 0 ? `, com ${plural(dicas, 'dica', 'dicas')}` : ''}!`,
+    dicasUsadas: (/** @type {number} */ d) => `Dicas usadas: ${d} de ${MAX_DICAS} (+${CUSTO_DICA * d} palpites).`,
     perdeu: 'Não foi dessa vez.',
     perdeuDesistiu: 'Você desistiu. Este era o artigo.',
     perdeuLimite: 'Os 400 palpites acabaram. Este era o artigo.',
@@ -99,8 +110,8 @@ export const TEXTOS = {
     abreEmNovaAba: 'abre em nova aba',
   },
   compartilhar: {
-    venceu: (/** @type {number} */ n) => `Revelei o título em ${plural(n, 'palpite', 'palpites')}`,
-    perdeu: 'Não revelei o título',
+    venceu: (/** @type {number} */ n, /** @type {number} */ dicas = 0) => `Revelei o título em ${plural(n, 'palpite', 'palpites')}${dicas > 0 ? `, com ${plural(dicas, 'dica', 'dicas')}` : ''}`,
+    perdeu: (/** @type {number} */ dicas = 0) => (dicas > 0 ? `Não revelei o título (usei ${plural(dicas, 'dica', 'dicas')})` : 'Não revelei o título'),
     texto: (/** @type {number} */ pct) => `Texto revelado: ${pct}%`,
   },
 };

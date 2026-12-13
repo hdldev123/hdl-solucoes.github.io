@@ -5,13 +5,13 @@ import assert from 'node:assert/strict';
 import { campoCsv } from '../disco-de-ouro/csv.mjs';
 import { decifrar, gerarChave } from '../../../api/_lib/jogos/diario/cifra.js';
 import { VARIAVEL_CHAVE_FILAS, aadDaFila } from '../../../api/_lib/jogos/diario/chaves.js';
-import { validarFila } from '../../../api/_lib/jogos/tarja-preta/validar-fila.js';
+import { pareceLink, validarFila } from '../../../api/_lib/jogos/tarja-preta/validar-fila.js';
 import EXEMPLO from '../../../api/_lib/jogos/tarja-preta/fila.exemplo.js';
 import { palavrasDe } from '../../../src/jogos/tarja-preta/texto.js';
 import { INTERVALO_MS, USER_AGENT, buscarArtigos, buscarPagina, chaveDeBusca, lerResposta, urlDaBusca, visitasPorMes } from './buscar.mjs';
-import { COLUNAS, lerLinhasFila, validarLinhas } from './csv.mjs';
+import { COLUNAS, COLUNAS_DICAS, lerLinhasFila, validarLinhas } from './csv.mjs';
 import { cortarNaFrase, montarTrecho, paragrafosDoExtrato, tirarParentesesDeFora, tituloSemParenteses } from './trecho.mjs';
-import { executar, montarDia } from './fila.mjs';
+import { DICAS_DESDE, executar, montarDia } from './fila.mjs';
 
 const AGORA = new Date('2026-12-05T12:00:00Z');
 const MARCA = 'zorbo';
@@ -35,7 +35,7 @@ function linhaDoDia(i, extra = {}) {
 const csvDe = (linhas) => [COLUNAS.join(','), ...linhas.map((l) => COLUNAS.map((c) => campoCsv(l[c] ?? '')).join(','))].join('\n');
 const dias = (n, mudar = {}) => Array.from({ length: n }, (_, k) => linhaDoDia(k + 1, mudar[k + 1]));
 
-function rodar(csv, { argv = [], chave = gerarChave(), artigos = artigosDe(40), exemplo = EXEMPLO, modulo = null } = {}) {
+function rodar(csv, { argv = [], chave = gerarChave(), artigos = artigosDe(40), exemplo = EXEMPLO, modulo = null, deps: extra = {} } = {}) {
   const gravados = new Map();
   const logs = [];
   const deps = {
@@ -48,9 +48,14 @@ function rodar(csv, { argv = [], chave = gerarChave(), artigos = artigosDe(40), 
     gravarArquivo: async (p, c) => { gravados.set(p, c); },
     carregarExemplo: async () => exemplo,
     log: (m) => logs.push(m),
+    // Os testes não dependem da DICAS_DESDE gravada no módulo (o PR de release grava uma data): cada um diz a sua.
+    dicasDesde: null,
+    ...extra,
   };
   const saida = 'saida.js';
-  return executar(['--csv=in.csv', `--saida=${saida}`, '--relatorio=rel.md', ...argv], deps).then((codigo) => ({ codigo, gravados, logs, chave, saida, relatorio: gravados.get('rel.md') ?? '' }));
+  // `--conferir` só grava o relatório dentro de scripts/jogos/tarja-preta/dados/.
+  const rel = argv.includes('--conferir') ? 'scripts/jogos/tarja-preta/dados/rel.md' : 'rel.md';
+  return executar(['--csv=in.csv', `--saida=${saida}`, `--relatorio=${rel}`, ...argv], deps).then((codigo) => ({ codigo, gravados, logs, chave, saida, relatorio: gravados.get(rel) ?? '' }));
 }
 function decifrarSaida(r) {
   const texto = r.gravados.get(r.saida);
@@ -459,4 +464,283 @@ test('--verificar confere a fila publicada sem mostrar conteúdo', async () => {
   const r = await rodar(csvDe(dias(30)), { argv: ['--verificar'], chave: primeiro.chave, modulo });
   assert.equal(r.codigo, 0);
   assert.ok(!r.logs.join('\n').includes('Zorbo'));
+});
+
+// ---------- Dicas (docs/jogos/tarja-preta/PLANO-dicas.md, seções 6 e 9.4) ----------
+// As dicas do teste são inventadas e públicas ("Pista um do dia 7."); a marca de busca é "pista".
+
+const dicasDe = (i) => ['um', 'dois', 'três', 'quatro', 'cinco'].map((n) => `Pista ${n} do dia ${i}.`);
+const comDicas = (i, extra = {}) => ({
+  dica1: dicasDe(i)[0], dica2: dicasDe(i)[1], dica3: dicasDe(i)[2], dica4: dicasDe(i)[3], dica5: dicasDe(i)[4], dicas_revisadas: 'sim', ...extra,
+});
+/** 30 dias, todos com dicas revisadas, salvo `mudar`. */
+const diasComDicas = (mudar = {}) => dias(30, Object.fromEntries(Array.from({ length: 30 }, (_, k) => [k + 1, { ...comDicas(k + 1), ...(mudar[k + 1] ?? {}) }])));
+/** Dia 1 = 2026-12-01 e hoje = 2026-12-05 (AGORA): os dias de 6 em diante ainda não foram ao ar. */
+const INICIO = '2026-12-01';
+const DESDE = '2026-12-06';
+const moduloDe = (r, inicio = INICIO) => {
+  const t = r.gravados.get(r.saida);
+  const g = (n) => new RegExp(`${n}: '([^']+)'`).exec(t)[1];
+  return { versao: 1, formato: 'cifrado', jogo: 'tarja-preta', inicio, geradoEm: '2026-12-05T00:00:00.000Z', totalDias: 30, cifra: { iv: g('iv'), tag: g('tag'), dados: g('dados') } };
+};
+
+test('dicas: DICAS_DESDE é null ou a data (AAAA-MM-DD) gravada pelo PR de release', () => {
+  assert.ok(DICAS_DESDE === null || /^\d{4}-\d{2}-\d{2}$/.test(DICAS_DESDE));
+  assert.deepEqual(COLUNAS_DICAS, ['dica1', 'dica2', 'dica3', 'dica4', 'dica5']);
+});
+
+test('dicas: o CSV sem as colunas novas continua lido, com dicas null', () => {
+  const antigas = COLUNAS.filter((c) => !COLUNAS_DICAS.includes(c) && c !== 'dicas_revisadas');
+  const csv = [antigas.join(','), ...dias(3).map((l) => antigas.map((c) => campoCsv(l[c] ?? '')).join(','))].join('\n');
+  const { linhas, erros } = lerLinhasFila(csv);
+  assert.deepEqual(erros, []);
+  assert.equal(linhas.length, 3);
+  assert.ok(linhas.every((l) => l.dicas === null && l.dicasRevisadas === false));
+});
+
+test('dicas: cada erro de célula cita linha e coluna e nunca o valor', () => {
+  const ruim = csvDe([
+    linhaDoDia(1, comDicas(1)),
+    linhaDoDia(2, comDicas(2, { dica3: 'Curta' })),
+    linhaDoDia(3, comDicas(3, { dica1: `Pista ${'longa '.repeat(20)}fim.` })),
+    linhaDoDia(4, comDicas(4, { dica2: 'Pista com <b>html</b> aqui' })),
+    linhaDoDia(5, comDicas(5, { dica4: 'Pista com emoji 🌸 aqui' })),
+    linhaDoDia(6, comDicas(6, { dica5: 'Pista com  espaço duplo' })),
+    linhaDoDia(7, comDicas(7, { dica1: 'Pista em https://exemplo.invalid aqui' })),
+    linhaDoDia(8, comDicas(8, { dica2: 'Pista com www.exemplo aqui' })),
+    linhaDoDia(9, comDicas(9, { dica3: 'Pista visite exemplo.com agora' })),
+    linhaDoDia(10, comDicas(10, { dica5: '' })),
+    linhaDoDia(11, comDicas(11, { dica3: 'pista UM do dia 11!' })),
+    linhaDoDia(12, comDicas(12, { dicas_revisadas: 'talvez' })),
+    linhaDoDia(13, comDicas(13, { dica2: 'Pista com\nquebra de linha' })),
+    linhaDoDia(14, comDicas(14, { dica1: 'Veja bit.ly/abc123 agora' })),
+    linhaDoDia(15, comDicas(15, { dica2: 'Ganhe em golpe.xyz/premio hoje' })),
+    linhaDoDia(16, comDicas(16, { dica3: 'Ganhe em exemplo.co/premio hoje' })),
+  ]);
+  const { linhas, erros } = lerLinhasFila(ruim);
+  assert.equal(linhas.length, 1, 'só a linha boa');
+  const esperados = [
+    /^linha 3, coluna dica3: esperado de 10 a 100 caracteres numa linha só$/,
+    /^linha 4, coluna dica1: esperado de 10 a 100 caracteres numa linha só$/,
+    /^linha 5, coluna dica2: caractere fora do permitido \(sem emoji, HTML nem link\)$/,
+    /^linha 6, coluna dica4: caractere fora do permitido/,
+    /^linha 7, coluna dica5: esperado sem espaço duplo$/,
+    /^linha 8, coluna dica1: parece um link; tire o endereço$/,
+    /^linha 9, coluna dica2: parece um link; tire o endereço$/,
+    /^linha 10, coluna dica3: parece um link; tire o endereço$/,
+    /^linha 11, colunas dica1 a dica5: preencha as 5 dicas ou nenhuma$/,
+    /^linha 12, coluna dica3: igual à dica1$/,
+    /^linha 13, coluna dicas_revisadas: esperado vazio, "sim" ou "nao"$/,
+    /^linha 14, coluna dica2: esperado de 10 a 100 caracteres numa linha só$/,
+    /^linha 16, coluna dica1: parece um link; tire o endereço$/,
+    /^linha 17, coluna dica2: parece um link; tire o endereço$/,
+    /^linha 18, coluna dica3: parece um link; tire o endereço$/,
+  ];
+  for (const re of esperados) assert.ok(erros.some((e) => re.test(e)), `faltou ${re}\n${erros.join('\n')}`);
+  assert.equal(erros.length, esperados.length, erros.join('\n'));
+  for (const e of erros) assert.ok(!/pista|exemplo|longa|quebra|<b>/i.test(e), `a mensagem traz o valor: ${e}`);
+});
+
+test('dicas: abreviações e números comuns não são link; domínio fora da lista é', () => {
+  const ok = ['Era o ano 300 a.C. no mundo', 'Viveu até o séc. 5 d.C., segundo a lenda', 'Tem cerca de 3.5 metros de altura', 'Cresceu 10.5% em um ano', 'Nasceu em S.Paulo e viveu lá', 'Visitou o Jr. da Silva em casa'];
+  for (const dica of ok) assert.equal(pareceLink(dica), false, dica);
+  for (const dica of ['Veja bit.ly/abc123 agora', 'Ganhe em golpe.xyz/premio hoje', 'Ganhe em exemplo.co/premio hoje']) assert.equal(pareceLink(dica), true, dica);
+});
+
+test('dicas: com DICAS_DESDE null nenhuma dica entra na fila, e o CSV com dicas só gera um aviso', async () => {
+  const r = await rodar(csvDe(diasComDicas()), { deps: { estreia: INICIO } });
+  assert.equal(r.codigo, 0, r.relatorio.slice(0, 500));
+  const fila = decifrarSaida(r);
+  assert.ok(fila.dias.every((d) => !('dicas' in d)));
+  assert.deepEqual(Object.keys(fila.dias[0]).sort(), ['dataRevisao', 'dia', 'pagina', 'partes', 'revid', 'titulo']);
+  assert.match(r.relatorio, /30 linha\(s\) com dicas, mas DICAS_DESDE não está definida; as dicas não entram na fila/);
+  assert.ok(!r.logs.join('\n').toLowerCase().includes('pista'));
+});
+
+test('dicas: com DICAS_DESDE, os dias antes dela saem sem dicas (com aviso) e os a partir dela saem com as 5', async () => {
+  const r = await rodar(csvDe(diasComDicas()), { deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(r.codigo, 0, r.relatorio.slice(0, 800));
+  const fila = decifrarSaida(r);
+  assert.ok(fila.dias.slice(0, 5).every((d) => !('dicas' in d)), 'dias 1 a 5 (até hoje) sem dicas');
+  assert.ok(fila.dias.slice(5).every((d, k) => Array.isArray(d.dicas) && d.dicas.length === 5 && d.dicas[0] === dicasDe(k + 6)[0]));
+  assert.equal(Object.keys(fila.dias[5]).at(-1), 'dicas', 'dicas no fim do objeto');
+  assert.deepEqual(validarFila(fila, { modo: 'final' }), { ok: true, erros: [] });
+  assert.match(r.relatorio, /(^|\n)- linha 6: o dia vai ao ar antes de DICAS_DESDE; as dicas desta linha não entram na fila/);
+  assert.match(r.relatorio, /Dica 1: Pista um do dia 6\./);
+  assert.match(r.relatorio, /Dicas: entram na fila/);
+  assert.match(r.relatorio, /Dicas: não entram: antes de DICAS_DESDE/);
+  const terminal = r.logs.join('\n');
+  for (const proibido of ['Pista', 'pista', MARCA, 'Zorbo']) assert.ok(!terminal.includes(proibido));
+  assert.ok(!r.gravados.get(r.saida).toLowerCase().includes('pista'), 'o módulo não traz dica em claro');
+});
+
+test('dicas: o modo final exige as 5 dicas e dicas_revisadas=sim nos dias com dicas; --rascunho só avisa', async () => {
+  const csv = csvDe(diasComDicas({ 7: { dica1: '', dica2: '', dica3: '', dica4: '', dica5: '' }, 8: { dicas_revisadas: 'nao' }, 9: { dicas_revisadas: '' } }));
+  const final = await rodar(csv, { deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(final.codigo, 1);
+  assert.ok(!final.gravados.has(final.saida));
+  assert.match(final.relatorio, /linha 8, colunas dica1 a dica5: o dia vai ao ar a partir de DICAS_DESDE e precisa das 5 dicas/);
+  assert.match(final.relatorio, /linha 9, coluna dicas_revisadas: o modo final exige "sim" nos dias com dicas/);
+  assert.match(final.relatorio, /linha 10, coluna dicas_revisadas: o modo final exige "sim" nos dias com dicas/);
+  const rascunho = await rodar(csv, { argv: ['--rascunho'], deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(rascunho.codigo, 0, rascunho.relatorio.slice(0, 600));
+  assert.match(rascunho.relatorio, /linha 8, colunas dica1 a dica5: o dia vai ao ar a partir de DICAS_DESDE e precisa das 5 dicas/);
+  assert.ok(!('dicas' in decifrarSaida(rascunho).dias[6]), 'o dia sem as 5 dicas sai sem dicas');
+  // Sem data de início, a data de cada dia é desconhecida: DICAS_DESDE definida não se aplica.
+  const semInicio = await rodar(csvDe(diasComDicas()), { deps: { dicasDesde: DESDE } });
+  assert.equal(semInicio.codigo, 1);
+  assert.match(semInicio.relatorio, /DICAS_DESDE está definida, mas a fila ainda não tem data de início/);
+});
+
+test('dicas: palavra do título é erro; palavra parecida e cópia de 4 palavras do trecho são aviso; reserva sem dicas é aviso', async () => {
+  const csv = csvDe([
+    ...diasComDicas({
+      7: { dica2: 'Fala do ZORBO e de mais nada.' },
+      8: { dica5: 'Lembra os zorbos antigos por aí.' },
+      9: { dica3: `${paragrafo(30).split(' ').slice(0, 4).join(' ')} e mais.` },
+    }),
+    linhaDoDia(31, { dia: '' }),
+    linhaDoDia(32, { dia: '', ...comDicas(32, { dicas_revisadas: 'nao' }) }),
+  ]);
+  const r = await rodar(csv, { argv: ['--rascunho'], deps: { estreia: INICIO, dicasDesde: DESDE }, artigos: artigosDe(40) });
+  assert.equal(r.codigo, 1);
+  assert.match(r.relatorio, /dia 7: linha 8, coluna dica2: tem palavra do título; reescreva sem ela/);
+  assert.match(r.relatorio, /dia 8: linha 9, coluna dica5: palavra parecida com uma do título; confira/);
+  assert.match(r.relatorio, /dia 9: linha 10, coluna dica3: copia 4 ou mais palavras seguidas do trecho/);
+  assert.match(r.relatorio, /linha 32, colunas dica1 a dica5: reserva sem as 5 dicas/);
+  assert.match(r.relatorio, /linha 33, coluna dicas_revisadas: reserva com dicas ainda não revisadas/);
+  assert.ok(!/erro.*palavra parecida|erro.*copia/i.test(r.logs.join('\n')));
+  // Só o aviso: a fila sai.
+  const sem = csvDe(diasComDicas({ 8: { dica5: 'Lembra os zorbos antigos por aí.' } }));
+  const ok = await rodar(sem, { deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(ok.codigo, 0);
+  assert.match(ok.relatorio, /palavra parecida com uma do título; confira/);
+  // Dica com palavra do título num dia que não entra na fila também é conferida.
+  const antes = await rodar(csvDe(diasComDicas({ 2: { dica1: 'Fala do zorbo outra vez.' } })), { deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(antes.codigo, 1);
+  assert.match(antes.relatorio, /dia 2: linha 3, coluna dica1: tem palavra do título/);
+});
+
+test('dicas: dia publicado não ganha dicas — DICAS_DESDE amanhã passa; hoje ou antes é recusada; dia sem dicas sai idêntico', async () => {
+  const sem = await rodar(csvDe(diasComDicas()), { deps: { estreia: INICIO } });
+  assert.equal(sem.codigo, 0);
+  const antiga = decifrarSaida(sem);
+  const modulo = moduloDe(sem);
+  const amanha = await rodar(csvDe(diasComDicas()), { chave: sem.chave, modulo, deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.equal(amanha.codigo, 0, amanha.relatorio.slice(0, 600));
+  const nova = decifrarSaida(amanha);
+  for (let k = 0; k < 5; k++) assert.equal(JSON.stringify(nova.dias[k]), JSON.stringify(antiga.dias[k]), `dia ${k + 1} idêntico`);
+  assert.ok(nova.dias.slice(5).every((d) => d.dicas.length === 5));
+  for (const hojeOuAntes of ['2026-12-05', '2026-12-02']) {
+    const r = await rodar(csvDe(diasComDicas()), { chave: sem.chave, modulo, deps: { estreia: INICIO, dicasDesde: hojeOuAntes } });
+    assert.equal(r.codigo, 1, hojeOuAntes);
+    assert.match(r.relatorio, /dia\(s\) já publicado\(s\) mudaram/);
+    assert.ok(!r.gravados.has(r.saida));
+  }
+});
+
+test('dicas: DICAS_DESDE fora do formato encerra com 1', async () => {
+  for (const ruim of ['amanhã', '2026-13-01', '2026-12-6', '']) {
+    const r = await rodar(csvDe(dias(30)), { deps: { dicasDesde: ruim } });
+    assert.equal(r.codigo, 1, ruim);
+    assert.ok(!r.gravados.has(r.saida));
+    assert.match(r.logs.join('\n'), /DICAS_DESDE precisa ser null ou uma data/);
+  }
+});
+
+test('--conferir: sem chave, grava o relatório (dias, reservas e dicas), não grava a fila e o terminal só traz contagens', async () => {
+  const csv = csvDe([...diasComDicas(), linhaDoDia(31, { dia: '', ...comDicas(31) })]);
+  const r = await rodar(csv, { argv: ['--conferir', `--dicas-desde=${DESDE}`], chave: null, deps: { estreia: INICIO } });
+  assert.equal(r.codigo, 0, r.relatorio.slice(0, 600));
+  assert.ok(!r.gravados.has(r.saida), 'não grava a fila');
+  assert.match(r.relatorio, /Dica 5: Pista cinco do dia 6\./);
+  assert.match(r.relatorio, /## Reservas/);
+  assert.match(r.relatorio, /### Reserva · linha 32/);
+  assert.match(r.relatorio, /Dica 3: Pista três do dia 31\./);
+  const terminal = r.logs.join('\n');
+  assert.match(terminal, /Conferência: 30 dia\(s\), 1 reserva\(s\), 25 dia\(s\) com dicas que entram na fila, 0 erro\(s\), \d+ aviso\(s\)\./);
+  for (const proibido of ['Pista', 'pista', MARCA, 'Zorbo', 'Pagina', 'alfa']) assert.ok(!terminal.includes(proibido), `o terminal citou "${proibido}"`);
+  // Sem --dicas-desde usa a DICAS_DESDE do módulo (null): nenhuma dica entra.
+  const padrao = await rodar(csv, { argv: ['--conferir'], chave: null, deps: { estreia: INICIO } });
+  assert.equal(padrao.codigo, 0);
+  assert.match(padrao.logs.join('\n'), /0 dia\(s\) com dicas que entram na fila/);
+});
+
+test('--conferir: erro dá código 1 e o relatório cita linha e coluna; aceita --rascunho; recusa uso errado', async () => {
+  const csv = csvDe(diasComDicas({ 8: { dica2: 'Fala do zorbo e nada mais.' } }));
+  const r = await rodar(csv, { argv: ['--conferir', `--dicas-desde=${DESDE}`], chave: null, deps: { estreia: INICIO } });
+  assert.equal(r.codigo, 1);
+  assert.match(r.relatorio, /linha 9, coluna dica2: tem palavra do título/);
+  assert.match(r.logs.join('\n'), /2 erro\(s\)/);
+  const curto = await rodar(csvDe(dias(5)), { argv: ['--conferir', '--rascunho'], chave: null });
+  assert.equal(curto.codigo, 0);
+  const csvRuim = await rodar(csvDe(diasComDicas({ 3: { dica1: 'Curta' } })), { argv: ['--conferir'], chave: null, deps: { estreia: INICIO } });
+  assert.equal(csvRuim.codigo, 1);
+  assert.match(csvRuim.relatorio, /linha 4, coluna dica1: esperado de 10 a 100 caracteres numa linha só/);
+  const fora = await rodar(csvDe(dias(30)), { argv: [`--dicas-desde=${DESDE}`] });
+  assert.equal(fora.codigo, 1);
+  assert.match(fora.logs.join('\n'), /--dicas-desde só vale junto com --conferir/);
+  assert.equal((await rodar(csvDe(dias(30)), { argv: ['--conferir', '--dicas-desde=amanhã'], chave: null })).codigo, 1);
+  assert.equal((await rodar(csvDe(dias(30)), { argv: ['--conferir', '--verificar'], chave: null })).codigo, 1);
+  assert.equal((await rodar(csvDe(dias(30)), { argv: ['--conferir', '--buscar'], chave: null })).codigo, 1);
+});
+
+test('--conferir: --relatorio fora de scripts/jogos/tarja-preta/dados/ é recusado com 1 e nada é gravado', async () => {
+  const csv = csvDe(diasComDicas());
+  for (const fora of ['rel.md', '../rel.md', 'scripts/jogos/tarja-preta/rel.md', 'scripts/jogos/tarja-preta/dados/../rel.md', 'scripts/jogos/tarja-preta/dados', '/tmp/rel.md', 'C:/rel.md']) {
+    const r = await rodar(csv, { argv: ['--conferir', `--relatorio=${fora}`], chave: null, deps: { estreia: INICIO } });
+    assert.equal(r.codigo, 1, fora);
+    assert.equal(r.gravados.size, 0, `gravou com ${fora}`);
+    assert.match(r.logs.join('\n'), /--relatorio precisa apontar para dentro de scripts\/jogos\/tarja-preta\/dados\//);
+    assert.equal(r.logs.length, 1, 'mensagem curta');
+  }
+  const dentro = await rodar(csv, { argv: ['--conferir', '--relatorio=scripts/jogos/tarja-preta/dados/outro.md'], chave: null, deps: { estreia: INICIO } });
+  assert.equal(dentro.codigo, 0);
+  assert.ok(dentro.gravados.has('scripts/jogos/tarja-preta/dados/outro.md'));
+});
+
+test('dicas: a reserva também gera aviso de palavra parecida e de cópia do trecho, com o prefixo "reserva:"', async () => {
+  const reserva = linhaDoDia(31, { dia: '', ...comDicas(31, { dica1: 'Lembra os zorbos antigos por aí.', dica2: `${paragrafo(30).split(' ').slice(0, 4).join(' ')} e mais.` }) });
+  const csv = csvDe([...diasComDicas(), reserva]);
+  const gerar = await rodar(csv, { argv: ['--rascunho'], deps: { estreia: INICIO, dicasDesde: DESDE } });
+  assert.match(gerar.relatorio, /reserva: linha 32, coluna dica1: palavra parecida com uma do título; confira/);
+  assert.match(gerar.relatorio, /reserva: linha 32, coluna dica2: copia 4 ou mais palavras seguidas do trecho/);
+  const conferir = await rodar(csv, { argv: ['--conferir', `--dicas-desde=${DESDE}`], chave: null, deps: { estreia: INICIO } });
+  assert.equal(conferir.codigo, 0, conferir.relatorio.slice(0, 600));
+  assert.match(conferir.relatorio, /reserva: linha 32, coluna dica1: palavra parecida com uma do título; confira/);
+  assert.match(conferir.relatorio, /reserva: linha 32, coluna dica2: copia 4 ou mais palavras seguidas do trecho/);
+  assert.equal((conferir.relatorio.match(/reserva: linha 32, coluna dica1: palavra parecida/g) ?? []).length, 1, 'sem aviso repetido');
+});
+
+test('dicas: a frase do relatório varia pelo motivo (sem DICAS_DESDE, antes dela, reserva, entram)', async () => {
+  const csv = csvDe([...diasComDicas(), linhaDoDia(31, { dia: '', ...comDicas(31) })]);
+  const sem = await rodar(csv, { argv: ['--conferir'], chave: null, deps: { estreia: INICIO } });
+  assert.match(sem.relatorio, /Dicas: não entram: DICAS_DESDE ainda é null/);
+  assert.doesNotMatch(sem.relatorio, /antes de DICAS_DESDE/);
+  assert.match(sem.relatorio, /Dicas: não entram: reserva não vai à fila/);
+  const com = await rodar(csv, { argv: ['--conferir', `--dicas-desde=${DESDE}`], chave: null, deps: { estreia: INICIO } });
+  assert.match(com.relatorio, /Dicas: não entram: antes de DICAS_DESDE/);
+  assert.match(com.relatorio, /Dicas: entram na fila/);
+  assert.match(com.relatorio, /Dicas: não entram: reserva não vai à fila/);
+});
+
+test('--verificar registra os dias com dicas sem conteúdo e acusa dia futuro sem dica', async () => {
+  const com = await rodar(csvDe(diasComDicas()), { deps: { estreia: INICIO, dicasDesde: DESDE } });
+  const ok = await rodar(csvDe(diasComDicas()), { argv: ['--verificar'], chave: com.chave, modulo: moduloDe(com), deps: { dicasDesde: DESDE } });
+  assert.equal(ok.codigo, 0, ok.logs.join('\n'));
+  assert.match(ok.logs.join('\n'), /Dicas: do dia 6 \(06\/12\) ao dia 30/);
+  assert.ok(!ok.logs.join('\n').includes('Pista'));
+
+  const sem = await rodar(csvDe(diasComDicas()), { deps: { estreia: INICIO } });
+  const falta = await rodar(csvDe(diasComDicas()), { argv: ['--verificar'], chave: sem.chave, modulo: moduloDe(sem), deps: { dicasDesde: DESDE } });
+  assert.equal(falta.codigo, 1);
+  const terminal = falta.logs.join('\n');
+  assert.match(terminal, /Dicas: nenhum dia/);
+  assert.match(terminal, /✖ dia 6: dia futuro sem dicas/);
+  assert.match(terminal, /✖ dia 30: dia futuro sem dicas/);
+  assert.ok(!/✖ dia 5: /.test(terminal), 'hoje não conta');
+  // Com DICAS_DESDE null, a fila sem dicas está certa.
+  const nula = await rodar(csvDe(diasComDicas()), { argv: ['--verificar'], chave: sem.chave, modulo: moduloDe(sem) });
+  assert.equal(nula.codigo, 0);
+  assert.match(nula.logs.join('\n'), /Dicas: nenhum dia/);
 });
