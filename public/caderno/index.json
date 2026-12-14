@@ -1,8 +1,71 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-14T17:07:04.342Z",
-  "proximaAtualizacao": "2026-12-14T21:05:00.000Z",
+  "atualizadoEm": "2026-12-14T21:10:08.084Z",
+  "proximaAtualizacao": "2026-12-15T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-lanca-gemini-agent-gratuito-com-foco-em-automacao-de-tarefas-e-20261214",
+      "titulo": "Google lança Gemini Agent gratuito com foco em automação de tarefas e serviços pessoais",
+      "subtitulo": "Novo assistente proativo integra Gmail, Drive, agenda e pagamentos em uma conversa contínua, disputando espaço com ferramentas da Meta e OpenAI.",
+      "resumo": "O Google iniciou a distribuição do Gemini Agent, assistente proativo capaz de gerenciar tarefas em múltiplos aplicativos, como Gmail e Agenda, além de realizar compras e chamadas comerciais.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google",
+        "gemini",
+        "gemini agent",
+        "automação"
+      ],
+      "publicadoEm": "2026-12-14T21:10:08.084Z",
+      "tempoLeitura": 3,
+      "destaque": 14.67,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-1-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "agent",
+        "google",
+        "muse",
+        "free",
+        "begins",
+        "rolling",
+        "app",
+        "today",
+        "takes",
+        "meta",
+        "taking",
+        "page",
+        "playbook"
+      ],
+      "entidades": [
+        "gemini",
+        "agent",
+        "takes",
+        "meta",
+        "muse"
+      ],
+      "urls": [
+        "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today",
+        "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent",
+        "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook"
+      ]
+    },
     {
       "slug": "google-atualiza-o-gemini-live-com-recursos-de-agente-e-tarefas-em-20261214",
       "titulo": "Google Atualiza o Gemini Live com Recursos de Agente e Tarefas em Segundo Plano",
