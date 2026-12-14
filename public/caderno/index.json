@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-14T01:04:44.951Z",
-  "proximaAtualizacao": "2026-12-14T09:05:00.000Z",
+  "atualizadoEm": "2026-12-14T09:05:06.838Z",
+  "proximaAtualizacao": "2026-12-14T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "reino-unido-acusa-russia-de-ataque-cibernetico-contra-setor-energetico-20261214",
+      "titulo": "Reino Unido acusa Rússia de ataque cibernético contra setor energético",
+      "subtitulo": "Governo britânico aponta o grupo FSB Centre 16 como responsável por investida contra infraestrutura de energia e anuncia sanções diplomáticas.",
+      "resumo": "O governo britânico atribuiu à Rússia a autoria de uma ofensiva cibernética direcionada ao setor de energia do país, classificando o ato como a primeira ação estatal russa do tipo contra a infraestrutura nacional.",
+      "categoria": "seguranca",
+      "tags": [
+        "ciberseguranca",
+        "reino unido",
+        "russia",
+        "energia",
+        "inteligencia"
+      ],
+      "publicadoEm": "2026-12-14T09:05:06.838Z",
+      "tempoLeitura": 3,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://media.guim.co.uk/9aec3a7ea223ddfacdf3009f408f7c1ed6829fec/1034_73_4390_3512/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector"
+        }
+      ],
+      "chave": [
+        "uk",
+        "accuses",
+        "russia",
+        "launching",
+        "major",
+        "cyber-attack",
+        "energy",
+        "sector"
+      ],
+      "entidades": [
+        "russia",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector"
+      ]
+    },
     {
       "slug": "ataques-com-inteligencia-artificial-elevam-perdas-bancarias-e-20261213",
       "titulo": "Ataques com inteligência artificial elevam perdas bancárias e desafiam regulação financeira",
