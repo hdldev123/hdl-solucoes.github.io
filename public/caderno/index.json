@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-14T13:08:00.879Z",
-  "proximaAtualizacao": "2026-12-14T17:05:00.000Z",
+  "atualizadoEm": "2026-12-14T17:07:04.342Z",
+  "proximaAtualizacao": "2026-12-14T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-atualiza-o-gemini-live-com-recursos-de-agente-e-tarefas-em-20261214",
+      "titulo": "Google Atualiza o Gemini Live com Recursos de Agente e Tarefas em Segundo Plano",
+      "subtitulo": "A ferramenta de voz da Google evolui para um agente autônomo capaz de executar múltiplas funções em paralelo e continuar trabalhando mesmo após o término da chamada.",
+      "resumo": "A Google anunciou uma grande atualização para o Gemini Live, transformando o assistente de voz em um agente capaz de lidar com múltiplas tarefas em paralelo, integrar-se com aplicativos e continuar operando em segundo plano após o encerramento da conversa.",
+      "categoria": "ia",
+      "tags": [
+        "gemini",
+        "google",
+        "inteligencia artificial",
+        "assistente de voz"
+      ],
+      "publicadoEm": "2026-12-14T17:07:04.342Z",
+      "tempoLeitura": 3,
+      "destaque": 6.99,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ss_gel-4_copy.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent"
+        }
+      ],
+      "chave": [
+        "biggest",
+        "upgrade",
+        "gemini",
+        "live",
+        "yet"
+      ],
+      "entidades": [
+        "gemini",
+        "live",
+        "atualiza",
+        "recursos",
+        "agente",
+        "tarefas",
+        "segundo",
+        "plano"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent"
+      ]
+    },
     {
       "slug": "instabilidade-global-atinge-servicos-da-meta-e-afeta-milhoes-de-20261214",
       "titulo": "Instabilidade global atinge serviços da Meta e afeta milhões de usuários e empresas",
