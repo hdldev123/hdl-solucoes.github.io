@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-14T09:05:06.838Z",
-  "proximaAtualizacao": "2026-12-14T13:05:00.000Z",
+  "atualizadoEm": "2026-12-14T13:08:00.879Z",
+  "proximaAtualizacao": "2026-12-14T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "instabilidade-global-atinge-servicos-da-meta-e-afeta-milhoes-de-20261214",
+      "titulo": "Instabilidade global atinge serviços da Meta e afeta milhões de usuários e empresas",
+      "subtitulo": "Falha técnica em sistemas internos interrompeu WhatsApp, Instagram e Facebook, paralisando mensagens e ferramentas comerciais.",
+      "resumo": "Uma falha técnica em sistemas internos da Meta tirou do ar ou limitou o funcionamento do WhatsApp, Instagram e Facebook em diversos países, prejudicando operações comerciais e reacendendo debates sobre a dependência digital.",
+      "categoria": "nuvem",
+      "tags": [
+        "meta",
+        "whatsapp",
+        "instagram",
+        "facebook",
+        "infraestrutura",
+        "redes sociais"
+      ],
+      "publicadoEm": "2026-12-14T13:08:00.879Z",
+      "tempoLeitura": 3,
+      "destaque": 11.97,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/f97a/live/4956e470-f7a2-11f1-b770-bfef53247cca.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+        }
+      ],
+      "chave": [
+        "meta",
+        "instagram",
+        "facebook",
+        "whatsapp",
+        "resolves",
+        "outage",
+        "go",
+        "access",
+        "problems",
+        "fixed"
+      ],
+      "entidades": [
+        "instagram",
+        "facebook",
+        "whatsapp",
+        "meta"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+      ]
+    },
     {
       "slug": "reino-unido-acusa-russia-de-ataque-cibernetico-contra-setor-energetico-20261214",
       "titulo": "Reino Unido acusa Rússia de ataque cibernético contra setor energético",
