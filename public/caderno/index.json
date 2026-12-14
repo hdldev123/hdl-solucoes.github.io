@@ -1,8 +1,48 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-13T21:04:58.395Z",
-  "proximaAtualizacao": "2026-12-14T01:05:00.000Z",
+  "atualizadoEm": "2026-12-14T01:04:44.951Z",
+  "proximaAtualizacao": "2026-12-14T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataques-com-inteligencia-artificial-elevam-perdas-bancarias-e-20261213",
+      "titulo": "Ataques com inteligência artificial elevam perdas bancárias e desafiam regulação financeira",
+      "subtitulo": "Apesar da queda no total de golpes, prejuízos financeiros disparam e forçam instituições a reforçar a segurança em plataformas de pagamentos e crédito.",
+      "resumo": "Autoridades e bancos enfrentam uma nova onda de fraudes digitais potencializadas por inteligência artificial e engenharia social. Mesmo com menos ocorrências registradas, o volume de dinheiro desviado aumentou expressivamente, expondo vulnerabilidades em ecossistemas integrados.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "bancos",
+        "inteligência artificial",
+        "fraude",
+        "fintech"
+      ],
+      "publicadoEm": "2026-12-14T01:04:44.951Z",
+      "tempoLeitura": 4,
+      "destaque": 5.77,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1a26/live/1515cf40-f483-11f1-aca7-67635249aad1.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "india",
+        "bank",
+        "customers",
+        "worried",
+        "money"
+      ],
+      "entidades": [
+        "india"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "fcc-autoriza-spacex-a-operar-rede-de-um-milhao-de-data-centers-20261213",
       "titulo": "FCC autoriza SpaceX a operar rede de um milhão de data centers orbitais",
