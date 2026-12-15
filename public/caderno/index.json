@@ -1,8 +1,73 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-15T01:04:38.222Z",
-  "proximaAtualizacao": "2026-12-15T09:05:00.000Z",
+  "atualizadoEm": "2026-12-15T09:04:35.783Z",
+  "proximaAtualizacao": "2026-12-15T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "apple-adianta-atualizacao-de-software-mas-retem-recursos-de-audio-da-20261215",
+      "titulo": "Apple adianta atualizacao de software mas retem recursos de audio da Siri",
+      "subtitulo": "Ferramentas Siri Recap e Live Rewind ficam de fora da nova versao do sistema operacional enquanto recebem ajustes adicionais",
+      "resumo": "A Apple lancou sua mais recente atualizacao de software para diversos dispositivos, mas optou por adiar o lançamento publico dos recursos de inteligencia de audio Siri Recap e Live Rewind para relógios inteligentes compativeis.",
+      "categoria": "ia",
+      "tags": [
+        "apple",
+        "siri",
+        "ia",
+        "atualizacao",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-15T09:04:35.783Z",
+      "tempoLeitura": 2,
+      "destaque": 12.02,
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/12/Apple-Siri-AI-hero_big.jpg.large_2x.jpg?resize=1200,800",
+        "fonte": "TechCrunch"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features"
+        }
+      ],
+      "chave": [
+        "apple",
+        "siri",
+        "recap",
+        "live",
+        "rewind",
+        "delaying",
+        "won",
+        "ship",
+        "latest",
+        "software",
+        "update",
+        "features",
+        "newer",
+        "watch",
+        "models"
+      ],
+      "entidades": [
+        "siri",
+        "recap",
+        "live",
+        "rewind",
+        "apple",
+        "watch"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update",
+        "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind",
+        "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features"
+      ]
+    },
     {
       "slug": "openai-apresenta-skydive-ferramenta-que-opera-o-computador-por-20261214",
       "titulo": "OpenAI apresenta Skydive, ferramenta que opera o computador por comandos de voz e vídeo em tempo real",
