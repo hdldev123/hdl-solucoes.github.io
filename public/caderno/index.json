@@ -1,8 +1,76 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-15T15:05:16.285Z",
-  "proximaAtualizacao": "2026-12-15T19:05:00.000Z",
+  "atualizadoEm": "2026-12-15T22:04:29.369Z",
+  "proximaAtualizacao": "2026-12-16T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "sistemas-da-latam-sofrem-instabilidade-e-afetam-aplicativo-e-site-na-20261215",
+      "titulo": "Sistemas da Latam sofrem instabilidade e afetam aplicativo e site na América do Sul",
+      "subtitulo": "Passageiros enfrentam dificuldades para comprar passagens e gerenciar reservas; companhia atribui cancelamentos de voos ao clima em São Paulo.",
+      "resumo": "Plataformas digitais da Latam apresentaram falhas nesta terça-feira, impossibilitando consultas e compras de passagens no Brasil e em países vizinhos. Em paralelo, partidas foram canceladas no Aeroporto de Congonhas devido ao mau tempo na capital paulista.",
+      "categoria": "negocios",
+      "tags": [
+        "latam",
+        "aviacao",
+        "aplicativos",
+        "congonhas",
+        "servicos digitais"
+      ],
+      "publicadoEm": "2026-12-15T22:04:29.369Z",
+      "tempoLeitura": 3,
+      "destaque": 13.99,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/08/aviao-latam-airlines-edited.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/latam-fica-fora-do-ar-nesta-terca-feira-15-voos-sao-cancelados-em-sp"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/internet-e-redes-sociais/latam-fora-do-ar-site-e-app-apresentam-instabilidade-e-voos-sao-cancelados"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/15/site-e-app-da-latam-ficam-fora-do-ar.ghtml"
+        }
+      ],
+      "chave": [
+        "latam",
+        "app",
+        "site",
+        "fora",
+        "ar",
+        "voos",
+        "atribui",
+        "cancelados",
+        "mau",
+        "tempo",
+        "empresa",
+        "apresentam",
+        "instabilidade",
+        "ficam",
+        "nesta",
+        "terca",
+        "companhia",
+        "cancelamento",
+        "sp"
+      ],
+      "entidades": [
+        "site",
+        "latam",
+        "sp",
+        "america",
+        "sul"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/latam-fica-fora-do-ar-nesta-terca-feira-15-voos-sao-cancelados-em-sp",
+        "https://canaltech.com.br/internet-e-redes-sociais/latam-fora-do-ar-site-e-app-apresentam-instabilidade-e-voos-sao-cancelados",
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/15/site-e-app-da-latam-ficam-fora-do-ar.ghtml"
+      ]
+    },
     {
       "slug": "primeiro-ministro-britanico-alerta-para-risco-iminente-de-incidente-20261215",
       "titulo": "Primeiro-ministro britânico alerta para risco iminente de incidente com inteligência artificial",
