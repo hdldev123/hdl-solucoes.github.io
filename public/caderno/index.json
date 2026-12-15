@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-15T09:04:35.783Z",
-  "proximaAtualizacao": "2026-12-15T13:05:00.000Z",
+  "atualizadoEm": "2026-12-15T15:05:16.285Z",
+  "proximaAtualizacao": "2026-12-15T19:05:00.000Z",
   "posts": [
+    {
+      "slug": "primeiro-ministro-britanico-alerta-para-risco-iminente-de-incidente-20261215",
+      "titulo": "Primeiro-ministro britânico alerta para risco iminente de incidente com inteligência artificial",
+      "subtitulo": "Durante cúpula do G20, Andy Burnham afirmou que o mundo pode estar a semanas de um evento perigoso envolvendo IA, enquanto o governo britânico planeja integrar a tecnologia em todos os serviços públicos.",
+      "resumo": "O primeiro-ministro do Reino Unido, Andy Burnham, alertou que um incidente perigoso com inteligência artificial pode estar a semanas de acontecer. O aviso ocorreu após encontros com executivos de tecnologia e antecede o lançamento de um plano de dez anos para inserir IA nos serviços públicos britânicos.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "reino unido",
+        "segurança",
+        "g20",
+        "setor público"
+      ],
+      "publicadoEm": "2026-12-15T15:05:16.285Z",
+      "tempoLeitura": 3,
+      "destaque": 10.74,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/7177/live/f68a3b50-f85c-11f1-8532-635291c868b6.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/public-sector/2026/12/15/uk-pm-warns-dangerous-ai-incident-could-be-weeks-away-still-wants-tech-in-every-public-service/5316631"
+        }
+      ],
+      "chave": [
+        "pm",
+        "warns",
+        "dangerous",
+        "ai",
+        "incident",
+        "weeks",
+        "away",
+        "uk",
+        "still",
+        "wants",
+        "tech",
+        "every",
+        "public",
+        "service"
+      ],
+      "entidades": [
+        "pm"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/public-sector/2026/12/15/uk-pm-warns-dangerous-ai-incident-could-be-weeks-away-still-wants-tech-in-every-public-service/5316631"
+      ]
+    },
     {
       "slug": "apple-adianta-atualizacao-de-software-mas-retem-recursos-de-audio-da-20261215",
       "titulo": "Apple adianta atualizacao de software mas retem recursos de audio da Siri",
