@@ -1,8 +1,76 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-16T09:09:13.089Z",
-  "proximaAtualizacao": "2026-12-16T13:05:00.000Z",
+  "atualizadoEm": "2026-12-16T13:04:33.607Z",
+  "proximaAtualizacao": "2026-12-16T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "hbo-max-aumenta-precos-de-planos-no-brasil-com-reajustes-de-ate-23-4-20261216",
+      "titulo": "HBO Max aumenta preços de planos no Brasil com reajustes de até 23,4 por cento",
+      "subtitulo": "Novas tarifas mensais já estão em vigor para novos assinantes, enquanto clientes atuais sentirão a mudança a partir de janeiro de 2027.",
+      "resumo": "A HBO Max aplicou um novo reajuste nos preços dos planos mensais e anuais no Brasil. O aumento atinge as modalidades Básico com Anúncios, Standard e Platinum, variando de acordo com cada pacote.",
+      "categoria": "negocios",
+      "tags": [
+        "hbo max",
+        "streaming",
+        "precos",
+        "brasil",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-16T13:04:33.607Z",
+      "tempoLeitura": 2,
+      "destaque": 13.61,
+      "imagem": {
+        "url": "https://olhardigital.com.br/wp-content/uploads/2026/12/hbo-max.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/hbo-max-aumenta-precos-em-ate-234-no-brasil"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/entretenimento/hbo-max-aumenta-preco-da-assinatura-no-brasil-as-vesperas-da-estreia-de-harry-potter"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/16/cinema-e-streaming/hbo-max-aumenta-precos-no-brasil-veja-quanto-custa-cada-plano"
+        }
+      ],
+      "chave": [
+        "hbo",
+        "max",
+        "precos",
+        "aumenta",
+        "brasil",
+        "sofre",
+        "alta",
+        "23",
+        "preco",
+        "assinatura",
+        "vesperas",
+        "estreia",
+        "harry",
+        "potter",
+        "veja",
+        "quanto",
+        "custa",
+        "cada",
+        "plano"
+      ],
+      "entidades": [
+        "hbo",
+        "max",
+        "brasil",
+        "harry",
+        "potter"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/hbo-max-aumenta-precos-em-ate-234-no-brasil",
+        "https://canaltech.com.br/entretenimento/hbo-max-aumenta-preco-da-assinatura-no-brasil-as-vesperas-da-estreia-de-harry-potter",
+        "https://olhardigital.com.br/2026/12/16/cinema-e-streaming/hbo-max-aumenta-precos-no-brasil-veja-quanto-custa-cada-plano"
+      ]
+    },
     {
       "slug": "google-anuncia-lyria-4-para-geracao-musical-com-controle-criativo-20261216",
       "titulo": "Google anuncia Lyria 4 para geracao musical com controle criativo avancado",

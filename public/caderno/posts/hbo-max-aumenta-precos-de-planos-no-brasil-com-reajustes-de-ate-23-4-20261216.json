@@ -1,0 +1,84 @@
+{
+  "versao": 1,
+  "slug": "hbo-max-aumenta-precos-de-planos-no-brasil-com-reajustes-de-ate-23-4-20261216",
+  "titulo": "HBO Max aumenta preços de planos no Brasil com reajustes de até 23,4 por cento",
+  "subtitulo": "Novas tarifas mensais já estão em vigor para novos assinantes, enquanto clientes atuais sentirão a mudança a partir de janeiro de 2027.",
+  "resumo": "A HBO Max aplicou um novo reajuste nos preços dos planos mensais e anuais no Brasil. O aumento atinge as modalidades Básico com Anúncios, Standard e Platinum, variando de acordo com cada pacote.",
+  "categoria": "negocios",
+  "tags": [
+    "hbo max",
+    "streaming",
+    "precos",
+    "brasil",
+    "mercado"
+  ],
+  "publicadoEm": "2026-12-16T13:04:33.607Z",
+  "atualizadoEm": "2026-12-16T13:04:33.607Z",
+  "tempoLeitura": 2,
+  "palavras": 370,
+  "pontosChave": [
+    "Reajustes mensais chegam a 23,4 por cento no plano Básico com Anúncios.",
+    "Novos assinantes pagam os valores alterados imediatamente.",
+    "Clientes atuais terão a cobrança reajustada a partir de janeiro de 2027.",
+    "Planos anuais parcelados sofreram divergências de dados entre as fontes analisadas."
+  ],
+  "secoes": [
+    {
+      "titulo": "Novos valores para assinaturas mensais e anuais",
+      "paragrafos": [
+        "A plataforma de streaming HBO Max implementou uma tabela de reajustes tarifários para os seus serviços no Brasil. O aumento nos planos mensais varia de sete a onze reais, dependendo da modalidade escolhida pelo usuário. A mudança impacta diretamente o orçamento de quem consome conteúdos sob demanda no país.",
+        "O plano Básico com Anúncios passou de vinte e nove reais e noventa centavos para trinta e seis reais e noventa centavos mensais. O nível Standard subiu de quarenta e quatro reais e noventa centavos para cinquenta e um reais e noventa centavos. Já o plano Platinum, que oferece recursos avançados de transmissão, saltou de cinquenta e cinco reais e noventa centavos para sessenta e seis reais e noventa centavos por mês.",
+        "As fontes trazem divergências quanto aos preços dos planos anuais. Enquanto algumas publicações apontam que apenas os valores mensais foram alterados e que o parcelamento anual permaneceu inalterado em doze vezes de determinados montantes, outras fontes indicam que os pacotes anuais também sofreram aumentos, alcançando novas cifras totais para as opções Básico, Standard e Platinum."
+      ]
+    },
+    {
+      "titulo": "Cronograma de aplicação e regras para clientes atuais",
+      "paragrafos": [
+        "As novas tarifas já estão em vigor para todas as adesões realizadas por novos clientes. Para a base de assinantes recorrentes, a transição para os novos preços ocorrerá de forma gradual, sendo aplicada na primeira data de cobrança ou renovação a partir de quatorze de janeiro de 2027.",
+        "Consumidores que possuem algum tipo de desconto promocional ativo continuam protegidos pelo valor reduzido até o término oficial da oferta contratada. Somente após o encerramento do período promocional é que a mensalidade passará a refletir os novos custos estipulados pela companhia de streaming.",
+        "Apesar do encarecimento dos planos, as características técnicas e os limites de uso de cada categoria permanecem inalterados. O pacote Básico com Anúncios e o Standard continuam permitindo o uso simultâneo em duas telas em alta definição, enquanto o Platinum mantém o suporte para até quatro telas, resolução máxima em quatro K, som Dolby Atmos e maior capacidade de downloads."
+      ]
+    }
+  ],
+  "porQueImporta": "O reajuste de preços nas principais plataformas de streaming impacta diretamente o planejamento financeiro dos consumidores brasileiros e altera a dinâmica competitiva do mercado de entretenimento digital no país, exigindo atenção redobrada dos usuários na hora de gerenciar suas assinaturas mensais e anuais.",
+  "assuntosImagem": [
+    "Max (streaming service)",
+    "Warner Bros. Discovery",
+    "Streaming media"
+  ],
+  "imagem": {
+    "url": "https://olhardigital.com.br/wp-content/uploads/2026/12/hbo-max.jpg",
+    "largura": 1200,
+    "altura": 800,
+    "tipo": "image/jpeg",
+    "fonte": "Olhar Digital"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/hbo-max-aumenta-precos-em-ate-234-no-brasil",
+      "titulo": "HBO Max sofre alta de preços de até 23,4%",
+      "publicadoEm": "2026-12-15T19:43:48.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/entretenimento/hbo-max-aumenta-preco-da-assinatura-no-brasil-as-vesperas-da-estreia-de-harry-potter",
+      "titulo": "HBO Max aumenta preço da assinatura no Brasil às vésperas da estreia de Harry Potter",
+      "publicadoEm": "2026-12-15T19:35:08.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/16/cinema-e-streaming/hbo-max-aumenta-precos-no-brasil-veja-quanto-custa-cada-plano",
+      "titulo": "HBO Max aumenta preços no Brasil; veja quanto custa cada plano",
+      "publicadoEm": "2026-12-16T10:26:55.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-16T13:04:33.607Z"
+  }
+}
