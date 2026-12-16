@@ -1,8 +1,74 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-16T13:04:33.607Z",
-  "proximaAtualizacao": "2026-12-16T17:05:00.000Z",
+  "atualizadoEm": "2026-12-16T17:05:38.852Z",
+  "proximaAtualizacao": "2026-12-16T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "estados-dos-eua-processam-gigantes-de-inteligencia-artificial-por-20261216",
+      "titulo": "Estados dos EUA processam gigantes de inteligência artificial por riscos extremos da tecnologia",
+      "subtitulo": "Ação conjunta de quatro procuradorias-gerais exige supervisão independente e tenta barrar novos lançamentos de empresas americanas e chinesas.",
+      "resumo": "Quatro estados norte-americanos acionaram a Justiça federal contra empresas como OpenAI, Google e DeepSeek. O processo busca paralisar o desenvolvimento de modelos de inteligência artificial considerados de perigo extremo até que normas independentes de segurança e contenção sejam comprovadas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "regulação",
+        "openai",
+        "segurança digital",
+        "deepseek"
+      ],
+      "publicadoEm": "2026-12-16T17:05:38.852Z",
+      "tempoLeitura": 4,
+      "destaque": 16.75,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b9aa4726255bbce369ecc6d76d08ef4827be059d/21_0_3663_2933/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+        }
+      ],
+      "chave": [
+        "states",
+        "sue",
+        "ai",
+        "giants",
+        "ultrahazardous",
+        "us",
+        "halt",
+        "development",
+        "openai",
+        "anthropic",
+        "google",
+        "stop",
+        "four",
+        "chinese",
+        "demand",
+        "safety",
+        "oversight"
+      ],
+      "entidades": [
+        "openai",
+        "anthropic",
+        "google",
+        "chinese",
+        "eua"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+        "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+      ]
+    },
     {
       "slug": "hbo-max-aumenta-precos-de-planos-no-brasil-com-reajustes-de-ate-23-4-20261216",
       "titulo": "HBO Max aumenta preços de planos no Brasil com reajustes de até 23,4 por cento",
