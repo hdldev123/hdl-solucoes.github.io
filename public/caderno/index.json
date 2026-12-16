@@ -1,8 +1,60 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-15T22:04:29.369Z",
-  "proximaAtualizacao": "2026-12-16T09:05:00.000Z",
+  "atualizadoEm": "2026-12-16T09:09:13.089Z",
+  "proximaAtualizacao": "2026-12-16T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-anuncia-lyria-4-para-geracao-musical-com-controle-criativo-20261216",
+      "titulo": "Google anuncia Lyria 4 para geracao musical com controle criativo avancado",
+      "subtitulo": "Novo modelo da Google DeepMind integrado ao Google Flow Music traz edicao de trechos especificos, uso de referencias em audio e geracao de faixas de ate cinco minutos",
+      "resumo": "O novo modelo Lyria 4 da Google DeepMind foca em controle criativo, edicao iterativa e uso de referencias em audio dentro do ecossistema do Google Flow Music.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "ia",
+        "musica",
+        "deepmind",
+        "lyria 4"
+      ],
+      "publicadoEm": "2026-12-16T09:09:13.089Z",
+      "tempoLeitura": 2,
+      "destaque": 10.74,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Lyria_4_x_Flow_Music_copy.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control"
+        }
+      ],
+      "chave": [
+        "google",
+        "lyria",
+        "music",
+        "announces",
+        "ai",
+        "creative",
+        "control",
+        "introducing",
+        "flow"
+      ],
+      "entidades": [
+        "lyria",
+        "google",
+        "flow",
+        "music"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4",
+        "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control"
+      ]
+    },
     {
       "slug": "sistemas-da-latam-sofrem-instabilidade-e-afetam-aplicativo-e-site-na-20261215",
       "titulo": "Sistemas da Latam sofrem instabilidade e afetam aplicativo e site na América do Sul",
