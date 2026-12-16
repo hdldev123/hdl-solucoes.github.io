@@ -1,8 +1,66 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-16T17:05:38.852Z",
-  "proximaAtualizacao": "2026-12-16T21:05:00.000Z",
+  "atualizadoEm": "2026-12-16T21:11:50.835Z",
+  "proximaAtualizacao": "2026-12-17T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "lingua-britanica-de-sinais-ganha-100-novos-termos-tecnicos-sobre-20261216",
+      "titulo": "Língua Britânica de Sinais ganha 100 novos termos técnicos sobre inteligência artificial",
+      "subtitulo": "Iniciativa apoiada pela Royal Society e pela Universidade de Edimburgo introduz gestos para conceitos como deepfake, viés de dados e aprendizado de máquina.",
+      "resumo": "Um grupo de especialistas surdos e linguistas desenvolveu 100 novos gestos na Língua Britânica de Sinais para termos de inteligência artificial, substituindo a soletração letra a letra e ampliando a inclusão técnica.",
+      "categoria": "ia",
+      "tags": [
+        "inteligencia artificial",
+        "acessibilidade",
+        "lingua de sinais",
+        "machine learning",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-16T21:11:50.835Z",
+      "tempoLeitura": 4,
+      "destaque": 10.51,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e44299b7f697b504df0ae4770c4c1a25",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "deepfake",
+        "among",
+        "ai",
+        "terms",
+        "100",
+        "developed",
+        "bsl",
+        "users",
+        "slop",
+        "added",
+        "british",
+        "sign",
+        "language"
+      ],
+      "entidades": [
+        "bsl",
+        "british",
+        "sign",
+        "language",
+        "britanica",
+        "sinais"
+      ],
+      "urls": [
+        "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
+        "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "estados-dos-eua-processam-gigantes-de-inteligencia-artificial-por-20261216",
       "titulo": "Estados dos EUA processam gigantes de inteligência artificial por riscos extremos da tecnologia",

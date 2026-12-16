@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "lingua-britanica-de-sinais-ganha-100-novos-termos-tecnicos-sobre-20261216",
+  "titulo": "Língua Britânica de Sinais ganha 100 novos termos técnicos sobre inteligência artificial",
+  "subtitulo": "Iniciativa apoiada pela Royal Society e pela Universidade de Edimburgo introduz gestos para conceitos como deepfake, viés de dados e aprendizado de máquina.",
+  "resumo": "Um grupo de especialistas surdos e linguistas desenvolveu 100 novos gestos na Língua Britânica de Sinais para termos de inteligência artificial, substituindo a soletração letra a letra e ampliando a inclusão técnica.",
+  "categoria": "ia",
+  "tags": [
+    "inteligencia artificial",
+    "acessibilidade",
+    "lingua de sinais",
+    "machine learning",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-16T21:11:50.835Z",
+  "atualizadoEm": "2026-12-16T21:11:50.835Z",
+  "tempoLeitura": 4,
+  "palavras": 620,
+  "pontosChave": [
+    "Criação de 100 termos em Língua Britânica de Sinais (BSL) para conceitos modernos de inteligência artificial.",
+    "Vocabulário elimina a necessidade de soletração letra a letra para termos como machine learning e deepfake.",
+    "Projeto da Universidade de Edimburgo e da Royal Society já adicionou cerca de 7 mil termos científicos desde 2007.",
+    "Iniciativa visa integrar profissionais surdos ao mercado de dados e enriquecer debates sobre regulação ética."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A evolução acelerada da inteligência artificial transformou radicalmente a comunicação no setor corporativo e acadêmico, mas impôs barreiras severas a comunidades que dependem da comunicação visual. Para suprir essa lacuna, a Língua Britânica de Sinais (BSL) recebeu a adição oficial de 100 novos gestos padronizados voltados a termos de inteligência artificial e ciência de dados. A lista inclui expressões amplamente disseminadas no ecossistema técnico, como aprendizado de máquina, deepfake, lixo gerado por inteligência artificial, modelos de linguagem e alucinação.",
+        "Antes do lançamento desse novo vocabulário, usuários da BSL precisavam recorrer à soletração datilológica individual de cada letra para expressar termos técnicos complexos, processo lento e exaustivo em contextos profissionais. A nova padronização foi elaborada por uma equipe multidisciplinar formada por professores surdos, linguistas especializados em sinais e profissionais de computação, sob coordenação da Universidade de Edimburgo e apoio da Royal Society."
+      ]
+    },
+    {
+      "titulo": "Histórico do projeto e termos introduzidos",
+      "paragrafos": [
+        "O projeto de glossário científico da BSL não é recente: a iniciativa funciona desde 2007 e já introduziu aproximadamente 7 mil sinais voltados a diversas áreas das ciências exatas e biológicas. Em 2024, por exemplo, o mesmo grupo produziu terminologias específicas para abordar temas relativos à crise climática, aplicando o mesmo princípio de acelerar diálogos densos sem depender do alfabeto manual.",
+        "Na atualização recente voltada à computação, o glossário contemplou conceitos tanto operacionais quanto críticos da inteligência artificial. Entre as novas palavras gestuais estão termos analíticos como modelo de IA, dados de treinamento, salvaguardas e viés de dados, além de expressões associadas ao impacto social e ético da tecnologia, a exemplo de desinformação, psicose por IA e antropomorfismo. O material completo conta com animações e vídeos demonstrativos disponibilizados publicamente na plataforma do Centro Sensorial Escocês."
+      ]
+    },
+    {
+      "titulo": "Impacto na rotina de engenharia e debates éticos",
+      "paragrafos": [
+        "Para os profissionais que já atuam na indústria tecnológica, a criação de termos dedicados traz um alívio imediato no dia a dia com intérpretes e equipes. Especialistas da área relatam que conversas técnicas tornaram-se mais fluídas e naturais, permitindo focar diretamente na arquitetura dos sistemas em vez de perder tempo construindo traduções improvisadas durante reuniões ou apresentações.",
+        "Além da produtividade operacional, a liderança da iniciativa aponta que o vocabulário é fundamental para garantir representatividade e voz ativa aos surdos em discussões globais sobre regulação, mercado de trabalho e ética algorítmica. De acordo com a coordenadora do projeto na Universidade de Edimburgo, dra. Audrey Cameron, a iniciativa demonstra que pessoas surdas estão moldando ativamente o futuro da inteligência artificial, em vez de apenas receberem as transformações como espectadoras.",
+        "Representantes da Royal Society destacaram ainda que a assimilação desses conceitos é essencial para qualquer indivíduo identificar riscos operacionais, contestar conteúdos manipulados e exercer um papel crítico em ambientes escolares e profissionais onde sistemas automatizados ganham espaço diariamente."
+      ]
+    },
+    {
+      "titulo": "Aprimoramento de ferramentas tecnológicas",
+      "paragrafos": [
+        "A padronização dos novos gestos não beneficia exclusivamente as pessoas surdas, mas também atua como insumo técnico direto para os próprios engenheiros que desenvolvem sistemas de visão computacional e inteligência artificial. Softwares voltados para o reconhecimento automatizado de linguagem gestual e tradução simultânea dependem de convenções estáveis, bem documentadas e suportadas por bases de dados qualificadas.",
+        "Com sinais claros e aceitos pela comunidade, pesquisadores e engenheiros ganham referências sólidas para treinar modelos de reconhecimento visual mais precisos. Analistas da área esperam também que a consolidação dessas ferramentas encoraje um número crescente de talentos surdos a ingressarem em carreiras nas ciências de dados e na computação aplicada."
+      ]
+    }
+  ],
+  "porQueImporta": "A padronização técnica de linguagens gestuais evidencia que a inclusão no setor de tecnologia exige vocabulários funcionais e precisos para além do idioma falado. Para empresas, desenvolvedores e pesquisadores, inclusive no Brasil ao dialogar com profissionais de acessibilidade, o movimento reforça a importância de bases terminológicas consistentes tanto para abrir espaço a novos profissionais em equipes de dados quanto para treinar sistemas computacionais de reconhecimento de sinais e tradução com maior fidelidade técnica.",
+  "assuntosImagem": [
+    "British Sign Language",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e44299b7f697b504df0ae4770c4c1a25",
+    "largura": 1200,
+    "altura": 630,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
+      "titulo": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language",
+      "publicadoEm": "2026-12-16T11:08:31.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
+      "titulo": "'Deepfake' among 100 new AI terms developed for BSL users",
+      "publicadoEm": "2026-12-16T06:21:05.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-16T21:11:50.835Z"
+  }
+}
