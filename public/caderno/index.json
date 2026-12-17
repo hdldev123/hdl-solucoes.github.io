@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-17T01:04:34.080Z",
-  "proximaAtualizacao": "2026-12-17T09:05:00.000Z",
+  "atualizadoEm": "2026-12-17T09:09:34.889Z",
+  "proximaAtualizacao": "2026-12-17T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "ferramentas-de-ia-foram-mobilizadas-em-esquema-russo-de-recrutamento-20261217",
+      "titulo": "Ferramentas de IA foram mobilizadas em esquema russo de recrutamento militar",
+      "subtitulo": "Relatórios da Anthropic, OpenAI e Meta revelam como múltiplos modelos de linguagem foram explorados para criar aplicativos de vigilância e atrair combatentes.",
+      "resumo": "Investigações da Anthropic, OpenAI e Meta revelaram o uso de cerca de dez ferramentas de IA em uma operação russa para recrutar estrangeiros. Os modelos foram empregados no desenvolvimento de códigos, criação de aplicativos de espionagem, traduções e publicação de vagas de trabalho fictícias.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligencia artificial",
+        "seguranca digital",
+        "meta",
+        "openai",
+        "anthropic"
+      ],
+      "publicadoEm": "2026-12-17T09:09:34.889Z",
+      "tempoLeitura": 3,
+      "destaque": 9.32,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Russian-military-recruitment-ad-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war"
+        }
+      ],
+      "chave": [
+        "silicon",
+        "valley",
+        "russia",
+        "lured",
+        "foreigners",
+        "fight",
+        "ukraine",
+        "using",
+        "ai",
+        "tools",
+        "moonshots",
+        "money",
+        "minds",
+        "behind",
+        "biggest",
+        "bets",
+        "strictlyvc",
+        "google"
+      ],
+      "entidades": [
+        "ukraine",
+        "silicon",
+        "valley",
+        "strictlyvc",
+        "google",
+        "x"
+      ],
+      "urls": [
+        "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war",
+        "https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x"
+      ]
+    },
     {
       "slug": "jensen-huang-admite-novas-relacoes-com-estrangeiras-em-depoimento-20261216",
       "titulo": "Jensen Huang admite novas relações com estrangeiras em depoimento sigiloso",
