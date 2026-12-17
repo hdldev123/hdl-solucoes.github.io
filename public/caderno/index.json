@@ -1,8 +1,59 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-17T09:09:34.889Z",
-  "proximaAtualizacao": "2026-12-17T13:05:00.000Z",
+  "atualizadoEm": "2026-12-17T13:06:36.447Z",
+  "proximaAtualizacao": "2026-12-17T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "inovacao-e-seguranca-como-empresas-usam-ia-e-tokenizacao-20261217",
+      "titulo": "Inovacao e Seguranca: Como Empresas Usam IA e Tokenizacao",
+      "subtitulo": "Estrategias combinadas de inteligencia artificial e protecao de dados transformam operacoes corporativas e superam barreiras de privacidade.",
+      "resumo": "Empresas adotam inteligencia artificial e tecnicas avancadas de tokenizacao para escalar operacoes globais e proteger informacoes sensiveis contra exposicoes.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligencia artificial",
+        "seguranca de dados",
+        "nuvem",
+        "inovacao"
+      ],
+      "publicadoEm": "2026-12-17T13:06:36.447Z",
+      "tempoLeitura": 3,
+      "destaque": 11.04,
+      "imagem": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/3kRSpMssDsj2roQwcMpnCp/6398dae8b98033ed84cfaf6a7ec747de/PerfectTed-SEO.png?w=1600&h=900&fit=fill",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/business/customer-stories/perfectted"
+        },
+        {
+          "nome": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era"
+        }
+      ],
+      "chave": [
+        "making",
+        "advantage",
+        "ai",
+        "data",
+        "security",
+        "era",
+        "perfectted",
+        "everyone"
+      ],
+      "entidades": [
+        "perfectted",
+        "seguranca",
+        "empresas",
+        "usam",
+        "tokenizacao"
+      ],
+      "urls": [
+        "https://openai.com/business/customer-stories/perfectted",
+        "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era"
+      ]
+    },
     {
       "slug": "ferramentas-de-ia-foram-mobilizadas-em-esquema-russo-de-recrutamento-20261217",
       "titulo": "Ferramentas de IA foram mobilizadas em esquema russo de recrutamento militar",
