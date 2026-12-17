@@ -1,8 +1,85 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-17T17:05:34.990Z",
-  "proximaAtualizacao": "2026-12-17T21:05:00.000Z",
+  "atualizadoEm": "2026-12-17T21:05:31.907Z",
+  "proximaAtualizacao": "2026-12-18T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "secretario-de-comercio-dos-eua-depoe-no-senado-sobre-desvio-de-chips-20261217",
+      "titulo": "Secretário de Comércio dos EUA depõe no Senado sobre desvio de chips da Nvidia",
+      "subtitulo": "Howard Lutnick transfere culpas a colegas de governo e enfrenta pressão bipartidária por atraso em sanções contra a Megaspeed.",
+      "resumo": "Em audiência tensa no Senado dos EUA, o secretário de Comércio Howard Lutnick foi confrontado sobre falhas na fiscalização que permitiram o desvio de chips de inteligência artificial da Nvidia para a China por meio da Megaspeed, além de possíveis conflitos de interesse.",
+      "categoria": "hardware",
+      "tags": [
+        "nvidia",
+        "semicondutores",
+        "inteligência artificial",
+        "estados unidos",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-17T21:05:31.907Z",
+      "tempoLeitura": 3,
+      "destaque": 14.96,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia"
+        }
+      ],
+      "chave": [
+        "lutnick",
+        "nvidia",
+        "howard",
+        "scandal",
+        "tells",
+        "senators",
+        "everyone",
+        "fault",
+        "own",
+        "learned",
+        "senate",
+        "testimony",
+        "key",
+        "questions",
+        "us",
+        "commerce",
+        "secretary",
+        "face"
+      ],
+      "entidades": [
+        "lutnick",
+        "tells",
+        "senators",
+        "nvidia",
+        "scandal",
+        "everyone",
+        "fault",
+        "own",
+        "howard",
+        "senate",
+        "commerce",
+        "secretary",
+        "comercio",
+        "eua",
+        "senado"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+        "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own",
+        "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia"
+      ]
+    },
     {
       "slug": "departamento-de-justica-dos-estados-unidos-sofre-invasao-em-onda-de-20261217",
       "titulo": "Departamento de Justiça dos Estados Unidos sofre invasão em onda de ataques com inteligência artificial",
