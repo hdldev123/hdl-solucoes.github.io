@@ -1,8 +1,70 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-16T21:11:50.835Z",
-  "proximaAtualizacao": "2026-12-17T01:05:00.000Z",
+  "atualizadoEm": "2026-12-17T01:04:34.080Z",
+  "proximaAtualizacao": "2026-12-17T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "jensen-huang-admite-novas-relacoes-com-estrangeiras-em-depoimento-20261216",
+      "titulo": "Jensen Huang admite novas relações com estrangeiras em depoimento sigiloso",
+      "subtitulo": "Declarações ao Congresso dos Estados Unidos aumentam a pressão sobre o presidente-executivo da Nvidia em meio a investigações de segurança nacional",
+      "resumo": "Em sessão a portas fechadas, o líder da Nvidia revelou relações extraconjugais com cidadãs estrangeiras, reacendendo questionamentos de congressistas sobre segurança nacional e derrubando as ações da fabricante de chips de inteligência artificial.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "inteligência artificial",
+        "semicondutores",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-17T01:04:34.080Z",
+      "tempoLeitura": 3,
+      "destaque": 14.34,
+      "imagem": {
+        "url": "https://media.guim.co.uk/90e29557ab93739b514124bcb993d0387b42e860/408_21_2750_2200/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/16/nvidia-jensen-huang-admits-more-affairs-foreign-nationals-reports"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2348257/nvidia-ceo-jensen-huang-reportedly-admitted-to-more-affairs-involving-foreign-women"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "nvidia",
+        "affairs",
+        "foreign",
+        "unfolding",
+        "scandal",
+        "timeline",
+        "ceo",
+        "reportedly",
+        "admitted",
+        "involving",
+        "women",
+        "admits",
+        "nationals"
+      ],
+      "entidades": [
+        "jensen",
+        "huang",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/16/nvidia-jensen-huang-admits-more-affairs-foreign-nationals-reports",
+        "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline",
+        "https://www.engadget.com/2348257/nvidia-ceo-jensen-huang-reportedly-admitted-to-more-affairs-involving-foreign-women"
+      ]
+    },
     {
       "slug": "lingua-britanica-de-sinais-ganha-100-novos-termos-tecnicos-sobre-20261216",
       "titulo": "Língua Britânica de Sinais ganha 100 novos termos técnicos sobre inteligência artificial",
