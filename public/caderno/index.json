@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-17T21:05:31.907Z",
-  "proximaAtualizacao": "2026-12-18T01:05:00.000Z",
+  "atualizadoEm": "2026-12-18T01:05:18.079Z",
+  "proximaAtualizacao": "2026-12-18T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-passa-a-exigir-login-para-liberar-busca-alem-da-terceira-20261217",
+      "titulo": "Google passa a exigir login para liberar busca além da terceira página no desktop",
+      "subtitulo": "Medida limita a navegação sem autenticação a cerca de 30 links e afeta janelas anônimas, visando conter a extração automatizada de dados.",
+      "resumo": "Usuários de computador precisam acessar uma conta Google para avançar além da terceira página de resultados de busca. A restrição atinge janelas anônimas e compromete plataformas de SEO que monitoram o ranqueamento de sites.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "google",
+        "google search",
+        "seo",
+        "motores de busca",
+        "web scraping"
+      ],
+      "publicadoEm": "2026-12-18T01:05:18.079Z",
+      "tempoLeitura": 3,
+      "destaque": 13.72,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/06/capas-novos-icones-google-2026-12-1536x864.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/google-passa-a-exigir-login-para-mostrar-mais-resultados-na-busca"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/apps/google-passa-a-exigir-login-apos-3-paginas-de-busca-no-modo-anonimo"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/17/internet-e-redes-sociais/google-passa-a-exigir-login-para-mostrar-resultados-apos-30-resultados"
+        }
+      ],
+      "chave": [
+        "google",
+        "passa",
+        "exigir",
+        "login",
+        "mostrar",
+        "resultados",
+        "busca",
+        "paginas",
+        "modo",
+        "anonimo",
+        "30"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://tecnoblog.net/noticias/google-passa-a-exigir-login-para-mostrar-mais-resultados-na-busca",
+        "https://canaltech.com.br/apps/google-passa-a-exigir-login-apos-3-paginas-de-busca-no-modo-anonimo",
+        "https://olhardigital.com.br/2026/12/17/internet-e-redes-sociais/google-passa-a-exigir-login-para-mostrar-resultados-apos-30-resultados"
+      ]
+    },
     {
       "slug": "secretario-de-comercio-dos-eua-depoe-no-senado-sobre-desvio-de-chips-20261217",
       "titulo": "Secretário de Comércio dos EUA depõe no Senado sobre desvio de chips da Nvidia",
