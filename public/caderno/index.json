@@ -1,8 +1,78 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-18T01:05:18.079Z",
-  "proximaAtualizacao": "2026-12-18T09:05:00.000Z",
+  "atualizadoEm": "2026-12-18T09:04:32.151Z",
+  "proximaAtualizacao": "2026-12-18T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "uniao-europeia-aplica-multa-recorde-de-1-9-bilhao-de-euros-ao-tiktok-20261218",
+      "titulo": "União Europeia aplica multa recorde de 1,9 bilhão de euros ao TikTok por design viciante",
+      "subtitulo": "Reguladores do bloco exigem o fim da rolagem infinita e o bloqueio do aplicativo para menores durante o período noturno.",
+      "resumo": "A Comissão Europeia multou o TikTok em 1,91 bilhão de euros sob a Lei de Serviços Digitais, acusando a plataforma de manter um design viciante prejudicial à saúde física e mental de menores e adultos vulneráveis.",
+      "categoria": "negocios",
+      "tags": [
+        "tiktok",
+        "uniao europeia",
+        "dsa",
+        "regulamentacao",
+        "redes sociais"
+      ],
+      "publicadoEm": "2026-12-18T09:04:32.151Z",
+      "tempoLeitura": 3,
+      "destaque": 13.05,
+      "imagem": {
+        "url": "https://media.guim.co.uk/bf83f57cae3fc83bbc4f6febd796355ec3038e10/312_0_2502_2001/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design"
+        }
+      ],
+      "chave": [
+        "tiktok",
+        "hit",
+        "record",
+        "fine",
+        "addictive",
+        "design",
+        "billion",
+        "1.9bn",
+        "eu",
+        "impact",
+        "slot",
+        "machine-like",
+        "app",
+        "fined",
+        "bilion",
+        "europe"
+      ],
+      "entidades": [
+        "tiktok",
+        "hit",
+        "record",
+        "billion",
+        "fine",
+        "addictive",
+        "design",
+        "1.9bn",
+        "europe",
+        "europeia"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
+        "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design",
+        "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design"
+      ]
+    },
     {
       "slug": "google-passa-a-exigir-login-para-liberar-busca-alem-da-terceira-20261217",
       "titulo": "Google passa a exigir login para liberar busca além da terceira página no desktop",
