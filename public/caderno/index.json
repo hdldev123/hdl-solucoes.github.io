@@ -1,8 +1,76 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-18T13:08:26.105Z",
-  "proximaAtualizacao": "2026-12-18T17:05:00.000Z",
+  "atualizadoEm": "2026-12-18T17:07:36.502Z",
+  "proximaAtualizacao": "2026-12-18T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "io-interactive-confirma-desenvolvimento-de-sequencia-para-007-first-20261218",
+      "titulo": "IO Interactive confirma desenvolvimento de sequência para 007 First Light",
+      "subtitulo": "Com mais de 5 milhões de cópias vendidas, nova aventura do espião James Bond manterá Patrick Gibson no papel principal.",
+      "resumo": "A IO Interactive anunciou a produção da sequência de 007 First Light após o sucesso comercial do primeiro título. O ator Patrick Gibson continuará interpretando o agente secreto James Bond no novo capítulo.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "games",
+        "io interactive",
+        "james bond",
+        "desenvolvimento",
+        "switch 2"
+      ],
+      "publicadoEm": "2026-12-18T17:07:36.502Z",
+      "tempoLeitura": 3,
+      "destaque": 15.79,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/9dd3538778503aa26c46570594f71fe6d1075036/215_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=303fbf659792ec14629429e09395758b",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/18/we-found-an-amazing-bond-a-sequel-to-007-first-light-is-in-development"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/jogos-gratis-fim-de-semana-007-first-light-stranger-than-heaven-e-mais"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1059072/007-first-light-sequel"
+        }
+      ],
+      "chave": [
+        "007",
+        "first",
+        "light",
+        "sequel",
+        "getting",
+        "found",
+        "amazing",
+        "bond",
+        "development",
+        "ho",
+        "stranger",
+        "heaven",
+        "jogos",
+        "gratis",
+        "fim",
+        "semana"
+      ],
+      "entidades": [
+        "first",
+        "light",
+        "bond",
+        "ho",
+        "stranger",
+        "heaven",
+        "io",
+        "interactive"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/dec/18/we-found-an-amazing-bond-a-sequel-to-007-first-light-is-in-development",
+        "https://canaltech.com.br/games/jogos-gratis-fim-de-semana-007-first-light-stranger-than-heaven-e-mais",
+        "https://www.theverge.com/entertainment/1059072/007-first-light-sequel"
+      ]
+    },
     {
       "slug": "anthropic-lanca-catalogo-de-descobertas-biologicas-geradas-por-ia-20261218",
       "titulo": "Anthropic lança catálogo de descobertas biológicas geradas por IA",
