@@ -1,8 +1,59 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-18T17:07:36.502Z",
-  "proximaAtualizacao": "2026-12-18T21:05:00.000Z",
+  "atualizadoEm": "2026-12-18T21:08:21.856Z",
+  "proximaAtualizacao": "2026-12-19T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-lanca-gemini-helium-com-foco-em-eficiencia-execucao-de-agentes-20261218",
+      "titulo": "Google lança Gemini Helium com foco em eficiência, execução de agentes e menor consumo de tokens",
+      "subtitulo": "Novo modelo substitui o Gemini Hydrogen, dobra a velocidade em programação e introduz ajustes de raciocínio com foco em redução de custos operacionais.",
+      "resumo": "O Google anunciou o Gemini Helium, novo modelo de linguagem voltado para fluxos de trabalho de alto volume e execução de subagentes. Com janela de contexto de 1 milhão de tokens, a novidade promete maior velocidade e economia de tokens sem alterar a tabela de preços da linha leve.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "gemini helium",
+        "inteligencia artificial",
+        "desenvolvimento",
+        "llm"
+      ],
+      "publicadoEm": "2026-12-18T21:08:21.856Z",
+      "tempoLeitura": 4,
+      "destaque": 12.32,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "helium",
+        "available",
+        "today",
+        "replacing",
+        "month-old",
+        "hydrogen",
+        "introducing"
+      ],
+      "entidades": [
+        "helium",
+        "gemini",
+        "hydrogen"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+        "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option"
+      ]
+    },
     {
       "slug": "io-interactive-confirma-desenvolvimento-de-sequencia-para-007-first-20261218",
       "titulo": "IO Interactive confirma desenvolvimento de sequência para 007 First Light",
