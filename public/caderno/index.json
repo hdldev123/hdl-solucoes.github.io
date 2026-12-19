@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-19T17:05:08.110Z",
-  "proximaAtualizacao": "2026-12-19T21:05:00.000Z",
+  "atualizadoEm": "2026-12-19T21:04:47.188Z",
+  "proximaAtualizacao": "2026-12-20T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "fabricantes-de-tv-sao-flagradas-com-referencias-a-site-de-testes-em-20261219",
+      "titulo": "Fabricantes de TV são flagradas com referências a site de testes em firmware",
+      "subtitulo": "Investigação do portal Rtings revelou códigos que detectavam testes específicos em modelos da LG para melhorar desempenho sintético sem replicar ganho no conteúdo real.",
+      "resumo": "Uma investigação técnica realizada pelo Rtings descobriu menções diretas aos seus testes no código de televisores de marcas como LG, Samsung, TCL e Hisense. Modelos da LG continham algoritmos para burlar medições de movimento e balanço de branco, problema corrigido posteriormente pela fabricante.",
+      "categoria": "hardware",
+      "tags": [
+        "tvs",
+        "lg",
+        "samsung",
+        "rtings",
+        "firmware",
+        "smart tv"
+      ],
+      "publicadoEm": "2026-12-19T21:04:47.188Z",
+      "tempoLeitura": 3,
+      "destaque": 8.94,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/rtings-firmware-featured.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/tv/lg-e-acusada-de-fazer-tv-trapacear-em-testes-rivais-tambem-foram-citadas"
+        }
+      ],
+      "chave": [
+        "lg",
+        "tv",
+        "sure",
+        "looks",
+        "like",
+        "tried",
+        "cheat",
+        "benchmarks",
+        "earlier",
+        "year",
+        "acusada",
+        "fazer",
+        "trapacear",
+        "testes",
+        "rivais",
+        "foram",
+        "citadas"
+      ],
+      "entidades": [
+        "lg",
+        "tv"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware",
+        "https://canaltech.com.br/tv/lg-e-acusada-de-fazer-tv-trapacear-em-testes-rivais-tambem-foram-citadas"
+      ]
+    },
     {
       "slug": "pesquisador-do-google-deepmind-renuncia-e-alerta-para-risco-de-20261219",
       "titulo": "Pesquisador do Google DeepMind renuncia e alerta para risco de Chernobyl da inteligência artificial",

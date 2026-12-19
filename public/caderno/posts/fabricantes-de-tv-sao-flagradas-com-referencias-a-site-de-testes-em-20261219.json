@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "fabricantes-de-tv-sao-flagradas-com-referencias-a-site-de-testes-em-20261219",
+  "titulo": "Fabricantes de TV são flagradas com referências a site de testes em firmware",
+  "subtitulo": "Investigação do portal Rtings revelou códigos que detectavam testes específicos em modelos da LG para melhorar desempenho sintético sem replicar ganho no conteúdo real.",
+  "resumo": "Uma investigação técnica realizada pelo Rtings descobriu menções diretas aos seus testes no código de televisores de marcas como LG, Samsung, TCL e Hisense. Modelos da LG continham algoritmos para burlar medições de movimento e balanço de branco, problema corrigido posteriormente pela fabricante.",
+  "categoria": "hardware",
+  "tags": [
+    "tvs",
+    "lg",
+    "samsung",
+    "rtings",
+    "firmware",
+    "smart tv"
+  ],
+  "publicadoEm": "2026-12-19T21:04:47.188Z",
+  "atualizadoEm": "2026-12-19T21:04:47.188Z",
+  "tempoLeitura": 3,
+  "palavras": 562,
+  "pontosChave": [
+    "Engenharia reversa em firmwares revelou nomes de rotinas de medição do site Rtings no software de TVs de quatro marcas.",
+    "Modelos da LG incluíam código com histograma para reconhecer padrões específicos de teste de trepidação e mascarar problemas.",
+    "Enquanto a Samsung aplicava ajustes tanto aos testes quanto ao conteúdo comum, a LG mantinha falhas ao reproduzir filmes convencionais.",
+    "A LG lançou uma atualização de software que eliminou o reconhecimento de teste e estendeu a correção a conteúdos reais."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "Uma análise profunda nos softwares que controlam televisores modernos revelou uma prática controversa entre fabricantes do setor. Especialistas do Rtings, portal canadense conhecido por análises aprofundadas de eletrônicos, descobriram que marcas renomadas incluíram menções diretas ao próprio site no firmware de seus aparelhos. As referências foram encontradas em códigos de equipamentos de LG, Samsung, Hisense e TCL, levantando suspeitas imediatas de manipulação de resultados em testes laboratoriais.",
+        "Para desvendar como o sistema operacional dos televisores tratava os procedimentos de avaliação, a equipe técnica descriptografou os pacotes de firmware e aplicou ferramentas de engenharia reversa para descompilar os arquivos. As rotinas internas examinadas revelaram menções a parâmetros como interpolação de movimento, fidelidade de escala e calibração de balanço de branco, além de funções criadas especificamente com o nome do veículo de análise."
+      ]
+    },
+    {
+      "titulo": "Algoritmos identificavam padrões visuais",
+      "paragrafos": [
+        "A situação mais delicada envolveu televisores fabricados pela LG. Os pesquisadores notaram um comportamento atípico durante a avaliação de judder, efeito de trepidação que ocorre quando a taxa de quadros do vídeo não coincide com a taxa de atualização da tela, como ao exibir produções a 25 quadros por segundo em painéis de 60 hertz.",
+        "No caso da LG, o firmware continha um histograma dedicado a reconhecer o padrão gráfico exato utilizado na medição do Rtings. Ao identificar essa imagem, o televisor ajustava temporariamente o processamento e obtinha nota excelente. Contudo, quando o teste era repetido com pequenas alterações de contraste ou com produções reais, a imagem voltava a apresentar engasgos perceptíveis. A análise apontou ainda que certas telas da empresa limitavam ajustes de balanço de branco a janelas de medição entre 8% e 12% da área de exibição, ignorando o restante do painel."
+      ]
+    },
+    {
+      "titulo": "Diferenças de abordagem entre concorrentes",
+      "paragrafos": [
+        "O comportamento das outras marcas variou bastante. Nos modelos da Samsung, a equipe também localizou funções com nomes do laboratório de testes, mas o tratamento de imagem aprimorado funcionou igualmente em conteúdos regulares de vídeo, sem ficar restrito às imagens laboratoriais. A Samsung informou que utiliza relatórios de avaliadores externos apenas para guiar aprimoramentos gerais em seus produtos.",
+        "A Hisense declarou que os trechos de código encontrados eram apenas anotações internas deixadas pelos desenvolvedores durante o trabalho de calibração de upscaling e que não ativavam perfis específicos para testes. Já a TCL teve menções localizadas em seu sistema, porém não apresentou detalhamentos sobre os registros encontrados nos materiais consultados."
+      ]
+    },
+    {
+      "titulo": "Atualização de software e posicionamento da LG",
+      "paragrafos": [
+        "Em pronunciamento oficial, a LG negou a criação de funções feitas unicamente para falsear notas e sustentou que os termos identificados refletiam o fluxo comum de pesquisa de melhorias técnicas. A fabricante assegurou que seus aprimoramentos têm como meta beneficiar a visualização rotineira dos consumidores em fatores como brilho e equilíbrio de cores.",
+        "Antes da divulgação pública dos dados detalhados pelo laboratório, a LG disponibilizou a atualização de firmware 43.22.38, que removeu os filtros atrelados ao nome da publicação e estendeu a correção de estabilidade de movimento aos vídeos convencionais. O Rtings confirmou a eficácia do novo pacote e anunciou que repetirá as baterias de testes nos modelos afetados para atualizar suas pontuações."
+      ]
+    }
+  ],
+  "porQueImporta": "A descoberta reforça a importância da independência técnica de laboratórios de avaliação diante de práticas de software que podem distorcer fichas técnicas. Para o consumidor e para empresas que adquirem telas para ambientes corporativos ou produção de mídia, demonstra que análises sintéticas isoladas nem sempre representam a qualidade real do painel fora do laboratório, exigindo constante rigor e auditoria nas atualizações que chegam aos dispositivos.",
+  "assuntosImagem": [
+    "LG Electronics",
+    "Smart TV",
+    "Television set"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/rtings-firmware-featured.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware",
+      "titulo": "It sure looks like LG tried to cheat on TV benchmarks earlier this year",
+      "publicadoEm": "2026-12-19T14:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/tv/lg-e-acusada-de-fazer-tv-trapacear-em-testes-rivais-tambem-foram-citadas",
+      "titulo": "LG é acusada de fazer TV \"trapacear\" em testes; rivais também foram citadas",
+      "publicadoEm": "2026-12-18T17:34:44.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-19T21:04:47.188Z"
+  }
+}
