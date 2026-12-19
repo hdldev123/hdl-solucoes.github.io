@@ -1,8 +1,71 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-18T21:08:21.856Z",
-  "proximaAtualizacao": "2026-12-19T01:05:00.000Z",
+  "atualizadoEm": "2026-12-19T00:52:08.752Z",
+  "proximaAtualizacao": "2026-12-19T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "anker-soundcore-liberty-5-pro-max-traz-ia-e-estojo-inteligente-20261218",
+      "titulo": "Anker Soundcore Liberty 5 Pro Max traz IA e estojo inteligente",
+      "subtitulo": "Novos fones de ouvido sem fio da Anker contam com estojo com tela sensível ao toque, recursos avançados de transcrição por inteligência artificial e alta qualidade em chamadas de voz.",
+      "resumo": "A Anker lançou os fones de ouvido Soundcore Liberty 5 Pro e Pro Max, destacando recursos de inteligência artificial para anotações, excelente captação de voz e cancelamento ativo de ruído.",
+      "categoria": "mobile",
+      "tags": [
+        "anker",
+        "fones de ouvido",
+        "inteligência artificial",
+        "gadgets",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-19T00:52:08.752Z",
+      "tempoLeitura": 3,
+      "destaque": 8.37,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/anker-soundcore-liberty-5-pro-and-pro-max-review-clear-calls-and-useful-ai-note-taking/l-intro-1797624160.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2350944/anker-soundcore-liberty-5-pro-and-pro-max-review"
+        }
+      ],
+      "chave": [
+        "pro",
+        "max",
+        "note",
+        "anker",
+        "soundcore",
+        "liberty",
+        "review",
+        "clear",
+        "calls",
+        "useful",
+        "ai",
+        "taking",
+        "xiaomi",
+        "revela",
+        "redmi",
+        "18",
+        "bateria",
+        "tao",
+        "grande",
+        "quanto",
+        "nome"
+      ],
+      "entidades": [
+        "soundcore",
+        "liberty",
+        "pro",
+        "max",
+        "clear",
+        "redmi",
+        "note"
+      ],
+      "urls": [
+        "https://canaltech.com.br/smartphone/xiaomi-revela-redmi-note-18-pro-max-com-bateria-tao-grande-quanto-o-nome",
+        "https://www.engadget.com/2350944/anker-soundcore-liberty-5-pro-and-pro-max-review"
+      ]
+    },
     {
       "slug": "google-lanca-gemini-helium-com-foco-em-eficiencia-execucao-de-agentes-20261218",
       "titulo": "Google lança Gemini Helium com foco em eficiência, execução de agentes e menor consumo de tokens",
