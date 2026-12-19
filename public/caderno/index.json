@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-19T09:05:34.823Z",
-  "proximaAtualizacao": "2026-12-19T13:05:00.000Z",
+  "atualizadoEm": "2026-12-19T13:08:11.774Z",
+  "proximaAtualizacao": "2026-12-19T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-lanca-skydive-no-windows-e-permite-controlar-o-computador-por-20261219",
+      "titulo": "OpenAI lança Skydive no Windows e permite controlar o computador por voz e texto",
+      "subtitulo": "Recurso que opera a área de trabalho chega ao sistema da Microsoft e ganha período de testes para assinantes dos planos mais acessíveis da OpenAI.",
+      "resumo": "A OpenAI disponibilizou o Skydive no aplicativo do ChatGPT para Windows. A ferramenta permite que a inteligência artificial execute ações no sistema operacional por voz ou digitação, com transmissão de vídeo da tela em tempo real e período promocional para usuários do plano Plus.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "skydive",
+        "windows",
+        "inteligência artificial",
+        "produtividade"
+      ],
+      "publicadoEm": "2026-12-19T13:08:11.774Z",
+      "tempoLeitura": 4,
+      "destaque": 7.34,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/18/inteligencia-artificial/skydive-chega-ao-windows-e-permite-controlar-o-computador-falando-com-o-chatgpt"
+        }
+      ],
+      "chave": [
+        "chatgpt",
+        "skydive",
+        "windows",
+        "voice",
+        "control",
+        "chega",
+        "permite",
+        "controlar",
+        "computador",
+        "falando"
+      ],
+      "entidades": [
+        "chatgpt",
+        "skydive",
+        "windows",
+        "openai"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+        "https://olhardigital.com.br/2026/12/18/inteligencia-artificial/skydive-chega-ao-windows-e-permite-controlar-o-computador-falando-com-o-chatgpt"
+      ]
+    },
     {
       "slug": "openai-adiciona-analise-de-video-em-tempo-real-ao-chatgpt-e-leva-20261219",
       "titulo": "OpenAI adiciona análise de vídeo em tempo real ao ChatGPT e leva agentes inteligentes ao Apple Watch",
