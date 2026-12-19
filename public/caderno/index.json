@@ -1,8 +1,65 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-19T13:08:11.774Z",
-  "proximaAtualizacao": "2026-12-19T17:05:00.000Z",
+  "atualizadoEm": "2026-12-19T17:05:08.110Z",
+  "proximaAtualizacao": "2026-12-19T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisador-do-google-deepmind-renuncia-e-alerta-para-risco-de-20261219",
+      "titulo": "Pesquisador do Google DeepMind renuncia e alerta para risco de Chernobyl da inteligência artificial",
+      "subtitulo": "Neel Nanda deixou a liderança da equipe de interpretabilidade para atuar na avaliação de riscos, alertando que a velocidade do setor pode superar mecanismos de segurança.",
+      "resumo": "Neel Nanda deixou o Google DeepMind alertando que o avanço acelerado da inteligência artificial pode provocar um grave acidente no setor. O especialista em interpretabilidade defende um ritmo mais controlado de lançamentos e assumiu um cargo na organização sem fins lucrativos Metr.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google deepmind",
+        "segurança",
+        "agentes de ia",
+        "metr"
+      ],
+      "publicadoEm": "2026-12-19T17:05:08.110Z",
+      "tempoLeitura": 4,
+      "destaque": 9.79,
+      "imagem": {
+        "url": "https://media.guim.co.uk/fdf5bbe4cc6fe819c0f9b399a501a2411cc3c174/238_0_3781_3024/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/19/inteligencia-artificial/pesquisador-do-google-deixa-empresa-e-alerta-para-risco-de-um-chernobyl-da-ia"
+        }
+      ],
+      "chave": [
+        "google",
+        "chernobyl",
+        "leading",
+        "ai",
+        "researcher",
+        "resigns",
+        "warning",
+        "calling",
+        "slowdown",
+        "pesquisador",
+        "deixa",
+        "empresa",
+        "alerta",
+        "risco",
+        "ia"
+      ],
+      "entidades": [
+        "google",
+        "chernobyl",
+        "deepmind"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+        "https://olhardigital.com.br/2026/12/19/inteligencia-artificial/pesquisador-do-google-deixa-empresa-e-alerta-para-risco-de-um-chernobyl-da-ia"
+      ]
+    },
     {
       "slug": "openai-lanca-skydive-no-windows-e-permite-controlar-o-computador-por-20261219",
       "titulo": "OpenAI lança Skydive no Windows e permite controlar o computador por voz e texto",
