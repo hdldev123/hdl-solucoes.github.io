@@ -1,8 +1,65 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-19T00:52:08.752Z",
-  "proximaAtualizacao": "2026-12-19T09:05:00.000Z",
+  "atualizadoEm": "2026-12-19T09:05:34.823Z",
+  "proximaAtualizacao": "2026-12-19T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-adiciona-analise-de-video-em-tempo-real-ao-chatgpt-e-leva-20261219",
+      "titulo": "OpenAI adiciona análise de vídeo em tempo real ao ChatGPT e leva agentes inteligentes ao Apple Watch",
+      "subtitulo": "Novas atualizações introduzem o modelo GPT-Live-1.2 com suporte a câmera e compartilhamento de tela, além da chegada dos assistentes Dots aos relógios inteligentes.",
+      "resumo": "A OpenAI atualizou o ChatGPT com o modelo GPT-Live-1.2, permitindo transmissão de vídeo em tempo real e leitura de telas pelo celular, além de estrear seu primeiro aplicativo para o Apple Watch focado nos agentes Dots.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "inteligencia artificial",
+        "apple watch",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-19T09:05:34.823Z",
+      "tempoLeitura": 4,
+      "destaque": 6.44,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/chatgpt-on-the-apple-watch-gives-you-access-to-its-dots-personal-agents/l-intro-1797584365.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents"
+        }
+      ],
+      "chave": [
+        "openai",
+        "chatgpt",
+        "adds",
+        "live",
+        "video",
+        "chat",
+        "apple",
+        "watch",
+        "gives",
+        "access",
+        "dots",
+        "personal",
+        "agents"
+      ],
+      "entidades": [
+        "openai",
+        "chatgpt",
+        "apple",
+        "watch",
+        "dots"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt",
+        "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents"
+      ]
+    },
     {
       "slug": "anker-soundcore-liberty-5-pro-max-traz-ia-e-estojo-inteligente-20261218",
       "titulo": "Anker Soundcore Liberty 5 Pro Max traz IA e estojo inteligente",
