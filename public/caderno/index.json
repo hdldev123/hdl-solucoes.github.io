@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T09:05:45.925Z",
-  "proximaAtualizacao": "2026-12-20T13:05:00.000Z",
+  "atualizadoEm": "2026-12-20T13:06:03.335Z",
+  "proximaAtualizacao": "2026-12-20T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "el-nino-recorde-e-padroes-atmosfericos-explicam-picos-historicos-de-20261220",
+      "titulo": "El Niño recorde e padrões atmosféricos explicam picos históricos de temperatura em 2026",
+      "subtitulo": "Combinação de fenômeno oceânico intenso, perda de cobertura de neve e aquecimento de base levou o planeta a marcas inéditas no ano, reacendendo alertas sobre metas climáticas globais.",
+      "resumo": "Dados climáticos de 2026 apontam influência combinada de um El Niño histórico e anomalias atmosféricas no Ártico, que elevaram temporariamente o aquecimento global acima de 2 °C em novembro, reforçando os riscos de eventos extremos.",
+      "categoria": "ciencia",
+      "tags": [
+        "mudanças climáticas",
+        "el niño",
+        "aquecimento global",
+        "meteorologia"
+      ],
+      "publicadoEm": "2026-12-20T13:06:03.335Z",
+      "tempoLeitura": 4,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2299705386-2560x1440.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer"
+        }
+      ],
+      "chave": [
+        "drove",
+        "2026",
+        "extraordinary",
+        "heat",
+        "storms",
+        "el",
+        "nino",
+        "only",
+        "part",
+        "answer"
+      ],
+      "entidades": [
+        "el",
+        "nino"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer"
+      ]
+    },
     {
       "slug": "uso-de-inteligencia-artificial-em-grandes-jogos-gera-debate-na-20261220",
       "titulo": "Uso de inteligência artificial em grandes jogos gera debate na indústria",
