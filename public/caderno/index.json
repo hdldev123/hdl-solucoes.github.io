@@ -1,8 +1,50 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T13:06:03.335Z",
-  "proximaAtualizacao": "2026-12-20T17:05:00.000Z",
+  "atualizadoEm": "2026-12-20T17:06:51.381Z",
+  "proximaAtualizacao": "2026-12-20T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "a-onda-de-relatorios-gerados-por-inteligencia-artificial-desafia-a-20261220",
+      "titulo": "A onda de relatórios gerados por inteligência artificial desafia a segurança de softwares",
+      "subtitulo": "Manutentores de sistemas enfrentam um volume sem precedentes de vulnerabilidades reais e falsas com a ajuda da IA",
+      "resumo": "O uso de inteligência artificial na geração de relatórios de vulnerabilidades mudou o cenário da cibersegurança, trazendo um dilúvio de falhas reais e falsas que sobrecarregam desenvolvedores e mantenedores.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "inteligência artificial",
+        "bug bounty",
+        "software livre"
+      ],
+      "publicadoEm": "2026-12-20T17:06:51.381Z",
+      "tempoLeitura": 3,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/82a7df93003efe65c8d2c6044b2c4d64bb620cc6/508_0_4770_3818/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters"
+        }
+      ],
+      "chave": [
+        "ai",
+        "upends",
+        "cybersecurity",
+        "bug",
+        "bounty",
+        "hunters",
+        "navigate",
+        "rapidly",
+        "changing",
+        "industry"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters"
+      ]
+    },
     {
       "slug": "el-nino-recorde-e-padroes-atmosfericos-explicam-picos-historicos-de-20261220",
       "titulo": "El Niño recorde e padrões atmosféricos explicam picos históricos de temperatura em 2026",
