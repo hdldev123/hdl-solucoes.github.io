@@ -1,8 +1,58 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T01:10:03.172Z",
-  "proximaAtualizacao": "2026-12-20T09:05:00.000Z",
+  "atualizadoEm": "2026-12-20T09:05:45.925Z",
+  "proximaAtualizacao": "2026-12-20T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "uso-de-inteligencia-artificial-em-grandes-jogos-gera-debate-na-20261220",
+      "titulo": "Uso de inteligência artificial em grandes jogos gera debate na indústria",
+      "subtitulo": "Declarações de executivos da Epic Games sobre o desenvolvimento acelerado de mundos abertos reacendem discussões sobre os limites da automação criativa.",
+      "resumo": "Executivos da Epic Games defendem que a inteligência artificial pode permitir que equipes reduzidas construam grandes jogos de mundo aberto em meses, mas profissionais do setor apontam que a complexidade e a sensibilidade humana continuam insubstituíveis.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "epic games",
+        "desenvolvimento de jogos",
+        "unreal engine",
+        "indústria de jogos"
+      ],
+      "publicadoEm": "2026-12-20T09:05:45.925Z",
+      "tempoLeitura": 3,
+      "destaque": 6.72,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
+        }
+      ],
+      "chave": [
+        "gta",
+        "vi",
+        "course",
+        "ai",
+        "make",
+        "chegou",
+        "aproveite",
+        "melhores",
+        "ofertas",
+        "jogos",
+        "xbox",
+        "agora"
+      ],
+      "entidades": [
+        "gta",
+        "vi",
+        "xbox"
+      ],
+      "urls": [
+        "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+        "https://olhardigital.com.br/2026/12/19/reviews/gta-vi-chegou-aproveite-as-melhores-ofertas-de-jogos-xbox-agora"
+      ]
+    },
     {
       "slug": "samsung-reorganiza-linha-de-smartwatches-e-mantem-relogios-classicos-20261219",
       "titulo": "Samsung reorganiza linha de smartwatches e mantém relógios clássicos no radar",
