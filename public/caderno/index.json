@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-19T21:04:47.188Z",
-  "proximaAtualizacao": "2026-12-20T01:05:00.000Z",
+  "atualizadoEm": "2026-12-20T01:10:03.172Z",
+  "proximaAtualizacao": "2026-12-20T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "samsung-reorganiza-linha-de-smartwatches-e-mantem-relogios-classicos-20261219",
+      "titulo": "Samsung reorganiza linha de smartwatches e mantém relógios clássicos no radar",
+      "subtitulo": "Ausência de uma nova geração Classic em 2026 faz modelo anterior disputar espaço com lançamentos recentes no mercado",
+      "resumo": "Com o avanço da série Ultra e a chegada da geração Watch 9, o Galaxy Watch 8 Classic segue atraindo usuários que priorizam a coroa giratória física e recursos de conectividade móvel frente aos modelos mais novos.",
+      "categoria": "hardware",
+      "tags": [
+        "samsung",
+        "smartwatch",
+        "wearables",
+        "tecnologia",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-20T01:10:03.172Z",
+      "tempoLeitura": 4,
+      "destaque": 8.39,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/4-useful-tricks-to-get-the-most-out-of-your-samsung-galaxy-watchs-quick-button/l-intro-1796921709.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup"
+        }
+      ],
+      "chave": [
+        "galaxy",
+        "watch",
+        "useful",
+        "tricks",
+        "get",
+        "samsung",
+        "quick",
+        "button",
+        "ainda",
+        "vale",
+        "pena",
+        "comprar",
+        "classic",
+        "2026",
+        "veja",
+        "quanto",
+        "pagar"
+      ],
+      "entidades": [
+        "samsung",
+        "galaxy",
+        "watch",
+        "classic",
+        "veja"
+      ],
+      "urls": [
+        "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar",
+        "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup"
+      ]
+    },
     {
       "slug": "fabricantes-de-tv-sao-flagradas-com-referencias-a-site-de-testes-em-20261219",
       "titulo": "Fabricantes de TV são flagradas com referências a site de testes em firmware",
