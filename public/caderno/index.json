@@ -1,8 +1,56 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T17:06:51.381Z",
-  "proximaAtualizacao": "2026-12-20T21:05:00.000Z",
+  "atualizadoEm": "2026-12-20T21:05:11.466Z",
+  "proximaAtualizacao": "2026-12-21T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "redoctane-tenta-reviver-jogos-musicais-com-stage-tour-e-perifericos-20261220",
+      "titulo": "RedOctane tenta reviver jogos musicais com Stage Tour e periféricos de alta fidelidade",
+      "subtitulo": "Nova aposta traz instrumentos licenciados de alto custo e catálogo variado, mas enfrenta críticas pela perda de ambientação e mapeamento de faixas.",
+      "resumo": "A RedOctane busca recuperar o sucesso dos jogos de ritmo com Stage Tour, investindo em instrumentos plásticos de qualidade e repertório eclético. O título, no entanto, divide opiniões quanto à sua atmosfera visual e adaptações nas partituras virtuais.",
+      "categoria": "hardware",
+      "tags": [
+        "jogos",
+        "hardware",
+        "redoctane",
+        "periféricos",
+        "música"
+      ],
+      "publicadoEm": "2026-12-20T21:05:11.466Z",
+      "tempoLeitura": 3,
+      "destaque": 4.94,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/bf64599acb8afb8b91adf87a20b31dae1392a6ea/1607_266_1449_1159/master/1449.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctcmV2aWV3LTIucG5n&enable=upscale&s=c9fd4e8394245e38d48c29e2f9f24fd1",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/20/stage-tour-rhythm-game-redoctane-review"
+        }
+      ],
+      "chave": [
+        "stage",
+        "tour",
+        "review",
+        "guitar",
+        "hero",
+        "revival",
+        "hits",
+        "bum",
+        "note"
+      ],
+      "entidades": [
+        "tour",
+        "guitar",
+        "hero",
+        "redoctane",
+        "stage"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/dec/20/stage-tour-rhythm-game-redoctane-review"
+      ]
+    },
     {
       "slug": "a-onda-de-relatorios-gerados-por-inteligencia-artificial-desafia-a-20261220",
       "titulo": "A onda de relatórios gerados por inteligência artificial desafia a segurança de softwares",
