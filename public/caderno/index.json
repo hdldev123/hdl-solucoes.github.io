@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T21:05:11.466Z",
-  "proximaAtualizacao": "2026-12-21T01:05:00.000Z",
+  "atualizadoEm": "2026-12-21T00:44:53.160Z",
+  "proximaAtualizacao": "2026-12-21T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "senado-dos-eua-aprova-regras-mais-rigidas-para-exportacao-de-chips-de-20261220",
+      "titulo": "Senado dos EUA aprova regras mais rígidas para exportação de chips de inteligência artificial",
+      "subtitulo": "Pacote legislativo avança no Congresso americano após suspeitas de espionagem e desvio de semicondutores envolvendo a Nvidia.",
+      "resumo": "O Senado norte-americano aprovou medidas rigorosas para conter o envio de chips avançados de inteligência artificial à China. O projeto segue para a Câmara dos Representantes em meio a polêmicas no setor de tecnologia.",
+      "categoria": "hardware",
+      "tags": [
+        "semicondutores",
+        "inteligência artificial",
+        "nvidia",
+        "estados unidos",
+        "china",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-21T00:44:53.160Z",
+      "tempoLeitura": 4,
+      "destaque": 8.67,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/NqoukQ4wZ91UGNDXMvAn-8eSf0c=/8640x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/6/H/cPA3cyQqyPX4ekaB1VGg/ap26336635089840.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/20/pro/senado-dos-eua-aprova-projeto-que-restringe-exportacao-de-chips-de-ia"
+        }
+      ],
+      "chave": [
+        "senado",
+        "eua",
+        "aprova",
+        "exportacao",
+        "chips",
+        "projeto",
+        "restringe",
+        "ia",
+        "restricoes",
+        "escandalo",
+        "nvidia"
+      ],
+      "entidades": [
+        "eua",
+        "nvidia"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml",
+        "https://olhardigital.com.br/2026/12/20/pro/senado-dos-eua-aprova-projeto-que-restringe-exportacao-de-chips-de-ia"
+      ]
+    },
     {
       "slug": "redoctane-tenta-reviver-jogos-musicais-com-stage-tour-e-perifericos-20261220",
       "titulo": "RedOctane tenta reviver jogos musicais com Stage Tour e periféricos de alta fidelidade",
