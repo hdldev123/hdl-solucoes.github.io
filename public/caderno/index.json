@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21T00:44:53.160Z",
-  "proximaAtualizacao": "2026-12-21T09:05:00.000Z",
+  "atualizadoEm": "2026-12-21T10:04:54.211Z",
+  "proximaAtualizacao": "2026-12-21T14:05:00.000Z",
   "posts": [
+    {
+      "slug": "o-surgimento-de-uma-internet-pos-americana-e-o-colapso-da-antiga-20261221",
+      "titulo": "O surgimento de uma internet pós-americana e o colapso da antiga ordem digital",
+      "subtitulo": "Em artigo de reflexão, o ativista Cory Doctorow aponta que o ano de 2026 abriu caminho para uma infraestrutura tecnológica livre da hegemonia dos Estados Unidos.",
+      "resumo": "Análise aponta que as mudanças geopolíticas e o enfraquecimento das velhas alianças criaram o cenário ideal para o desenvolvimento de redes abertas, descentralizadas e independentes das gigantes de tecnologia dos Estados Unidos.",
+      "categoria": "negocios",
+      "tags": [
+        "internet",
+        "tecnologia",
+        "geopolítica",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-21T10:04:54.211Z",
+      "tempoLeitura": 2,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/eb3c64a4ac071adac5e0dfd7ad61cc889a563d8f/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american"
+        }
+      ],
+      "chave": [
+        "best",
+        "year",
+        "2026",
+        "chance",
+        "post-american",
+        "internet",
+        "finally",
+        "born",
+        "cory",
+        "doctorow"
+      ],
+      "entidades": [
+        "cory",
+        "doctorow"
+      ],
+      "urls": [
+        "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american"
+      ]
+    },
     {
       "slug": "senado-dos-eua-aprova-regras-mais-rigidas-para-exportacao-de-chips-de-20261220",
       "titulo": "Senado dos EUA aprova regras mais rígidas para exportação de chips de inteligência artificial",
