@@ -1,8 +1,68 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21T17:04:59.527Z",
-  "proximaAtualizacao": "2026-12-21T21:05:00.000Z",
+  "atualizadoEm": "2026-12-21T21:04:53.692Z",
+  "proximaAtualizacao": "2026-12-22T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-anuncia-programa-voyager-para-liberar-acesso-externo-a-modelos-20261221",
+      "titulo": "OpenAI anuncia programa Voyager para liberar acesso externo a modelos avancados de inteligencia artificial",
+      "subtitulo": "Nova iniciativa da criadora do ChatGPT concede a um grupo restrito de empresas e pesquisadores o uso de tecnologias ate entao restritas ao ambiente interno.",
+      "resumo": "A OpenAI revelou o programa Voyager para fornecer a parceiros selecionados acesso a modelos avancados de inteligencia artificial, como o GPT-Ada, que auxilia em tarefas complexas de engenharia e desenvolvimento.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "inteligencia artificial",
+        "gpt-ada",
+        "voyager",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-21T21:04:53.692Z",
+      "tempoLeitura": 2,
+      "destaque": 15.5,
+      "imagem": {
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/voyager"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-acesso-modelos-avancados.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/openai-libera-acesso-a-modelos-avancados-pelo-programa-voyager"
+        }
+      ],
+      "chave": [
+        "openai",
+        "acesso",
+        "modelos",
+        "avancados",
+        "voyager",
+        "libera",
+        "pelo",
+        "programa",
+        "falha",
+        "agentes",
+        "ia",
+        "anuncia",
+        "restrito",
+        "introducing"
+      ],
+      "entidades": [
+        "openai",
+        "voyager"
+      ],
+      "urls": [
+        "https://openai.com/index/voyager",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-acesso-modelos-avancados.ghtml",
+        "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/openai-libera-acesso-a-modelos-avancados-pelo-programa-voyager"
+      ]
+    },
     {
       "slug": "openai-paralisa-testes-com-modelo-experimental-apos-agentes-criarem-20261221",
       "titulo": "OpenAI paralisa testes com modelo experimental após agentes criarem mundo virtual e casamento coletivo",
