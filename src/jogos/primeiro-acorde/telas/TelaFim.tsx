@@ -5,6 +5,7 @@ import type { DesafioAtivo } from '../contrato.js';
 import { compartilharTexto, textoCompartilhar } from '../compartilhar.js';
 import { gerarImagem, textoAlternativo } from '../imagem.js';
 import FolhaCompartilhar from '../../compartilhar/FolhaCompartilhar';
+import { linkCompleto } from '../../compartilhar/textos.js';
 import type { calcularSequencia } from '../sequencia.js';
 import { ROTAS } from '../contrato.js';
 import { TEXTOS } from '../textos.js';
@@ -127,6 +128,7 @@ export default function TelaFim({ desafio, sequencia, trecho, deslocamento, foca
           alt={textoAlternativo({ numero, resultado, historico, sequencia })}
           texto={texto}
           tituloCompartilhamento={TEXTOS.jogo.nome}
+          link={linkCompleto(ROTAS.jogo)}
           aoFechar={fecharFolha}
         />
       )}

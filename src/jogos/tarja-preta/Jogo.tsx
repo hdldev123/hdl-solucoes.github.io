@@ -11,6 +11,7 @@ import {
 } from './regras.js';
 import { MAX_LETRAS, RE_NORMALIZADA, dividir, tamanhoDaPalavra } from './texto.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, linksDoArtigo, rotuloDaFatia } from './textos.js';
 import './tarja-preta.css';
 
@@ -427,6 +428,7 @@ export default function Jogo() {
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={(fim) => fim.valor !== undefined && fim.valor !== VALOR_NAO_REVELOU}
       linhasCompartilhar={({ conteudo, jogadas, fim }) => linhasDoCompartilhar({ conteudo, jogadas, fim })}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={textoDaAcao}
       rotuloDaFatia={rotuloDaFatia}
       fim={(ctx) => <Revelacao {...ctx} />}

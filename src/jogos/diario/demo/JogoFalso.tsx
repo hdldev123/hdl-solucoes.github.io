@@ -1,6 +1,8 @@
 // Jogo falso (adivinhar um número de 1 a 9) para a página de teste local da casca. Não é um jogo do site.
 import CascaDiaria from '../CascaDiaria';
 import { REGRAS_FALSAS } from '../regras-falsas.mjs';
+// Só para ver a folha com imagem na página de teste: usa a arte do Emojionário (o fim falso tem o mesmo formato de código).
+import { imagemDoResultado } from '../../emojionario/imagem.js';
 
 type Conteudo = { alvo: number };
 type EstadoFalso = { tentativas: number[] };
@@ -18,6 +20,7 @@ export default function JogoFalso({ cliente, sigla }: { cliente: Parameters<type
       comoJogar={['Descubra o número de 1 a 9 em até 3 tentativas.', 'Depois de cada tentativa você recebe uma dica.']}
       ehVitoria={(fim) => fim.codigo !== 'x'}
       linhasCompartilhar={({ fim }) => [fim?.codigo === 'x' ? 'Não achei o número' : `Achei em ${fim?.codigo} tentativas`]}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={(acao) => DICAS[acao] ?? ''}
       rotuloDaFatia={(codigo) => (codigo === 'x' ? 'Não achou' : `${codigo} ${codigo === '1' ? 'tentativa' : 'tentativas'}`)}
       fim={({ conteudo, estado }) => (

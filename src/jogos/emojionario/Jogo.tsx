@@ -7,6 +7,7 @@ import { JOGOS_DIARIOS } from '../diario/contrato.js';
 import { REGRAS, ROTULO_CATEGORIA } from './regras.js';
 import { ordemDasOpcoes } from './ordem.js';
 import { linhasCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS } from './textos.js';
 import './emojionario.css';
 
@@ -88,6 +89,7 @@ export default function Jogo() {
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={(fim) => fim.codigo !== 'x'}
       linhasCompartilhar={({ fim }) => linhasCompartilhar(fim)}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={(acao) => TEXTOS.avisos[acao] ?? ''}
       rotuloDaFatia={(codigo) => TEXTOS.fatia(codigo)}
       creditos={<p className="ddo-dica">{TEXTOS.creditos}</p>}
