@@ -11,6 +11,7 @@ import {
 import { montarBusca, type Busca } from './busca.js';
 import { larguraDaBarra, rotuloDaPosicao, temperaturaDa } from './temperatura.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, URL_ARTIGO, URL_LICENCA_MODELO, URL_MODELO, URL_PORTILEXICON, milhar, rotuloDaFatia } from './textos.js';
 import { VOCABULARIOS } from './vocabulario-info.gerado.js';
 import './termometro.css';
@@ -386,6 +387,12 @@ export default function Jogo() {
         return indice
           ? linhasDoCompartilhar({ ids: e.ids, dicas: e.dicas, venceu: fim?.valor !== VALOR_NAO_ACERTOU, posicaoDe: (id) => indice.posicao[id] })
           : [];
+      }}
+      imagemCompartilhar={({ numero, conteudo, estado, fim }, extras) => {
+        // Sem o índice do vocabulário não há temperatura para contar: fica só o texto.
+        const indice = indiceDoConteudo(conteudo);
+        const e = estado as EstadoTermometro;
+        return indice ? imagemDoResultado({ numero, fim, ids: e.ids, dicas: e.dicas, posicaoDe: (id) => indice.posicao[id] }, extras) : null;
       }}
       textoDaAcao={textoDaAcao}
       rotuloDaFatia={rotuloDaFatia}

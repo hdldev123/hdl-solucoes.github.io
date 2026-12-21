@@ -145,6 +145,7 @@ O hub tem 4 grupos, nesta ordem: Música (Disco de Ouro, Primeiro Acorde), Palav
 | Contrato comum, vagas e dia de Brasília | `src/jogos/diario/` (`contrato.js`, `dia.js`, `estreia.js`) |
 | Casca e peças comuns do cliente | `src/jogos/diario/` (`CascaDiaria.tsx`, `hooks.ts`, `ui.tsx`, `api.js`, `refazer.js`, `partida-local.js`, `sequencia.js`, `compartilhar.js`, `comunidade.js`, `textos.js`, `diario.css`) |
 | Vaga de cada jogo no cliente | `src/jogos/<slug>/` (`meta.js`, `Jogo.tsx`, `regras.js`) |
+| Imagem 9:16 de compartilhar (stories, status, Facebook) | `src/jogos/<slug>/imagem.js` (desenho, frases e `dadosDaImagem`, sem spoiler), ligada pela prop `imagemCompartilhar` da casca; peças comuns e a cor de cada jogo em `src/jogos/compartilhar/cartaz-diario.js`; folha comum em `src/jogos/compartilhar/FolhaCompartilhar.tsx` |
 | Motor e definição no servidor | `api/_lib/jogos/diario/` (`motor.js`, `definicao.js`, `registro.js`, `conteudo.js`, `resultado.js`, `comunidade.js`, `cache.js`, `limite-memoria.js`) |
 | Definição de cada jogo no servidor | `api/_lib/jogos/<slug>/jogo.js` |
 | Despachante dos scripts, base das filas e ordem com chave | `scripts/jogos/fila.mjs`, `scripts/jogos/fila-base.mjs` (contrato do gancho no JSDoc `JogoDiarioFila`), `scripts/jogos/ordem.mjs` |
@@ -237,7 +238,7 @@ O Upstash é o plano grátis (500 mil comandos por mês), no mesmo banco do CMS,
 
 1. Branch a partir da `staging` (já com a base), PR para a `staging`, **sem bump de versão**.
 2. Só arquivos destas pastas:
-   - `src/jogos/<slug>/`: `meta.js` (preencha `resumo` e troque para `pronto: true`), `regras.js` (exporta `REGRAS` no formato `RegrasJogoDiario`, no lugar de `null`), `Jogo.tsx` sobre a `CascaDiaria` de `src/jogos/diario/`, textos, CSS com o prefixo da sigla, dados públicos gerados e testes;
+   - `src/jogos/<slug>/`: `meta.js` (preencha `resumo` e troque para `pronto: true`), `regras.js` (exporta `REGRAS` no formato `RegrasJogoDiario`, no lugar de `null`), `Jogo.tsx` sobre a `CascaDiaria` de `src/jogos/diario/`, `imagem.js` com a imagem 9:16 de compartilhar (uma cor nova em `TEMAS_DIARIOS`, estilo de cartaz, nenhum dado do desafio), textos, CSS com o prefixo da sigla, dados públicos gerados e testes;
    - `api/_lib/jogos/<slug>/`: `jogo.js`, que não executa nada no topo do módulo além de montar o objeto (um erro ali derruba a função de todos os jogos, inclusive o Primeiro Acorde e o Disco de Ouro), e que no lugar de `export default null` exporta a definição (`slug`, `regras`, `conteudo` do tipo `fila` ou `gerado`, `paraOAparelho`, `comunidade` e, se precisar, `limiteCorpo`; tipos em `api/_lib/jogos/diario/definicao.js`), `fila.exemplo.js` e `fila.gerada.js` se houver fila, dados gerados do servidor;
    - `scripts/jogos/<slug>/`: `fila.mjs` (exporta `executar`) e `dados/`;
    - `docs/jogos/<slug>/`: `PLANO.md`, `api.yaml`, `curadoria.md`, `telas.md` e `README.md`, mais a ADR com o número reservado na tabela acima;
@@ -256,6 +257,7 @@ No servidor, use só `import` estático ou `import()` com texto literal, nunca c
 - `npm run dev` abre as telas em `http://localhost:5173/jogos/`. Sem as funções da Vercel, a API não responde: o jogo entra no modo "só neste aparelho" (escolhas salvas localmente, sem porcentagens nem rankings).
 - Com a API: `vercel dev`, com as variáveis acima e um Redis de teste.
 - Testes: `npm test`. A API usa Redis falso em `api/_testes/jogos.test.mjs`; o pipeline usa um Deezer falso em `scripts/jogos/disco-de-ouro/catalogo.test.mjs`.
+- Imagens de compartilhar: com `npm run dev`, abra `/src/jogos/compartilhar/demo/index.html` (galeria com dados de exemplo) ou `?jogo=<slug>&caso=<n>` para ver uma em 1080×1920. A casca com a folha aberta está em `/src/jogos/diario/demo/index.html?cenario=fim`.
 
 ## Publicar o item no menu
 

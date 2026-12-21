@@ -8,6 +8,7 @@ import { montarIndice, rotuloDoMunicipio, type Indice, type Municipio } from './
 import { buscar } from './busca.js';
 import { pistasDoPalpite, type Pistas } from './pistas.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, anuncioDoPalpite, direcaoPorExtenso, formatarKm, formatarPopulacao } from './textos.js';
 import './rumo-certo.css';
 
@@ -301,6 +302,17 @@ export default function Jogo({ cliente, siglaDeTeste }: Pick<PropsCasca, 'client
           return m && alvo ? [pistasDoPalpite(m, alvo)] : [];
         });
         return linhasDoCompartilhar({ palpites, fim: ctx.fim });
+      }}
+      imagemCompartilhar={(ctx, extras) => {
+        // Sem a tabela de municípios em memória não há pista para desenhar: fica só o texto.
+        const indice = indiceEmCache;
+        const alvo = indice?.porCodigo.get(ctx.conteudo.resposta);
+        if (!indice || !alvo) return null;
+        const pistas = (ctx.estado as Estado).palpites.flatMap((c) => {
+          const m = indice.porCodigo.get(c);
+          return m ? [pistasDoPalpite(m, alvo)] : [];
+        });
+        return imagemDoResultado({ numero: ctx.numero, fim: ctx.fim, pistas }, extras);
       }}
       textoDaAcao={(_acao, ctx) => {
         if (!indiceEmCache) return '';

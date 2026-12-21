@@ -5,6 +5,7 @@ import CascaDiaria, { type ContextoDoJogo, type PropsCasca } from '../diario/Cas
 import { LIMITE_CENTAVOS, MAX_CHUTES, REGRAS, dicaDoChute, faixaDosChutes } from './regras.js';
 import { distanciaDoMaisPerto, formatarReais, lerReais } from './valor.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, URL_TABELA_IPCA, mesPorExtenso } from './textos.js';
 import './quanto-custava.css';
 
@@ -155,6 +156,7 @@ export default function Jogo({ cliente, siglaDeTeste }: Pick<PropsCasca, 'client
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={(fim) => fim.codigo !== 'x'}
       linhasCompartilhar={(ctx) => linhasDoCompartilhar({ chutes: (ctx.estado as Estado).chutes, preco: ctx.conteudo.preco, fim: ctx.fim })}
+      imagemCompartilhar={(ctx, extras) => imagemDoResultado({ ...ctx, estado: ctx.estado as Estado }, extras)}
       textoDaAcao={(acao, ctx) => {
         const chutes = (ctx.estado as Estado).chutes;
         return TEXTOS.anuncio(acao, chutes[chutes.length - 1]);
