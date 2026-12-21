@@ -1,0 +1,74 @@
+{
+  "versao": 1,
+  "slug": "google-atualiza-o-gemini-live-com-recursos-de-agente-e-tarefas-em-20261214",
+  "titulo": "Google Atualiza o Gemini Live com Recursos de Agente e Tarefas em Segundo Plano",
+  "subtitulo": "A ferramenta de voz da Google evolui para um agente autônomo capaz de executar múltiplas funções em paralelo e continuar trabalhando mesmo após o término da chamada.",
+  "resumo": "A Google anunciou uma grande atualização para o Gemini Live, transformando o assistente de voz em um agente capaz de lidar com múltiplas tarefas em paralelo, integrar-se com aplicativos e continuar operando em segundo plano após o encerramento da conversa.",
+  "categoria": "ia",
+  "tags": [
+    "gemini",
+    "google",
+    "inteligencia artificial",
+    "assistente de voz"
+  ],
+  "publicadoEm": "2026-12-14T17:07:04.342Z",
+  "atualizadoEm": "2026-12-14T17:07:04.342Z",
+  "tempoLeitura": 3,
+  "palavras": 414,
+  "pontosChave": [
+    "Gemini Live ganha capacidade de executar tarefas em paralelo enquanto o usuário fala.",
+    "O assistente continua trabalhando em segundo plano após o término da chamada.",
+    "Novos recursos incluem integração com a câmera e compartilhamento de tela.",
+    "A atualização está sendo distribuída gratuitamente em mais de 70 idiomas."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A inteligência artificial voltada para comandos de voz da Google recebeu a sua maior atualização desde o lançamento. Nos últimos seis meses, o número diário de usuários do Gemini Live dobrou, enquanto o tempo de resposta por voz obteve uma melhoria de velocidade superior a trinta por cento. Agora, a proposta passa a ser a de um agente capaz de executar ações práticas de forma autônoma para o usuário.",
+        "Anteriormente, interagir com um assistente exigia pausas na conversa e longas esperas em silêncio até a conclusão de uma única etapa. Com as novas funcionalidades, o sistema opera de maneira simultânea enquanto o diálogo acontece. É possivel delegar diversas obrigações cotidianas, como encontrar locais para refeições, responder a mensagens de correio eletrônico e atualizar compromissos na agenda sem interromper o fluxo de pensamento."
+      ]
+    },
+    {
+      "titulo": "Execução em Segundo Plano e Integração Visual",
+      "paragrafos": [
+        "Uma das principais novidades é a capacidade de continuar o processamento mesmo após o encerramento da sessão de voz. Assim que o usuário atribui uma tarefa, é possivel bloquear o aparelho ou iniciar outra atividade enquanto o sistema finaliza o trabalho utilizando aplicativos conectados e a internet. O aplicativo envia uma notificação assim que as demandas são concluídas.",
+        "Além disso, a ferramenta agora conta com recursos visuais integrados de câmera e compartilhamento de tela. Os usuários podem apontar a câmera do celular para objetos físicos para organizá-los em listas de inventário ou doação em planilhas, ou compartilhar o visor do dispositivo para comparar voos, receitas e opções de presentes que são organizadas automaticamente em documentos de texto."
+      ]
+    },
+    {
+      "titulo": "Controle do Usuário e Disponibilidade",
+      "paragrafos": [
+        "Apesar da autonomia ampliada, o projeto foi concebido para atuar sob a supervisão direta de quem o utiliza. Um gerenciador de atividades exibe o progresso passo a passo em tempo real. Antes de enviar mensagens, editar arquivos compartilhados ou modificar convites de calendário, o sistema solicita permissão prévia.",
+        "As novas capacidades começam a ser disponibilizadas imediatamente para sistemas Android e iOS, de forma gratuita e com suporte para mais de setenta idiomas e dialetos em todo o mundo. A abertura de uma sessão de voz ocorre diretamente pelo aplicativo oficial."
+      ]
+    }
+  ],
+  "porQueImporta": "A evolução do Gemini Live para um modelo de agente autônomo representa um marco prático para o mercado de tecnologia, pois desloca os assistentes virtuais de simples respondedores de comandos para executores de fluxos de trabalho complexos. Para empresas e desenvolvedores no Brasil, essa mudança sinaliza uma integração mais profunda entre ferramentas de produtividade e inteligência artificial conversacional, permitindo que usuários automatizem tarefas administrativas e organizacionais de forma natural e sem fricção nos dispositivos móveis.",
+  "assuntosImagem": [
+    "Gemini (chatbot)",
+    "Google",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ss_gel-4_copy.width-1300.png",
+    "largura": 1300,
+    "altura": 731,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
+  "fontes": [
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent",
+      "titulo": "The biggest upgrade to Gemini Live yet",
+      "publicadoEm": "2026-12-14T17:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-14T17:07:04.342Z"
+  }
+}

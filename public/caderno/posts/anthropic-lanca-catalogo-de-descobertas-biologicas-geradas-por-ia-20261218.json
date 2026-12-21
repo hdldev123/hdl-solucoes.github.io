@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "anthropic-lanca-catalogo-de-descobertas-biologicas-geradas-por-ia-20261218",
+  "titulo": "Anthropic lança catálogo de descobertas biológicas geradas por IA",
+  "subtitulo": "Empresa disponibiliza cerca de 100 milhões de dólares em financiamento para cientistas testarem hipóteses criadas por agentes de inteligência artificial",
+  "resumo": "A Anthropic revelou um catálogo de potenciais descobertas na biologia criadas por milhares de agentes do Claude e oferece até 100 milhões de dólares em subsídios para que cientistas independentes realizem testes práticos em laboratório.",
+  "categoria": "ia",
+  "tags": [
+    "anthropic",
+    "claude",
+    "biologia",
+    "inteligencia artificial",
+    "ciencia"
+  ],
+  "publicadoEm": "2026-12-18T13:08:26.105Z",
+  "atualizadoEm": "2026-12-18T13:08:26.105Z",
+  "tempoLeitura": 3,
+  "palavras": 441,
+  "pontosChave": [
+    "Agentes de IA analisaram dados genômicos públicos",
+    "Anthropic oferece até 120 mil dólares e créditos em IA por projeto",
+    "Cientistas apontam divergências sobre a abordagem da empresa"
+  ],
+  "secoes": [
+    {
+      "titulo": "Agentes de inteligência artificial exploram dados genômicos",
+      "paragrafos": [
+        "A empresa de inteligência artificial Anthropic divulgou uma coleção de conjecturas científicas obtidas com o auxílio de milhares de agentes do modelo Claude. A equipe interna de biólogos moleculares da companhia utilizou uma técnica chamada de genome gazing, na qual os sistemas analisaram dados públicos de genomas e estruturas de proteínas sem o auxílio de softwares especializados. O processo resultou em dezenas de milhares de candidatos a descobertas em áreas como microbiologia, zoologia e botânica.",
+        "Os resultados foram organizados em um catálogo aberto denominado Claude Conjectures. De acordo com a empresa, cada entrada descreve evidências preliminares e sugere caminhos para pesquisas futuras. Entre as hipóteses levantadas estão novos receptores olfativos em tubarões, possíveis alterações em células humanas associadas a doenças autoimunes e sequências genéticas incomuns."
+      ]
+    },
+    {
+      "titulo": "Financiamento para validação em laboratório",
+      "paragrafos": [
+        "Como a biologia exige testes práticos no mundo real, a Anthropic criou um programa de subsídios para incentivar pesquisadores acadêmicos a conduzirem os experimentos necessários. O financiamento prevê valores em dinheiro que chegam a cento e vinte mil dólares, além de cem mil dólares em créditos para utilização das ferramentas da empresa. Os cientistas selecionados mantêm a autoria dos trabalhos e a liberdade para desenhar os próprios experimentos.",
+        "A organização informou que já iniciou testes em seu próprio laboratório biológico e obteve evidências preliminares para quatro das conjecturas investigadas, incluindo uma nova família de enzimas capazes de cortar DNA. A iniciativa ocorre em um momento de redução de verbas federais para projetos científicos, o que torna o apoio financeiro privado atraente para alguns pesquisadores universitários."
+      ]
+    },
+    {
+      "titulo": "Recepção dividida na comunidade científica",
+      "paragrafos": [
+        "A iniciativa gerou reações mistas entre especialistas da área acadêmica. Stephen Fried, professor associado de química e biofísica, avaliou a parceria como uma oportunidade vantajosa para explorar direções que seu laboratório não priorizaria inicialmente. Por outro lado, outros pesquisadores expressaram cautela quanto à imposição de prioridades de pesquisa por parte de grandes empresas de tecnologia.",
+        "Especialistas como Anshul Kundaje apontaram que o uso de modelos computacionais deve servir para empoderar a intuição humana na busca por avanços, em vez de ditar o que os cientistas devem estudar. A Anthropic reconhece que parte das conjecturas pode se mostrar incorreta ou já ser de conhecimento prévio, reforçando que o projeto também funciona como um experimento para testar a colaboração entre a inteligência artificial e a comunidade científica."
+      ]
+    }
+  ],
+  "porQueImporta": "A iniciativa da Anthropic aponta para uma nova forma de colaboração entre grandes empresas de tecnologia e a comunidade científica na área de biociências. Para desenvolvedores e empresas no Brasil que lidam com análise de dados genômicos e pesquisa aplicada, o modelo ilustra o potencial de agentes autônomos na geração de hipóteses de alto impacto, embora reforce a necessidade indispensável da validação experimental rigorosa por humanos.",
+  "assuntosImagem": [
+    "Anthropic",
+    "Claude (software)",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "titulo": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "publicadoEm": "2026-12-18T13:00:03.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Wired",
+      "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help",
+      "titulo": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
+      "publicadoEm": "2026-12-17T17:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries",
+      "titulo": "Anthropic puts up $100 million for scientists to test possible AI biology discoveries",
+      "publicadoEm": "2026-12-18T11:19:43.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-18T13:08:26.105Z"
+  }
+}

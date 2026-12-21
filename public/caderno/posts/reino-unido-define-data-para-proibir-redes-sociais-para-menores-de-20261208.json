@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "reino-unido-define-data-para-proibir-redes-sociais-para-menores-de-20261208",
+  "titulo": "Reino Unido define data para proibir redes sociais para menores de dezesseis anos",
+  "subtitulo": "Governo britânico fixa prazo para grandes plataformas bloquearem usuários mais jovens, transferindo a responsabilidade de fiscalização para as empresas de tecnologia.",
+  "resumo": "O governo do Reino Unido estabeleceu que a proibição do uso de redes sociais por menores de dezesseis anos entrará em vigor em vinte e seis de maio do próximo ano, sob a supervisão do regulador Ofcom.",
+  "categoria": "negocios",
+  "tags": [
+    "redes sociais",
+    "regulamentação",
+    "reino unido",
+    "segurança online"
+  ],
+  "publicadoEm": "2026-12-08T15:04:56.760Z",
+  "atualizadoEm": "2026-12-08T15:04:56.760Z",
+  "tempoLeitura": 2,
+  "palavras": 358,
+  "pontosChave": [
+    "Proibição em redes sociais começa em vinte e seis de maio.",
+    "Empresas podem ser multadas em até dez por cento da receita global.",
+    "Serviços de mensagens e música ficam fora da restrição.",
+    "Verificação de idade poderá exigir documentos ou biometria facial."
+  ],
+  "secoes": [
+    {
+      "titulo": "Cronograma oficial e plataformas atingidas",
+      "paragrafos": [
+        "O governo britânico oficializou o calendário que impede o acesso de menores de dezesseis anos a diversas plataformas digitais a partir de vinte e seis de maio do ano seguinte. A medida busca combater riscos associados a recursos viciantes na internet, seguindo tendências já observadas em outras regiões do planeta.",
+        "A lista de serviços sob análise engloba gigantes do setor de compartilhamento de conteúdos e vídeos, portais de discussão e redes de mensagens públicas. Caberá às próprias companhias avaliarem se se enquadram nos critérios estabelecidos pelo governo até o final de abril, antes que o regulador nacional publique o rol definitivo de empresas afetadas."
+      ]
+    },
+    {
+      "titulo": "Exceções e exigências para o funcionamento",
+      "paragrafos": [
+        "Apesar da rigorosa restrição, determinados serviços essenciais e ferramentas voltadas para o aprendizado ou comunicação direta continuam liberados. Plataformas dedicadas a troca de mensagens privadas entre conhecidos, reprodução de músicas, navegação em mapas e utilidades educacionais ou de saúde não entram no escopo inicial da norma.",
+        "Além disso, as companhias afetadas têm a alternativa de redesenhar suas interfaces. Caso eliminem mecanismos como a rolagem contínua e recomendações algorítmicas excessivas, as empresas poderiam teoricamente escapar da proibição total, embora isso exija alterações profundas na arquitetura dos produtos."
+      ]
+    },
+    {
+      "titulo": "Verificação de identidade e penalidades aplicadas",
+      "paragrafos": [
+        "Para cumprir a determinação legal, os usuários precisarão passar por etapas de checagem de idade, processo que também poderá atingir adultos. Entre as modalidades avaliadas estão a conferência de documentos com foto por meio de selfies, consultas bancárias e sistemas de estimativa de idade por análise facial.",
+        "As sanções para o descumprimento são severas. O órgão regulador Ofcom terá poder para aplicar multas expressivas que chegam a dezoito milhões de libras ou a dez por cento do faturamento global anual da empresa infratora, além de contar com verbas adicionais para fiscalizar o cumprimento das regras e combater o uso de redes virtuais privadas para burlar o bloqueio."
+      ]
+    }
+  ],
+  "porQueImporta": "A regulamentação imposta pelo Reino Unido redefine a responsabilidade corporativa sobre a segurança de crianças e adolescentes no ambiente digital. Para empresas de tecnologia e desenvolvedores, a exigência de sistemas robustos de verificação de idade e ajustes profundos em interfaces impõe desafios operacionais significativos e custos adicionais de conformidade, servindo de parâmetro para debates regulatórios globais sobre privacidade e proteção infantojuvenil.",
+  "assuntosImagem": [
+    "Ofcom",
+    "Department for Culture, Media and Sport",
+    "Regulation of social media"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/14e9/live/a2dfedd0-f300-11f1-99a1-253766e7ad8b.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Seven key questions about the UK's social media ban for under-16s",
+      "publicadoEm": "2026-12-08T09:59:39.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss",
+      "titulo": "Social media to be banned for under-16s from May",
+      "publicadoEm": "2026-12-07T22:30:03.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248",
+      "titulo": "UK gives social media giants until May 26 to boot out under-16s",
+      "publicadoEm": "2026-12-08T11:03:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-08T15:04:56.760Z"
+  }
+}

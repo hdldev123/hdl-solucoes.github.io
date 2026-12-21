@@ -1,0 +1,92 @@
+{
+  "versao": 1,
+  "slug": "ataques-ciberneticos-contra-fornecedora-expoem-dados-de-passageiros-20261212",
+  "titulo": "Ataques cibernéticos contra fornecedora expõem dados de passageiros de aéreas na Europa",
+  "subtitulo": "Falha de segurança na processadora de pagamentos Apexx Global atingiu Ryanair, Jet2 e Virgin Atlantic, enquanto Wizz Air sofreu incidente separado.",
+  "resumo": "Uma brecha de segurança na processadora Apexx Global comprometeu dados de mais de 575 mil passageiros da Ryanair e da Jet2. O setor aéreo europeu também registrou incidente na Wizz Air e impacto reduzido na Virgin Atlantic.",
+  "categoria": "seguranca",
+  "tags": [
+    "segurança da informação",
+    "aviação",
+    "vazamento de dados",
+    "ciberataque",
+    "ryanair",
+    "privacidade"
+  ],
+  "publicadoEm": "2026-12-12T17:06:55.376Z",
+  "atualizadoEm": "2026-12-12T17:06:55.376Z",
+  "tempoLeitura": 4,
+  "palavras": 669,
+  "pontosChave": [
+    "Ataque na provedora de pagamentos Apexx Global afetou dados de 500 mil clientes da Ryanair e 75 mil da Jet2.",
+    "Apenas 23 passageiros da Jet2 tiveram informações de pagamento expostas; a Ryanair não teve dados financeiros violados.",
+    "A Virgin Atlantic teve cerca de cem clientes expostos e o grupo Tui investiga impactos na mesma fornecedora.",
+    "Em caso separado, a transportadora Wizz Air detectou invasão que comprometeu endereços de e-mail de passageiros.",
+    "Episódio se soma a outros incidentes contra a cadeia tecnológica da aviação, como a invasão à espanhola Amadeus em outubro."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "Uma série de incidentes cibernéticos voltou a colocar em alerta o setor da aviação comercial na Europa. Uma invasão aos sistemas da processadora de pagamentos Apexx Global, sediada em Londres, comprometeu dados pessoais de passageiros de grandes empresas aéreas que utilizam a plataforma parceira. Somadas as ocorrências na Ryanair e na Jet2, mais de 575 mil passageiros tiveram registros cadastrais expostos em decorrência da brecha na empresa terceirizada.",
+        "Além da falha originada na operadora financeira, a companhia húngara de baixo custo Wizz Air comunicou ter sofrido um incidente independente, no qual invasores conseguiram contornar barreiras e acessar contas de clientes. Os dois episódios reforçam a crescente pressão digital enfrentada por transportadoras e por seus elos fornecedores de tecnologia em diferentes regiões do planeta."
+      ]
+    },
+    {
+      "titulo": "Falha em processadora terceirizada",
+      "paragrafos": [
+        "A maior fração das vítimas pertence à transportadora irlandesa Ryanair, que confirmou o comprometimento de nomes, dados de contato e códigos de reserva de 500 mil usuários. Em comunicado, a organização esclareceu que sua própria infraestrutura de tecnologia da informação não sofreu intervenção e garantiu que registros financeiros não foram violados. A companhia optou por suspender temporariamente os pagamentos processados pela Apexx Global até a solução do caso e iniciou o envio de notificações aos passageiros, além de impor medidas para impedir alterações indevidas nas passagens.",
+        "Na britânica Jet2, a brecha na fornecedora de tecnologia resultou na exposição de informações pertencentes a 75 mil viajantes. Diferente do caso da Ryanair, 23 clientes da Jet2 tiveram seus dados de pagamento diretamente acessados durante o ataque. A Apexx Global declarou que localizou a invasão em parte de suas redes e que o problema foi prontamente contido.",
+        "A operadora Virgin Atlantic também revelou reflexos da invasão à Apexx, mas contabilizou a exposição de cerca de cem passageiros, sem extravio de dados de pagamento, volume reduzido porque a aérea havia adotado o serviço apenas neste ano e exclusivamente para sua divisão de pacotes. Paralelamente, a operadora turística alemã Tui, outra parceira da fornecedora londrina, abriu diálogo com a prestadora para apurar se registros de sua clientela também foram alcançados pelo vazamento."
+      ]
+    },
+    {
+      "titulo": "Invasão separada contra a Wizz Air",
+      "paragrafos": [
+        "De forma desvinculada do ataque à intermediadora de pagamentos, a companhia húngara Wizz Air detectou uma intrusão direta em suas contas de usuários. Segundo a empresa, uma parte não autorizada conseguiu visualizar endereços de correio eletrônico cadastrados na base do serviço. O volume global de perfis comprometidos não foi revelado pela transportadora.",
+        "Em declaração divulgada por um representante, a Wizz Air informou que suas equipes agiram de forma imediata para isolar os componentes afetados e bloquear novos acessos. A companhia assegurou que senhas e dados de cartões bancários não foram atingidos pela invasão, orientou os clientes a realizarem a troca de suas senhas por cautela e formalizou notificações às autoridades competentes."
+      ]
+    },
+    {
+      "titulo": "Pressão sobre a cadeia da aviação",
+      "paragrafos": [
+        "As violações recentes na Europa evidenciam a vulnerabilidade de sistemas de parceiros terceirizados na cadeia de suprimentos da aviação comercial. Em outubro, um comprometimento nos sistemas da fornecedora espanhola de reservas Amadeus já havia exposto dados relativos a cerca de 92 mil passageiros da Japan Airlines e 53 mil reservas da Cathay Pacific, atingindo ainda a sul-coreana Asiana Airlines.",
+        "As investidas contra as companhias ocorrem em um cenário de advertências globais sobre a sofisticação do cibercrime, impulsionada pelo uso de ferramentas de inteligência artificial. No mesmo período, invasões cibernéticas levaram o estado de Maryland a declarar emergência devido a paralisações de serviços públicos nos Estados Unidos, enquanto sistemas governamentais no Canadá, na Grécia e na União Europeia também registraram ofensivas digitais recentes."
+      ]
+    }
+  ],
+  "porQueImporta": "Os recentes vazamentos ilustram como a segurança cibernética de grandes corporações é diretamente dependente da blindagem técnica de prestadores terceirizados. Para companhias e desenvolvedores de tecnologia que atuam no Brasil e no exterior, os episódios evidenciam a necessidade de auditorias contínuas e isolamento rigoroso na integração de plataformas de pagamentos e reservas parceiras. Para os usuários, mesmo quando números de cartões não são roubados, a exposição de e-mails, contatos e códigos de reserva amplia o risco de tentativas de fraude e golpes direcionados, tornando essencial a redefinição de senhas e a verificação redobrada de comunicações corporativas.",
+  "assuntosImagem": [
+    "Ryanair",
+    "Wizz Air",
+    "Jet2.com"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/AsMWZ9XquZvp7RMaiRiWBp1q2Dg=/3500x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/j/K/QAVjdnSOKGhyrAGvaj4Q/2018-08-10t075828z-613097498-rc1c45429890-rtrmadp-3-ryanair-unions-germany.jpg",
+    "largura": 3500,
+    "altura": 2343,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml",
+      "titulo": "Ataques hackers expõem dados de mais de 575 mil passageiros de companhias aéreas na Europa",
+      "publicadoEm": "2026-12-12T14:29:54.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/12/seguranca/virgin-atlantic-e-outras-tres-empresas-aereas-sofrem-ataques-digitais-que-expoem-mais-de-575-mil-passageiros",
+      "titulo": "Virgin Atlantic e outras três empresas aéreas sofrem ataques digitais que expõem mais de 575 mil passageiros",
+      "publicadoEm": "2026-12-12T16:34:26.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-12T17:06:55.376Z"
+  }
+}

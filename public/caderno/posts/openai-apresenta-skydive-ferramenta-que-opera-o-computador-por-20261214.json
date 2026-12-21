@@ -1,0 +1,98 @@
+{
+  "versao": 1,
+  "slug": "openai-apresenta-skydive-ferramenta-que-opera-o-computador-por-20261214",
+  "titulo": "OpenAI apresenta Skydive, ferramenta que opera o computador por comandos de voz e vídeo em tempo real",
+  "subtitulo": "Recurso integrado ao aplicativo do ChatGPT para macOS promete execução até 26 vezes mais rápida que iterações anteriores ao substituir capturas estáticas por transmissão contínua da tela.",
+  "resumo": "A OpenAI lançou o Skydive, recurso que assume o controle do computador a partir de comandos falados e escritos. A ferramenta transmite vídeo contínuo da área de trabalho e acelera tarefas operacionais no macOS, com limites de franquia semanal e controles de segurança.",
+  "categoria": "ia",
+  "tags": [
+    "openai",
+    "skydive",
+    "chatgpt",
+    "inteligencia artificial",
+    "agentes de ia",
+    "macos"
+  ],
+  "publicadoEm": "2026-12-15T01:04:38.222Z",
+  "atualizadoEm": "2026-12-15T01:04:38.222Z",
+  "tempoLeitura": 4,
+  "palavras": 686,
+  "pontosChave": [
+    "O Skydive opera a máquina por streaming contínuo da tela e voz, superando o antigo ciclo de capturas repetidas.",
+    "A ferramenta pode atingir respostas até 26 vezes mais rápidas no modo de maior desempenho em relação a modelos anteriores.",
+    "O recurso exige grande poder computacional e possui limites semanais de uso vinculados aos planos pagos.",
+    "A OpenAI afirma que vídeo e áudio em tempo real não são retidos, embora transcrições e registros possam ser armazenados por segurança."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A OpenAI anunciou o lançamento do Skydive, sua mais recente iniciativa voltada para agentes capazes de operar sistemas operacionais diretamente sob orientação do usuário. Integrada ao aplicativo desktop do ChatGPT para computadores Mac, a tecnologia permite que pessoas deleguem ações práticas no sistema operacional utilizando voz ou texto, enquanto acompanham a inteligência artificial manipular elementos gráficos, desenhar anotações e navegar entre programas em tempo real.",
+        "Diferente de versões experimentais anteriores, como o Operator lançado no início de 2025, o novo mecanismo altera a forma como o modelo de linguagem enxerga a máquina. Em vez de registrar sucessivas capturas de tela, aguardar a análise de cada imagem e decidir a próxima ação, o sistema estabelece um fluxo contínuo de vídeo do desktop em conjunto com um canal de áudio ininterrupto, acelerando drasticamente o tempo de resposta."
+      ]
+    },
+    {
+      "titulo": "Salto de velocidade e desempenho em tarefas digitais",
+      "paragrafos": [
+        "A taxa de resposta é apresentada como a principal evolução do Skydive. Em materiais promocionais gerais, a OpenAI mencionou uma performance superior a dez vezes a dos recursos prévios do ChatGPT; detalhamentos posteriores apontam que o tempo de resposta pode ser 17 vezes menor na configuração padrão e chegar a 26 vezes menor no modo mais veloz em comparação ao modelo Terra da companhia. Segundo integrantes da equipe técnica, no modo acelerado o agente pode executar até 300 cliques por minuto.",
+        "Em avaliações técnicas realizadas com o benchmark OSWorld 2.1, projetado para medir a capacidade de softwares inteligentes realizarem atividades em computadores convencionais, o Skydive concluiu tarefas em cerca de dois minutos, diante dos 11 minutos demandados pela versão anterior, mantendo patamares semelhantes de precisão. O usuário também tem a opção de calibrar a velocidade do cursor na tela, facilitando o acompanhamento dos cliques caso prefira conferir cada etapa com atenção."
+      ]
+    },
+    {
+      "titulo": "Disponibilidade restrita e alto custo computacional",
+      "paragrafos": [
+        "Nesta fase inicial, a ferramenta está liberada no aplicativo para macOS para assinantes dos planos Pro situados fora do Espaço Econômico Europeu, da Suíça e do Reino Unido, além de clientes corporativos do pacote Business Premium globalmente. A empresa já comunicou que planeja expandir o suporte para o sistema operacional Windows e para as regiões europeias restritas.",
+        "A intensidade do processamento em tempo real impõe restrições severas de consumo, atreladas às franquias dos planos já existentes. Um usuário do plano Pro de 100 dólares mensais dispõe de até 5 horas semanais caso dedique toda a cota ao Skydive, enquanto o nível Pro 200 permite 10 horas. No plano Pro 500, são autorizadas 25 horas na velocidade padrão ou apenas 2,7 horas caso se ative a modalidade Fastest. Usuários do Business Premium contam com um limite de até 5 horas semanais."
+      ]
+    },
+    {
+      "titulo": "Camadas de segurança, privacidade e acessibilidade",
+      "paragrafos": [
+        "Para contornar preocupações comuns a ferramentas que observam telas alheias, a desenvolvedora garantiu que transmissões em vídeo, imagens e captações diretas de microfone não são salvas nem retidas em seus servidores. No entanto, o sistema pode reter transcrições textuais das instruções, resumos do conteúdo visto e registros de ações em situações sinalizadas pelos protocolos de segurança.",
+        "A arquitetura conta com filtros que examinam ativações internas do modelo para barrar comportamentos indevidos antes da execução final. Intervenções mais sensíveis, como apagar arquivos permanentemente ou expedir mensagens, exigem confirmação humana direta antes de serem concluídas. O operador pode cessar qualquer ação apertando a tecla Esc duas vezes, clicando no botão de pausa na tela ou por atalho de teclado.",
+        "Além do ganho de produtividade em tarefas de rotina, a ferramenta demonstrou relevância em acessibilidade. Durante testes, pessoas com limitações motoras severas, como os atores e escritores Danny Kurtzman e Steve Way, diagnosticados com distrofia muscular, conseguiram utilizar comandos falados para operar softwares complexos de edição de vídeo, ilustrando o potencial inclusivo da operação por voz."
+      ]
+    }
+  ],
+  "porQueImporta": "Para organizações e profissionais, o Skydive marca uma transição relevante dos agentes restritos a linhas de comando ou navegadores isolados para operadores gerais de interface gráfica. O avanço em velocidade aproxima a tecnologia de um assistente de desktop viável, inclusive para profissionais que necessitam de recursos de acessibilidade motora. Contudo, o consumo elevado de limites semanais e a dependência de plataformas proprietárias indicam que a novidade ainda atua em rajadas curtas de trabalho e demanda planejamento prévio das equipes antes de ser inserida em processos corporativos diários.",
+  "assuntosImagem": [
+    "OpenAI",
+    "ChatGPT",
+    "macOS"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5316578.jpg?imageId=5316578&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/15/pack-a-parachute-openai-skydive-aims-to-get-you-jumping-into-agentic-pc-ops/5316574",
+      "titulo": "Pack a parachute: OpenAI Skydive aims to get you jumping into agentic PC ops",
+      "publicadoEm": "2026-12-15T00:02:29.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/14/voce-fala-a-ia-faz-openai-lanca-ferramenta-que-controla-o-computador-por-voz-e-promete-ser-26-vezes-mais-rapida-que-o-chatgpt.ghtml",
+      "titulo": "Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT",
+      "publicadoEm": "2026-12-14T20:23:24.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use",
+      "titulo": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+      "publicadoEm": "2026-12-14T19:38:11.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-15T01:04:38.222Z"
+  }
+}

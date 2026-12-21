@@ -1,0 +1,96 @@
+{
+  "versao": 1,
+  "slug": "eua-ampliam-acusacao-de-contrabando-bilionario-de-chips-da-nvidia-20261208",
+  "titulo": "EUA ampliam acusação de contrabando bilionário de chips da Nvidia para a China",
+  "subtitulo": "Departamento de Justiça inclui novo empresário em processo que envolve cofundador da Supermicro e desvio de servidores com GPUs de ponta para a Megaspeed.",
+  "resumo": "Promotores dos Estados Unidos incluíram um novo réu no caso sobre o desvio de aproximadamente 2,5 bilhões de dólares em servidores equipados com chips da Nvidia para a China, intensificando a crise que envolve fornecedores e a empresa de Cingapura Megaspeed.",
+  "categoria": "hardware",
+  "tags": [
+    "nvidia",
+    "supermicro",
+    "hardware",
+    "inteligencia artificial",
+    "estados unidos",
+    "chips"
+  ],
+  "publicadoEm": "2026-12-08T23:04:57.616Z",
+  "atualizadoEm": "2026-12-08T23:04:57.616Z",
+  "tempoLeitura": 3,
+  "palavras": 588,
+  "pontosChave": [
+    "Departamento de Justiça dos EUA adicionou o empresário Shuwei 'Sam' Shao à acusação de desvio de chips para a China.",
+    "O esquema envolveu a compra de cerca de 2,5 bilhões de dólares em servidores com GPUs Nvidia B200 e H200.",
+    "O cofundador da Supermicro Wally Liaw e o ex-gerente Steven Chang também figuram como réus sob a lei de exportações norte-americana.",
+    "A empresa cingapuriana Megaspeed esteve no centro de recentes turbulências na liderança da Nvidia perante o Congresso dos EUA."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O Departamento de Justiça dos Estados Unidos (DoJ) tornou pública uma acusação revisada que amplia o processo contra a rede acusada de contrabandear servidores de inteligência artificial equipados com aceleradores gráficos da Nvidia para a China. O novo documento formaliza acusações contra o empresário de nacionalidade chinesa Shuwei 'Sam' Shao, que teria atuado em nome da empresa Megaspeed, baseada em Cingapura, para viabilizar as remessas ilícitas.",
+        "Shao é apontado como colaborador direto de Yih-Shyan 'Wally' Liaw, cofundador da fabricante de hardware Supermicro, e de Ruei-Tsang 'Steven' Chang, ex-gerente-geral da filial da fabricante em Taiwan. A apuração federal sustenta que o trio montou uma operação para burlar restrições de controle de exportação impostas por Washington, movimentando servidores de altíssimo desempenho tecnológico."
+      ]
+    },
+    {
+      "titulo": "Escala bilionária e acusações criminais",
+      "paragrafos": [
+        "Segundo os promotores em Nova York, os equipamentos envolvidos no plano totalizam aproximadamente 2,5 bilhões de dólares em servidores corporativos, incluindo os modelos H200 e B200 da Nvidia, concebidos para cargas intensivas de computação e inteligência artificial. A acusação aponta que as máquinas foram adquiridas com o objetivo deliberado de revenda para a Megaspeed e outros clientes no território chinês, incluindo organizações com supostas ligações militares.",
+        "Com a nova denúncia, Shao, Liaw e Chang enfrentam acusações formais de conspiração para violar a Lei de Reforma do Controle de Exportações (ECRA), contrabando de mercadorias para fora dos Estados Unidos e fraude contra o governo norte-americano. Caso sejam condenados em todas as acusações, os réus podem enfrentar penas de até 30 anos de prisão. Liaw foi detido pelas autoridades, enquanto Shao e Chang continuam foragidos. Um quarto indivíduo ligado à fabricante, Ting-Wei Sun, já havia sido indiciado anteriormente e se declarou culpado."
+      ]
+    },
+    {
+      "titulo": "Burla aos bloqueios internos das fornecedoras",
+      "paragrafos": [
+        "As investigações apontam que o plano teve início em 2025, logo após a Supermicro e a Nvidia estabelecerem medidas restritivas e bloqueios de conformidade contra a Megaspeed no final de fevereiro daquele ano. Apesar dos alertas e das regras de controle interno, Liaw e Shao continuaram se comunicando ao longo dos meses para viabilizar os pedidos dos servidores junto a fabricantes dos Estados Unidos.",
+        "O DoJ destacou comunicações em que Liaw indagava sobre a liderança da Megaspeed e mencionava artigos jornalísticos que investigavam a operação. Em comunicado à imprensa, a Nvidia afirmou que está colaborando plenamente com as autoridades policiais e o governo norte-americano na investigação. A empresa ressaltou que as acusações judiciais recaem sobre intermediários comerciais externos e não imputam crimes aos executivos da fabricante de chips."
+      ]
+    },
+    {
+      "titulo": "Turbulência corporativa e escrutínio político",
+      "paragrafos": [
+        "A divulgação das novas acusações aprofunda a pressão política em torno da Megaspeed, entidade envolvida em polêmicas recentes com o presidente-executivo da Nvidia, Jensen Huang. O executivo chegou a renunciar temporariamente ao comando da companhia no mês anterior em decorrência de relações pessoais que envolviam uma ex-executiva da Megaspeed, antes de ser reconduzido ao cargo pelo conselho de administração.",
+        "Em depoimento recente ao Congresso norte-americano, Huang reconheceu a possibilidade teórica de desvio de componentes no mercado internacional, embora tenha declarado acreditar que a Megaspeed não tenha desviado peças para a China. O avanço do processo criminal em Nova York reforça as preocupações parlamentares em Washington a respeito do alcance e da eficácia das barreiras comerciais impostas a tecnologias avançadas."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso reforça o cerco regulatório internacional sobre a cadeia de suprimentos de servidores e semicondutores avançados para inteligência artificial. Para as empresas e desenvolvedores no Brasil que dependem de infraestrutura de computação de ponta baseada em plataformas de hardware importadas, o aperto no controle de exportações e a fiscalização mais rígida sobre intermediários globais podem gerar maior burocracia de conformidade e prazos mais extensos de aquisição de equipamentos de processamento.",
+  "assuntosImagem": [
+    "Nvidia",
+    "Supermicro"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5315404.jpg?imageId=5315404&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388",
+      "titulo": "DoJ adds Megaspeed associate to Supermicro chip smuggling case",
+      "publicadoEm": "2026-12-08T20:11:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "titulo": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+      "publicadoEm": "2026-12-08T19:40:46.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed",
+      "titulo": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+      "publicadoEm": "2026-12-08T17:00:38.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-08T23:04:57.616Z"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "openai-lanca-skydive-no-windows-e-permite-controlar-o-computador-por-20261219",
+  "titulo": "OpenAI lança Skydive no Windows e permite controlar o computador por voz e texto",
+  "subtitulo": "Recurso que opera a área de trabalho chega ao sistema da Microsoft e ganha período de testes para assinantes dos planos mais acessíveis da OpenAI.",
+  "resumo": "A OpenAI disponibilizou o Skydive no aplicativo do ChatGPT para Windows. A ferramenta permite que a inteligência artificial execute ações no sistema operacional por voz ou digitação, com transmissão de vídeo da tela em tempo real e período promocional para usuários do plano Plus.",
+  "categoria": "ia",
+  "tags": [
+    "openai",
+    "chatgpt",
+    "skydive",
+    "windows",
+    "inteligência artificial",
+    "produtividade"
+  ],
+  "publicadoEm": "2026-12-19T13:08:11.774Z",
+  "atualizadoEm": "2026-12-19T13:08:11.774Z",
+  "tempoLeitura": 4,
+  "palavras": 639,
+  "pontosChave": [
+    "Skydive chega ao aplicativo de desktop do ChatGPT para Windows após estrear no macOS.",
+    "Ferramenta utiliza transmissão contínua de vídeo para movimentar cursor, clicar e preencher formulários.",
+    "OpenAI afirma que o recurso opera até 26 vezes mais rápido em relação ao modelo anterior de controle.",
+    "Assinantes dos planos Plus e Business Standard recebem uma hora semanal gratuita de teste até janeiro."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A OpenAI expandiu o alcance do Skydive, seu modo de controle de computadores por inteligência artificial, disponibilizando a função no aplicativo de desktop do ChatGPT para Windows. O recurso, que havia sido lançado dias antes para os usuários de macOS, permite que o assistente virtual assuma o controle direto do sistema operacional para cumprir tarefas instruídas por fala ou texto.",
+        "Junto com a estreia na plataforma da Microsoft, a desenvolvedora flexibilizou o acesso à tecnologia. Originalmente restrito às modalidades Pro, cuja mensalidade parte de US$ 100, e Business Premium, o Skydive passa a contar com um período experimental para os assinantes do ChatGPT Plus, de US$ 20 mensais, e do plano Business Standard. Esses usuários poderão utilizar o mecanismo por até uma hora semanal sem custo adicional até o dia 2 de janeiro de 2027, com restrições regionais que deixam de fora residentes do Espaço Econômico Europeu, Reino Unido e Suíça."
+      ]
+    },
+    {
+      "titulo": "Operação por vídeo contínuo e navegação na tela",
+      "paragrafos": [
+        "A proposta do Skydive consiste em traduzir pedidos feitos em linguagem natural em ações práticas na interface do computador. A inteligência artificial consegue interagir com aplicativos abertos, ajustar configurações do sistema, navegar por páginas na web e realizar alterações em documentos. O usuário pode iniciar o diálogo por voz e enviar complementos digitados durante a mesma tarefa, alternando entre as duas modalidades conforme a conveniência.",
+        "Para possibilitar essa dinâmica, a arquitetura da ferramenta foi modificada em relação às versões prévias de automação do ChatGPT. Em vez de depender de capturas de tela sequenciais e isoladas, o Skydive emprega um fluxo de vídeo ininterrupto da área de trabalho. Isso permite ao modelo acompanhar visualmente o que acontece na tela enquanto movimenta o cursor do mouse, clica em botões e digita campos de texto. O sistema também é capaz de desenhar marcações e guias gráficas temporárias diretamente na tela para orientar o operador humano sobre onde clicar."
+      ]
+    },
+    {
+      "titulo": "Ganhos de velocidade nos testes de automação",
+      "paragrafos": [
+        "A OpenAI divulgou que a nova estrutura técnica trouxe avanços substanciais de desempenho. De acordo com a empresa, a resposta do Skydive chega a ser até 17 vezes mais veloz na configuração básica e até 26 vezes mais rápida no modo de alto rendimento quando comparada à tecnologia anterior de controle de tela da companhia.",
+        "Em avaliações internas realizadas com a referência OSWorld 2.1, teste voltado a medir a eficiência de agentes digitais em programas de desktop, a ferramenta completou tarefas em cerca de dois minutos, diante dos 11 minutos exigidos pelo método antecedente. A empresa destacou que o ganho substancial no tempo de conclusão foi alcançado mantendo níveis de precisão similares, embora os dados venham apenas de testes próprios e não de análises comparativas independentes."
+      ]
+    },
+    {
+      "titulo": "Controles de segurança e tratamento de dados",
+      "paragrafos": [
+        "A utilização do recurso exige que o usuário conceda autorização explícita para o monitoramento da tela e a captação de áudio pelo microfone. Qualquer ação em andamento pode ser interrompida manualmente a qualquer instante. A desenvolvedora sustenta que não guarda imagens, gravações de vídeo ou arquivos de voz capturados durante as sessões comuns de trabalho.",
+        "No entanto, registros de texto, resumos contextuais do conteúdo exibido e o histórico de etapas executadas pelo agente podem ser preservados caso os mecanismos de proteção da OpenAI identifiquem sinais de risco. A plataforma conta ainda com travas automáticas para vetar operações potencialmente perigosas e solicita confirmação explícita antes de efetivar comandos críticos, como a exclusão irreversível de pastas ou o disparo de mensagens, mitigando riscos de falhas ou instruções maliciosas encontradas em páginas visitadas pelo agente."
+      ]
+    }
+  ],
+  "porQueImporta": "A chegada do controle autônomo ao Windows aproxima agentes de inteligência artificial da rotina de milhões de profissionais e empresas no Brasil que utilizam o sistema da Microsoft para fluxos operacionais diários. A possibilidade de delegar procedimentos burocráticos e repetitivos diretamente na tela por comandos em linguagem natural sinaliza um novo patamar de produtividade, embora exija das equipes atenção rigorosa quanto à privacidade de informações corporativas e à supervisão constante das tarefas executadas pelo software.",
+  "assuntosImagem": [
+    "ChatGPT",
+    "OpenAI",
+    "Microsoft Windows"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+      "titulo": "ChatGPT’s Skydive voice control is now on Windows",
+      "publicadoEm": "2026-12-18T23:04:08.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/18/inteligencia-artificial/skydive-chega-ao-windows-e-permite-controlar-o-computador-falando-com-o-chatgpt",
+      "titulo": "Skydive chega ao Windows e permite controlar o computador falando com o ChatGPT",
+      "publicadoEm": "2026-12-19T01:58:31.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-19T13:08:11.774Z"
+  }
+}

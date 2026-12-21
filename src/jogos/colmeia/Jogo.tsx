@@ -7,6 +7,7 @@ import { REGRAS, avaliarTentativa, indiceDoConteudo, resumoDaPartida, type Conte
 import { META } from './meta.js';
 import { comFechamentoDeOntem, guardarDia } from './fechar-ontem.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import {
   acrescentarLetra, achadasEmOrdem, apagarUltima, ehVitoria, embaralharFora, letrasDaPalavra, letrasDeFora, lerTecla,
   listaDoFim, progressoDoNivel, textoDaFalta,
@@ -298,6 +299,7 @@ export default function Jogo() {
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={ehVitoria}
       linhasCompartilhar={({ conteudo, estado }) => linhasDoCompartilhar({ conteudo, estado })}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={(acao, { conteudo, estado, jogadas }) => textoDaAcao(acao, { conteudo, estado, jogadas })}
       rotuloDaFatia={(codigo) => rotuloDaFatia(codigo)}
       creditos={<div className="ddo-dica"><Creditos /></div>}

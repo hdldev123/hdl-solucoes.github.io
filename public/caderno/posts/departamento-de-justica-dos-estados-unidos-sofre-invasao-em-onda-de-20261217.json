@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "departamento-de-justica-dos-estados-unidos-sofre-invasao-em-onda-de-20261217",
+  "titulo": "Departamento de Justiça dos Estados Unidos sofre invasão em onda de ataques com inteligência artificial",
+  "subtitulo": "Falha em servidores Microsoft IIS foi explorada por ferramentas autônomas, comprometendo sistema de emergência e dados de funcionários federais",
+  "resumo": "O Departamento de Justiça dos Estados Unidos confirmou uma invasão cibernética em um sistema legado de emergência, parte de uma onda mais ampla de ataques impulsionados por inteligência artificial que exploram uma vulnerabilidade crítica em servidores Microsoft IIS.",
+  "categoria": "seguranca",
+  "tags": [
+    "seguranca",
+    "inteligencia artificial",
+    "vulnerabilidade",
+    "microsoft",
+    "governo"
+  ],
+  "publicadoEm": "2026-12-17T17:05:34.990Z",
+  "atualizadoEm": "2026-12-17T17:05:34.990Z",
+  "tempoLeitura": 2,
+  "palavras": 373,
+  "pontosChave": [
+    "Sistema de emergência do Departamento de Justiça dos Estados Unidos foi alvo de invasão cibernética.",
+    "Ataque explorou a vulnerabilidade NemesIIS em aplicativos ASP.NET legados.",
+    "Pesquisadores descobriram registros de ataques gerados por estruturas ofensivas de inteligência artificial.",
+    "Autoridades investigam vazamento de números de telefone e mensagens de pessoal de aplicação da lei."
+  ],
+  "secoes": [
+    {
+      "titulo": "Invasão ao sistema de emergência",
+      "paragrafos": [
+        "O Departamento de Justiça dos Estados Unidos confirmou que investiga um ataque cibernético direcionado a um sistema de notificações de emergência utilizado para alertar funcionários da pasta. A intrusão veio à tona após pesquisadores de segurança cibernética descobrirem que os invasores deixaram acidentalmente expostos na internet os registros de suas próprias atividades.",
+        "De acordo com as informações divulgadas, a falha explorada faz parte de uma série de incidentes recentes que atingiram órgãos governamentais norte-americanos. O órgão afetado tratava-se de um sistema legado que já estava em processo de desativação, o qual foi imediatamente desconectado da rede após a descoberta da invasão."
+      ]
+    },
+    {
+      "titulo": "Uso de ferramentas autônomas de inteligência artificial",
+      "paragrafos": [
+        "A descoberta da brecha foi realizada inicialmente pela empresa de segurança Gambit Security, cujos achados apontam para o uso de estruturas de testes de penetração baseadas em inteligência artificial, conhecidas como Artex. Os invasores teriam utilizado modelos de inteligência artificial para mapear falhas e identificar alvos adicionais com maior velocidade e automação.",
+        "Especialistas em tecnologia e empresas do setor apontam que, embora as técnicas de exploração utilizem vetores conhecidos, o emprego de agentes de inteligência artificial acelera significativamente a descoberta de vulnerabilidades e a execução de atividades pós-comprometimento, dificultando a resposta rápida das equipes de defesa."
+      ]
+    },
+    {
+      "titulo": "Vulnerabilidade e impacto em órgãos públicos",
+      "paragrafos": [
+        "O vetor central por trás da onda de ataques é a vulnerabilidade catalogada como CVE-2026-142748, conhecida como NemesIIS, que afeta aplicações ASP.NET clássicas executadas no servidor web Internet Information Services da Microsoft. A Microsoft liberou correções de segurança, mas diversos grupos maliciosos aproveitaram a falha em larga escala antes que todas as organizações pudessem aplicar os patches.",
+        "Registros de atacantes analisados por empresas de cibersegurança revelam que dezenas de entidades governamentais federais, estaduais e municipais nos Estados Unidos foram visadas ou comprometidas no mesmo período. Há indícios de que dados confidenciais, incluindo números de telefone e comunicações de texto de agentes federais, tenham sido copiados durante a invasão ao Departamento de Justiça."
+      ]
+    }
+  ],
+  "porQueImporta": "O incidente evidencia como a automação por inteligência artificial e o uso de agentes ofensivos aceleram a exploração de vulnerabilidades em sistemas corporativos e governamentais. Para empresas e desenvolvedores no Brasil, o caso reforça a urgência na aplicação imediata de correções de segurança em servidores legados e a necessidade de monitoramento contínuo contra ataques automatizados que não dão margem de tempo para respostas manuais.",
+  "assuntosImagem": [
+    "United States Department of Justice",
+    "Internet Information Services",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5317293.jpg?imageId=5317293&x=0&y=8.61&cropw=100&croph=71.67&panox=0&panoy=8.61&panow=100&panoh=71.67&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/security/2026/12/17/us-justice-department-caught-up-in-ai-powered-nemesiis-hacking-spree/5317290",
+      "titulo": "US Justice Department caught up in AI-powered NemesIIS hacking spree",
+      "publicadoEm": "2026-12-17T15:34:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave",
+      "titulo": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "publicadoEm": "2026-12-17T01:34:34.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack",
+      "titulo": "The Justice Department was targeted in an AI-powered cyberattack",
+      "publicadoEm": "2026-12-17T01:39:32.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-17T17:05:34.990Z"
+  }
+}

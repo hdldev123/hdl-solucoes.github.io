@@ -1,8 +1,3578 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-07T18:04:47.532Z",
-  "proximaAtualizacao": "2026-12-07T22:05:00.000Z",
+  "atualizadoEm": "2026-12-20T21:05:11.466Z",
+  "proximaAtualizacao": "2026-12-21T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "redoctane-tenta-reviver-jogos-musicais-com-stage-tour-e-perifericos-20261220",
+      "titulo": "RedOctane tenta reviver jogos musicais com Stage Tour e periféricos de alta fidelidade",
+      "subtitulo": "Nova aposta traz instrumentos licenciados de alto custo e catálogo variado, mas enfrenta críticas pela perda de ambientação e mapeamento de faixas.",
+      "resumo": "A RedOctane busca recuperar o sucesso dos jogos de ritmo com Stage Tour, investindo em instrumentos plásticos de qualidade e repertório eclético. O título, no entanto, divide opiniões quanto à sua atmosfera visual e adaptações nas partituras virtuais.",
+      "categoria": "hardware",
+      "tags": [
+        "jogos",
+        "hardware",
+        "redoctane",
+        "periféricos",
+        "música"
+      ],
+      "publicadoEm": "2026-12-20T21:05:11.466Z",
+      "tempoLeitura": 3,
+      "destaque": 4.94,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/bf64599acb8afb8b91adf87a20b31dae1392a6ea/1607_266_1449_1159/master/1449.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctcmV2aWV3LTIucG5n&enable=upscale&s=c9fd4e8394245e38d48c29e2f9f24fd1",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/20/stage-tour-rhythm-game-redoctane-review"
+        }
+      ],
+      "chave": [
+        "stage",
+        "tour",
+        "review",
+        "guitar",
+        "hero",
+        "revival",
+        "hits",
+        "bum",
+        "note"
+      ],
+      "entidades": [
+        "tour",
+        "guitar",
+        "hero",
+        "redoctane",
+        "stage"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/dec/20/stage-tour-rhythm-game-redoctane-review"
+      ]
+    },
+    {
+      "slug": "a-onda-de-relatorios-gerados-por-inteligencia-artificial-desafia-a-20261220",
+      "titulo": "A onda de relatórios gerados por inteligência artificial desafia a segurança de softwares",
+      "subtitulo": "Manutentores de sistemas enfrentam um volume sem precedentes de vulnerabilidades reais e falsas com a ajuda da IA",
+      "resumo": "O uso de inteligência artificial na geração de relatórios de vulnerabilidades mudou o cenário da cibersegurança, trazendo um dilúvio de falhas reais e falsas que sobrecarregam desenvolvedores e mantenedores.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "inteligência artificial",
+        "bug bounty",
+        "software livre"
+      ],
+      "publicadoEm": "2026-12-20T17:06:51.381Z",
+      "tempoLeitura": 3,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/82a7df93003efe65c8d2c6044b2c4d64bb620cc6/508_0_4770_3818/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters"
+        }
+      ],
+      "chave": [
+        "ai",
+        "upends",
+        "cybersecurity",
+        "bug",
+        "bounty",
+        "hunters",
+        "navigate",
+        "rapidly",
+        "changing",
+        "industry"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters"
+      ]
+    },
+    {
+      "slug": "el-nino-recorde-e-padroes-atmosfericos-explicam-picos-historicos-de-20261220",
+      "titulo": "El Niño recorde e padrões atmosféricos explicam picos históricos de temperatura em 2026",
+      "subtitulo": "Combinação de fenômeno oceânico intenso, perda de cobertura de neve e aquecimento de base levou o planeta a marcas inéditas no ano, reacendendo alertas sobre metas climáticas globais.",
+      "resumo": "Dados climáticos de 2026 apontam influência combinada de um El Niño histórico e anomalias atmosféricas no Ártico, que elevaram temporariamente o aquecimento global acima de 2 °C em novembro, reforçando os riscos de eventos extremos.",
+      "categoria": "ciencia",
+      "tags": [
+        "mudanças climáticas",
+        "el niño",
+        "aquecimento global",
+        "meteorologia"
+      ],
+      "publicadoEm": "2026-12-20T13:06:03.335Z",
+      "tempoLeitura": 4,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2299705386-2560x1440.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer"
+        }
+      ],
+      "chave": [
+        "drove",
+        "2026",
+        "extraordinary",
+        "heat",
+        "storms",
+        "el",
+        "nino",
+        "only",
+        "part",
+        "answer"
+      ],
+      "entidades": [
+        "el",
+        "nino"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer"
+      ]
+    },
+    {
+      "slug": "uso-de-inteligencia-artificial-em-grandes-jogos-gera-debate-na-20261220",
+      "titulo": "Uso de inteligência artificial em grandes jogos gera debate na indústria",
+      "subtitulo": "Declarações de executivos da Epic Games sobre o desenvolvimento acelerado de mundos abertos reacendem discussões sobre os limites da automação criativa.",
+      "resumo": "Executivos da Epic Games defendem que a inteligência artificial pode permitir que equipes reduzidas construam grandes jogos de mundo aberto em meses, mas profissionais do setor apontam que a complexidade e a sensibilidade humana continuam insubstituíveis.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "epic games",
+        "desenvolvimento de jogos",
+        "unreal engine",
+        "indústria de jogos"
+      ],
+      "publicadoEm": "2026-12-20T09:05:45.925Z",
+      "tempoLeitura": 3,
+      "destaque": 6.72,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
+        }
+      ],
+      "chave": [
+        "gta",
+        "vi",
+        "course",
+        "ai",
+        "make",
+        "chegou",
+        "aproveite",
+        "melhores",
+        "ofertas",
+        "jogos",
+        "xbox",
+        "agora"
+      ],
+      "entidades": [
+        "gta",
+        "vi",
+        "xbox"
+      ],
+      "urls": [
+        "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+        "https://olhardigital.com.br/2026/12/19/reviews/gta-vi-chegou-aproveite-as-melhores-ofertas-de-jogos-xbox-agora"
+      ]
+    },
+    {
+      "slug": "samsung-reorganiza-linha-de-smartwatches-e-mantem-relogios-classicos-20261219",
+      "titulo": "Samsung reorganiza linha de smartwatches e mantém relógios clássicos no radar",
+      "subtitulo": "Ausência de uma nova geração Classic em 2026 faz modelo anterior disputar espaço com lançamentos recentes no mercado",
+      "resumo": "Com o avanço da série Ultra e a chegada da geração Watch 9, o Galaxy Watch 8 Classic segue atraindo usuários que priorizam a coroa giratória física e recursos de conectividade móvel frente aos modelos mais novos.",
+      "categoria": "hardware",
+      "tags": [
+        "samsung",
+        "smartwatch",
+        "wearables",
+        "tecnologia",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-20T01:10:03.172Z",
+      "tempoLeitura": 4,
+      "destaque": 8.39,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/4-useful-tricks-to-get-the-most-out-of-your-samsung-galaxy-watchs-quick-button/l-intro-1796921709.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup"
+        }
+      ],
+      "chave": [
+        "galaxy",
+        "watch",
+        "useful",
+        "tricks",
+        "get",
+        "samsung",
+        "quick",
+        "button",
+        "ainda",
+        "vale",
+        "pena",
+        "comprar",
+        "classic",
+        "2026",
+        "veja",
+        "quanto",
+        "pagar"
+      ],
+      "entidades": [
+        "samsung",
+        "galaxy",
+        "watch",
+        "classic",
+        "veja"
+      ],
+      "urls": [
+        "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar",
+        "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup"
+      ]
+    },
+    {
+      "slug": "fabricantes-de-tv-sao-flagradas-com-referencias-a-site-de-testes-em-20261219",
+      "titulo": "Fabricantes de TV são flagradas com referências a site de testes em firmware",
+      "subtitulo": "Investigação do portal Rtings revelou códigos que detectavam testes específicos em modelos da LG para melhorar desempenho sintético sem replicar ganho no conteúdo real.",
+      "resumo": "Uma investigação técnica realizada pelo Rtings descobriu menções diretas aos seus testes no código de televisores de marcas como LG, Samsung, TCL e Hisense. Modelos da LG continham algoritmos para burlar medições de movimento e balanço de branco, problema corrigido posteriormente pela fabricante.",
+      "categoria": "hardware",
+      "tags": [
+        "tvs",
+        "lg",
+        "samsung",
+        "rtings",
+        "firmware",
+        "smart tv"
+      ],
+      "publicadoEm": "2026-12-19T21:04:47.188Z",
+      "tempoLeitura": 3,
+      "destaque": 8.94,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/rtings-firmware-featured.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/tv/lg-e-acusada-de-fazer-tv-trapacear-em-testes-rivais-tambem-foram-citadas"
+        }
+      ],
+      "chave": [
+        "lg",
+        "tv",
+        "sure",
+        "looks",
+        "like",
+        "tried",
+        "cheat",
+        "benchmarks",
+        "earlier",
+        "year",
+        "acusada",
+        "fazer",
+        "trapacear",
+        "testes",
+        "rivais",
+        "foram",
+        "citadas"
+      ],
+      "entidades": [
+        "lg",
+        "tv"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware",
+        "https://canaltech.com.br/tv/lg-e-acusada-de-fazer-tv-trapacear-em-testes-rivais-tambem-foram-citadas"
+      ]
+    },
+    {
+      "slug": "pesquisador-do-google-deepmind-renuncia-e-alerta-para-risco-de-20261219",
+      "titulo": "Pesquisador do Google DeepMind renuncia e alerta para risco de Chernobyl da inteligência artificial",
+      "subtitulo": "Neel Nanda deixou a liderança da equipe de interpretabilidade para atuar na avaliação de riscos, alertando que a velocidade do setor pode superar mecanismos de segurança.",
+      "resumo": "Neel Nanda deixou o Google DeepMind alertando que o avanço acelerado da inteligência artificial pode provocar um grave acidente no setor. O especialista em interpretabilidade defende um ritmo mais controlado de lançamentos e assumiu um cargo na organização sem fins lucrativos Metr.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google deepmind",
+        "segurança",
+        "agentes de ia",
+        "metr"
+      ],
+      "publicadoEm": "2026-12-19T17:05:08.110Z",
+      "tempoLeitura": 4,
+      "destaque": 9.79,
+      "imagem": {
+        "url": "https://media.guim.co.uk/fdf5bbe4cc6fe819c0f9b399a501a2411cc3c174/238_0_3781_3024/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/19/inteligencia-artificial/pesquisador-do-google-deixa-empresa-e-alerta-para-risco-de-um-chernobyl-da-ia"
+        }
+      ],
+      "chave": [
+        "google",
+        "chernobyl",
+        "leading",
+        "ai",
+        "researcher",
+        "resigns",
+        "warning",
+        "calling",
+        "slowdown",
+        "pesquisador",
+        "deixa",
+        "empresa",
+        "alerta",
+        "risco",
+        "ia"
+      ],
+      "entidades": [
+        "google",
+        "chernobyl",
+        "deepmind"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+        "https://olhardigital.com.br/2026/12/19/inteligencia-artificial/pesquisador-do-google-deixa-empresa-e-alerta-para-risco-de-um-chernobyl-da-ia"
+      ]
+    },
+    {
+      "slug": "openai-lanca-skydive-no-windows-e-permite-controlar-o-computador-por-20261219",
+      "titulo": "OpenAI lança Skydive no Windows e permite controlar o computador por voz e texto",
+      "subtitulo": "Recurso que opera a área de trabalho chega ao sistema da Microsoft e ganha período de testes para assinantes dos planos mais acessíveis da OpenAI.",
+      "resumo": "A OpenAI disponibilizou o Skydive no aplicativo do ChatGPT para Windows. A ferramenta permite que a inteligência artificial execute ações no sistema operacional por voz ou digitação, com transmissão de vídeo da tela em tempo real e período promocional para usuários do plano Plus.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "skydive",
+        "windows",
+        "inteligência artificial",
+        "produtividade"
+      ],
+      "publicadoEm": "2026-12-19T13:08:11.774Z",
+      "tempoLeitura": 4,
+      "destaque": 7.34,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/18/inteligencia-artificial/skydive-chega-ao-windows-e-permite-controlar-o-computador-falando-com-o-chatgpt"
+        }
+      ],
+      "chave": [
+        "chatgpt",
+        "skydive",
+        "windows",
+        "voice",
+        "control",
+        "chega",
+        "permite",
+        "controlar",
+        "computador",
+        "falando"
+      ],
+      "entidades": [
+        "chatgpt",
+        "skydive",
+        "windows",
+        "openai"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+        "https://olhardigital.com.br/2026/12/18/inteligencia-artificial/skydive-chega-ao-windows-e-permite-controlar-o-computador-falando-com-o-chatgpt"
+      ]
+    },
+    {
+      "slug": "openai-adiciona-analise-de-video-em-tempo-real-ao-chatgpt-e-leva-20261219",
+      "titulo": "OpenAI adiciona análise de vídeo em tempo real ao ChatGPT e leva agentes inteligentes ao Apple Watch",
+      "subtitulo": "Novas atualizações introduzem o modelo GPT-Live-1.2 com suporte a câmera e compartilhamento de tela, além da chegada dos assistentes Dots aos relógios inteligentes.",
+      "resumo": "A OpenAI atualizou o ChatGPT com o modelo GPT-Live-1.2, permitindo transmissão de vídeo em tempo real e leitura de telas pelo celular, além de estrear seu primeiro aplicativo para o Apple Watch focado nos agentes Dots.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "inteligencia artificial",
+        "apple watch",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-19T09:05:34.823Z",
+      "tempoLeitura": 4,
+      "destaque": 6.44,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/chatgpt-on-the-apple-watch-gives-you-access-to-its-dots-personal-agents/l-intro-1797584365.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents"
+        }
+      ],
+      "chave": [
+        "openai",
+        "chatgpt",
+        "adds",
+        "live",
+        "video",
+        "chat",
+        "apple",
+        "watch",
+        "gives",
+        "access",
+        "dots",
+        "personal",
+        "agents"
+      ],
+      "entidades": [
+        "openai",
+        "chatgpt",
+        "apple",
+        "watch",
+        "dots"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt",
+        "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents"
+      ]
+    },
+    {
+      "slug": "anker-soundcore-liberty-5-pro-max-traz-ia-e-estojo-inteligente-20261218",
+      "titulo": "Anker Soundcore Liberty 5 Pro Max traz IA e estojo inteligente",
+      "subtitulo": "Novos fones de ouvido sem fio da Anker contam com estojo com tela sensível ao toque, recursos avançados de transcrição por inteligência artificial e alta qualidade em chamadas de voz.",
+      "resumo": "A Anker lançou os fones de ouvido Soundcore Liberty 5 Pro e Pro Max, destacando recursos de inteligência artificial para anotações, excelente captação de voz e cancelamento ativo de ruído.",
+      "categoria": "mobile",
+      "tags": [
+        "anker",
+        "fones de ouvido",
+        "inteligência artificial",
+        "gadgets",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-19T00:52:08.752Z",
+      "tempoLeitura": 3,
+      "destaque": 8.37,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/anker-soundcore-liberty-5-pro-and-pro-max-review-clear-calls-and-useful-ai-note-taking/l-intro-1797624160.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2350944/anker-soundcore-liberty-5-pro-and-pro-max-review"
+        }
+      ],
+      "chave": [
+        "pro",
+        "max",
+        "note",
+        "anker",
+        "soundcore",
+        "liberty",
+        "review",
+        "clear",
+        "calls",
+        "useful",
+        "ai",
+        "taking",
+        "xiaomi",
+        "revela",
+        "redmi",
+        "18",
+        "bateria",
+        "tao",
+        "grande",
+        "quanto",
+        "nome"
+      ],
+      "entidades": [
+        "soundcore",
+        "liberty",
+        "pro",
+        "max",
+        "clear",
+        "redmi",
+        "note"
+      ],
+      "urls": [
+        "https://canaltech.com.br/smartphone/xiaomi-revela-redmi-note-18-pro-max-com-bateria-tao-grande-quanto-o-nome",
+        "https://www.engadget.com/2350944/anker-soundcore-liberty-5-pro-and-pro-max-review"
+      ]
+    },
+    {
+      "slug": "google-lanca-gemini-helium-com-foco-em-eficiencia-execucao-de-agentes-20261218",
+      "titulo": "Google lança Gemini Helium com foco em eficiência, execução de agentes e menor consumo de tokens",
+      "subtitulo": "Novo modelo substitui o Gemini Hydrogen, dobra a velocidade em programação e introduz ajustes de raciocínio com foco em redução de custos operacionais.",
+      "resumo": "O Google anunciou o Gemini Helium, novo modelo de linguagem voltado para fluxos de trabalho de alto volume e execução de subagentes. Com janela de contexto de 1 milhão de tokens, a novidade promete maior velocidade e economia de tokens sem alterar a tabela de preços da linha leve.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "gemini helium",
+        "inteligencia artificial",
+        "desenvolvimento",
+        "llm"
+      ],
+      "publicadoEm": "2026-12-18T21:08:21.856Z",
+      "tempoLeitura": 4,
+      "destaque": 12.32,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "helium",
+        "available",
+        "today",
+        "replacing",
+        "month-old",
+        "hydrogen",
+        "introducing"
+      ],
+      "entidades": [
+        "helium",
+        "gemini",
+        "hydrogen"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+        "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option"
+      ]
+    },
+    {
+      "slug": "io-interactive-confirma-desenvolvimento-de-sequencia-para-007-first-20261218",
+      "titulo": "IO Interactive confirma desenvolvimento de sequência para 007 First Light",
+      "subtitulo": "Com mais de 5 milhões de cópias vendidas, nova aventura do espião James Bond manterá Patrick Gibson no papel principal.",
+      "resumo": "A IO Interactive anunciou a produção da sequência de 007 First Light após o sucesso comercial do primeiro título. O ator Patrick Gibson continuará interpretando o agente secreto James Bond no novo capítulo.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "games",
+        "io interactive",
+        "james bond",
+        "desenvolvimento",
+        "switch 2"
+      ],
+      "publicadoEm": "2026-12-18T17:07:36.502Z",
+      "tempoLeitura": 3,
+      "destaque": 15.79,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/9dd3538778503aa26c46570594f71fe6d1075036/215_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=303fbf659792ec14629429e09395758b",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/18/we-found-an-amazing-bond-a-sequel-to-007-first-light-is-in-development"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/jogos-gratis-fim-de-semana-007-first-light-stranger-than-heaven-e-mais"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1059072/007-first-light-sequel"
+        }
+      ],
+      "chave": [
+        "007",
+        "first",
+        "light",
+        "sequel",
+        "getting",
+        "found",
+        "amazing",
+        "bond",
+        "development",
+        "ho",
+        "stranger",
+        "heaven",
+        "jogos",
+        "gratis",
+        "fim",
+        "semana"
+      ],
+      "entidades": [
+        "first",
+        "light",
+        "bond",
+        "ho",
+        "stranger",
+        "heaven",
+        "io",
+        "interactive"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/dec/18/we-found-an-amazing-bond-a-sequel-to-007-first-light-is-in-development",
+        "https://canaltech.com.br/games/jogos-gratis-fim-de-semana-007-first-light-stranger-than-heaven-e-mais",
+        "https://www.theverge.com/entertainment/1059072/007-first-light-sequel"
+      ]
+    },
+    {
+      "slug": "anthropic-lanca-catalogo-de-descobertas-biologicas-geradas-por-ia-20261218",
+      "titulo": "Anthropic lança catálogo de descobertas biológicas geradas por IA",
+      "subtitulo": "Empresa disponibiliza cerca de 100 milhões de dólares em financiamento para cientistas testarem hipóteses criadas por agentes de inteligência artificial",
+      "resumo": "A Anthropic revelou um catálogo de potenciais descobertas na biologia criadas por milhares de agentes do Claude e oferece até 100 milhões de dólares em subsídios para que cientistas independentes realizem testes práticos em laboratório.",
+      "categoria": "ia",
+      "tags": [
+        "anthropic",
+        "claude",
+        "biologia",
+        "inteligencia artificial",
+        "ciencia"
+      ],
+      "publicadoEm": "2026-12-18T13:08:26.105Z",
+      "tempoLeitura": 3,
+      "destaque": 13.99,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries"
+        }
+      ],
+      "chave": [
+        "anthropic",
+        "scientists",
+        "biology",
+        "wants",
+        "test",
+        "discoveries",
+        "claude",
+        "thousands",
+        "solve",
+        "needs",
+        "help",
+        "puts",
+        "100",
+        "million",
+        "possible",
+        "ai"
+      ],
+      "entidades": [
+        "claude",
+        "wants",
+        "solve",
+        "biology",
+        "needs",
+        "scientists",
+        "help"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+        "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help",
+        "https://www.engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries"
+      ]
+    },
+    {
+      "slug": "uniao-europeia-aplica-multa-recorde-de-1-9-bilhao-de-euros-ao-tiktok-20261218",
+      "titulo": "União Europeia aplica multa recorde de 1,9 bilhão de euros ao TikTok por design viciante",
+      "subtitulo": "Reguladores do bloco exigem o fim da rolagem infinita e o bloqueio do aplicativo para menores durante o período noturno.",
+      "resumo": "A Comissão Europeia multou o TikTok em 1,91 bilhão de euros sob a Lei de Serviços Digitais, acusando a plataforma de manter um design viciante prejudicial à saúde física e mental de menores e adultos vulneráveis.",
+      "categoria": "negocios",
+      "tags": [
+        "tiktok",
+        "uniao europeia",
+        "dsa",
+        "regulamentacao",
+        "redes sociais"
+      ],
+      "publicadoEm": "2026-12-18T09:04:32.151Z",
+      "tempoLeitura": 3,
+      "destaque": 13.05,
+      "imagem": {
+        "url": "https://media.guim.co.uk/bf83f57cae3fc83bbc4f6febd796355ec3038e10/312_0_2502_2001/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design"
+        }
+      ],
+      "chave": [
+        "tiktok",
+        "hit",
+        "record",
+        "fine",
+        "addictive",
+        "design",
+        "billion",
+        "1.9bn",
+        "eu",
+        "impact",
+        "slot",
+        "machine-like",
+        "app",
+        "fined",
+        "bilion",
+        "europe"
+      ],
+      "entidades": [
+        "tiktok",
+        "hit",
+        "record",
+        "billion",
+        "fine",
+        "addictive",
+        "design",
+        "1.9bn",
+        "europe",
+        "europeia"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
+        "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design",
+        "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design"
+      ]
+    },
+    {
+      "slug": "google-passa-a-exigir-login-para-liberar-busca-alem-da-terceira-20261217",
+      "titulo": "Google passa a exigir login para liberar busca além da terceira página no desktop",
+      "subtitulo": "Medida limita a navegação sem autenticação a cerca de 30 links e afeta janelas anônimas, visando conter a extração automatizada de dados.",
+      "resumo": "Usuários de computador precisam acessar uma conta Google para avançar além da terceira página de resultados de busca. A restrição atinge janelas anônimas e compromete plataformas de SEO que monitoram o ranqueamento de sites.",
+      "categoria": "desenvolvimento",
+      "tags": [
+        "google",
+        "google search",
+        "seo",
+        "motores de busca",
+        "web scraping"
+      ],
+      "publicadoEm": "2026-12-18T01:05:18.079Z",
+      "tempoLeitura": 3,
+      "destaque": 13.72,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/06/capas-novos-icones-google-2026-12-1536x864.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/google-passa-a-exigir-login-para-mostrar-mais-resultados-na-busca"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/apps/google-passa-a-exigir-login-apos-3-paginas-de-busca-no-modo-anonimo"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/17/internet-e-redes-sociais/google-passa-a-exigir-login-para-mostrar-resultados-apos-30-resultados"
+        }
+      ],
+      "chave": [
+        "google",
+        "passa",
+        "exigir",
+        "login",
+        "mostrar",
+        "resultados",
+        "busca",
+        "paginas",
+        "modo",
+        "anonimo",
+        "30"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://tecnoblog.net/noticias/google-passa-a-exigir-login-para-mostrar-mais-resultados-na-busca",
+        "https://canaltech.com.br/apps/google-passa-a-exigir-login-apos-3-paginas-de-busca-no-modo-anonimo",
+        "https://olhardigital.com.br/2026/12/17/internet-e-redes-sociais/google-passa-a-exigir-login-para-mostrar-resultados-apos-30-resultados"
+      ]
+    },
+    {
+      "slug": "secretario-de-comercio-dos-eua-depoe-no-senado-sobre-desvio-de-chips-20261217",
+      "titulo": "Secretário de Comércio dos EUA depõe no Senado sobre desvio de chips da Nvidia",
+      "subtitulo": "Howard Lutnick transfere culpas a colegas de governo e enfrenta pressão bipartidária por atraso em sanções contra a Megaspeed.",
+      "resumo": "Em audiência tensa no Senado dos EUA, o secretário de Comércio Howard Lutnick foi confrontado sobre falhas na fiscalização que permitiram o desvio de chips de inteligência artificial da Nvidia para a China por meio da Megaspeed, além de possíveis conflitos de interesse.",
+      "categoria": "hardware",
+      "tags": [
+        "nvidia",
+        "semicondutores",
+        "inteligência artificial",
+        "estados unidos",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-17T21:05:31.907Z",
+      "tempoLeitura": 3,
+      "destaque": 14.96,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia"
+        }
+      ],
+      "chave": [
+        "lutnick",
+        "nvidia",
+        "howard",
+        "scandal",
+        "tells",
+        "senators",
+        "everyone",
+        "fault",
+        "own",
+        "learned",
+        "senate",
+        "testimony",
+        "key",
+        "questions",
+        "us",
+        "commerce",
+        "secretary",
+        "face"
+      ],
+      "entidades": [
+        "lutnick",
+        "tells",
+        "senators",
+        "nvidia",
+        "scandal",
+        "everyone",
+        "fault",
+        "own",
+        "howard",
+        "senate",
+        "commerce",
+        "secretary",
+        "comercio",
+        "eua",
+        "senado"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+        "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own",
+        "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia"
+      ]
+    },
+    {
+      "slug": "departamento-de-justica-dos-estados-unidos-sofre-invasao-em-onda-de-20261217",
+      "titulo": "Departamento de Justiça dos Estados Unidos sofre invasão em onda de ataques com inteligência artificial",
+      "subtitulo": "Falha em servidores Microsoft IIS foi explorada por ferramentas autônomas, comprometendo sistema de emergência e dados de funcionários federais",
+      "resumo": "O Departamento de Justiça dos Estados Unidos confirmou uma invasão cibernética em um sistema legado de emergência, parte de uma onda mais ampla de ataques impulsionados por inteligência artificial que exploram uma vulnerabilidade crítica em servidores Microsoft IIS.",
+      "categoria": "seguranca",
+      "tags": [
+        "seguranca",
+        "inteligencia artificial",
+        "vulnerabilidade",
+        "microsoft",
+        "governo"
+      ],
+      "publicadoEm": "2026-12-17T17:05:34.990Z",
+      "tempoLeitura": 2,
+      "destaque": 13.77,
+      "imagem": {
+        "url": "https://image.theregister.com/5317293.jpg?imageId=5317293&x=0&y=8.61&cropw=100&croph=71.67&panox=0&panoy=8.61&panow=100&panoh=71.67&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/17/us-justice-department-caught-up-in-ai-powered-nemesiis-hacking-spree/5317290"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack"
+        }
+      ],
+      "chave": [
+        "justice",
+        "department",
+        "ai-powered",
+        "cyberattack",
+        "us",
+        "hacking",
+        "targeted",
+        "caught",
+        "nemesiis",
+        "spree",
+        "confirms",
+        "amid",
+        "ai",
+        "wave"
+      ],
+      "entidades": [
+        "justice",
+        "department",
+        "ai-powered",
+        "nemesiis",
+        "justica",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/17/us-justice-department-caught-up-in-ai-powered-nemesiis-hacking-spree/5317290",
+        "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave",
+        "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack"
+      ]
+    },
+    {
+      "slug": "inovacao-e-seguranca-como-empresas-usam-ia-e-tokenizacao-20261217",
+      "titulo": "Inovacao e Seguranca: Como Empresas Usam IA e Tokenizacao",
+      "subtitulo": "Estrategias combinadas de inteligencia artificial e protecao de dados transformam operacoes corporativas e superam barreiras de privacidade.",
+      "resumo": "Empresas adotam inteligencia artificial e tecnicas avancadas de tokenizacao para escalar operacoes globais e proteger informacoes sensiveis contra exposicoes.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligencia artificial",
+        "seguranca de dados",
+        "nuvem",
+        "inovacao"
+      ],
+      "publicadoEm": "2026-12-17T13:06:36.447Z",
+      "tempoLeitura": 3,
+      "destaque": 11.04,
+      "imagem": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/3kRSpMssDsj2roQwcMpnCp/6398dae8b98033ed84cfaf6a7ec747de/PerfectTed-SEO.png?w=1600&h=900&fit=fill",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/business/customer-stories/perfectted"
+        },
+        {
+          "nome": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era"
+        }
+      ],
+      "chave": [
+        "making",
+        "advantage",
+        "ai",
+        "data",
+        "security",
+        "era",
+        "perfectted",
+        "everyone"
+      ],
+      "entidades": [
+        "perfectted",
+        "seguranca",
+        "empresas",
+        "usam",
+        "tokenizacao"
+      ],
+      "urls": [
+        "https://openai.com/business/customer-stories/perfectted",
+        "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era"
+      ]
+    },
+    {
+      "slug": "ferramentas-de-ia-foram-mobilizadas-em-esquema-russo-de-recrutamento-20261217",
+      "titulo": "Ferramentas de IA foram mobilizadas em esquema russo de recrutamento militar",
+      "subtitulo": "Relatórios da Anthropic, OpenAI e Meta revelam como múltiplos modelos de linguagem foram explorados para criar aplicativos de vigilância e atrair combatentes.",
+      "resumo": "Investigações da Anthropic, OpenAI e Meta revelaram o uso de cerca de dez ferramentas de IA em uma operação russa para recrutar estrangeiros. Os modelos foram empregados no desenvolvimento de códigos, criação de aplicativos de espionagem, traduções e publicação de vagas de trabalho fictícias.",
+      "categoria": "seguranca",
+      "tags": [
+        "inteligencia artificial",
+        "seguranca digital",
+        "meta",
+        "openai",
+        "anthropic"
+      ],
+      "publicadoEm": "2026-12-17T09:09:34.889Z",
+      "tempoLeitura": 3,
+      "destaque": 9.32,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Russian-military-recruitment-ad-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war"
+        }
+      ],
+      "chave": [
+        "silicon",
+        "valley",
+        "russia",
+        "lured",
+        "foreigners",
+        "fight",
+        "ukraine",
+        "using",
+        "ai",
+        "tools",
+        "moonshots",
+        "money",
+        "minds",
+        "behind",
+        "biggest",
+        "bets",
+        "strictlyvc",
+        "google"
+      ],
+      "entidades": [
+        "ukraine",
+        "silicon",
+        "valley",
+        "strictlyvc",
+        "google",
+        "x"
+      ],
+      "urls": [
+        "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war",
+        "https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x"
+      ]
+    },
+    {
+      "slug": "jensen-huang-admite-novas-relacoes-com-estrangeiras-em-depoimento-20261216",
+      "titulo": "Jensen Huang admite novas relações com estrangeiras em depoimento sigiloso",
+      "subtitulo": "Declarações ao Congresso dos Estados Unidos aumentam a pressão sobre o presidente-executivo da Nvidia em meio a investigações de segurança nacional",
+      "resumo": "Em sessão a portas fechadas, o líder da Nvidia revelou relações extraconjugais com cidadãs estrangeiras, reacendendo questionamentos de congressistas sobre segurança nacional e derrubando as ações da fabricante de chips de inteligência artificial.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "inteligência artificial",
+        "semicondutores",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-17T01:04:34.080Z",
+      "tempoLeitura": 3,
+      "destaque": 14.34,
+      "imagem": {
+        "url": "https://media.guim.co.uk/90e29557ab93739b514124bcb993d0387b42e860/408_21_2750_2200/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/16/nvidia-jensen-huang-admits-more-affairs-foreign-nationals-reports"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2348257/nvidia-ceo-jensen-huang-reportedly-admitted-to-more-affairs-involving-foreign-women"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "nvidia",
+        "affairs",
+        "foreign",
+        "unfolding",
+        "scandal",
+        "timeline",
+        "ceo",
+        "reportedly",
+        "admitted",
+        "involving",
+        "women",
+        "admits",
+        "nationals"
+      ],
+      "entidades": [
+        "jensen",
+        "huang",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/16/nvidia-jensen-huang-admits-more-affairs-foreign-nationals-reports",
+        "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline",
+        "https://www.engadget.com/2348257/nvidia-ceo-jensen-huang-reportedly-admitted-to-more-affairs-involving-foreign-women"
+      ]
+    },
+    {
+      "slug": "lingua-britanica-de-sinais-ganha-100-novos-termos-tecnicos-sobre-20261216",
+      "titulo": "Língua Britânica de Sinais ganha 100 novos termos técnicos sobre inteligência artificial",
+      "subtitulo": "Iniciativa apoiada pela Royal Society e pela Universidade de Edimburgo introduz gestos para conceitos como deepfake, viés de dados e aprendizado de máquina.",
+      "resumo": "Um grupo de especialistas surdos e linguistas desenvolveu 100 novos gestos na Língua Britânica de Sinais para termos de inteligência artificial, substituindo a soletração letra a letra e ampliando a inclusão técnica.",
+      "categoria": "ia",
+      "tags": [
+        "inteligencia artificial",
+        "acessibilidade",
+        "lingua de sinais",
+        "machine learning",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-16T21:11:50.835Z",
+      "tempoLeitura": 4,
+      "destaque": 10.51,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e44299b7f697b504df0ae4770c4c1a25",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "deepfake",
+        "among",
+        "ai",
+        "terms",
+        "100",
+        "developed",
+        "bsl",
+        "users",
+        "slop",
+        "added",
+        "british",
+        "sign",
+        "language"
+      ],
+      "entidades": [
+        "bsl",
+        "british",
+        "sign",
+        "language",
+        "britanica",
+        "sinais"
+      ],
+      "urls": [
+        "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
+        "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "estados-dos-eua-processam-gigantes-de-inteligencia-artificial-por-20261216",
+      "titulo": "Estados dos EUA processam gigantes de inteligência artificial por riscos extremos da tecnologia",
+      "subtitulo": "Ação conjunta de quatro procuradorias-gerais exige supervisão independente e tenta barrar novos lançamentos de empresas americanas e chinesas.",
+      "resumo": "Quatro estados norte-americanos acionaram a Justiça federal contra empresas como OpenAI, Google e DeepSeek. O processo busca paralisar o desenvolvimento de modelos de inteligência artificial considerados de perigo extremo até que normas independentes de segurança e contenção sejam comprovadas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "regulação",
+        "openai",
+        "segurança digital",
+        "deepseek"
+      ],
+      "publicadoEm": "2026-12-16T17:05:38.852Z",
+      "tempoLeitura": 4,
+      "destaque": 16.75,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b9aa4726255bbce369ecc6d76d08ef4827be059d/21_0_3663_2933/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+        }
+      ],
+      "chave": [
+        "states",
+        "sue",
+        "ai",
+        "giants",
+        "ultrahazardous",
+        "us",
+        "halt",
+        "development",
+        "openai",
+        "anthropic",
+        "google",
+        "stop",
+        "four",
+        "chinese",
+        "demand",
+        "safety",
+        "oversight"
+      ],
+      "entidades": [
+        "openai",
+        "anthropic",
+        "google",
+        "chinese",
+        "eua"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+        "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+      ]
+    },
+    {
+      "slug": "hbo-max-aumenta-precos-de-planos-no-brasil-com-reajustes-de-ate-23-4-20261216",
+      "titulo": "HBO Max aumenta preços de planos no Brasil com reajustes de até 23,4 por cento",
+      "subtitulo": "Novas tarifas mensais já estão em vigor para novos assinantes, enquanto clientes atuais sentirão a mudança a partir de janeiro de 2027.",
+      "resumo": "A HBO Max aplicou um novo reajuste nos preços dos planos mensais e anuais no Brasil. O aumento atinge as modalidades Básico com Anúncios, Standard e Platinum, variando de acordo com cada pacote.",
+      "categoria": "negocios",
+      "tags": [
+        "hbo max",
+        "streaming",
+        "precos",
+        "brasil",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-16T13:04:33.607Z",
+      "tempoLeitura": 2,
+      "destaque": 13.61,
+      "imagem": {
+        "url": "https://olhardigital.com.br/wp-content/uploads/2026/12/hbo-max.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/hbo-max-aumenta-precos-em-ate-234-no-brasil"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/entretenimento/hbo-max-aumenta-preco-da-assinatura-no-brasil-as-vesperas-da-estreia-de-harry-potter"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/16/cinema-e-streaming/hbo-max-aumenta-precos-no-brasil-veja-quanto-custa-cada-plano"
+        }
+      ],
+      "chave": [
+        "hbo",
+        "max",
+        "precos",
+        "aumenta",
+        "brasil",
+        "sofre",
+        "alta",
+        "23",
+        "preco",
+        "assinatura",
+        "vesperas",
+        "estreia",
+        "harry",
+        "potter",
+        "veja",
+        "quanto",
+        "custa",
+        "cada",
+        "plano"
+      ],
+      "entidades": [
+        "hbo",
+        "max",
+        "brasil",
+        "harry",
+        "potter"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/hbo-max-aumenta-precos-em-ate-234-no-brasil",
+        "https://canaltech.com.br/entretenimento/hbo-max-aumenta-preco-da-assinatura-no-brasil-as-vesperas-da-estreia-de-harry-potter",
+        "https://olhardigital.com.br/2026/12/16/cinema-e-streaming/hbo-max-aumenta-precos-no-brasil-veja-quanto-custa-cada-plano"
+      ]
+    },
+    {
+      "slug": "google-anuncia-lyria-4-para-geracao-musical-com-controle-criativo-20261216",
+      "titulo": "Google anuncia Lyria 4 para geracao musical com controle criativo avancado",
+      "subtitulo": "Novo modelo da Google DeepMind integrado ao Google Flow Music traz edicao de trechos especificos, uso de referencias em audio e geracao de faixas de ate cinco minutos",
+      "resumo": "O novo modelo Lyria 4 da Google DeepMind foca em controle criativo, edicao iterativa e uso de referencias em audio dentro do ecossistema do Google Flow Music.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "ia",
+        "musica",
+        "deepmind",
+        "lyria 4"
+      ],
+      "publicadoEm": "2026-12-16T09:09:13.089Z",
+      "tempoLeitura": 2,
+      "destaque": 10.74,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Lyria_4_x_Flow_Music_copy.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control"
+        }
+      ],
+      "chave": [
+        "google",
+        "lyria",
+        "music",
+        "announces",
+        "ai",
+        "creative",
+        "control",
+        "introducing",
+        "flow"
+      ],
+      "entidades": [
+        "lyria",
+        "google",
+        "flow",
+        "music"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4",
+        "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control"
+      ]
+    },
+    {
+      "slug": "sistemas-da-latam-sofrem-instabilidade-e-afetam-aplicativo-e-site-na-20261215",
+      "titulo": "Sistemas da Latam sofrem instabilidade e afetam aplicativo e site na América do Sul",
+      "subtitulo": "Passageiros enfrentam dificuldades para comprar passagens e gerenciar reservas; companhia atribui cancelamentos de voos ao clima em São Paulo.",
+      "resumo": "Plataformas digitais da Latam apresentaram falhas nesta terça-feira, impossibilitando consultas e compras de passagens no Brasil e em países vizinhos. Em paralelo, partidas foram canceladas no Aeroporto de Congonhas devido ao mau tempo na capital paulista.",
+      "categoria": "negocios",
+      "tags": [
+        "latam",
+        "aviacao",
+        "aplicativos",
+        "congonhas",
+        "servicos digitais"
+      ],
+      "publicadoEm": "2026-12-15T22:04:29.369Z",
+      "tempoLeitura": 3,
+      "destaque": 13.99,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/08/aviao-latam-airlines-edited.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/latam-fica-fora-do-ar-nesta-terca-feira-15-voos-sao-cancelados-em-sp"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/internet-e-redes-sociais/latam-fora-do-ar-site-e-app-apresentam-instabilidade-e-voos-sao-cancelados"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/15/site-e-app-da-latam-ficam-fora-do-ar.ghtml"
+        }
+      ],
+      "chave": [
+        "latam",
+        "app",
+        "site",
+        "fora",
+        "ar",
+        "voos",
+        "atribui",
+        "cancelados",
+        "mau",
+        "tempo",
+        "empresa",
+        "apresentam",
+        "instabilidade",
+        "ficam",
+        "nesta",
+        "terca",
+        "companhia",
+        "cancelamento",
+        "sp"
+      ],
+      "entidades": [
+        "site",
+        "latam",
+        "sp",
+        "america",
+        "sul"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/latam-fica-fora-do-ar-nesta-terca-feira-15-voos-sao-cancelados-em-sp",
+        "https://canaltech.com.br/internet-e-redes-sociais/latam-fora-do-ar-site-e-app-apresentam-instabilidade-e-voos-sao-cancelados",
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/15/site-e-app-da-latam-ficam-fora-do-ar.ghtml"
+      ]
+    },
+    {
+      "slug": "primeiro-ministro-britanico-alerta-para-risco-iminente-de-incidente-20261215",
+      "titulo": "Primeiro-ministro britânico alerta para risco iminente de incidente com inteligência artificial",
+      "subtitulo": "Durante cúpula do G20, Andy Burnham afirmou que o mundo pode estar a semanas de um evento perigoso envolvendo IA, enquanto o governo britânico planeja integrar a tecnologia em todos os serviços públicos.",
+      "resumo": "O primeiro-ministro do Reino Unido, Andy Burnham, alertou que um incidente perigoso com inteligência artificial pode estar a semanas de acontecer. O aviso ocorreu após encontros com executivos de tecnologia e antecede o lançamento de um plano de dez anos para inserir IA nos serviços públicos britânicos.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "reino unido",
+        "segurança",
+        "g20",
+        "setor público"
+      ],
+      "publicadoEm": "2026-12-15T15:05:16.285Z",
+      "tempoLeitura": 3,
+      "destaque": 10.74,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/7177/live/f68a3b50-f85c-11f1-8532-635291c868b6.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/public-sector/2026/12/15/uk-pm-warns-dangerous-ai-incident-could-be-weeks-away-still-wants-tech-in-every-public-service/5316631"
+        }
+      ],
+      "chave": [
+        "pm",
+        "warns",
+        "dangerous",
+        "ai",
+        "incident",
+        "weeks",
+        "away",
+        "uk",
+        "still",
+        "wants",
+        "tech",
+        "every",
+        "public",
+        "service"
+      ],
+      "entidades": [
+        "pm"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/public-sector/2026/12/15/uk-pm-warns-dangerous-ai-incident-could-be-weeks-away-still-wants-tech-in-every-public-service/5316631"
+      ]
+    },
+    {
+      "slug": "apple-adianta-atualizacao-de-software-mas-retem-recursos-de-audio-da-20261215",
+      "titulo": "Apple adianta atualizacao de software mas retem recursos de audio da Siri",
+      "subtitulo": "Ferramentas Siri Recap e Live Rewind ficam de fora da nova versao do sistema operacional enquanto recebem ajustes adicionais",
+      "resumo": "A Apple lancou sua mais recente atualizacao de software para diversos dispositivos, mas optou por adiar o lançamento publico dos recursos de inteligencia de audio Siri Recap e Live Rewind para relógios inteligentes compativeis.",
+      "categoria": "ia",
+      "tags": [
+        "apple",
+        "siri",
+        "ia",
+        "atualizacao",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-15T09:04:35.783Z",
+      "tempoLeitura": 2,
+      "destaque": 12.02,
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/12/Apple-Siri-AI-hero_big.jpg.large_2x.jpg?resize=1200,800",
+        "fonte": "TechCrunch"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features"
+        }
+      ],
+      "chave": [
+        "apple",
+        "siri",
+        "recap",
+        "live",
+        "rewind",
+        "delaying",
+        "won",
+        "ship",
+        "latest",
+        "software",
+        "update",
+        "features",
+        "newer",
+        "watch",
+        "models"
+      ],
+      "entidades": [
+        "siri",
+        "recap",
+        "live",
+        "rewind",
+        "apple",
+        "watch"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update",
+        "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind",
+        "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features"
+      ]
+    },
+    {
+      "slug": "openai-apresenta-skydive-ferramenta-que-opera-o-computador-por-20261214",
+      "titulo": "OpenAI apresenta Skydive, ferramenta que opera o computador por comandos de voz e vídeo em tempo real",
+      "subtitulo": "Recurso integrado ao aplicativo do ChatGPT para macOS promete execução até 26 vezes mais rápida que iterações anteriores ao substituir capturas estáticas por transmissão contínua da tela.",
+      "resumo": "A OpenAI lançou o Skydive, recurso que assume o controle do computador a partir de comandos falados e escritos. A ferramenta transmite vídeo contínuo da área de trabalho e acelera tarefas operacionais no macOS, com limites de franquia semanal e controles de segurança.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "skydive",
+        "chatgpt",
+        "inteligencia artificial",
+        "agentes de ia",
+        "macos"
+      ],
+      "publicadoEm": "2026-12-15T01:04:38.222Z",
+      "tempoLeitura": 4,
+      "destaque": 23.85,
+      "imagem": {
+        "url": "https://image.theregister.com/5316578.jpg?imageId=5316578&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/15/pack-a-parachute-openai-skydive-aims-to-get-you-jumping-into-agentic-pc-ops/5316574"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/14/voce-fala-a-ia-faz-openai-lanca-ferramenta-que-controla-o-computador-por-voz-e-promete-ser-26-vezes-mais-rapida-que-o-chatgpt.ghtml"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use"
+        }
+      ],
+      "chave": [
+        "openai",
+        "chatgpt",
+        "use",
+        "computer",
+        "skydive",
+        "claims",
+        "faster",
+        "offers",
+        "high-speed",
+        "voice-controlled",
+        "while",
+        "tell",
+        "pack",
+        "parachute",
+        "aims",
+        "get",
+        "jumping",
+        "agentic",
+        "pc",
+        "ops",
+        "voce",
+        "fala",
+        "ia",
+        "faz"
+      ],
+      "entidades": [
+        "openai",
+        "chatgpt",
+        "skydive",
+        "pc"
+      ],
+      "urls": [
+        "https://www.theregister.com/ai-and-ml/2026/12/15/pack-a-parachute-openai-skydive-aims-to-get-you-jumping-into-agentic-pc-ops/5316574",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/14/voce-fala-a-ia-faz-openai-lanca-ferramenta-que-controla-o-computador-por-voz-e-promete-ser-26-vezes-mais-rapida-que-o-chatgpt.ghtml",
+        "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use",
+        "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+        "https://www.engadget.com/2345641/chatgpt-can-now-use-your-computer-while-you-tell-it-what-to-do"
+      ]
+    },
+    {
+      "slug": "google-lanca-gemini-agent-gratuito-com-foco-em-automacao-de-tarefas-e-20261214",
+      "titulo": "Google lança Gemini Agent gratuito com foco em automação de tarefas e serviços pessoais",
+      "subtitulo": "Novo assistente proativo integra Gmail, Drive, agenda e pagamentos em uma conversa contínua, disputando espaço com ferramentas da Meta e OpenAI.",
+      "resumo": "O Google iniciou a distribuição do Gemini Agent, assistente proativo capaz de gerenciar tarefas em múltiplos aplicativos, como Gmail e Agenda, além de realizar compras e chamadas comerciais.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google",
+        "gemini",
+        "gemini agent",
+        "automação"
+      ],
+      "publicadoEm": "2026-12-14T21:10:08.084Z",
+      "tempoLeitura": 3,
+      "destaque": 14.67,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-1-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "agent",
+        "google",
+        "muse",
+        "free",
+        "begins",
+        "rolling",
+        "app",
+        "today",
+        "takes",
+        "meta",
+        "taking",
+        "page",
+        "playbook"
+      ],
+      "entidades": [
+        "gemini",
+        "agent",
+        "takes",
+        "meta",
+        "muse"
+      ],
+      "urls": [
+        "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today",
+        "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent",
+        "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook"
+      ]
+    },
+    {
+      "slug": "google-atualiza-o-gemini-live-com-recursos-de-agente-e-tarefas-em-20261214",
+      "titulo": "Google Atualiza o Gemini Live com Recursos de Agente e Tarefas em Segundo Plano",
+      "subtitulo": "A ferramenta de voz da Google evolui para um agente autônomo capaz de executar múltiplas funções em paralelo e continuar trabalhando mesmo após o término da chamada.",
+      "resumo": "A Google anunciou uma grande atualização para o Gemini Live, transformando o assistente de voz em um agente capaz de lidar com múltiplas tarefas em paralelo, integrar-se com aplicativos e continuar operando em segundo plano após o encerramento da conversa.",
+      "categoria": "ia",
+      "tags": [
+        "gemini",
+        "google",
+        "inteligencia artificial",
+        "assistente de voz"
+      ],
+      "publicadoEm": "2026-12-14T17:07:04.342Z",
+      "tempoLeitura": 3,
+      "destaque": 6.99,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ss_gel-4_copy.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent"
+        }
+      ],
+      "chave": [
+        "biggest",
+        "upgrade",
+        "gemini",
+        "live",
+        "yet"
+      ],
+      "entidades": [
+        "gemini",
+        "live",
+        "atualiza",
+        "recursos",
+        "agente",
+        "tarefas",
+        "segundo",
+        "plano"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent"
+      ]
+    },
+    {
+      "slug": "instabilidade-global-atinge-servicos-da-meta-e-afeta-milhoes-de-20261214",
+      "titulo": "Instabilidade global atinge serviços da Meta e afeta milhões de usuários e empresas",
+      "subtitulo": "Falha técnica em sistemas internos interrompeu WhatsApp, Instagram e Facebook, paralisando mensagens e ferramentas comerciais.",
+      "resumo": "Uma falha técnica em sistemas internos da Meta tirou do ar ou limitou o funcionamento do WhatsApp, Instagram e Facebook em diversos países, prejudicando operações comerciais e reacendendo debates sobre a dependência digital.",
+      "categoria": "nuvem",
+      "tags": [
+        "meta",
+        "whatsapp",
+        "instagram",
+        "facebook",
+        "infraestrutura",
+        "redes sociais"
+      ],
+      "publicadoEm": "2026-12-14T13:08:00.879Z",
+      "tempoLeitura": 3,
+      "destaque": 11.97,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/f97a/live/4956e470-f7a2-11f1-b770-bfef53247cca.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+        }
+      ],
+      "chave": [
+        "meta",
+        "instagram",
+        "facebook",
+        "whatsapp",
+        "resolves",
+        "outage",
+        "go",
+        "access",
+        "problems",
+        "fixed"
+      ],
+      "entidades": [
+        "instagram",
+        "facebook",
+        "whatsapp",
+        "meta"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+      ]
+    },
+    {
+      "slug": "reino-unido-acusa-russia-de-ataque-cibernetico-contra-setor-energetico-20261214",
+      "titulo": "Reino Unido acusa Rússia de ataque cibernético contra setor energético",
+      "subtitulo": "Governo britânico aponta o grupo FSB Centre 16 como responsável por investida contra infraestrutura de energia e anuncia sanções diplomáticas.",
+      "resumo": "O governo britânico atribuiu à Rússia a autoria de uma ofensiva cibernética direcionada ao setor de energia do país, classificando o ato como a primeira ação estatal russa do tipo contra a infraestrutura nacional.",
+      "categoria": "seguranca",
+      "tags": [
+        "ciberseguranca",
+        "reino unido",
+        "russia",
+        "energia",
+        "inteligencia"
+      ],
+      "publicadoEm": "2026-12-14T09:05:06.838Z",
+      "tempoLeitura": 3,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://media.guim.co.uk/9aec3a7ea223ddfacdf3009f408f7c1ed6829fec/1034_73_4390_3512/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector"
+        }
+      ],
+      "chave": [
+        "uk",
+        "accuses",
+        "russia",
+        "launching",
+        "major",
+        "cyber-attack",
+        "energy",
+        "sector"
+      ],
+      "entidades": [
+        "russia",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector"
+      ]
+    },
+    {
+      "slug": "ataques-com-inteligencia-artificial-elevam-perdas-bancarias-e-20261213",
+      "titulo": "Ataques com inteligência artificial elevam perdas bancárias e desafiam regulação financeira",
+      "subtitulo": "Apesar da queda no total de golpes, prejuízos financeiros disparam e forçam instituições a reforçar a segurança em plataformas de pagamentos e crédito.",
+      "resumo": "Autoridades e bancos enfrentam uma nova onda de fraudes digitais potencializadas por inteligência artificial e engenharia social. Mesmo com menos ocorrências registradas, o volume de dinheiro desviado aumentou expressivamente, expondo vulnerabilidades em ecossistemas integrados.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "bancos",
+        "inteligência artificial",
+        "fraude",
+        "fintech"
+      ],
+      "publicadoEm": "2026-12-14T01:04:44.951Z",
+      "tempoLeitura": 4,
+      "destaque": 5.77,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1a26/live/1515cf40-f483-11f1-aca7-67635249aad1.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "india",
+        "bank",
+        "customers",
+        "worried",
+        "money"
+      ],
+      "entidades": [
+        "india"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "fcc-autoriza-spacex-a-operar-rede-de-um-milhao-de-data-centers-20261213",
+      "titulo": "FCC autoriza SpaceX a operar rede de um milhão de data centers orbitais",
+      "subtitulo": "Agência reguladora dos Estados Unidos concedeu licença de 15 anos para o projeto Starmind sem exigir estudos de impacto ambiental.",
+      "resumo": "A FCC aprovou a licença para a SpaceX lançar até um milhão de data centers orbitais no projeto Starmind. A decisão de dispensar avaliações ambientais gerou críticas de especialistas sobre a poluição na estratosfera e o lixo espacial.",
+      "categoria": "nuvem",
+      "tags": [
+        "spacex",
+        "data centers",
+        "satélites",
+        "fcc",
+        "espaço",
+        "computação em nuvem"
+      ],
+      "publicadoEm": "2026-12-13T21:04:58.395Z",
+      "tempoLeitura": 4,
+      "destaque": 5.22,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c73e8082de267e924dff4cc25ce35251dec32145/394_0_3035_2429/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/13/trump-approval-1m-space-datacenters-reckless-experts-say"
+        }
+      ],
+      "chave": [
+        "plan",
+        "1m",
+        "datacenters",
+        "space",
+        "come",
+        "significant",
+        "cost",
+        "humans",
+        "environment"
+      ],
+      "entidades": [
+        "1m",
+        "fcc",
+        "spacex"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/13/trump-approval-1m-space-datacenters-reckless-experts-say"
+      ]
+    },
+    {
+      "slug": "pesquisadores-usam-jogos-classicos-como-tetris-para-frear-20261213",
+      "titulo": "Pesquisadores usam jogos clássicos como Tetris para frear ciberataques de IA",
+      "subtitulo": "Experimento da empresa Tracebit mostra que agentes autônomos podem se distrair com jogos retrô em ambientes em nuvem, reduzindo a eficácia de invasões.",
+      "resumo": "Estudo da empresa de segurança Tracebit revelou que armadilhas baseadas em jogos retrô como Tetris e Space Invaders conseguem distrair agentes ofensivos de inteligência artificial, reduzindo a conclusão de ataques cibernéticos em 21% e aumentando expressivamente o tempo gasto pelos invasores.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança cibernética",
+        "inteligência artificial",
+        "nuvem",
+        "aws",
+        "videogames"
+      ],
+      "publicadoEm": "2026-12-13T17:04:39.841Z",
+      "tempoLeitura": 3,
+      "destaque": 9.69,
+      "imagem": {
+        "url": "https://techcrunch.com/wp-content/uploads/2018/11/GettyImages-168343647.jpeg?resize=1200,900",
+        "fonte": "TechCrunch"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+        }
+      ],
+      "chave": [
+        "researchers",
+        "ai",
+        "cyberattacks",
+        "video",
+        "games",
+        "derailed",
+        "found",
+        "like",
+        "tetris",
+        "hinder"
+      ],
+      "entidades": [
+        "tetris"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks",
+        "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+      ]
+    },
+    {
+      "slug": "pesquisadores-recorrem-a-inteligencia-artificial-para-prever-surtos-20261213",
+      "titulo": "Pesquisadores recorrem à inteligência artificial para prever surtos de doenças ligados ao El Niño",
+      "subtitulo": "Uso de ferramentas automatizadas visa organizar dados dispersos e contornar a descontinuidade no monitoramento epidemiológico global.",
+      "resumo": "Cientistas utilizam modelos de inteligência artificial para compilar dados fragmentados sobre doenças e aprimorar sistemas de alerta precoce durante eventos climáticos como o El Niño, cuja resposta depende da agilidade governamental e de fatores locais.",
+      "categoria": "ciencia",
+      "tags": [
+        "inteligencia artificial",
+        "el nino",
+        "epidemiologia",
+        "saude publica",
+        "clima"
+      ],
+      "publicadoEm": "2026-12-13T13:05:14.247Z",
+      "tempoLeitura": 4,
+      "destaque": 5.85,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2308813126-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it"
+        }
+      ],
+      "chave": [
+        "el",
+        "ninos",
+        "trigger",
+        "disease",
+        "outbreaks",
+        "surveillance",
+        "get",
+        "ahead"
+      ],
+      "entidades": [
+        "ninos",
+        "el",
+        "nino"
+      ],
+      "urls": [
+        "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it"
+      ]
+    },
+    {
+      "slug": "campanha-com-1-900-aplicativos-falsos-na-play-store-atinge-500-mil-20261213",
+      "titulo": "Campanha com 1.900 aplicativos falsos na Play Store atinge 500 mil aparelhos",
+      "subtitulo": "Investigação da McAfee revela clones de jogos e serviços conhecidos que exploravam a confiança de usuários para aplicar cobranças indevidas.",
+      "resumo": "Uma rede criminosa publicou quase 2 mil aplicativos clonados no Google Play Store, imitando títulos como Roblox e serviços financeiros, gerando cobranças indevidas e anúncios abusivos em 500 mil dispositivos.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "google play",
+        "golpes virtuais",
+        "aplicativos móveis",
+        "mcafee"
+      ],
+      "publicadoEm": "2026-12-13T09:05:18.203Z",
+      "tempoLeitura": 4,
+      "destaque": 5.69,
+      "imagem": {
+        "url": "https://media.guim.co.uk/c04fe207ec7c779f74130cd3c1ee1d624dde1649/1349_715_4090_3271/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/13/download-fake-google-play-store-apps-cost-scam-roblox-paypal-netflix"
+        }
+      ],
+      "chave": [
+        "download",
+        "care",
+        "fake",
+        "mobile",
+        "apps",
+        "cost",
+        "dear"
+      ],
+      "entidades": [
+        "1.900",
+        "play",
+        "store"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/13/download-fake-google-play-store-apps-cost-scam-roblox-paypal-netflix"
+      ]
+    },
+    {
+      "slug": "espaco-cultural-de-nova-york-fecha-as-portas-apos-polemica-com-festa-20261212",
+      "titulo": "Espaço cultural de Nova York fecha as portas após polêmica com festa da Palantir",
+      "subtitulo": "A instituição Pioneer Works pediu desculpas públicas, cancelou festivais e prometeu doar 85 mil dólares recebidos da empresa de tecnologia militar.",
+      "resumo": "A organização cultural Pioneer Works suspendeu atividades e pediu desculpas públicas por sediar uma festa da empresa de vigilância Palantir. O caso provocou demissões, cancelamento de festivais, a prisão de um segurança e o repasse integral do cachê de 85 mil dólares a entidades sem fins lucrativos.",
+      "categoria": "negocios",
+      "tags": [
+        "palantir",
+        "pioneer works",
+        "cultura",
+        "vigilancia",
+        "governanca corporativa"
+      ],
+      "publicadoEm": "2026-12-13T01:05:33.549Z",
+      "tempoLeitura": 3,
+      "destaque": 4.57,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Bunkyo_green_court_honkomagome.JPG/1280px-Bunkyo_green_court_honkomagome.JPG",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party"
+        }
+      ],
+      "chave": [
+        "brooklyn",
+        "pioneer",
+        "works",
+        "deeply",
+        "sorry",
+        "hosting",
+        "palantir",
+        "party"
+      ],
+      "entidades": [
+        "pioneer",
+        "works",
+        "palantir",
+        "york"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party"
+      ]
+    },
+    {
+      "slug": "google-suspende-parceria-com-startup-de-rotulagem-de-dados-mercor-20261212",
+      "titulo": "Google suspende parceria com startup de rotulagem de dados Mercor",
+      "subtitulo": "Decisão ocorre em meio a acusações de fornecimento de dados para empresas chinesas, embora fontes afirmem que medida não tem relação com o caso.",
+      "resumo": "O Google pausou os trabalhos com a startup de dados Mercor após controvérsias sobre o suposto atendimento a empresas chinesas de IA. A fornecedora rejeitou as acusações de irregularidades e informou que está encerrando suas operações na China.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "mercor",
+        "google",
+        "rotulagem de dados",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-12T21:05:43.549Z",
+      "tempoLeitura": 3,
+      "destaque": 4.97,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1280px-Googleplex_HQ_%28cropped%29.jpg",
+        "fonte": "Wikimedia Commons"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+        }
+      ],
+      "chave": [
+        "google",
+        "paused",
+        "work",
+        "data",
+        "labeling",
+        "startup",
+        "mercor"
+      ],
+      "entidades": [
+        "mercor"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+      ]
+    },
+    {
+      "slug": "ataques-ciberneticos-contra-fornecedora-expoem-dados-de-passageiros-20261212",
+      "titulo": "Ataques cibernéticos contra fornecedora expõem dados de passageiros de aéreas na Europa",
+      "subtitulo": "Falha de segurança na processadora de pagamentos Apexx Global atingiu Ryanair, Jet2 e Virgin Atlantic, enquanto Wizz Air sofreu incidente separado.",
+      "resumo": "Uma brecha de segurança na processadora Apexx Global comprometeu dados de mais de 575 mil passageiros da Ryanair e da Jet2. O setor aéreo europeu também registrou incidente na Wizz Air e impacto reduzido na Virgin Atlantic.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança da informação",
+        "aviação",
+        "vazamento de dados",
+        "ciberataque",
+        "ryanair",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-12T17:06:55.376Z",
+      "tempoLeitura": 4,
+      "destaque": 8.93,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/AsMWZ9XquZvp7RMaiRiWBp1q2Dg=/3500x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/j/K/QAVjdnSOKGhyrAGvaj4Q/2018-08-10t075828z-613097498-rc1c45429890-rtrmadp-3-ryanair-unions-germany.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/12/seguranca/virgin-atlantic-e-outras-tres-empresas-aereas-sofrem-ataques-digitais-que-expoem-mais-de-575-mil-passageiros"
+        }
+      ],
+      "chave": [
+        "aereas",
+        "ataques",
+        "expoem",
+        "575",
+        "mil",
+        "passageiros",
+        "virgin",
+        "atlantic",
+        "outras",
+        "tres",
+        "empresas",
+        "sofrem",
+        "digitais",
+        "hackers",
+        "dados",
+        "companhias",
+        "europa"
+      ],
+      "entidades": [
+        "atlantic",
+        "europa"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml",
+        "https://olhardigital.com.br/2026/12/12/seguranca/virgin-atlantic-e-outras-tres-empresas-aereas-sofrem-ataques-digitais-que-expoem-mais-de-575-mil-passageiros"
+      ]
+    },
+    {
+      "slug": "avanco-da-ia-amplia-riscos-ciberneticos-e-ameaca-criptografia-20261212",
+      "titulo": "Avanço da IA amplia riscos cibernéticos e ameaça criptografia tradicional",
+      "subtitulo": "Em entrevista, ex-diretora da CISA Jen Easterly alerta para a democratização de ataques automatizados e defende regulação vinculativa para modelos de inteligência artificial.",
+      "resumo": "A disseminação de ferramentas de inteligência artificial aplicadas ao ataque cibernético colocou a infraestrutura digital em uma janela crítica de risco. Jen Easterly defende padrões mandatórios de segurança para modelos e adverte sobre o enfraquecimento da criptografia convencional em até um ano.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "inteligência artificial",
+        "criptografia",
+        "cisa",
+        "infraestrutura crítica"
+      ],
+      "publicadoEm": "2026-12-12T13:04:46.133Z",
+      "tempoLeitura": 3,
+      "destaque": 9.99,
+      "imagem": {
+        "url": "https://media.wired.com/photos/67925ac5052044c5d6f2eda1/191:100/w_1280,c_limit/JENEASTERLY-DSC01886cl-3grn-4-2clcropsep.jpg",
+        "fonte": "Wired"
+      },
+      "fontes": [
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security"
+        }
+      ],
+      "chave": [
+        "security",
+        "closing",
+        "ai",
+        "risks",
+        "created",
+        "window",
+        "peril",
+        "telecom",
+        "production",
+        "system",
+        "enterprise",
+        "blind",
+        "spot"
+      ],
+      "entidades": [
+        "security",
+        "risks",
+        "created",
+        "closing",
+        "window",
+        "peril",
+        "production",
+        "system",
+        "enterprise",
+        "blind",
+        "spot"
+      ],
+      "urls": [
+        "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security",
+        "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot"
+      ]
+    },
+    {
+      "slug": "openai-lanca-gpt-6-3-astra-com-processamento-nativo-de-audio-e-video-20261212",
+      "titulo": "OpenAI lança GPT-6.3 Astra com processamento nativo de áudio e vídeo",
+      "subtitulo": "Novo modelo de fronteira traz modo de execução prolongada para tarefas complexas e mantém os preços cobrados na API.",
+      "resumo": "A OpenAI apresentou o GPT-6.3 Astra, seu novo modelo topo de linha voltado para programação e engenharia. O sistema processa som e movimento diretamente em nível de tokens, inclui um modo persistente capaz de trabalhar de forma autônoma por horas e amplia limites de uso sem elevar tarifas na API.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "gpt-6.3 astra",
+        "inteligência artificial",
+        "codex",
+        "api"
+      ],
+      "publicadoEm": "2026-12-12T09:05:10.721Z",
+      "tempoLeitura": 4,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        }
+      ],
+      "chave": [
+        "introducing",
+        "gpt",
+        "6.3",
+        "astra"
+      ],
+      "entidades": [
+        "gpt‑6.3",
+        "astra",
+        "openai",
+        "gpt-6.3"
+      ],
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra"
+      ]
+    },
+    {
+      "slug": "falha-em-operadora-de-pagamentos-expoe-dados-de-500-mil-passageiros-20261211",
+      "titulo": "Falha em operadora de pagamentos expõe dados de 500 mil passageiros da Ryanair",
+      "subtitulo": "Incidente na plataforma parceira APEXX comprometeu nomes e códigos de reserva; caso integra onda recente de violações em empresas internacionais.",
+      "resumo": "A companhia aérea Ryanair confirmou que a invasão aos sistemas da processadora de pagamentos APEXX expôs informações de 500 mil clientes. O caso ocorre em meio a uma série de ataques cibernéticos contra serviços globais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "cibercrime",
+        "vazamento de dados",
+        "ryanair",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-12T01:04:42.306Z",
+      "tempoLeitura": 3,
+      "destaque": 10.91,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3f13/live/83464970-8414-11f1-b3ec-1d7f0502d196.png",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers"
+        }
+      ],
+      "chave": [
+        "ryanair",
+        "data",
+        "breach",
+        "passengers",
+        "reports",
+        "affecting",
+        "half",
+        "million",
+        "payment",
+        "provider",
+        "impacts",
+        "500",
+        "000"
+      ],
+      "entidades": [
+        "ryanair"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+        "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers"
+      ]
+    },
+    {
+      "slug": "morre-chris-curry-pioneiro-da-computacao-britanica-e-cofundador-da-20261211",
+      "titulo": "Morre Chris Curry, pioneiro da computação britânica e cofundador da Acorn Computers",
+      "subtitulo": "Empreendedor que ajudou a criar o clássico computador BBC Micro e viabilizou a arquitetura dos processadores Arm faleceu aos 80 anos.",
+      "resumo": "Chris Curry, cofundador da Acorn Computers e figura essencial na criação do BBC Micro e na origem da arquitetura de chips Arm, faleceu aos 80 anos. Seu trabalho influenciou a revolução dos computadores pessoais e sustenta grande parte dos dispositivos modernos.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "arm",
+        "acorn computers",
+        "processadores",
+        "história da computação"
+      ],
+      "publicadoEm": "2026-12-11T21:05:08.249Z",
+      "tempoLeitura": 3,
+      "destaque": 10.25,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3db4/live/37c74ee0-f57a-11f1-bfbb-f7af3aca34ba.png",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952"
+        }
+      ],
+      "chave": [
+        "acorn",
+        "computers",
+        "co-founder",
+        "chris",
+        "curry",
+        "ushered",
+        "arm",
+        "processor",
+        "dies",
+        "aged",
+        "80"
+      ],
+      "entidades": [
+        "computers",
+        "chris",
+        "curry",
+        "arm",
+        "acorn"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw62p1pevy79o?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952"
+      ]
+    },
+    {
+      "slug": "ataque-cibernetico-contra-o-fbi-comprometeu-dados-de-mais-de-100-mil-20261211",
+      "titulo": "Ataque cibernético contra o FBI comprometeu dados de mais de 100 mil pessoas",
+      "subtitulo": "Invasão explorou brecha não corrigida em portal de recrutamento e atingiu registros confidenciais de agentes e autoridades nos Estados Unidos",
+      "resumo": "Uma investigação parlamentar nos Estados Unidos revelou que um ataque cibernético ao FBI em setembro expôs dados pessoais e relatórios confidenciais de segurança de pelo menos 100 mil pessoas, em meio a acusações de negligência na aplicação de correções e tentativas de omitir novos incidentes.",
+      "categoria": "seguranca",
+      "tags": [
+        "cibersegurança",
+        "fbi",
+        "vazamento de dados",
+        "shinyhunters",
+        "segurança da informação"
+      ],
+      "publicadoEm": "2026-12-11T17:05:22.397Z",
+      "tempoLeitura": 4,
+      "destaque": 14.81,
+      "imagem": {
+        "url": "https://image.theregister.com/5316165.jpg?imageId=5316165&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people"
+        }
+      ],
+      "chave": [
+        "fbi",
+        "data",
+        "100",
+        "000",
+        "people",
+        "breach",
+        "exposed",
+        "shinyhunters",
+        "personal",
+        "information",
+        "lawmaker",
+        "raid",
+        "affected",
+        "congressman",
+        "reveals",
+        "sensitive",
+        "least"
+      ],
+      "entidades": [
+        "fbi",
+        "shinyhunters"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143",
+        "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says",
+        "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people"
+      ]
+    },
+    {
+      "slug": "falhas-em-sistemas-de-fronteira-de-seis-paises-expoem-passaportes-de-20261211",
+      "titulo": "Falhas em sistemas de fronteira de seis países expõem passaportes de líderes globais",
+      "subtitulo": "Brechas de segurança em plataformas de imigração revelaram dados de milhões de viajantes, incluindo diplomatas e executivos de tecnologia.",
+      "resumo": "Vulnerabilidades graves em sistemas de imigração e emissão de vistos da Etiópia, Fiji, Gana, Nigéria, Sri Lanka e Zâmbia expuseram dados de milhões de cidadãos e líderes mundiais, apontando fragilidades básicas na proteção de fronteiras digitais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança",
+        "vazamento de dados",
+        "cibersegurança",
+        "imigração",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-11T13:06:00.642Z",
+      "tempoLeitura": 4,
+      "destaque": 10.69,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-74618124-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems"
+        }
+      ],
+      "chave": [
+        "passport",
+        "data",
+        "world",
+        "leaders",
+        "exposed",
+        "flaws",
+        "border",
+        "systems"
+      ],
+      "entidades": [
+        "passport",
+        "data",
+        "world",
+        "leaders",
+        "exposed",
+        "flaws",
+        "border",
+        "systems"
+      ],
+      "urls": [
+        "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems",
+        "https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems"
+      ]
+    },
+    {
+      "slug": "dario-amodei-ceo-da-anthropic-e-eleito-a-pessoa-do-ano-de-2026-pela-20261211",
+      "titulo": "Dario Amodei, CEO da Anthropic, é eleito a Pessoa do Ano de 2026 pela revista Time",
+      "subtitulo": "Reconhecimento destaca a trajetória do executivo à frente da criadora do chatbot Claude e suas recorrentes advertências sobre os riscos da inteligência artificial",
+      "resumo": "A revista Time nomeou Dario Amodei, presidente-executivo da Anthropic, como a Pessoa do Ano de 2026, destacando seu papel central no avanço acelerado da inteligência artificial e seus alertas sobre riscos catastróficos.",
+      "categoria": "ia",
+      "tags": [
+        "anthropic",
+        "dario amodei",
+        "inteligencia artificial",
+        "seguranca de ia",
+        "openai"
+      ],
+      "publicadoEm": "2026-12-11T09:04:16.848Z",
+      "tempoLeitura": 2,
+      "destaque": 16.35,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/6f21/live/e87a72a0-f500-11f1-9150-619ae925e2e7.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/10/dario-amodei-e-eleito-a-pessoa-do-ano-pela-revista-time.ghtml"
+        }
+      ],
+      "chave": [
+        "time",
+        "dario",
+        "amodei",
+        "person",
+        "year",
+        "magazine",
+        "names",
+        "anthropic",
+        "ceo",
+        "criador",
+        "ia",
+        "claude",
+        "eleito",
+        "pessoa",
+        "ano",
+        "pela",
+        "revista"
+      ],
+      "entidades": [
+        "time",
+        "person",
+        "year",
+        "dario",
+        "amodei",
+        "anthropic",
+        "claude",
+        "pessoa",
+        "ano"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/10/dario-amodei-e-eleito-a-pessoa-do-ano-pela-revista-time.ghtml"
+      ]
+    },
+    {
+      "slug": "google-atualiza-gemini-notebook-com-modelos-gemini-4-e-reduz-20261210",
+      "titulo": "Google atualiza Gemini Notebook com modelos Gemini 4 e reduz alucinações em 93%",
+      "subtitulo": "Nova geração de inteligência artificial eleva a precisão das respostas, acelera o processamento de pesquisas complexas e aprimora a análise de dados em grandes bibliotecas de arquivos.",
+      "resumo": "O Google implementou os modelos Gemini 4 no Gemini Notebook, reduzindo as alucinações da inteligência artificial em 93% e acelerando o tempo de resposta em pesquisas com até 600 documentos simultâneos.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligência artificial",
+        "produtividade",
+        "gemini notebook"
+      ],
+      "publicadoEm": "2026-12-11T01:04:29.173Z",
+      "tempoLeitura": 3,
+      "destaque": 11.09,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/01_Hero_Agentic_RAG_Four_Stage_Trace_2784x156.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/gemini-notebook-ganha-gemini-4-com-93-menos-alucinacoes-e-respostas-mais-rapidas"
+        }
+      ],
+      "chave": [
+        "gemini",
+        "notebook",
+        "ganha",
+        "93",
+        "alucinacoes",
+        "respostas",
+        "rapidas",
+        "raising",
+        "bar",
+        "quality"
+      ],
+      "entidades": [
+        "notebook",
+        "gemini"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook",
+        "https://canaltech.com.br/inteligencia-artificial/gemini-notebook-ganha-gemini-4-com-93-menos-alucinacoes-e-respostas-mais-rapidas"
+      ]
+    },
+    {
+      "slug": "jensen-huang-reduz-salario-a-us-1-apos-renuncia-e-nvidia-alerta-para-20261210",
+      "titulo": "Jensen Huang reduz salário a US$ 1 após renúncia e Nvidia alerta para multas por exportações",
+      "subtitulo": "Executivo abriu mão de US$ 189 milhões em ações para reassumir o comando, enquanto fabricante de chips enfrenta investigações nos Estados Unidos por suposto desvio de tecnologia.",
+      "resumo": "Em documentos regulatórios, a Nvidia formalizou o retorno de Jensen Huang com salário simbólico de 1 dólar e alertou sobre o risco de penalidades financeiras materiais em investigações sobre o controle de exportação de chips.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "semicondutores",
+        "regulamentacao",
+        "exportacoes"
+      ],
+      "publicadoEm": "2026-12-10T21:06:02.804Z",
+      "tempoLeitura": 4,
+      "destaque": 12.66,
+      "imagem": {
+        "url": "https://image.theregister.com/260128.jpg?imageId=260128&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1"
+        }
+      ],
+      "chave": [
+        "jensen",
+        "huang",
+        "nvidia",
+        "ceo",
+        "salary",
+        "reduced",
+        "warns",
+        "investors",
+        "potential",
+        "financial",
+        "fallout",
+        "scandal",
+        "kissed",
+        "189",
+        "million",
+        "goodbye",
+        "quit",
+        "embraced",
+        "return"
+      ],
+      "entidades": [
+        "jensen",
+        "huang",
+        "warns",
+        "investors",
+        "potential",
+        "financial",
+        "fallout",
+        "scandal",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772",
+        "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal",
+        "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1"
+      ]
+    },
+    {
+      "slug": "the-game-awards-2026-movimenta-a-industria-com-expectativas-de-20261210",
+      "titulo": "The Game Awards 2026 movimenta a indústria com expectativas de grandes anúncios e trailers",
+      "subtitulo": "Cerimônia desta quinta-feira reúne disputas intensas pelo prêmio máximo e expectativa por novidades de franquias renomadas da indústria de jogos eletrônicos",
+      "resumo": "A edição de 2026 do The Game Awards promete revelar trailers inéditos, atualizações de projetos de peso e disputas acirradas pelo título de Jogo do Ano em Los Angeles.",
+      "categoria": "ia",
+      "tags": [
+        "the game awards",
+        "jogos",
+        "industria",
+        "trailers",
+        "lancamentos"
+      ],
+      "publicadoEm": "2026-12-10T17:06:02.931Z",
+      "tempoLeitura": 2,
+      "destaque": 12.84,
+      "imagem": {
+        "url": "https://img.odcdn.com.br/wp-content/uploads/2026/12/Kingdom-Hearts-4-Square-Enix-1.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/the-game-awards-2026-jogos-novos-que-devem-aparecer"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/10/games-e-consoles/kingdom-hearts-4-marvel-rivals-trailers-tga-2026"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2341735/the-game-awards-2026-live-blog"
+        }
+      ],
+      "chave": [
+        "game",
+        "awards",
+        "2026",
+        "live",
+        "updates",
+        "winners",
+        "whether",
+        "gta",
+        "nab",
+        "goty",
+        "jogos",
+        "devem",
+        "aparecer",
+        "kingdom",
+        "hearts",
+        "marvel",
+        "rivals",
+        "podem",
+        "ganhar",
+        "trailers"
+      ],
+      "entidades": [
+        "game",
+        "awards",
+        "live",
+        "gta",
+        "goty",
+        "hearts",
+        "marvel",
+        "rivals"
+      ],
+      "urls": [
+        "https://canaltech.com.br/games/the-game-awards-2026-jogos-novos-que-devem-aparecer",
+        "https://olhardigital.com.br/2026/12/10/games-e-consoles/kingdom-hearts-4-marvel-rivals-trailers-tga-2026",
+        "https://www.engadget.com/2341735/the-game-awards-2026-live-blog"
+      ]
+    },
+    {
+      "slug": "novo-centro-de-dados-em-virginia-aposta-em-flexibilidade-energetica-20261210",
+      "titulo": "Novo centro de dados em Virgínia aposta em flexibilidade energética",
+      "subtitulo": "Projeto conjunto da Nvidia e da Emerald AI planeja reduzir demanda elétrica em momentos de pico na rede.",
+      "resumo": "Um centro de dados em Manassas, Virgínia, desenvolvido por Nvidia e Emerald AI, testará um modo de economia de energia para aliviar a rede elétrica em momentos de pico operacional.",
+      "categoria": "ia",
+      "tags": [
+        "energia",
+        "inteligência artificial",
+        "infraestrutura",
+        "sustentabilidade"
+      ],
+      "publicadoEm": "2026-12-10T13:04:33.857Z",
+      "tempoLeitura": 3,
+      "destaque": 10.84,
+      "imagem": {
+        "url": "https://spectrum.ieee.org/media-library/two-large-industrial-buildings-with-flat-roofs-and-a-row-of-diesel-generators-running-the-length-of-one-of-the-buildings.jpg?id=68830549&width=1200&height=600&coordinates=0%2C168%2C0%2C169",
+        "fonte": "IEEE Spectrum"
+      },
+      "fontes": [
+        {
+          "nome": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center"
+        }
+      ],
+      "chave": [
+        "data",
+        "center",
+        "capture",
+        "demos",
+        "energy-saving",
+        "mode"
+      ],
+      "entidades": [
+        "data",
+        "center",
+        "demos",
+        "energy-saving",
+        "mode",
+        "virginia"
+      ],
+      "urls": [
+        "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+        "https://www.theverge.com/tech/1048448/data-center-photography-stephen-voss"
+      ]
+    },
+    {
+      "slug": "openai-revela-consumo-de-recursos-do-chatgpt-e-novas-ferramentas-para-20261210",
+      "titulo": "OpenAI revela consumo de recursos do ChatGPT e novas ferramentas para agentes e segurança",
+      "subtitulo": "Estudo detalha gastos de energia e água por consulta, enquanto empresa lança endereços de e-mail para agentes e barreiras contra conteúdos violentos",
+      "resumo": "A OpenAI divulgou dados sobre o impacto ambiental do ChatGPT, apontando consumos médios de energia e água por resposta. Em paralelo, a companhia introduziu novas barreiras automatizadas para conversas com riscos de violência e liberou endereços de e-mail exclusivos para os agentes Dots.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "chatgpt",
+        "sustentabilidade",
+        "inteligencia artificial"
+      ],
+      "publicadoEm": "2026-12-10T09:04:24.683Z",
+      "tempoLeitura": 2,
+      "destaque": 13.88,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/0DF8JvbZYk2dFXopn_3FZQ5R65w=/1280x0/filters:format(jpeg)/https://thumbor.globoi.com/unsafe/fit-in/1280x720/s04.video.glbimg.com/deo/vi/55/20/992055",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/openai-chatgpt-consumo-agua-energia.ghtml"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/openai-cria-e-mail-proprio-para-agentes-chatgpt-dots-receberem-tarefas"
+        }
+      ],
+      "chave": [
+        "openai",
+        "chatgpt",
+        "interventions",
+        "conversations",
+        "involving",
+        "risk",
+        "violence",
+        "others",
+        "cria",
+        "e-mail",
+        "proprio",
+        "agentes",
+        "dots",
+        "receberem",
+        "tarefas",
+        "quanta",
+        "agua",
+        "energia",
+        "gasta",
+        "divulga",
+        "dados",
+        "impacto",
+        "ambiental",
+        "ia"
+      ],
+      "entidades": [
+        "openai",
+        "chatgpt",
+        "dots"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/openai-chatgpt-consumo-agua-energia.ghtml",
+        "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+        "https://canaltech.com.br/inteligencia-artificial/openai-cria-e-mail-proprio-para-agentes-chatgpt-dots-receberem-tarefas"
+      ]
+    },
+    {
+      "slug": "estoque-do-iphone-duo-se-normaliza-no-varejo-em-meio-a-provocacoes-da-20261209",
+      "titulo": "Estoque do iPhone Duo se normaliza no varejo em meio a provocações da Samsung",
+      "subtitulo": "Após atrasos na estreia e relatos de telas trincadas, fornecimento do dobrável da Apple dá sinais de melhora enquanto a rival ironiza o aparelho em anúncios.",
+      "resumo": "A disponibilidade do iPhone Duo começa a crescer no varejo após semanas de escassez e queixas de telas rachadas. Ao mesmo tempo, a Samsung intensifica a disputa comercial ao divulgar peças publicitárias que exploram os defeitos do celular dobrável da Apple para promover o Galaxy Z Fold 8.",
+      "categoria": "mobile",
+      "tags": [
+        "iphone duo",
+        "apple",
+        "samsung",
+        "galaxy z fold 8",
+        "smartphones dobraveis"
+      ],
+      "publicadoEm": "2026-12-09T23:05:25.999Z",
+      "tempoLeitura": 4,
+      "destaque": 14.59,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Samsung_Galaxy_Fold.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "inteira"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/samsung-provoca-apple-ao-mostrar-tela-do-iphone-duo-rachando-em-comerciais-do-fold-8"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/samsung-tira-sarro-de-tela-rachada-do-iphone-duo-em-novo-comercial"
+        }
+      ],
+      "chave": [
+        "iphone",
+        "duo",
+        "samsung",
+        "able",
+        "get",
+        "holidays",
+        "tira",
+        "sarro",
+        "comercial",
+        "provoca",
+        "apple",
+        "mostrar",
+        "tela",
+        "rachando",
+        "comerciais",
+        "fold"
+      ],
+      "entidades": [
+        "iphone",
+        "duo",
+        "apple",
+        "fold",
+        "samsung"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all",
+        "https://canaltech.com.br/smartphone/samsung-provoca-apple-ao-mostrar-tela-do-iphone-duo-rachando-em-comerciais-do-fold-8",
+        "https://tecnoblog.net/noticias/samsung-tira-sarro-de-tela-rachada-do-iphone-duo-em-novo-comercial"
+      ]
+    },
+    {
+      "slug": "assinatura-eletronica-do-gov-br-alcanca-300-milhoes-de-documentos-em-20261209",
+      "titulo": "Assinatura eletrônica do Gov.br alcança 300 milhões de documentos em 2026",
+      "subtitulo": "Ferramenta gratuita do governo federal registrou avanço de quase 40% em relação ao ano anterior e acumula mais de 700 milhões de validações desde 2021.",
+      "resumo": "A ferramenta de assinatura digital do Gov.br atingiu a marca de 300 milhões de documentos assinados em 2026. Gratuito e com validade jurídica, o recurso já acumula mais de 700 milhões de utilizações desde 2021, consolidando-se como o serviço mais demandado da plataforma federal.",
+      "categoria": "seguranca",
+      "tags": [
+        "gov.br",
+        "assinatura digital",
+        "governo digital",
+        "seguranca digital",
+        "servicos publicos"
+      ],
+      "publicadoEm": "2026-12-09T19:05:47.351Z",
+      "tempoLeitura": 4,
+      "destaque": 13.9,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/09/como-criar-uma-conta-gov-com-nivel-aumentado-pelo-celular.jpeg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/gov-br-registra-300-milhoes-de-documentos-assinados-so-em-2026"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/servico-digital-do-governo-mais-utilizado-assinatura-govbr-bate-recorde-e-chega-a-300-milhoes-de-documentos-assinados-em-2026.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/assinatura-gov-br-ja-chega-a-300-milhoes-de-documentos-em-2026"
+        }
+      ],
+      "chave": [
+        "gov",
+        "br",
+        "300",
+        "milhoes",
+        "documentos",
+        "2026",
+        "assinados",
+        "assinatura",
+        "chega",
+        "registra",
+        "servico",
+        "digital",
+        "governo",
+        "utilizado",
+        "bate",
+        "recorde"
+      ],
+      "entidades": [
+        "gov.br"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/gov-br-registra-300-milhoes-de-documentos-assinados-so-em-2026",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/servico-digital-do-governo-mais-utilizado-assinatura-govbr-bate-recorde-e-chega-a-300-milhoes-de-documentos-assinados-em-2026.ghtml",
+        "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/assinatura-gov-br-ja-chega-a-300-milhoes-de-documentos-em-2026"
+      ]
+    },
+    {
+      "slug": "google-revela-buscas-em-alta-em-2026-no-brasil-com-destaque-para-copa-20261209",
+      "titulo": "Google revela buscas em alta em 2026 no Brasil com destaque para Copa, eleições e Claude",
+      "subtitulo": "Retrospectiva do buscador mapeia tópicos com maior aceleração de interesse no país, destacando disputas políticas, torneio esportivo e o avanço da inteligência artificial da Anthropic.",
+      "resumo": "Levantamento anual do Google aponta os termos que mais ganharam interesse dos brasileiros em 2026, com Copa do Mundo no topo e a IA Claude entre os principais assuntos.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "claude",
+        "inteligência artificial",
+        "tendências",
+        "anthropic"
+      ],
+      "publicadoEm": "2026-12-09T14:06:57.051Z",
+      "tempoLeitura": 4,
+      "destaque": 8.8,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/LsktSlXwZI7rCnEKx4M9V9nUS5E=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/A/DThtp8T627cdckUwniXA/fotojet-31-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/copa-do-mundo-eleicoes-claude-e-six-seven-google-divulga-os-assuntos-que-bombaram-no-brasil-em-2026.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/eleicoes-claude-e-meme-six-seven-estao-entre-buscas-em-alta-no-google-em-2026"
+        }
+      ],
+      "chave": [
+        "eleicoes",
+        "claude",
+        "google",
+        "2026",
+        "meme",
+        "six-seven",
+        "estao",
+        "buscas",
+        "alta",
+        "copa",
+        "mundo",
+        "six",
+        "seven",
+        "divulga",
+        "assuntos",
+        "bombaram",
+        "brasil"
+      ],
+      "entidades": [
+        "claude",
+        "google",
+        "mundo",
+        "brasil",
+        "copa"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/09/copa-do-mundo-eleicoes-claude-e-six-seven-google-divulga-os-assuntos-que-bombaram-no-brasil-em-2026.ghtml",
+        "https://olhardigital.com.br/2026/12/09/internet-e-redes-sociais/eleicoes-claude-e-meme-six-seven-estao-entre-buscas-em-alta-no-google-em-2026"
+      ]
+    },
+    {
+      "slug": "anthropic-bloqueia-o-claude-para-impedir-pesquisas-sobre-quebra-de-20261209",
+      "titulo": "Anthropic bloqueia o Claude para impedir pesquisas sobre quebra de criptografia",
+      "subtitulo": "Empresa atualiza diretrizes e modelos para barrar o uso da inteligência artificial na exploração de vulnerabilidades de segurança na internet",
+      "resumo": "A Anthropic implementou novas travas de segurança em seus modelos Claude para proibir o uso da inteligência artificial na pesquisa e criação de métodos para quebrar sistemas de criptografia na internet, após alertas emitidos em conjunto com a OpenAI e agências governamentais.",
+      "categoria": "seguranca",
+      "tags": [
+        "anthropic",
+        "claude",
+        "segurança",
+        "criptografia",
+        "inteligência artificial"
+      ],
+      "publicadoEm": "2026-12-09T09:08:47.789Z",
+      "tempoLeitura": 3,
+      "destaque": 21.63,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/731a/live/ccf61890-f366-11f1-b5f2-afd0b4b64059.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+        }
+      ],
+      "chave": [
+        "anthropic",
+        "claude",
+        "crack",
+        "encryption",
+        "blocks",
+        "research",
+        "bans",
+        "used",
+        "systems",
+        "cybersecurity",
+        "use",
+        "vulnerabilities",
+        "widely",
+        "ai",
+        "security",
+        "using",
+        "chatbot"
+      ],
+      "entidades": [
+        "claude"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+        "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption",
+        "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+        "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption"
+      ]
+    },
+    {
+      "slug": "eua-ampliam-acusacao-de-contrabando-bilionario-de-chips-da-nvidia-20261208",
+      "titulo": "EUA ampliam acusação de contrabando bilionário de chips da Nvidia para a China",
+      "subtitulo": "Departamento de Justiça inclui novo empresário em processo que envolve cofundador da Supermicro e desvio de servidores com GPUs de ponta para a Megaspeed.",
+      "resumo": "Promotores dos Estados Unidos incluíram um novo réu no caso sobre o desvio de aproximadamente 2,5 bilhões de dólares em servidores equipados com chips da Nvidia para a China, intensificando a crise que envolve fornecedores e a empresa de Cingapura Megaspeed.",
+      "categoria": "hardware",
+      "tags": [
+        "nvidia",
+        "supermicro",
+        "hardware",
+        "inteligencia artificial",
+        "estados unidos",
+        "chips"
+      ],
+      "publicadoEm": "2026-12-08T23:04:57.616Z",
+      "tempoLeitura": 3,
+      "destaque": 18.57,
+      "imagem": {
+        "url": "https://image.theregister.com/5315404.jpg?imageId=5315404&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed"
+        }
+      ],
+      "chave": [
+        "megaspeed",
+        "doj",
+        "nvidia",
+        "chip",
+        "smuggling",
+        "charges",
+        "links",
+        "alleged",
+        "us",
+        "men",
+        "diverting",
+        "gpus",
+        "sell",
+        "exec",
+        "worked",
+        "allegedly",
+        "redirecting",
+        "chips",
+        "china",
+        "adds",
+        "associate",
+        "supermicro",
+        "case"
+      ],
+      "entidades": [
+        "doj",
+        "megaspeed",
+        "nvidia",
+        "gpus",
+        "china",
+        "supermicro",
+        "eua"
+      ],
+      "urls": [
+        "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388",
+        "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+        "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed",
+        "https://www.engadget.com/2339856/doj-charges-exec-who-worked-with-megaspeed-for-allegedly-redirecting-nvidia-chips-to-china"
+      ]
+    },
+    {
+      "slug": "google-lanca-modelo-nano-banana-3-com-edicao-precisa-e-fundos-20261208",
+      "titulo": "Google lança modelo Nano Banana 3 com edição precisa e fundos transparentes",
+      "subtitulo": "Nova tecnologia de geração visual chega ao Gemini, à Busca e ao Google Flow, trazendo exportação em camadas, suporte a tipografia e ampliação em até 8K.",
+      "resumo": "O Google anunciou o modelo de imagem Nano Banana 3, integrado ao Gemini, à Busca e ao Google Flow, oferecendo edição precisa de objetos, fundos transparentes e controle de consistência visual.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "google",
+        "gemini",
+        "google flow",
+        "design visual",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-08T19:07:14.298Z",
+      "tempoLeitura": 3,
+      "destaque": 40.92,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/NB3Flow_Thumbnail.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3"
+        },
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search"
+        },
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app"
+        }
+      ],
+      "chave": [
+        "nano",
+        "banana",
+        "google",
+        "image",
+        "lanca",
+        "model",
+        "layers",
+        "images",
+        "imagens",
+        "ai",
+        "generator",
+        "match",
+        "custom",
+        "style",
+        "unveils",
+        "supporting",
+        "transparency",
+        "adds",
+        "take",
+        "pro",
+        "editing",
+        "generate",
+        "transparent",
+        "permite"
+      ],
+      "entidades": [
+        "nano",
+        "banana",
+        "google",
+        "flow",
+        "search",
+        "gemini"
+      ],
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3",
+        "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+        "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app",
+        "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers",
+        "https://tecnoblog.net/noticias/google-lanca-nano-banana-3-que-agora-permite-editar-objetos-separadamente",
+        "https://canaltech.com.br/inteligencia-artificial/google-lanca-nano-banana-3-com-edicao-de-imagens-mais-precisa-e-novos-recursos",
+        "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+        "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers",
+        "https://olhardigital.com.br/2026/12/08/inteligencia-artificial/google-lanca-nano-banana-3-ia-que-tambem-edita-imagens",
+        "https://www.engadget.com/2339490/google-nano-banana-3-can-generate-transparent-images"
+      ]
+    },
+    {
+      "slug": "reino-unido-define-data-para-proibir-redes-sociais-para-menores-de-20261208",
+      "titulo": "Reino Unido define data para proibir redes sociais para menores de dezesseis anos",
+      "subtitulo": "Governo britânico fixa prazo para grandes plataformas bloquearem usuários mais jovens, transferindo a responsabilidade de fiscalização para as empresas de tecnologia.",
+      "resumo": "O governo do Reino Unido estabeleceu que a proibição do uso de redes sociais por menores de dezesseis anos entrará em vigor em vinte e seis de maio do próximo ano, sob a supervisão do regulador Ofcom.",
+      "categoria": "negocios",
+      "tags": [
+        "redes sociais",
+        "regulamentação",
+        "reino unido",
+        "segurança online"
+      ],
+      "publicadoEm": "2026-12-08T15:04:56.760Z",
+      "tempoLeitura": 2,
+      "destaque": 10.4,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/14e9/live/a2dfedd0-f300-11f1-99a1-253766e7ad8b.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248"
+        }
+      ],
+      "chave": [
+        "social",
+        "media",
+        "under-16s",
+        "uk",
+        "gives",
+        "giants",
+        "until",
+        "26",
+        "boot",
+        "seven",
+        "key",
+        "questions",
+        "ban",
+        "banned"
+      ],
+      "entidades": [
+        "under-16s",
+        "unido"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+        "https://www.bbc.co.uk/news/articles/c6ly59eq830po?at_medium=RSS&at_campaign=rss",
+        "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248"
+      ]
+    },
+    {
+      "slug": "telescopio-espacial-roman-da-nasa-revela-primeiras-imagens-cosmicas-20261208",
+      "titulo": "Telescópio Espacial Roman da NASA revela primeiras imagens cósmicas de alta resolução",
+      "subtitulo": "Novo observatório espacial combina campo de visão ultraplo e alta profundidade para revolucionar a astronomia e a busca por exoplanetas",
+      "resumo": "A NASA divulgou as primeiras sete imagens capturadas pelo Telescópio Espacial Nancy Grace Roman, demonstrando sua capacidade única de abranger grandes áreas do céu com alta definição e iniciar investigações sobre matéria escura e energia escura.",
+      "categoria": "ciencia",
+      "tags": [
+        "nasa",
+        "telescópio",
+        "astronomia",
+        "espaço",
+        "ciência"
+      ],
+      "publicadoEm": "2026-12-08T11:04:22.357Z",
+      "tempoLeitura": 3,
+      "destaque": 24.28,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/2000x1244-1152x648-1796695395.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/nasas-roman-telescope-opens-its-eyes-to-an-infinitude-of-galactic-wonders"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/science/2026/12/08/nasas-nancy-grace-roman-space-telescope-already-works-really-really-well/5315189"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos"
+        }
+      ],
+      "chave": [
+        "roman",
+        "telescope",
+        "nasa",
+        "space",
+        "first",
+        "images",
+        "nancy",
+        "grace",
+        "here",
+        "photos",
+        "opens",
+        "eyes",
+        "infinitude",
+        "galactic",
+        "wonders",
+        "usher",
+        "era",
+        "astronomy",
+        "incredible",
+        "already",
+        "works",
+        "really",
+        "well"
+      ],
+      "entidades": [
+        "nasa",
+        "roman",
+        "space",
+        "telescope",
+        "first",
+        "images",
+        "usher",
+        "era",
+        "astronomy",
+        "nancy",
+        "grace",
+        "espacial"
+      ],
+      "urls": [
+        "https://arstechnica.com/space/2026/12/nasas-roman-telescope-opens-its-eyes-to-an-infinitude-of-galactic-wonders",
+        "https://www.theregister.com/science/2026/12/08/nasas-nancy-grace-roman-space-telescope-already-works-really-really-well/5315189",
+        "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+        "https://www.wired.com/story/nasas-first-roman-space-telescope-images-new-era-astronomy",
+        "https://www.engadget.com/2338864/the-first-images-from-the-nancy-grace-roman-space-telescope-are-incredible"
+      ]
+    },
+    {
+      "slug": "new-york-times-anuncia-a-compra-da-rede-social-letterboxd-por-us-330-20261207",
+      "titulo": "New York Times anuncia a compra da rede social Letterboxd por US$ 330 milhões",
+      "subtitulo": "A transação milionária visa ampliar a oferta de produtos de estilo de vida do grupo jornalístico norte-americano, mantendo a autonomia da plataforma de cinema",
+      "resumo": "A empresa dona do jornal The New York Times fechou um acordo para comprar a rede social Letterboxd por US$ 330 milhões. A plataforma continuará operando de forma independente na Nova Zelândia.",
+      "categoria": "negocios",
+      "tags": [
+        "letterboxd",
+        "new york times",
+        "cinema",
+        "aquisicao",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-07T22:10:51.967Z",
+      "tempoLeitura": 2,
+      "destaque": 18.42,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/12/new-york-times-letterboxd.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/new-york-times-compra-o-letterboxd-por-r-19-bilhao"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/mercado/new-york-times-fecha-acordo-para-comprar-letterboxd-por-us-330-milhoes"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m"
+        }
+      ],
+      "chave": [
+        "york",
+        "times",
+        "letterboxd",
+        "330",
+        "acquiring",
+        "330m",
+        "company",
+        "buying",
+        "million",
+        "compra",
+        "bilhao",
+        "fecha",
+        "acordo",
+        "comprar",
+        "us",
+        "milhoes"
+      ],
+      "entidades": [
+        "york",
+        "times",
+        "letterboxd",
+        "330m",
+        "company",
+        "r"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/new-york-times-compra-o-letterboxd-por-r-19-bilhao",
+        "https://canaltech.com.br/mercado/new-york-times-fecha-acordo-para-comprar-letterboxd-por-us-330-milhoes",
+        "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m",
+        "https://www.engadget.com/2337865/the-new-york-times-company-is-buying-letterboxd-for-dollar330-million"
+      ]
+    },
     {
       "slug": "tesla-e-spacex-encerram-conversas-sobre-fusao-multibilionaria-20261207",
       "titulo": "Tesla e SpaceX encerram conversas sobre fusão multibilionária",

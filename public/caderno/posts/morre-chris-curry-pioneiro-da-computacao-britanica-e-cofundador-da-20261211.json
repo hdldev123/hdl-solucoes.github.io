@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "morre-chris-curry-pioneiro-da-computacao-britanica-e-cofundador-da-20261211",
+  "titulo": "Morre Chris Curry, pioneiro da computação britânica e cofundador da Acorn Computers",
+  "subtitulo": "Empreendedor que ajudou a criar o clássico computador BBC Micro e viabilizou a arquitetura dos processadores Arm faleceu aos 80 anos.",
+  "resumo": "Chris Curry, cofundador da Acorn Computers e figura essencial na criação do BBC Micro e na origem da arquitetura de chips Arm, faleceu aos 80 anos. Seu trabalho influenciou a revolução dos computadores pessoais e sustenta grande parte dos dispositivos modernos.",
+  "categoria": "hardware",
+  "tags": [
+    "hardware",
+    "arm",
+    "acorn computers",
+    "processadores",
+    "história da computação"
+  ],
+  "publicadoEm": "2026-12-11T21:05:08.249Z",
+  "atualizadoEm": "2026-12-11T21:05:08.249Z",
+  "tempoLeitura": 3,
+  "palavras": 577,
+  "pontosChave": [
+    "Chris Curry faleceu aos 80 anos após uma trajetória histórica na indústria tecnológica britânica.",
+    "O empresário cofundou a Acorn Computers em 1978 e venceu a concorrência para produzir o BBC Micro, que vendeu 1,5 milhão de unidades.",
+    "A necessidade de novos chips levou à criação da arquitetura RISC que deu origem à Arm, viabilizada em parceria com a Apple e a VLSI Technology.",
+    "A empresa de semicondutores Arm emitiu homenagem pública reconhecendo Curry como pioneiro da computação."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O empresário britânico Chris Curry, figura determinante para o avanço dos microcomputadores pessoais e cofundador da lendária Acorn Computers, faleceu aos 80 anos de idade. Ao longo de décadas de atuação técnica e comercial, Curry desempenhou papel central em momentos históricos da tecnologia mundial, participando desde o desenvolvimento de calculadoras compactas até a concepção da linhagem de processadores que hoje move bilhões de dispositivos pelo planeta.",
+        "Em publicação oficial prestando homenagem póstuma, a fabricante de semicondutores Arm expressou pesar e destacou o impacto do fundador. A companhia afirmou que ele ajudou a construir a cultura de engenharia que permitiu criar o primeiro processador da linha e agradeceu por sua contribuição duradoura à inovação computacional."
+      ]
+    },
+    {
+      "titulo": "Origens na eletrônica e o sucesso do BBC Micro",
+      "paragrafos": [
+        "Antes de construir sua própria empresa, Curry iniciou carreira trabalhando na Sinclair Radionics ao lado do inventor Clive Sinclair. No período, ele teve participação expressiva na concepção da calculadora de bolso Executive, vendida na época pelo valor incomumente acessível de 79 libras esterlinas. Após instabilidades societárias na companhia original, ele desenvolveu o MK14, um conjunto de microcomputador do tipo faça você mesmo. Ambos os equipamentos foram marcos para popularizar os componentes digitais e preparar o público para a era da informática doméstica nos anos 1970.",
+        "Em dezembro de 1978, na cidade de Cambridge, Curry fundou a Acorn Computers em parceria com Hermann Hauser e Andy Hopper. A virada estratégica da companhia ocorreu quando a emissora pública BBC decidiu lançar iniciativas educativas sobre informática e procurou fornecedores para padronizar o modelo usado pelos telespectadores. A Acorn concorreu e venceu o projeto, desenvolvendo o BBC Microcomputer com o processador 6502. Lançado comercialmente em 1981, o produto ultrapassou a marca de 1,5 milhão de unidades comercializadas e tornou-se parte da rotina escolar no Reino Unido durante as décadas de 1980 e 1990."
+      ]
+    },
+    {
+      "titulo": "A gênese da arquitetura Arm",
+      "paragrafos": [
+        "Com a intenção de aprimorar suas máquinas e buscar sucessores para o BBC Micro, a equipe de engenheiros da Acorn deparou-se com limitações técnicas nos circuitos integrados disponíveis no mercado. Diante dessa barreira, a liderança da empresa tomou a decisão de desenhar uma arquitetura própria orientada à computação por conjunto de instruções reduzidas, conhecida pela sigla RISC. Esse esforço interno culminou no primeiro processador Arm, inicialmente oferecido como coprocessador auxiliar para o BBC Micro e depois integrado na família de computadores Archimedes, a partir de 1987.",
+        "Apesar do avanço tecnológico das plataformas da Acorn, o mercado corporativo e de consumo passou a ser dominado pelos clones da arquitetura IBM PC, o que afastou desenvolvedores de sistemas proprietários. O rumo da tecnologia mudou quando a Apple demonstrou interesse em um processador de alta eficiência energética para viabilizar seu assistente pessoal Newton. Diante da proposta da fabricante norte-americana para licenciar a tecnologia, foi criada em novembro de 1990 a sociedade Advanced RISC Machines, fruto da união entre Acorn, Apple e a fabricante de componentes VLSI Technology. A estrutura corporativa resultante tornou-se o alicerce da gigante Arm, fornecedora dos núcleos de silício que hoje operam celulares, televisores, veículos e infraestruturas avançadas de aceleração computacional."
+      ]
+    }
+  ],
+  "porQueImporta": "A trajetória de Chris Curry demonstra como decisões ousadas de arquitetura de hardware tomadas há quatro décadas continuam definindo o ecossistema tecnológico contemporâneo. Os dispositivos móveis, sistemas embarcados e servidores que operam diariamente no mercado brasileiro dependem essencialmente da eficiência energética herdada do projeto inicial da Acorn. Para empresas e desenvolvedores, o legado deixado pelo pioneiro reforça o valor estratégico do investimento em padrões abertos de eficiência operacional em semicondutores, que sustentam desde a mobilidade urbana até o avanço da computação em nuvem.",
+  "assuntosImagem": [
+    "Chris Curry",
+    "Acorn Computers",
+    "BBC Micro"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/3db4/live/37c74ee0-f57a-11f1-bfbb-f7af3aca34ba.png",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/png",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Acorn Computers co-founder Chris Curry dies aged 80",
+      "publicadoEm": "2026-12-11T16:02:35.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952",
+      "titulo": "Acorn Computers co-founder Chris Curry ushered in the Arm processor",
+      "publicadoEm": "2026-12-10T23:56:51.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-11T21:05:08.249Z"
+  }
+}

@@ -1,5 +1,7 @@
 // Folha de compartilhamento comum aos jogos: prévia da imagem 9:16, compartilhar o arquivo com legenda
 // (menu do aparelho), baixar e copiar o texto. Sem o menu do aparelho, "Baixar imagem" vira a ação principal.
+// Com `link`, compartilhar ou baixar também copia o link do jogo: o Instagram não aceita link vindo de um site, só a
+// figurinha "Link" posta pela pessoa nos stories, que assim só precisa colar (decisão do dev em 2026-12-20).
 import { useEffect, useMemo, useState } from 'react';
 import { Copy, Download, Share2 } from 'lucide-react';
 import { Carregando } from '../disco-de-ouro/ui';
@@ -18,10 +20,12 @@ type Props = {
   texto?: string;
   /** Título do compartilhamento (alguns destinos mostram). */
   tituloCompartilhamento?: string;
+  /** Link do jogo, copiado ao compartilhar ou baixar, para a figurinha "Link" dos stories. */
+  link?: string;
   aoFechar: () => void;
 };
 
-export default function FolhaCompartilhar({ gerar, nomeArquivo, alt, texto, tituloCompartilhamento, aoFechar }: Props) {
+export default function FolhaCompartilhar({ gerar, nomeArquivo, alt, texto, tituloCompartilhamento, link, aoFechar }: Props) {
   const titulo = useFocoAoMudar<HTMLHeadingElement>(true);
   const [imagem, setImagem] = useState<{ blob: Blob; url: string } | null>(null);
   const [falhou, setFalhou] = useState(false);
@@ -57,10 +61,19 @@ export default function FolhaCompartilhar({ gerar, nomeArquivo, alt, texto, titu
   const arquivo = useMemo(() => (imagem ? arquivoPng(imagem.blob, nomeArquivo) : null), [imagem, nomeArquivo]);
   const podeCompartilhar = podeCompartilharArquivo(arquivo);
 
+  const copiarLink = () => (link ? copiarTexto(link) : Promise.resolve<'copiado' | 'falhou'>('falhou'));
   const compartilhar = async () => {
     if (!arquivo) return;
-    const r = await compartilharImagem({ arquivo, texto, titulo: tituloCompartilhamento });
-    setAviso(r === 'compartilhado' ? T.compartilhado : r === 'falhou' ? T.compartilharFalhou : '');
+    // As duas chamadas saem no mesmo toque, sem await entre elas: o menu do aparelho primeiro (é o que importa) e a cópia
+    // logo depois. Se algum navegador recusar a cópia, o compartilhar não é afetado.
+    const envio = compartilharImagem({ arquivo, texto, titulo: tituloCompartilhamento });
+    const copia = copiarLink();
+    const r = await envio;
+    const copiado = (await copia) === 'copiado';
+    setAviso(r === 'compartilhado' ? (copiado ? T.compartilhadoComLink : T.compartilhado) : r === 'falhou' ? T.compartilharFalhou : '');
+  };
+  const baixar = async () => {
+    if ((await copiarLink()) === 'copiado') setAviso(T.linkCopiado);
   };
   const copiar = async () => {
     if (!texto) return;
@@ -82,11 +95,19 @@ export default function FolhaCompartilhar({ gerar, nomeArquivo, alt, texto, titu
           <button type="button" className="ddo-fechar" onClick={aoFechar}>{T.fechar}</button>
         </div>
         {falhou && <p className="ddo-aviso ddo-aviso-alerta" role="alert">{T.falhou}</p>}
+        {falhou && texto && (
+          <div className="ddo-acoes">
+            <button type="button" className="button button-primary" onClick={copiar}>
+              <Copy size={18} aria-hidden="true" /> {T.copiarTexto}
+            </button>
+          </div>
+        )}
         {!falhou && !imagem && <Carregando texto={T.gerando} />}
         {imagem && (
           <>
             <img className="ddo-previa-imagem" src={imagem.url} alt={alt} width={1080} height={1920} />
             <p className="ddo-dica">{T.dica}</p>
+            {link && <p className="ddo-dica">{T.dicaLink}</p>}
             <div className="ddo-acoes">
               {podeCompartilhar && (
                 <button type="button" className="button button-primary" onClick={compartilhar}>
@@ -97,6 +118,7 @@ export default function FolhaCompartilhar({ gerar, nomeArquivo, alt, texto, titu
                 className={`button ${podeCompartilhar ? 'ddo-botao-secundario' : 'button-primary'}`}
                 href={imagem.url}
                 download={nomeArquivo}
+                onClick={() => void baixar()}
               >
                 <Download size={18} aria-hidden="true" /> {T.baixar}
               </a>

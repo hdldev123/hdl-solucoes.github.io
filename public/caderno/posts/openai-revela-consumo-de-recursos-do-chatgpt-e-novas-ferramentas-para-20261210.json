@@ -1,0 +1,87 @@
+{
+  "versao": 1,
+  "slug": "openai-revela-consumo-de-recursos-do-chatgpt-e-novas-ferramentas-para-20261210",
+  "titulo": "OpenAI revela consumo de recursos do ChatGPT e novas ferramentas para agentes e segurança",
+  "subtitulo": "Estudo detalha gastos de energia e água por consulta, enquanto empresa lança endereços de e-mail para agentes e barreiras contra conteúdos violentos",
+  "resumo": "A OpenAI divulgou dados sobre o impacto ambiental do ChatGPT, apontando consumos médios de energia e água por resposta. Em paralelo, a companhia introduziu novas barreiras automatizadas para conversas com riscos de violência e liberou endereços de e-mail exclusivos para os agentes Dots.",
+  "categoria": "ia",
+  "tags": [
+    "openai",
+    "chatgpt",
+    "sustentabilidade",
+    "inteligencia artificial"
+  ],
+  "publicadoEm": "2026-12-10T09:04:24.683Z",
+  "atualizadoEm": "2026-12-10T09:04:24.683Z",
+  "tempoLeitura": 2,
+  "palavras": 396,
+  "pontosChave": [
+    "ChatGPT consome em média 0,97 mL de água e 2,9 watts-hora por resposta.",
+    "Novas travas de segurança reduzem mensagens de risco e encerram conversas violentas.",
+    "Assinantes podem configurar endereços de e-mail personalizados para agentes Dots."
+  ],
+  "secoes": [
+    {
+      "titulo": "Impacto ambiental e consumo de recursos",
+      "paragrafos": [
+        "A OpenAI publicou um estudo detalhando os gastos de água e eletricidade associados ao uso do ChatGPT. De acordo com o documento, cada resposta gerada consome, em média, 0,97 mililitro de água e 2,9 watts-hora de eletricidade. Contudo, os valores variam significativamente de acordo com a complexidade da solicitação enviada pelo usuário, o que faz com que os dados medianos sejam substancialmente menores do que as médias gerais.",
+        "A companhia destacou que tarefas mais simples exigem menos recursos, enquanto demandas complexas, como a reescrita de códigos de programação, demandam maior capacidade computacional. O relatório também abordou as emissões de dióxido de carbono nos Estados Unidos, apontando que o funcionamento dos data centers locais gera uma média de 1,5 grama de CO2 equivalente por resposta gerada."
+      ]
+    },
+    {
+      "titulo": "Novas barreiras para conversas de risco",
+      "paragrafos": [
+        "Em paralelo aos dados de sustentabilidade, a empresa detalhou novos mecanismos de segurança implementados no chatbot. As ferramentas buscam identificar e intervir em interações que demonstrem interesse persistente em violência, utilizando avisos automatizados, o encerramento abrupto de sessões e a suspensão temporária de contas de usuários.",
+        "Desenvolvidos com o apoio da organização Moonshot, os recursos surgem em um momento em que a empresa enfrenta questionamentos judiciais e acusações sobre a gestão de interações problemáticas em plataformas automatizadas. Durante os testes, contas com as novas travas ativadas apresentaram uma queda expressiva no envio de mensagens consideradas de potencial risco a terceiros."
+      ]
+    },
+    {
+      "titulo": "E-mails dedicados para os agentes Dots",
+      "paragrafos": [
+        "A tecnologia voltada à automação de tarefas também recebeu atualizações com a chegada de endereços de e-mail próprios para os agentes Dots do ChatGPT. O recurso permite que os assistentes recebam documentos, solicitações e participem de conversas por correio eletrônico utilizando um domínio personalizado, sem a necessidade de abrir a interface do chatbot ou conectar contas externas como Gmail e Outlook.",
+        "A funcionalidade foi disponibilizada de forma gradual para assinantes dos planos Pro e Business, com expansão planejada para outras modalidades corporativas e de consumo. Os usuários podem configurar o endereço diretamente no painel de personalização do agente, permitindo delegar tarefas cotidianas e organizar fluxos de trabalho de maneira integrada."
+      ]
+    }
+  ],
+  "porQueImporta": "As novidades impactam diretamente empresas e desenvolvedores que utilizam a inteligência artificial da OpenAI no Brasil e no mundo. A transparência sobre o consumo de recursos ajuda a dimensionar a infraestrutura necessária para cargas de trabalho em larga escala, enquanto os novos recursos de e-mail e segurança ampliam as possibilidades de automação corporativa com maior controle de riscos e conformidade operacional.",
+  "assuntosImagem": [
+    "OpenAI",
+    "ChatGPT",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/0DF8JvbZYk2dFXopn_3FZQ5R65w=/1280x0/filters:format(jpeg)/https://thumbor.globoi.com/unsafe/fit-in/1280x720/s04.video.glbimg.com/deo/vi/55/20/992055",
+    "largura": 1280,
+    "altura": 716,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/09/openai-chatgpt-consumo-agua-energia.ghtml",
+      "titulo": "Quanta água e energia o ChatGPT gasta? OpenAI divulga dados sobre impacto ambiental de sua IA",
+      "publicadoEm": "2026-12-10T01:38:01.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+      "titulo": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+      "publicadoEm": "2026-12-09T23:19:04.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/inteligencia-artificial/openai-cria-e-mail-proprio-para-agentes-chatgpt-dots-receberem-tarefas",
+      "titulo": "OpenAI cria e-mail próprio para agentes ChatGPT Dots receberem tarefas",
+      "publicadoEm": "2026-12-09T16:01:00.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-10T09:04:24.683Z"
+  }
+}

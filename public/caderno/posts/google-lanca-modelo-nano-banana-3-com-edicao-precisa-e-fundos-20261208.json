@@ -1,0 +1,99 @@
+{
+  "versao": 1,
+  "slug": "google-lanca-modelo-nano-banana-3-com-edicao-precisa-e-fundos-20261208",
+  "titulo": "Google lança modelo Nano Banana 3 com edição precisa e fundos transparentes",
+  "subtitulo": "Nova tecnologia de geração visual chega ao Gemini, à Busca e ao Google Flow, trazendo exportação em camadas, suporte a tipografia e ampliação em até 8K.",
+  "resumo": "O Google anunciou o modelo de imagem Nano Banana 3, integrado ao Gemini, à Busca e ao Google Flow, oferecendo edição precisa de objetos, fundos transparentes e controle de consistência visual.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "google",
+    "gemini",
+    "google flow",
+    "design visual",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-08T19:07:14.298Z",
+  "atualizadoEm": "2026-12-08T19:07:14.298Z",
+  "tempoLeitura": 3,
+  "palavras": 597,
+  "pontosChave": [
+    "Nano Banana 3 é o novo modelo de imagem do Google com maior fidelidade visual e controle de texto.",
+    "A tecnologia foi disponibilizada de forma simultânea no Gemini, na Busca e no Google Flow.",
+    "Recursos incluem suporte nativo a fundo transparente, separação em camadas e upscaling até 8K.",
+    "Imagens geradas contam com marca d'água SynthID e credenciais de conteúdo C2PA."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O Google anunciou o lançamento do Nano Banana 3, apontado pela empresa como seu modelo mais avançado e preciso para criação e edição de imagens até o momento. A tecnologia foi incorporada de maneira simultânea a três das principais soluções da empresa: o aplicativo Gemini, o mecanismo de Busca e a plataforma Google Flow.",
+        "O novo modelo foi projetado para responder a demandas por maior controle criativo e precisão nos detalhes. Entre os principais aprimoramentos técnicos estão a interpretação refinada de comandos, a consistência de personagens em múltiplos turnos de interação, a renderização nítida de textos, a fidelidade de cores e a compatibilidade nativa com fundos transparentes em formato PNG."
+      ]
+    },
+    {
+      "titulo": "Nova experiência criativa e estilos personalizados no Gemini",
+      "paragrafos": [
+        "No Gemini, o Nano Banana 3 introduz uma interface redesenhada que inclui uma galeria com modelos prontos para facilitar o início de novos projetos. O sistema permite gerar até quatro imagens de forma simultânea por padrão, número que sobe para até dez variações lado a lado para assinantes dos planos Google AI Pro e Ultra.",
+        "Os usuários também podem registrar identidades visuais personalizadas reunindo cores, fontes e imagens de referência, associando o conjunto a marcações como @nomedoestilo ou @minhamarca para reutilização ágil em peças como convites ou apresentações. A ferramenta ainda oferece estilos pré-configurados e colaborações desenvolvidas com criadores visuais.",
+        "A edição dentro do Gemini passa a identificar elementos individuais na tela, possibilitando alterar, reposicionar, redimensionar ou apagar partes específicas sem desestruturar o restante da composição. Para assegurar a procedência dos materiais, os arquivos gerados contêm marca d'água imperceptível SynthID e credenciais de conteúdo C2PA, disponíveis para usuários a partir de 18 anos."
+      ]
+    },
+    {
+      "titulo": "Recursos profissionais e ferramentas vetoriais no Google Flow",
+      "paragrafos": [
+        "No ambiente do Google Flow, voltado a fluxos de trabalho visuais mais complexos, o Nano Banana 3 chega acompanhado de um novo editor interativo baseado na web e de oito ferramentas dedicadas. Essas funções possibilitam selecionar e manipular objetos de maneira pontual, ajustar tipografia e editar até cinco imagens em lote.",
+        "Entre as novidades técnicas destacam-se a decomposição em camadas funcionais, que isola sujeito, plano de fundo e texto para edição individual, e a extração vetorial limpa em formato SVG. O sistema aceita até 14 imagens de referência para alinhar personagens, produtos e linguagens visuais em uma sequência de trabalhos.",
+        "O modelo também gera arquivos nativos nas resoluções 1K e 2K, com suporte para ampliação via upscaling que alcança até 8K de definição visual. Enquanto o modelo opera na versão web e mobile do Google Flow onde o serviço já se encontra ativo, o editor gráfico e as ferramentas complementares permanecem exclusivos para a versão web, com recursos mais avançados destinados a assinantes Pro e Ultra."
+      ]
+    },
+    {
+      "titulo": "Integração direta aos resultados da Busca",
+      "paragrafos": [
+        "A atualização alcança ainda o principal produto da companhia com a distribuição global do Nano Banana 3 na Busca do Google. Os usuários podem solicitar a criação de imagens diretamente na caixa de pesquisa convencional ou acionar o botão de adição (+) no Modo IA para carregar arquivos e solicitar ajustes.",
+        "A funcionalidade também foi incorporada ao Google Lens por meio da opção dedicada à criação visual. Com isso, tarefas como a visualização de conceitos abstratos ou a simulação de reformas de ambientes podem ser feitas de forma imediata dentro dos resultados de pesquisa."
+      ]
+    }
+  ],
+  "porQueImporta": "A chegada do Nano Banana 3 simplifica o trabalho diário de empresas e profissionais de criação no Brasil ao unir geração gráfica, recorte em fundo transparente e ajustes tipográficos em um mesmo fluxo de trabalho. A capacidade de editar elementos isolados, exportar arquivos em camadas e manter marcas visuais reduz etapas manuais no design digital, enquanto a aplicação de credenciais C2PA e marcações SynthID oferece maior rastreabilidade sobre a autenticidade de materiais visuais corporativos.",
+  "assuntosImagem": [
+    "Google Gemini",
+    "Google Search",
+    "Google"
+  ],
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/NB3Flow_Thumbnail.width-1300.png",
+    "largura": 1300,
+    "altura": 731,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
+  "fontes": [
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3",
+      "titulo": "Bringing Nano Banana 3 to Google Flow",
+      "publicadoEm": "2026-12-08T17:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+      "titulo": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "publicadoEm": "2026-12-08T17:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app",
+      "titulo": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+      "publicadoEm": "2026-12-08T17:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-08T19:07:14.298Z"
+  }
+}

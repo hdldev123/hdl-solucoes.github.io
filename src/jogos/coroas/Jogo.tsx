@@ -13,6 +13,7 @@ import {
 } from './tabuleiro.js';
 import { criarRelogio, decorrido, formatarTempo, iniciar, pausar } from './relogio.js';
 import { linhasDoCompartilhar } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, letraDaRegiao, textoDoConflito, tituloDoTabuleiro } from './textos.js';
 import './coroas.css';
 
@@ -412,6 +413,7 @@ export default function Jogo() {
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={() => true}
       linhasCompartilhar={({ conteudo, fim }) => linhasDoCompartilhar(conteudo, fim)}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={(acao, ctx) => (acao === 'resolveu' ? TEXTOS.fim.resolvido((ctx.estado as { ms: number }).ms) : '')}
       rotuloDaFatia={(codigo) => TEXTOS.fatia(codigo)}
       creditos={<p className="ddo-dica">{TEXTOS.creditos}</p>}

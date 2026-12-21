@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "uniao-europeia-aplica-multa-recorde-de-1-9-bilhao-de-euros-ao-tiktok-20261218",
+  "titulo": "União Europeia aplica multa recorde de 1,9 bilhão de euros ao TikTok por design viciante",
+  "subtitulo": "Reguladores do bloco exigem o fim da rolagem infinita e o bloqueio do aplicativo para menores durante o período noturno.",
+  "resumo": "A Comissão Europeia multou o TikTok em 1,91 bilhão de euros sob a Lei de Serviços Digitais, acusando a plataforma de manter um design viciante prejudicial à saúde física e mental de menores e adultos vulneráveis.",
+  "categoria": "negocios",
+  "tags": [
+    "tiktok",
+    "uniao europeia",
+    "dsa",
+    "regulamentacao",
+    "redes sociais"
+  ],
+  "publicadoEm": "2026-12-18T09:04:32.151Z",
+  "atualizadoEm": "2026-12-18T09:04:32.151Z",
+  "tempoLeitura": 3,
+  "palavras": 541,
+  "pontosChave": [
+    "Penalidade de 1,91 bilhão de euros é a maior já aplicada pela Lei de Serviços Digitais da União Europeia.",
+    "Reguladores exigem a remoção da rolagem infinita e a implementação de restrições de uso noturno para menores.",
+    "Comissão Europeia comparou a dinâmica do aplicativo ao funcionamento contínuo de caça-níqueis.",
+    "Empresa declarou discordar veementemente da determinação e confirmou que recorrerá aos tribunais europeus.",
+    "Plataforma tem prazo até o fim de maio de 2027 para apresentar plano de ação corretivo."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Comissão Europeia determinou nesta quinta-feira a aplicação de uma multa recorde de 1,91 bilhão de euros, equivalente a cerca de 2 bilhões de dólares, contra o TikTok. A decisão foi fundamentada na violação das regras da Lei de Serviços Digitais, a DSA, após as autoridades concluírem que a plataforma chinesa negligenciou os impactos prejudiciais do seu formato de engajamento contínuo sobre o bem-estar dos usuários, especialmente menores de idade e adultos em situação de vulnerabilidade.",
+        "O montante representa a sanção mais pesada já estabelecida sob a legislação digital europeia, superando amplamente os 550 milhões de euros impostos à varejista virtual AliExpress em julho. Além da cobrança financeira, o braço executivo da União Europeia ordenou que o aplicativo promova alterações profundas em sua arquitetura de funcionamento para os cerca de 189 milhões de cidadãos que utilizam a rede no continente."
+      ]
+    },
+    {
+      "titulo": "Mecanismos compulsivos e riscos à saúde",
+      "paragrafos": [
+        "Segundo o relatório da Comissão, recursos estruturais como a rolagem infinita, a reprodução automática de vídeos curtos e um sistema altamente personalizado de recomendações mantêm os usuários em um estado cognitivo semelhante ao piloto automático. Esses artifícios, voltados a reter a atenção por longos períodos sem pausas naturais, alimentam o uso compulsivo e dificultam a desconexão voluntária.",
+        "A comissária de política tecnológica da UE, Henna Virkkunen, afirmou que o aplicativo atua de forma análoga a um caça-níqueis acessível ininterruptamente por menores de idade. Dados citados pelo bloco econômico apontam que os usuários chegam a assistir a mais de 500 publicações diárias, com 15% das crianças passando mais de quatro horas por dia no serviço. Além disso, 29% dos jovens entre 13 e 17 anos admitem navegar por períodos muito mais longos do que planejavam, estendendo o acesso até a madrugada.",
+        "Os reguladores sustentam que as consequências dessa dinâmica prolongada incluem perdas na capacidade de concentração, privação severa de sono e agravamento de quadros de ansiedade e depressão. Para as autoridades, as ferramentas atuais de controle de tempo de tela e as contas especiais para adolescentes implementadas pela empresa mostraram-se ineficazes para conter os riscos sistêmicos gerados pelo algoritmo."
+      ]
+    },
+    {
+      "titulo": "Exigências de mudança e recurso judicial",
+      "paragrafos": [
+        "Bruxelas impôs obrigações técnicas diretas ao TikTok. A rede social deverá desativar recursos centrais considerados indutores de dependência, como o avanço infinito de publicações, instituir avisos e pausas obrigatórias na navegação e bloquear integralmente o acesso de menores durante a noite. O serviço recebeu o prazo até o final de maio de 2027 para entregar um plano detalhado de conformidade, sob risco de sanções periódicas adicionais caso não cumpra as exigências.",
+        "Em contrapartida, porta-vozes do TikTok comunicaram que a empresa discorda enfaticamente do veredito e que apresentará recurso perante a Justiça da União Europeia. A companhia alegou que vinha dialogando de boa-fé com as autoridades regulatórias e que submeteu propostas recentes para aprimorar salvaguardas de uso antes do anúncio da penalidade."
+      ]
+    }
+  ],
+  "porQueImporta": "A ofensiva regulatória europeia contra os elementos de design viciante estabelece um precedente global que tende a forçar mudanças no desenvolvimento de interfaces móveis e sistemas de recomendação em todo o mundo. Para desenvolvedores, empresas de produtos digitais e plataformas operando no Brasil, a medida sinaliza um cerco crescente contra os padrões de engajamento compulsivo baseados em rolagem contínua e consumo automatizado, indicando que a retenção agressiva de atenção começará a enfrentar barreiras legais severas em prol da saúde mental dos usuários.",
+  "assuntosImagem": [
+    "TikTok",
+    "European Commission"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/bf83f57cae3fc83bbc4f6febd796355ec3038e10/312_0_2502_2001/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
+      "titulo": "TikTok hit with record €1.9bn EU fine over impact of ‘slot machine-like’ app",
+      "publicadoEm": "2026-12-17T13:16:11.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design",
+      "titulo": "TikTok fined $2 bilion in Europe over addictive design",
+      "publicadoEm": "2026-12-17T13:24:48.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Wired",
+      "url": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design",
+      "titulo": "TikTok Hit With Record $2 Billion Fine for Addictive Design",
+      "publicadoEm": "2026-12-17T13:10:27.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-18T09:04:32.151Z"
+  }
+}

@@ -5,6 +5,7 @@ import CascaDiaria, { type ContextoDoJogo } from '../diario/CascaDiaria';
 import { embaralharCom } from '../disco-de-ouro/embaralhar.js';
 import { MAX_ERROS, NIVEIS, PALAVRAS_POR_GRUPO, REGRAS, TOTAL_PALAVRAS, nivelDaPalavra, type ConteudoPanelinhas, type EstadoPanelinhas } from './regras.js';
 import { linhaDeQuadrados, linhasDoCompartilhar, niveisDaJogada, resumoDaTentativa } from './compartilhar.js';
+import { imagemDoResultado } from './imagem.js';
 import { TEXTOS, rotuloDoNivel } from './textos.js';
 import './panelinhas.css';
 
@@ -163,6 +164,7 @@ export default function Jogo() {
       comoJogar={TEXTOS.comoJogar}
       ehVitoria={(fim) => fim.codigo !== 'x'}
       linhasCompartilhar={({ conteudo, jogadas, fim }) => linhasDoCompartilhar({ conteudo, jogadas, fim })}
+      imagemCompartilhar={imagemDoResultado}
       textoDaAcao={textoDaAcao}
       rotuloDaFatia={TEXTOS.fatia}
       fim={(ctx) => <Revelacao {...ctx} />}

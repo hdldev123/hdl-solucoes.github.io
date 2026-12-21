@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "sistemas-da-latam-sofrem-instabilidade-e-afetam-aplicativo-e-site-na-20261215",
+  "titulo": "Sistemas da Latam sofrem instabilidade e afetam aplicativo e site na América do Sul",
+  "subtitulo": "Passageiros enfrentam dificuldades para comprar passagens e gerenciar reservas; companhia atribui cancelamentos de voos ao clima em São Paulo.",
+  "resumo": "Plataformas digitais da Latam apresentaram falhas nesta terça-feira, impossibilitando consultas e compras de passagens no Brasil e em países vizinhos. Em paralelo, partidas foram canceladas no Aeroporto de Congonhas devido ao mau tempo na capital paulista.",
+  "categoria": "negocios",
+  "tags": [
+    "latam",
+    "aviacao",
+    "aplicativos",
+    "congonhas",
+    "servicos digitais"
+  ],
+  "publicadoEm": "2026-12-15T22:04:29.369Z",
+  "atualizadoEm": "2026-12-15T22:04:29.369Z",
+  "tempoLeitura": 3,
+  "palavras": 541,
+  "pontosChave": [
+    "Aplicativo e site da Latam registraram indisponibilidade para compra de bilhetes, login e consulta de voos.",
+    "A instabilidade digital alcançou passageiros no Brasil, Chile, Argentina, Peru e Equador.",
+    "Ao menos 16 voos foram cancelados em Congonhas, mas a companhia aérea informou que a causa foi o mau tempo, sem vínculo com as falhas de TI.",
+    "A Latam orientou passageiros a chegarem aos aeroportos com antecedência ampliada e priorizou contatos de quem voa nas próximas 24 horas."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "Os canais digitais da Latam enfrentaram graves interrupções de funcionamento nesta terça-feira, impossibilitando que clientes utilizem serviços essenciais como a compra de bilhetes, o acesso a contas pessoais e a checagem de itinerários no site e no aplicativo móvel. A falha técnica foi constatada tanto no Brasil quanto em outras operações da companhia na América do Sul, gerando lentidão e dificuldades no atendimento aos passageiros.",
+        "Em paralelo ao problema tecnológico, o Aeroporto de Congonhas, na zona sul de São Paulo, registrou partidas canceladas durante a manhã. A empresa aérea, no entanto, descartou categoricamente qualquer relação entre as inconsistências em seus sistemas computacionais e os cancelamentos das viagens, sustentando que os entraves na malha decorreram exclusivamente de fatores climáticos desfavoráveis."
+      ]
+    },
+    {
+      "titulo": "Falhas nas plataformas e alcance regional",
+      "paragrafos": [
+        "Os problemas nos ambientes virtuais impediram ações cotidianas dos clientes. Testes realizados nos canais da empresa indicaram que a busca por trechos aéreos e a área de reservas exibiam avisos de indisponibilidade ou ficavam em carregamento infinito. Usuários também relataram dificuldades para solicitar melhorias de cabine e acompanhar o cartão de embarque.",
+        "Registros da plataforma de monitoramento Downdetector apontaram que os relatos começaram a ganhar volume ainda no final da tarde de segunda-feira por volta das 16h, reduziram na madrugada e voltaram a se intensificar nas primeiras horas da manhã de terça-feira, atingindo o ápice por volta das 9h. Enquanto algumas análises destacaram a concentração das notificações a partir das 6h da terça, dados mostram que os indícios de instabilidade já vinham ocorrendo horas antes.",
+        "A indisponibilidade dos sistemas não se restringiu aos consumidores brasileiros. Passageiros localizados no Chile, na Argentina, no Peru e no Equador igualmente relataram mensagens de erro ao acessar as páginas locais e os aplicativos móveis da companhia aérea, evidenciando uma falha que atingiu a infraestrutura digital da marca de forma mais ampla."
+      ]
+    },
+    {
+      "titulo": "Cancelamentos em Congonhas e resposta da companhia",
+      "paragrafos": [
+        "No Aeroporto de Congonhas, pelo menos 16 partidas da Latam com decolagens agendadas entre 6h15 e 7h40 precisaram ser canceladas, afetando rotas para destinos como Belo Horizonte, Rio de Janeiro, Porto Alegre, Curitiba, Florianópolis, Vitória e Fortaleza. Embora relatos em redes sociais tenham associado os cancelamentos à pane nos sistemas, a Latam afirmou que a situação se deu em função das condições meteorológicas adversas registradas na capital paulista entre a noite de segunda e a madrugada de terça-feira.",
+        "A empresa declarou que o episódio climático fugiu inteiramente do seu controle operacional e garantiu a prestação da assistência material prevista pela Resolução 400 da Agência Nacional de Aviação Civil (Anac). Diante do cenário, a transportadora recomendou que os passageiros com voos marcados compareçam aos terminais aéreos com antecedência superior à habitual e que utilizem os canais de atendimento telefônico prioritariamente para viagens com embarque programado nas 24 horas seguintes, enquanto suas equipes técnicas trabalham para restaurar os sistemas digitais."
+      ]
+    }
+  ],
+  "porQueImporta": "O episódio ressalta a dependência crítica que o setor de transporte aéreo mantém em relação à sua infraestrutura digital. Quando canais de autoatendimento e aplicativos saem do ar de forma simultânea a imprevistos climáticos, a capacidade de resposta nos balcões dos aeroportos fica sobrecarregada, elevando as filas e retardando a reacomodação de passageiros. Para empresas e equipes de tecnologia, a ocorrência reforça a importância de planos de contingência robustos e redundâncias de sistemas para preservar a comunicação e o fluxo de dados durante momentos de crise operacional.",
+  "assuntosImagem": [
+    "LATAM Airlines Group",
+    "LATAM Brasil",
+    "Congonhas Airport"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2026/08/aviao-latam-airlines-edited.jpg",
+    "largura": 2048,
+    "altura": 1152,
+    "tipo": "image/jpeg",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/latam-fica-fora-do-ar-nesta-terca-feira-15-voos-sao-cancelados-em-sp",
+      "titulo": "Latam tem app e site fora do ar; empresa atribui voos cancelados ao mau tempo",
+      "publicadoEm": "2026-12-15T15:20:28.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/internet-e-redes-sociais/latam-fora-do-ar-site-e-app-apresentam-instabilidade-e-voos-sao-cancelados",
+      "titulo": "Latam fora do ar? Site e app apresentam instabilidade e voos são cancelados",
+      "publicadoEm": "2026-12-15T12:25:55.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/15/site-e-app-da-latam-ficam-fora-do-ar.ghtml",
+      "titulo": "Site e app da Latam ficam fora do ar nesta terça; companhia atribui cancelamento de voos em SP ao mau tempo",
+      "publicadoEm": "2026-12-15T11:53:41.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-15T22:04:29.369Z"
+  }
+}

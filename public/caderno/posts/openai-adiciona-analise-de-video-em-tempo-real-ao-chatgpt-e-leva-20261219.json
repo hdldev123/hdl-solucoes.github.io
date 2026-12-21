@@ -1,0 +1,84 @@
+{
+  "versao": 1,
+  "slug": "openai-adiciona-analise-de-video-em-tempo-real-ao-chatgpt-e-leva-20261219",
+  "titulo": "OpenAI adiciona análise de vídeo em tempo real ao ChatGPT e leva agentes inteligentes ao Apple Watch",
+  "subtitulo": "Novas atualizações introduzem o modelo GPT-Live-1.2 com suporte a câmera e compartilhamento de tela, além da chegada dos assistentes Dots aos relógios inteligentes.",
+  "resumo": "A OpenAI atualizou o ChatGPT com o modelo GPT-Live-1.2, permitindo transmissão de vídeo em tempo real e leitura de telas pelo celular, além de estrear seu primeiro aplicativo para o Apple Watch focado nos agentes Dots.",
+  "categoria": "ia",
+  "tags": [
+    "openai",
+    "chatgpt",
+    "inteligencia artificial",
+    "apple watch",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-19T09:05:34.823Z",
+  "atualizadoEm": "2026-12-19T09:05:34.823Z",
+  "tempoLeitura": 4,
+  "palavras": 642,
+  "pontosChave": [
+    "O modelo GPT-Live-1.2 passa a compreender transmissões de vídeo ao vivo e telas compartilhadas de celulares.",
+    "A variante GPT-Live-1.2 atende planos pagos, enquanto a versão Quip chega aos usuários gratuitos e Go.",
+    "A empresa adicionou 15 novas vozes e disponibilizou a tecnologia via interface de programação para desenvolvedores.",
+    "Aplicativo dedicado para o Apple Watch integra os agentes pessoais Dots a ferramentas como Slack, Lembretes e Casa."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A OpenAI anunciou um pacote de novidades voltado a ampliar as formas de interação com seus sistemas de inteligência artificial. A principal mudança técnica é a estreia do modelo de comunicação contínua GPT-Live-1.2, capaz de processar imagens capturadas em tempo real pelas câmeras de aparelhos celulares. Simultaneamente, a desenvolvedora liberou seu primeiro aplicativo dedicado ao Apple Watch, viabilizando o acesso aos seus agentes personalizados a partir do pulso dos usuários.",
+        "Com a atualização da tecnologia visual, os usuários passam a contar com a possibilidade de apontar a câmera do smartphone para objetos cotidianos e receber orientações imediatas da inteligência artificial. Entre as situações destacadas pela criadora do sistema estão a tradução de cardápios, a identificação do funcionamento de peças em eletrodomésticos com defeito e o acompanhamento passo a passo durante a montagem de móveis. Além da captação visual externa, a ferramenta suporta o compartilhamento da tela do celular para sanar dúvidas operacionais diretamente no dispositivo."
+      ]
+    },
+    {
+      "titulo": "Distribuição dos modelos e ampliação de recursos de áudio",
+      "paragrafos": [
+        "O ecossistema sonoro e visual da empresa passa a ser dividido em duas versões técnicas distintas: o modelo GPT-Live-1.2 e sua edição compacta GPT-Live-1.2-Quip. Segundo a organização, a nova geração traz avanços práticos na capacidade de raciocínio, maior precisão de percepção auditiva e obediência mais apurada a instruções complexas dos usuários.",
+        "A versão completa foi definida como o padrão de operação para o modo de conversação por voz nas contas ChatGPT Plus, Pro, Business e Enterprise, permitindo tanto a transmissão de câmera quanto o envio de telas. Em contrapartida, assinantes dos planos gratuitos e da modalidade Go contam com o modelo Quip como referência no modo sonoro. A desenvolvedora também incorporou quinze novas opções de voz abrangendo idiomas e sotaques variados, cobrindo o inglês em variantes britânica, indiana, australiana e irlandesa, além de opções em mandarim, turco, espanhol da Espanha e árabe egípcio.",
+        "A nova infraestrutura de modelo bidirecional já pode ser acessada por criadores de software por meio da interface de programação da companhia. Uma das entidades que já realizam testes práticos com a tecnologia é a plataforma Be My Eyes, voltada ao suporte para pessoas com deficiência visual. O avanço acirra a disputa do setor com soluções como o Gemini Live, do Google, que recentemente adotou capacidades para executar tarefas práticas."
+      ]
+    },
+    {
+      "titulo": "Agentes pessoais chegam ao Apple Watch",
+      "paragrafos": [
+        "A outra frente de lançamentos marca a expansão física dos agentes pessoais batizados de Dots, apresentados originalmente pela desenvolvedora em setembro durante seu encontro voltado a desenvolvedores. Estruturados como sistemas autônomos para executar deveres contínuos e dar suporte a fluxos de trabalho longos, os assistentes agora contam com um aplicativo desenhado para o Apple Watch, exigindo a versão watchOS 26 ou mais recente do sistema operacional.",
+        "Na interface adaptada aos mostradores do relógio, os assistentes conseguem se vincular a ferramentas nativas da Apple, incluindo o gerenciador residencial Casa, agenda de Contatos, Lembretes e Alarmes. O usuário consegue acionar o assistente por mensagens de texto, chamadas de voz e revisões de conversas anteriores. No cotidiano, a automação consegue consultar informações em plataformas corporativas como o Slack, incluir itens na lista de compras do supermercado, atualizar registros de contatos e controlar lâmpadas conectadas da residência diretamente pelo relógio.",
+        "O suporte do relógio aos agentes pessoais está atrelado às contas comerciais e de assinaturas pagas. O aplicativo exige assinaturas ativas das modalidades Plus, Pro ou planos empresariais, vindo ativado nativamente para o público corporativo da categoria Enterprise, o que mantém a novidade inacessível para quem utiliza as opções gratuitas do serviço."
+      ]
+    }
+  ],
+  "porQueImporta": "A integração de percepção de vídeo em tempo real e a expansão para relógios inteligentes aceleram a transição dos assistentes virtuais de meros geradores de texto para copilotos práticos de rotina. Para desenvolvedores e empresas brasileiras, a disponibilidade do novo modelo por API abre caminho para automações especializadas em acessibilidade e suporte técnico remoto, enquanto o ecossistema de agentes no punho antecipa novas dinâmicas de produtividade e controle de automação predial sem depender das mãos livres.",
+  "assuntosImagem": [
+    "OpenAI",
+    "ChatGPT",
+    "Apple Watch"
+  ],
+  "imagem": {
+    "url": "https://www.engadget.com/img/gallery/chatgpt-on-the-apple-watch-gives-you-access-to-its-dots-personal-agents/l-intro-1797584365.jpg",
+    "largura": 1600,
+    "altura": 898,
+    "tipo": "image/jpeg",
+    "fonte": "Engadget"
+  },
+  "fontes": [
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt",
+      "titulo": "OpenAI adds live video chat to ChatGPT",
+      "publicadoEm": "2026-12-18T16:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents",
+      "titulo": "ChatGPT on the Apple Watch gives you access to OpenAI's Dots personal agents",
+      "publicadoEm": "2026-12-18T09:02:13.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-19T09:05:34.823Z"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "versao": 1,
+  "slug": "espaco-cultural-de-nova-york-fecha-as-portas-apos-polemica-com-festa-20261212",
+  "titulo": "Espaço cultural de Nova York fecha as portas após polêmica com festa da Palantir",
+  "subtitulo": "A instituição Pioneer Works pediu desculpas públicas, cancelou festivais e prometeu doar 85 mil dólares recebidos da empresa de tecnologia militar.",
+  "resumo": "A organização cultural Pioneer Works suspendeu atividades e pediu desculpas públicas por sediar uma festa da empresa de vigilância Palantir. O caso provocou demissões, cancelamento de festivais, a prisão de um segurança e o repasse integral do cachê de 85 mil dólares a entidades sem fins lucrativos.",
+  "categoria": "negocios",
+  "tags": [
+    "palantir",
+    "pioneer works",
+    "cultura",
+    "vigilancia",
+    "governanca corporativa"
+  ],
+  "publicadoEm": "2026-12-13T01:05:33.549Z",
+  "atualizadoEm": "2026-12-13T01:05:33.549Z",
+  "tempoLeitura": 3,
+  "palavras": 535,
+  "pontosChave": [
+    "A Pioneer Works suspendeu as atividades após alugar suas instalações para uma festa da Palantir.",
+    "Artistas cancelaram apresentações e o festival Press Play foi suspenso em resposta ao evento.",
+    "Um segurança contratado pela Palantir foi detido sob acusação de agredir um repórter local.",
+    "A diretoria do centro cultural classificou a decisão como um erro grave e doará 85 mil dólares."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O centro cultural Pioneer Works, localizado no Brooklyn, em Nova York, enfrenta uma forte crise institucional após ter recebido uma celebração de fim de ano da Palantir, companhia voltada ao setor de tecnologia militar e de vigilância. O caso gerou intensa repercussão negativa entre o público e colaboradores, culminando no cancelamento de festivais, na debandada de criadores parceiros e no fechamento temporário das dependências do espaço artístico. Diante da pressão, a diretoria da entidade emitiu um pronunciamento público pedindo desculpas e admitindo que a locação foi um equívoco que contraria os princípios da organização.",
+        "Como reflexo direto da polêmica, a liderança da Pioneer Works anunciou que repassará integralmente o valor recebido pelo aluguel, totalizando 85 mil dólares, para duas entidades sem fins lucrativos que atuam na região. As portas do espaço cultural permaneciam fechadas até o fechamento desta reportagem, enquanto a administração tenta conter o desgaste gerado pela parceria comercial."
+      ]
+    },
+    {
+      "titulo": "Escalada de tensões e impacto na programação",
+      "paragrafos": [
+        "O episódio começou a ganhar repercussão quando o veículo de notícias local Hell Gate revelou os bastidores da celebração corporativa realizada pela Palantir. A notícia desencadeou reações imediatas internamente, provocando o pedido de demissão de pelo menos um funcionário de meio período, inconformado com a decisão da entidade cultural de receber recursos financeiros da empresa de defesa.",
+        "O clima no local tornou-se ainda mais conturbado durante a realização da festa. Um profissional de segurança contratado pela Palantir foi detido por autoridades policiais sob a acusação de ter desferido um soco em um repórter do Hell Gate que cobria o evento. A defesa jurídica do segurança negou formalmente as acusações, mas a situação ampliou o escrutínio sobre o caso.",
+        "Em cadeia, diversos artistas e profissionais do meio performático anunciaram o cancelamento de suas participações agendadas na instituição nova-iorquina. Entre as principais consequências práticas esteve a suspensão completa do Press Play, um dos festivais organizados pelo centro cultural, esvaziando o calendário de atividades e paralisando a atuação comunitária do espaço."
+      ]
+    },
+    {
+      "titulo": "Reconhecimento de erro e novas diretrizes",
+      "paragrafos": [
+        "Em nota divulgada recentemente, os gestores da Pioneer Works classificaram a cessão do local como um deslize grave e manifestaram profundo pesar pela escolha. No posicionamento oficial, a liderança destacou que as ferramentas desenvolvidas pela companhia corporativa entram em desacordo frontal com os princípios defendidos pelo centro e por seu público. De acordo com a declaração, a Palantir desenvolve tecnologia militar e de vigilância que contraria os valores da própria instituição e os das comunidades que ela atende.",
+        "Para responder às cobranças da classe artística e dos frequentadores, a instituição informou que está formulando um protocolo formal para avaliação e aprovação de futuros aluguéis corporativos, buscando impedir episódios semelhantes. Os recursos arrecadados com o evento controverso, correspondentes a 85 mil dólares, serão integralmente doados para compensar o impacto negativo deixado pela realização da festa privada."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso evidencia o rigor crescente com que o setor cultural e a opinião pública avaliam as relações entre instituições civis e fornecedores de tecnologia bélica ou vigilância. Para empresas, desenvolvedores e gestores no Brasil, a situação reforça a importância da governança corporativa, da responsabilidade social e da devida diligência prévia em contratos de locação de espaços e patrocínios, demonstrando que a associação de marca com setores sensíveis pode acarretar boicotes de colaboradores, paralisação de projetos e danos reputacionais de reparação complexa.",
+  "assuntosImagem": [
+    "Pioneer Works",
+    "Palantir Technologies"
+  ],
+  "imagem": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Bunkyo_green_court_honkomagome.JPG/1280px-Bunkyo_green_court_honkomagome.JPG",
+    "largura": 1280,
+    "altura": 1565,
+    "tipo": "image/jpeg",
+    "fonte": "Wikimedia Commons",
+    "autor": "Kamemaru2000",
+    "licenca": "CC BY-SA 3.0",
+    "credito": "Kamemaru2000 / Wikimedia Commons (CC BY-SA 3.0)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Bunkyo_green_court_honkomagome.JPG",
+    "assunto": "Pioneer Corporation"
+  },
+  "fontes": [
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/brooklyns-pioneer-works-says-its-deeply-sorry-for-hosting-palantir-party",
+      "titulo": "Brooklyn’s Pioneer Works says it’s ‘deeply sorry’ for hosting Palantir party",
+      "publicadoEm": "2026-12-12T22:10:44.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-13T01:05:33.549Z"
+  }
+}

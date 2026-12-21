@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "new-york-times-anuncia-a-compra-da-rede-social-letterboxd-por-us-330-20261207",
+  "titulo": "New York Times anuncia a compra da rede social Letterboxd por US$ 330 milhões",
+  "subtitulo": "A transação milionária visa ampliar a oferta de produtos de estilo de vida do grupo jornalístico norte-americano, mantendo a autonomia da plataforma de cinema",
+  "resumo": "A empresa dona do jornal The New York Times fechou um acordo para comprar a rede social Letterboxd por US$ 330 milhões. A plataforma continuará operando de forma independente na Nova Zelândia.",
+  "categoria": "negocios",
+  "tags": [
+    "letterboxd",
+    "new york times",
+    "cinema",
+    "aquisicao",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-07T22:10:51.967Z",
+  "atualizadoEm": "2026-12-07T22:10:51.967Z",
+  "tempoLeitura": 2,
+  "palavras": 389,
+  "pontosChave": [
+    "Negócio avaliado em US$ 330 milhões com conclusão prevista para o início de 2027.",
+    "Letterboxd manterá o modelo gratuito com anúncios e assinaturas opcionais.",
+    "A sede permanecerá na Nova Zelândia sob a liderança dos atuais gestores."
+  ],
+  "secoes": [
+    {
+      "titulo": "Expansão no mercado digital",
+      "paragrafos": [
+        "A corporação responsável pela publicação norte-americana The New York Times firmou um compromisso financeiro expressivo para incorporar a conhecida rede social dedicada à cinematografia. A operação envolve o montante de US$ 330 milhões, valor que equivale a cerca de R$ 1,9 bilhão em conversão direta. Trata-se da maior aquisição realizada pelo grupo empresarial em aproximadamente meia década, desde a compra de uma plataforma especializada em cobertura esportiva.",
+        "O processo de transição comercial ainda depende de liberações regulatórias habituais e tem expectativa de encerramento oficial durante os primeiros meses de 2027. Os recursos financeiros serão destinados aos cofundadores e à holding canadense Tiny, que detinha o controle acionário majoritário desde o ano de 2023. Informações de mercado apontam que estúdios do setor audiovisual chegaram a demonstrar interesse no negócio anteriormente."
+      ]
+    },
+    {
+      "titulo": "Estrutura e funcionamento mantidos",
+      "paragrafos": [
+        "Mesmo sob nova direção corporativa, a rede social de cinéfilos seguirá funcionando como uma unidade autônoma. O escritório central continuará estabelecido na cidade neozelandesa de Auckland, preservando integralmente o grupo administrativo que comanda as operações cotidianas desde a fundação da ferramenta digital.",
+        "Os dirigentes confirmaram que a modalidade de acesso sem custos financeiros continuará disponível ao público, acompanhada por mensagens publicitárias e pelos planos de assinatura opcionais já conhecidos. Além disso, os planos de expansão para contemplar obras seriadas no catálogo seguem firmes, enquanto a liderança busca suporte operacional para focar no aprimoramento contínuo das funcionalidades."
+      ]
+    },
+    {
+      "titulo": "Estratégia de diversificação de portfólio",
+      "paragrafos": [
+        "A liderança executiva da companhia compradora destacou que a inclusão da comunidade de entusiastas de filmes reforça o plano de diversificar as receitas para além do jornalismo tradicional. A estratégia corporativa acumula histórico positivo na integração de produtos digitais de sucesso voltados ao entretenimento, utilidades e passatempos.",
+        "Dados divulgados pelas partes envolvidas indicam um crescimento expressivo na popularidade da rede voltada para diários de cinema, que saltou de uma base modesta de usuários para dezenas de milhões de membros ativos nos últimos anos. Grande parte dessa audiência é composta por pessoas jovens, fator que agrega valor estratégico ao ecossistema de produtos de estilo de vida da holding."
+      ]
+    }
+  ],
+  "porQueImporta": "A aquisição demonstra como grandes conglomerados de mídia buscam diversificar portfólios incorporando comunidades digitais altamente engajadas. Para desenvolvedores, criadores de conteúdo e o mercado brasileiro, o movimento sinaliza a consolidação de plataformas de nicho como pilares valiosos de entretenimento, embora mantenha a promessa de preservar a gratuidade e a identidade operacional do serviço de avaliações de filmes.",
+  "assuntosImagem": [
+    "Letterboxd",
+    "The New York Times Company",
+    "The New York Times"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2026/12/new-york-times-letterboxd.png",
+    "largura": 1672,
+    "altura": 941,
+    "tipo": "image/png",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/new-york-times-compra-o-letterboxd-por-r-19-bilhao",
+      "titulo": "New York Times compra o Letterboxd por R$ 1,9 bilhão",
+      "publicadoEm": "2026-12-07T18:10:24.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/mercado/new-york-times-fecha-acordo-para-comprar-letterboxd-por-us-330-milhoes",
+      "titulo": "New York Times fecha acordo para comprar Letterboxd por US$ 330 milhões",
+      "publicadoEm": "2026-12-07T16:01:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m",
+      "titulo": "The New York Times is acquiring Letterboxd for $330M",
+      "publicadoEm": "2026-12-07T14:35:25.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-07T22:10:51.967Z"
+  }
+}

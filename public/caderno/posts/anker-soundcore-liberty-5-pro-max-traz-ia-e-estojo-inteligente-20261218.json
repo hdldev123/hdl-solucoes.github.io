@@ -1,0 +1,73 @@
+{
+  "versao": 1,
+  "slug": "anker-soundcore-liberty-5-pro-max-traz-ia-e-estojo-inteligente-20261218",
+  "titulo": "Anker Soundcore Liberty 5 Pro Max traz IA e estojo inteligente",
+  "subtitulo": "Novos fones de ouvido sem fio da Anker contam com estojo com tela sensível ao toque, recursos avançados de transcrição por inteligência artificial e alta qualidade em chamadas de voz.",
+  "resumo": "A Anker lançou os fones de ouvido Soundcore Liberty 5 Pro e Pro Max, destacando recursos de inteligência artificial para anotações, excelente captação de voz e cancelamento ativo de ruído.",
+  "categoria": "mobile",
+  "tags": [
+    "anker",
+    "fones de ouvido",
+    "inteligência artificial",
+    "gadgets",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-19T00:52:08.752Z",
+  "atualizadoEm": "2026-12-19T00:52:08.752Z",
+  "tempoLeitura": 3,
+  "palavras": 423,
+  "pontosChave": [
+    "Estojo do Liberty 5 Pro Max possui tela de toque completa para controlar funções de IA.",
+    "Fones receberam reconhecimento de clareza de voz e excelente desempenho em chamadas.",
+    "Aplicativo oferece transcrições e resumos automáticos com modelos variados."
+  ],
+  "secoes": [
+    {
+      "titulo": "Novidades em design e estojo inteligente",
+      "paragrafos": [
+        "A linha de fones de ouvido sem fio da Anker ganhou duas novas opções no mercado: o Soundcore Liberty 5 Pro e o modelo mais avançado Liberty 5 Pro Max. Visualmente, ambos os aparelhos compartilham o mesmo formato no corpo que se encaixa na orelha, contando com um painel de toque externo fino e uma pequena asa flexível que auxilia na fixação durante o uso prolongado.",
+        "A principal distinção física entre as duas versões está nos estojos de carregamento. Enquanto o modelo Pro traz um estojo menor com uma pequena tela de toque frontal para status de bateria e controles básicos, a edição Pro Max possui uma tela sensível ao toque que cobre toda a tampa do acessório. Esse display maior facilita o acesso rápido aos recursos de inteligência artificial e oferece suporte a bases magnéticas de carregamento sem fio."
+      ]
+    },
+    {
+      "titulo": "Desempenho sonoro e qualidade em chamadas",
+      "paragrafos": [
+        "No quesito áudio, o Liberty 5 Pro Max entrega uma experiência sonora de alto nível, com forte presença de graves, clareza e riqueza de detalhes que rivalizam com concorrentes de peso no mercado. A versão padrão apresenta um som ligeiramente mais comprimido e palco sonoro mais restrito, mantendo um desempenho adequado para a categoria intermediária.",
+        "Um dos pontos de maior destaque nos novos fones é a performance de voz. Utilizando chips próprios da marca para o processamento de sinal, os dispositivos conseguem isolar ruídos de fundo em ambientes barulhentos sem deixar a voz com um tom excessivamente robótico. O conjunto foi premiado por sua clareza de fala em chamadas, superando expectativas em locais movimentados."
+      ]
+    },
+    {
+      "titulo": "Recursos de inteligência artificial e transcrição",
+      "paragrafos": [
+        "O modelo Pro Max diferencia-se ainda pela inclusão de um gravador integrado e ferramentas de IA acopladas no próprio estojo. O usuário pode iniciar gravações de reuniões diretamente pela tela do estojo, sem a necessidade de estar com o smartphone por perto, graças ao armazenamento interno presente no acessório. O aplicativo da marca gera transcrições e diferentes modelos de resumo de forma automatizada.",
+        "Apesar da praticidade na organização por tópicos em alguns modelos de resumo, os textos gerados podem se estender por várias páginas dependendo do tempo de gravação. Além disso, a ferramenta oferece um limite de minutos mensais gratuitos no plano inicial, havendo a perspectiva de custos adicionais para usuários que demandem uso contínuo ao longo dos anos."
+      ]
+    }
+  ],
+  "porQueImporta": "Para o mercado brasileiro de tecnologia e entusiastas de gadgets, o lançamento demonstra como recursos avançados de inteligência artificial e telas integradas a estojos de carregamento começam a se tornar diferenciais importantes em acessórios de áudio portáteis, oferecendo novas ferramentas de produtividade para o dia a dia corporativo e pessoal.",
+  "assuntosImagem": [
+    "Anker",
+    "Wireless earbud"
+  ],
+  "imagem": {
+    "url": "https://www.engadget.com/img/gallery/anker-soundcore-liberty-5-pro-and-pro-max-review-clear-calls-and-useful-ai-note-taking/l-intro-1797624160.jpg",
+    "largura": 1600,
+    "altura": 899,
+    "tipo": "image/jpeg",
+    "fonte": "Engadget"
+  },
+  "fontes": [
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2350944/anker-soundcore-liberty-5-pro-and-pro-max-review",
+      "titulo": "Anker Soundcore Liberty 5 Pro and Pro Max review: Clear calls and useful AI note taking",
+      "publicadoEm": "2026-12-18T20:30:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-19T00:52:08.752Z"
+  }
+}

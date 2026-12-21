@@ -1,7 +1,7 @@
 // Casca de todo jogo diário (docs/jogos/diario/PLANO.md, D-21): carga com correção de dia, partida no aparelho, fim, envio
 // único do resultado, Turnstile no fim, comunidade, sequência, compartilhar e contagem até a virada.
 // O jogo só desenha o tabuleiro (`children`) e a revelação (`fim`) e escreve as regras puras.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Copy, RotateCcw, Share2 } from 'lucide-react';
 import {
   CHAVE_VERIFICADO,
@@ -13,6 +13,7 @@ import {
   type FimDePartida,
   type RegrasJogoDiario,
   type SemDesafioDiario,
+  linkDoJogo,
 } from './contrato.js';
 import { criarClienteDiario, type ClienteDiario } from './api.js';
 import { montarTextoCompartilhar, compartilharTexto } from './compartilhar.js';
@@ -35,6 +36,8 @@ import {
 } from './ui';
 import { lerJson } from '../disco-de-ouro/progresso.js';
 import Verificacao from '../disco-de-ouro/telas/Verificacao';
+import FolhaCompartilhar from '../compartilhar/FolhaCompartilhar';
+import type { ExtrasDaImagem } from '../compartilhar/cartaz-diario.js';
 import './diario.css';
 
 /** O que a casca entrega ao tabuleiro (`children`) e à revelação (`fim`). */
@@ -67,6 +70,11 @@ export type PropsCasca<C = any> = { // eslint-disable-line @typescript-eslint/no
   ehVitoria: (fim: FimDePartida) => boolean;
   /** Linhas do texto de compartilhar, sem spoiler. A casca põe o título, o número e o link do jogo. */
   linhasCompartilhar: (ctx: ContextoDoJogo<C>) => string[];
+  /**
+   * Imagem 9:16 do resultado, sem spoiler. Com ela, "Compartilhar resultado" abre a folha com a prévia (como no Primeiro
+   * Acorde) e o texto vira a legenda; sem ela (ou com null), compartilha só o texto. Chamada no toque, com os dados do momento.
+   */
+  imagemCompartilhar?: (ctx: ContextoDoJogo<C> & { fim: FimDePartida }, extras: ExtrasDaImagem) => ImagemDoResultado | null;
   /** Tabuleiro: mostrado enquanto a partida não terminou. */
   children: (ctx: ContextoDoJogo<C>) => ReactNode;
   /** Revelação: mostrada depois do fim, antes da comunidade. */
@@ -82,6 +90,9 @@ export type PropsCasca<C = any> = { // eslint-disable-line @typescript-eslint/no
   /** Sigla de armazenamento local no lugar da de `JOGOS_DIARIOS[slug]`; só para a página de teste (não toca nas chaves do jogo real). */
   siglaDeTeste?: string;
 };
+
+/** O gerador da imagem e o texto alternativo da prévia. */
+export type ImagemDoResultado = { gerar: () => Promise<Blob>; alt: string };
 
 /** AAAA-MM-DD → DD/MM/AAAA. */
 function dataLonga(dia: string) {
@@ -152,6 +163,9 @@ function Partida<C>(props: PropsPartida<C>) {
   const [aviso, setAviso] = useState('');
   const interagiu = useRef(false);
   const [historico, setHistorico] = useState(() => lerHistorico(sigla));
+  // Imagem aberta na folha: guardada no toque, para a prévia não ser gerada de novo a cada render.
+  const [folha, setFolha] = useState<ImagemDoResultado | null>(null);
+  const fecharFolha = useCallback(() => setFolha(null), []);
 
   const envio = useEnvioResultado({
     cliente,
@@ -243,6 +257,20 @@ function Partida<C>(props: PropsPartida<C>) {
   const resposta = comunidade.carga.estado === 'pronto' ? comunidade.carga.resposta : null;
   // Percentil só para quem venceu: "melhor que N%" não se diz a quem perdeu.
   const percentil = resposta ? percentilParaMostrar(resposta.comunidade as Comunidade, fim, ehVitoria(fim)) : null;
+  const abrirCompartilhar = () => {
+    let imagem: ImagemDoResultado | null = null;
+    try {
+      imagem = props.imagemCompartilhar?.(
+        { ...contexto, fim },
+        { sequencia: { atual: sequencia.atual, melhor: sequencia.melhor }, comunidade: resposta ? (resposta.comunidade as Comunidade) : null, percentil },
+      ) ?? null;
+    } catch {
+      // Dado inesperado da partida: compartilha só o texto, que sempre funcionou.
+      imagem = null;
+    }
+    if (imagem) setFolha(imagem);
+    else void compartilhar(false);
+  };
 
   return (
     <section className="jd-jogo jd-fim" aria-labelledby="jd-titulo">
@@ -270,7 +298,7 @@ function Partida<C>(props: PropsPartida<C>) {
       <PainelSequencia sequencia={sequencia} />
       <div className="jd-compartilhar">
         <div className="ddo-acoes">
-          <button type="button" className="button button-primary" onClick={() => void compartilhar(false)}>
+          <button type="button" className="button button-primary" onClick={abrirCompartilhar}>
             <Share2 size={18} aria-hidden="true" /> {TEXTOS.fim.compartilhar}
           </button>
           <button type="button" className="button ddo-botao-secundario" onClick={() => void compartilhar(true)}>
@@ -290,6 +318,17 @@ function Partida<C>(props: PropsPartida<C>) {
         <AvisoPrivacidadeDiario />
       </div>
       {envio.fase === 'verificando' && <DialogoDeVerificacao envio={envio} />}
+      {folha && (
+        <FolhaCompartilhar
+          gerar={folha.gerar}
+          nomeArquivo={`${slug}-${numero}.png`}
+          alt={folha.alt}
+          texto={textoCompartilhado}
+          tituloCompartilhamento={titulo}
+          link={linkDoJogo(slug)}
+          aoFechar={fecharFolha}
+        />
+      )}
     </section>
   );
 }

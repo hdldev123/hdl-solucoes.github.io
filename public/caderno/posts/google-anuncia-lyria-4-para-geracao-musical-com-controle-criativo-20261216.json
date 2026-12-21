@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "google-anuncia-lyria-4-para-geracao-musical-com-controle-criativo-20261216",
+  "titulo": "Google anuncia Lyria 4 para geracao musical com controle criativo avancado",
+  "subtitulo": "Novo modelo da Google DeepMind integrado ao Google Flow Music traz edicao de trechos especificos, uso de referencias em audio e geracao de faixas de ate cinco minutos",
+  "resumo": "O novo modelo Lyria 4 da Google DeepMind foca em controle criativo, edicao iterativa e uso de referencias em audio dentro do ecossistema do Google Flow Music.",
+  "categoria": "ia",
+  "tags": [
+    "google",
+    "ia",
+    "musica",
+    "deepmind",
+    "lyria 4"
+  ],
+  "publicadoEm": "2026-12-16T09:09:13.089Z",
+  "atualizadoEm": "2026-12-16T09:09:13.089Z",
+  "tempoLeitura": 2,
+  "palavras": 392,
+  "pontosChave": [
+    "Lancamento do modelo Lyria 4 para geracao e edicao de musicas",
+    "Suporte a uploads de audio, vozes e instrumentos como referencia",
+    "Marcacao SynthID imperceptivel em todas as faixas geradas",
+    "Disponibilidade principal na plataforma Google Flow Music"
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Google anunciou o lançamento do Lyria 4, um novo modelo de geração musical desenvolvido pela equipe do Google DeepMind. O sistema foi criado para oferecer maior controle de expressão criativa e recursos aprimorados de edição iterativa, permitindo a construção de faixas completas de até cinco minutos com estrutura planejada de batidas, versos e instrumentação antes da geração das notas musicais.",
+        "Integrado principalmente à plataforma Google Flow Music, o modelo busca funcionar como um colaborador em estúdio para artistas e produtores. A ferramenta permite o planejamento de estruturas completas e a manipulação refinada de trechos específicos, apostando em letras mais expressivas e na entrega vocal aprimorada para evitar frases previsíveis."
+      ]
+    },
+    {
+      "titulo": "Novos recursos de edicao e referencias em audio",
+      "paragrafos": [
+        "Entre as principais novidades do Lyria 4 está a capacidade de aceitar uploads de arquivos de áudio como referência. Artistas podem enviar amostras vocais, loops de bateria, riffs de instrumentos ou melodias cantaroladas para guiar o estilo e o ritmo da música gerada, mantendo a consistência ao longo da composição.",
+        "O modelo também introduz a geração e substituição de canales isolados de instrumentos ou vocais, além de correções direcionadas em partes específicas sem a necessidade de reiniciar o processo. Os usuários também podem realizar traduções de letras para outros idiomas e adaptações entre gêneros musicais preservando a melodia original."
+      ]
+    },
+    {
+      "titulo": "Transparencia, direitos autorais e disponibilidade",
+      "paragrafos": [
+        "Para lidar com questões de propriedade intelectual, a Google informou que o uso de nomes de artistas em comandos serve apenas como inspiração ampla, sem tentar imitar vozes específicas, contando com filtros contra duplicações de conteúdo protegido. Todas as faixas geradas ou editadas recebem uma marca d'água imperceptível chamada SynthID, verificável no aplicativo Gemini e em portais dedicados.",
+        "O Lyria 4 está disponível no ecossistema de inteligência artificial da empresa, incluindo a API do Gemini e o aplicativo Gemini para assinantes elegíveis, além de ocupar um papel central no Google Flow Music. A plataforma oferece opções gratuitas com limites de créditos diários e modalidades de assinatura para criadores que buscam fluxos de trabalho avançados em estúdio."
+      ]
+    }
+  ],
+  "porQueImporta": "O lançamento do Lyria 4 impacta o ecossistema de produção musical ao introduzir ferramentas de controle refinado, como isolamento de stems e uso de referências de áudio nativas. Para desenvolvedores e músicos no Brasil, a tecnologia amplia as possibilidades de experimentação sonora e automação de rascunhos, ao mesmo tempo em que reforça a necessidade de conformidade com padrões de rastreabilidade de autoria por meio de marcas d'água.",
+  "assuntosImagem": [
+    "Google DeepMind",
+    "Google",
+    "Artificial intelligence"
+  ],
+  "imagem": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Lyria_4_x_Flow_Music_copy.width-1300.png",
+    "largura": 1300,
+    "altura": 731,
+    "tipo": "image/png",
+    "fonte": "Google Blog"
+  },
+  "fontes": [
+    {
+      "nome": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4",
+      "titulo": "Introducing Lyria 4 in Google Flow Music",
+      "publicadoEm": "2026-12-15T18:00:00.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control",
+      "titulo": "Google announces Lyria 4 music AI with more \"creative control\"",
+      "publicadoEm": "2026-12-15T18:00:31.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-16T09:09:13.089Z"
+  }
+}

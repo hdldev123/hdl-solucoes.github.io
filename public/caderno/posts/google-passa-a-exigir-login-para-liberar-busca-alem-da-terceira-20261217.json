@@ -1,0 +1,95 @@
+{
+  "versao": 1,
+  "slug": "google-passa-a-exigir-login-para-liberar-busca-alem-da-terceira-20261217",
+  "titulo": "Google passa a exigir login para liberar busca além da terceira página no desktop",
+  "subtitulo": "Medida limita a navegação sem autenticação a cerca de 30 links e afeta janelas anônimas, visando conter a extração automatizada de dados.",
+  "resumo": "Usuários de computador precisam acessar uma conta Google para avançar além da terceira página de resultados de busca. A restrição atinge janelas anônimas e compromete plataformas de SEO que monitoram o ranqueamento de sites.",
+  "categoria": "desenvolvimento",
+  "tags": [
+    "google",
+    "google search",
+    "seo",
+    "motores de busca",
+    "web scraping"
+  ],
+  "publicadoEm": "2026-12-18T01:05:18.079Z",
+  "atualizadoEm": "2026-12-18T01:05:18.079Z",
+  "tempoLeitura": 3,
+  "palavras": 580,
+  "pontosChave": [
+    "Navegadores em computadores agora exigem login a partir da quarta página de resultados da busca.",
+    "A restrição libera aproximadamente 30 resultados orgânicos antes de bloquear o avanço com uma solicitação de identificação.",
+    "A empresa confirmou a mudança ao Android Authority, justificando a ação como defesa contra spam e raspagem de dados.",
+    "Ferramentas de SEO como Semrush, AccuRanker e DataForSEO enfrentam dificuldades para monitorar posições além do trigésimo link."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O Google passou a exigir que os usuários entrem em uma conta cadastrada para acessar resultados a partir da quarta página em seu mecanismo de busca no computador. A restrição começou a ser observada em meados de dezembro e limita a consulta sem autenticação a aproximadamente trinta links orgânicos, tradicionalmente distribuídos nas três primeiras páginas de pesquisa.",
+        "A barreira é ativada quando o internauta tenta avançar para o quarto bloco ou quando pula diretamente da primeira para a quarta página. Ao encontrar o bloqueio, o sistema exibe uma mensagem solicitando o login para confirmar que a consulta está sendo feita por uma pessoa real, aplicando a exigência tanto em sessões regulares quanto em janelas anônimas e perfis de visitante."
+      ]
+    },
+    {
+      "titulo": "Comportamento nos navegadores e testes de acesso",
+      "paragrafos": [
+        "Identificada inicialmente pelo portal Search Engine Roundtable, a mudança foi verificada no Brasil em navegadores como Google Chrome e Mozilla Firefox. Enquanto o acesso convencional permite ver os primeiros trinta resultados, qualquer tentativa de aprofundamento na listagem sem conexão a um perfil ativo redireciona para a tela de autenticação.",
+        "Houve variações nos testes de plataformas especializadas. Em análises do PCMag, o mecanismo chegou a exigir testes de CAPTCHA com seleção de imagens logo na transição para a terceira página antes de impor o login na quarta. Por outro lado, testes realizados em navegadores de aparelhos celulares mostraram que a navegação continuou liberada além do trigésimo resultado sem a exigência de credenciais, indicando que a restrição se concentra, ao menos por enquanto, nos desktops."
+      ]
+    },
+    {
+      "titulo": "Medida contra raspagem de dados e tráfego automatizado",
+      "paragrafos": [
+        "Em posicionamento enviado ao site Android Authority, o Google confirmou a adoção da medida e justificou o bloqueio como parte de suas rotinas de segurança para proteger a infraestrutura contra abusos, spam e operações de raspagem de dados em larga escala. A companhia sustentou que a esmagadora maioria dos usuários comuns encontra as informações procuradas já na primeira página de resultados.",
+        "A postura acompanha um aperto contínuo contra robôs e programas de extração automatizada que vasculham as páginas de resultados, atividade intensificada pelo treinamento e operação de sistemas de inteligência artificial. Historicamente, a empresa já havia removido em 2025 o recurso que permitia listar cem resultados de uma só vez por meio de parâmetros na barra de endereço, além de ampliar testes com redirecionamentos técnicos e reforçar verificações humanas para frear serviços especializados em coleta de dados."
+      ]
+    },
+    {
+      "titulo": "Dificuldades para o ecossistema de marketing e SEO",
+      "paragrafos": [
+        "A nova barreira técnica gerou impactos imediatos no setor de otimização para motores de busca. Ferramentas analíticas amplamente utilizadas por profissionais de marketing digital dependem de varreduras automatizadas e sem conexão de perfil para coletar posições neutras, livres da personalização imposta pelo histórico de navegação de uma conta.",
+        "Serviços como Semrush, DataForSEO, Keyword.com e AccuRanker relataram limitações para auditar o posicionamento de páginas classificadas entre a trigésima primeira e a centésima posição. A DataForSEO informou que mecanismos de coleta passaram a retornar no máximo trinta posições por termo monitorado, forçando plataformas a manter dados antigos ou relatórios congelados para links que figuram em colocações mais profundas da busca, em um momento que coincide com a implementação da atualização December 2026 core update."
+      ]
+    }
+  ],
+  "porQueImporta": "A exigência de login para navegar em páginas profundas da busca altera a rotina de desenvolvedores, agências e analistas de SEO no Brasil, que dependem de dados públicos e neutros para auditar a visibilidade de sites e acompanhar mudanças no algoritmo. Embora o internauta casual raramente ultrapasse as primeiras páginas, a medida dificulta a auditoria independente da web e obriga quem realiza pesquisas aprofundadas a vincular suas buscas a um perfil comercial, reduzindo o anonimato na consulta de informações.",
+  "assuntosImagem": [
+    "Google Search",
+    "Google"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2026/06/capas-novos-icones-google-2026-12-1536x864.png",
+    "largura": 1536,
+    "altura": 864,
+    "tipo": "image/png",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/google-passa-a-exigir-login-para-mostrar-mais-resultados-na-busca",
+      "titulo": "Google passa a exigir login para mostrar mais resultados na busca",
+      "publicadoEm": "2026-12-17T18:52:09.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/apps/google-passa-a-exigir-login-apos-3-paginas-de-busca-no-modo-anonimo",
+      "titulo": "Google passa a exigir login após 3 páginas de busca no modo anônimo",
+      "publicadoEm": "2026-12-17T12:30:45.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/17/internet-e-redes-sociais/google-passa-a-exigir-login-para-mostrar-resultados-apos-30-resultados",
+      "titulo": "Google passa a exigir login para mostrar resultados após 30 resultados",
+      "publicadoEm": "2026-12-17T23:12:12.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-18T01:05:18.079Z"
+  }
+}

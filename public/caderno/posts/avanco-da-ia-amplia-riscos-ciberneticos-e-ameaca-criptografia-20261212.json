@@ -1,0 +1,81 @@
+{
+  "versao": 1,
+  "slug": "avanco-da-ia-amplia-riscos-ciberneticos-e-ameaca-criptografia-20261212",
+  "titulo": "Avanço da IA amplia riscos cibernéticos e ameaça criptografia tradicional",
+  "subtitulo": "Em entrevista, ex-diretora da CISA Jen Easterly alerta para a democratização de ataques automatizados e defende regulação vinculativa para modelos de inteligência artificial.",
+  "resumo": "A disseminação de ferramentas de inteligência artificial aplicadas ao ataque cibernético colocou a infraestrutura digital em uma janela crítica de risco. Jen Easterly defende padrões mandatórios de segurança para modelos e adverte sobre o enfraquecimento da criptografia convencional em até um ano.",
+  "categoria": "seguranca",
+  "tags": [
+    "cibersegurança",
+    "inteligência artificial",
+    "criptografia",
+    "cisa",
+    "infraestrutura crítica"
+  ],
+  "publicadoEm": "2026-12-12T13:04:46.133Z",
+  "atualizadoEm": "2026-12-12T13:04:46.133Z",
+  "tempoLeitura": 3,
+  "palavras": 498,
+  "pontosChave": [
+    "Uso de IA ofensiva agiliza a descoberta de falhas estruturais antigas e sobrecarrega equipes de defesa.",
+    "Avanços matemáticos acelerados por IA podem comprometer padrões criptográficos tradicionais dentro de seis meses a um ano.",
+    "Jen Easterly sustenta que segurança em IA deve ser tratada como segurança mandatória de produto, via leis obrigatórias.",
+    "Ataques recentes atingiram portais de emprego do FBI, sistemas previdenciários e serviços estaduais de seguro-desemprego nos Estados Unidos."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A aceleração dos recursos de inteligência artificial está transformando a segurança cibernética global e estreitando o tempo de resposta contra invasões em redes essenciais. De acordo com a ex-diretora da Agência de Segurança Cibernética e Infraestrutura dos Estados Unidos (CISA), Jen Easterly, o cenário atual coloca o setor em uma janela crítica de perigo provocada pelo encontro de infraestruturas históricamente frágeis com tecnologias ofensivas automatizadas.",
+        "Em avaliação concedida à revista Wired, a especialista destacou que a automação através de ferramentas agênticas democratizou a execução de operações ofensivas. Enquanto a identificação de defeitos em software costumava exigir conhecimento altamente especializado, o emprego da inteligência artificial permite que invasores varram e explorem brechas com velocidade sem precedentes, impondo uma sobrecarga contínua aos profissionais encarregados de aplicar correções."
+      ]
+    },
+    {
+      "titulo": "Segurança como requisito obrigatório de produto",
+      "paragrafos": [
+        "Para Easterly, que atualmente comanda a conferência RSAC, a proteção digital não pode depender da boa vontade das empresas fornecedoras. O modelo corporativo tradicional prioriza o retorno financeiro a acionistas, cabendo aos governos instituir exigências legais vinculativas de integridade para as novas ferramentas.",
+        "A ex-gestora ressaltou que interlocutores das grandes corporações do setor admitem saber ampliar a potência dos sistemas inteligentes, mas ainda não dominam métodos para torná-los inerentemente seguros. Nesse sentido, ela argumenta que jargões corporativos abstratos desviam a discussão do problema central, que reside na responsabilidade pela entrega de produtos seguros desde a concepção."
+      ]
+    },
+    {
+      "titulo": "Ameaça iminente aos padrões de criptografia",
+      "paragrafos": [
+        "Outro ponto de alerta envolve a aplicação da tecnologia na pesquisa matemática voltada à criptografia. Easterly indicou que, diante da carência de diretrizes e restrições públicas claras, sistemas de criptografia tradicionais correm o risco real de serem enfraquecidos ou totalmente quebrados em um horizonte de seis meses a um ano.",
+        "A constatação amplia a urgência da transição para algoritmos pós-quânticos, processo planejado há anos pelo setor tecnológico, mas que agora exige prazos consideravelmente adiantados. A ausência de posicionamentos civis coordenados tem deixado a comunicação técnica aquém do necessário diante da gravidade dos riscos revelados."
+      ]
+    },
+    {
+      "titulo": "Impactos práticos em sistemas e serviços",
+      "paragrafos": [
+        "A proliferação de ataques amparados por inteligência artificial já produz reflexos concretos em plataformas públicas e privadas. Incidentes recentes relatados pelas autoridades norte-americanas incluem invasões a sistemas de benefícios trabalhistas em quase duas dezenas de estados, provocando a suspensão de serviços em sete deles devido a fraudes automatizadas e anomalias cadastrais.",
+        "Paralelamente, setores financeiros e corporativos enfrentaram bloqueios operacionais preventivos, como no caso da Principal Financial Group, que precisou desconectar sistemas após notar atividade suspeita. Em outra frente, uma ação contra o portal governamental FBIJobs.gov expôs registros pessoais de mais de 100 mil profissionais, incluindo credenciais de agentes da lei e dados associados a funcionários federais, evidenciando o alcance das brechas em serviços críticos."
+      ]
+    }
+  ],
+  "porQueImporta": "O encurtamento do horizonte seguro da criptografia clássica e a disseminação de ferramentas ofensivas autônomas afetam diretamente a indústria de tecnologia no Brasil. Equipes locais de segurança e desenvolvimento precisam revisar suas políticas de autenticação, acelerar a transição para protocolos resistentes a novos métodos matemáticos de quebra de chaves e intensificar auditorias de software, considerando que vulnerabilidades legadas agora são descobertas e exploradas em escala automatizada por agentes maliciosos.",
+  "assuntosImagem": [
+    "Jen Easterly",
+    "Cybersecurity and Infrastructure Security Agency"
+  ],
+  "imagem": {
+    "url": "https://media.wired.com/photos/67925ac5052044c5d6f2eda1/191:100/w_1280,c_limit/JENEASTERLY-DSC01886cl-3grn-4-2clcropsep.jpg",
+    "largura": 1280,
+    "altura": 670,
+    "tipo": "image/jpeg",
+    "fonte": "Wired"
+  },
+  "fontes": [
+    {
+      "nome": "Wired",
+      "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security",
+      "titulo": "AI Security Risks Have Created a ‘Closing Window of Peril’",
+      "publicadoEm": "2026-12-12T13:00:00.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-12T13:04:46.133Z"
+  }
+}
