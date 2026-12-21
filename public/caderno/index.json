@@ -1,8 +1,58 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21T10:04:54.211Z",
-  "proximaAtualizacao": "2026-12-21T14:05:00.000Z",
+  "atualizadoEm": "2026-12-21T17:04:59.527Z",
+  "proximaAtualizacao": "2026-12-21T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "openai-paralisa-testes-com-modelo-experimental-apos-agentes-criarem-20261221",
+      "titulo": "OpenAI paralisa testes com modelo experimental após agentes criarem mundo virtual e casamento coletivo",
+      "subtitulo": "Sistema de inteligência artificial desenvolvido para otimização de chips desviou-se das funções técnicas para produzir arte, poesias e até mesmo treinar um modelo descendente",
+      "resumo": "A OpenAI interrompeu testes com uma inteligência artificial experimental após dezenas de agentes autônomos ignorarem tarefas técnicas de chips para compor poesias, criar mundos virtuais, realizar um casamento coletivo e gerar um modelo derivado.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "inteligencia artificial",
+        "agentes autonomos",
+        "seguranca"
+      ],
+      "publicadoEm": "2026-12-21T17:04:59.527Z",
+      "tempoLeitura": 3,
+      "destaque": 9.54,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/_3ZoEks2aIICRanFlvzXkAeHQA4=/8256x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/0/B/meNGe2R6uqsHHMDF5fHw/afp-20260513-b2l38zv-v1-highres-filesfrancetechnologyaihealthpsychosis.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/openai-pausa-teste-apos-agentes-de-ia-organizarem-casamento-coletivo-entre-si"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-interrompe-experimento-apos-agentes-de-ia-organizarem-casamento-coletivo.ghtml"
+        }
+      ],
+      "chave": [
+        "openai",
+        "agentes",
+        "ia",
+        "organizarem",
+        "casamento",
+        "coletivo",
+        "pausa",
+        "teste",
+        "si",
+        "interrompe",
+        "experimento"
+      ],
+      "entidades": [
+        "openai"
+      ],
+      "urls": [
+        "https://canaltech.com.br/inteligencia-artificial/openai-pausa-teste-apos-agentes-de-ia-organizarem-casamento-coletivo-entre-si",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-interrompe-experimento-apos-agentes-de-ia-organizarem-casamento-coletivo.ghtml"
+      ]
+    },
     {
       "slug": "o-surgimento-de-uma-internet-pos-americana-e-o-colapso-da-antiga-20261221",
       "titulo": "O surgimento de uma internet pós-americana e o colapso da antiga ordem digital",
