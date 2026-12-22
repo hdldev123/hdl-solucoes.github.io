@@ -221,3 +221,20 @@ test('salvarKit e lerKit usam a chave e o TTL de 7 dias', async () => {
   mem.set(chaveKit('objeto'), { chave: 'objeto' });
   assert.equal((await lerKit(redis, 'objeto')).chave, 'objeto');
 });
+
+test('gerarKit: modelo principal que trava não consome o orçamento e cai no reserva', async () => {
+  const chamados = [];
+  const fetchFn = (url, { signal }) => {
+    chamados.push(url);
+    if (url.includes('/gemini-3.8-flash:')) {
+      return new Promise((_, rejeitar) => signal.addEventListener('abort', () => rejeitar(Object.assign(new Error('abortado'), { name: 'AbortError' }))));
+    }
+    return Promise.resolve(resposta(dadosValidos()));
+  };
+  const inicio = Date.now();
+  const kit = await gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 5_000, limitePorChamadaMs: 200 });
+  assert.equal(kit.formato, 'recorte-quente');
+  assert.ok(Date.now() - inicio < 2_000);
+  assert.equal(chamados.filter((u) => u.includes('/gemini-3.8-flash:')).length, 1);
+  assert.ok(chamados.some((u) => u.includes('/gemini-3.5-flash-lite:')));
+});

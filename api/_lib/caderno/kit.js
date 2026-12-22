@@ -198,21 +198,26 @@ async function chamar(fetchFn, modelo, chave, corpo, timeoutMs) {
 }
 
 /** Chama o Gemini uma vez (com 1 nova tentativa em 500/503/rede e queda para o modelo reserva). Devolve { dados, modelo }. */
-async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera }) {
+async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera, limitePorChamada }) {
   const restante = () => Math.max(1, prazo - Date.now());
+  // Um modelo que trava (sem responder 503) não pode consumir o orçamento inteiro: sobra tempo para o reserva.
+  const tempoDaChamada = () => Math.min(restante(), limitePorChamada);
   const comRetry = async (m) => {
-    let r = await chamar(fetchFn, m, chave, corpo, restante());
-    if ((r.erroRede || r.status === 500 || r.status === 503) && restante() > espera + 2000) {
+    let r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
+    const repetir = r.status === 500 || r.status === 503 || (r.erroRede && r.erroRede !== 'timeout');
+    if (repetir && restante() > espera + 2000) {
       await dormir(espera);
-      r = await chamar(fetchFn, m, chave, corpo, restante());
+      r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
     }
     return r;
   };
   const indisponivel = (x) => x.status === 429 || x.status === 500 || x.status === 503 || !!x.erroRede;
 
   let usado = modelo;
+  const inicio = Date.now();
   let r = await comRetry(usado);
   if (indisponivel(r) && usado !== reserva && restante() > 3000) {
+    console.warn(`  [kit] modelo ${usado} ${r.erroRede ? `sem resposta (${r.erroRede})` : `respondeu ${r.status}`} em ${Math.round((Date.now() - inicio) / 1000)} s; tentando o reserva ${reserva}.`);
     usado = reserva;
     r = await comRetry(usado);
   }
@@ -236,7 +241,7 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
 const encurtar = (t, max) => (t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…` : t);
 
 /** Gera o kit de produção do Reel para um assunto do radar. */
-export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS, orcamentoMs = ORCAMENTO_MS } = {}) {
+export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs } = {}) {
   const chave = env.GEMINI_API_KEY;
   if (!chave) throw new ErroKit('A chave da IA (GEMINI_API_KEY) não está configurada.', 500);
   const modelo = env.CADERNO_MODELO || 'gemini-3.8-flash';
@@ -255,7 +260,8 @@ export async function gerarKit(assunto, { post = null, textos = [], env = proces
       contents: [{ role: 'user', parts: [{ text: montarPrompt(assunto, { post, textos, nonce, erros }) }] }],
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA_KIT, maxOutputTokens: 8192 },
     };
-    const { dados, modelo: m } = await pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera });
+    const limitePorChamada = limitePorChamadaMs ?? Math.max(15_000, Math.floor(orcamentoMs * 0.45));
+    const { dados, modelo: m } = await pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera, limitePorChamada });
     modeloUsado = m;
     const v = validarKit(dados);
     if (v.ok) validado = v.kit;
