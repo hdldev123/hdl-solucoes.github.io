@@ -30,6 +30,7 @@ const FUNDO = '#F7F7F4';
 const TITULO = "'Sora','Segoe UI',Arial,sans-serif";
 const TEXTO = "'Inter','Segoe UI',Arial,sans-serif";
 const UTM_DIARIO = 'utm_source=newsletter&utm_medium=email&utm_campaign=resumo-diario';
+const URL_INSTAGRAM = 'https://www.instagram.com/hdlsolucoes/?utm_source=newsletter&utm_medium=email&utm_campaign=caderno';
 const UTM_MENSAL = 'utm_source=newsletter&utm_medium=email&utm_campaign=resumo-mensal';
 
 export function esc(valor) {
@@ -192,6 +193,7 @@ ${cartoes}
 <a href="${esc(todas)}" class="link" style="font-family:${TEXTO};font-size:14px;font-weight:700;color:#8A5A00;text-decoration:underline;">Ver todas as notícias &rarr;</a>
 </td></tr>
 <tr><td class="pad" style="border-top:1px solid #E1DFD6;padding:22px 8px 8px 8px;">
+<p class="txt" style="margin:0 0 14px 0;font-family:${TEXTO};font-size:14px;line-height:1.6;color:#3A4352;">Siga o Caderno no Instagram: <a href="${esc(URL_INSTAGRAM)}" class="link" style="color:#8A5A00;font-weight:700;text-decoration:underline;">@hdlsolucoes</a></p>
 <p class="suave" style="margin:0 0 10px 0;font-family:${TEXTO};font-size:12px;line-height:1.6;color:#6B7280;">No máximo um e-mail por dia, só com o que passa do seu filtro.</p>
 <p class="suave" style="margin:0 0 10px 0;font-family:${TEXTO};font-size:12px;line-height:1.6;color:#6B7280;">Textos produzidos com IA a partir das fontes citadas em cada notícia.</p>
 <p class="suave" style="margin:0;font-family:${TEXTO};font-size:12px;line-height:1.8;color:#6B7280;">${lk(P.prefs, 'Mudar meu nível')} &nbsp;·&nbsp; ${lk(P.prefs, 'Escolher assuntos')} &nbsp;·&nbsp; ${lk(P.pausar, 'Pausar por 2 semanas')} &nbsp;·&nbsp; ${lk(P.cancelar, 'Cancelar')}</p>
@@ -217,6 +219,8 @@ function montarTextoPuro({ cabecalho, porQue, posts, site, utm, comLinks, zona }
   });
   linhas.push(
     `Ver todas as notícias: ${semChaves(url(site, '/caderno/', utm))}`,
+    '',
+    `Siga o Caderno no Instagram: @hdlsolucoes ${URL_INSTAGRAM}`,
     '',
     'No máximo um e-mail por dia, só com o que passa do seu filtro.',
     `Mudar meu nível ou escolher assuntos: ${P.prefs}`,
