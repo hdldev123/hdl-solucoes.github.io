@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   rotuloIntervalo, opcoesIntervalo, tempoRelativo, rotuloDia, montarCronograma, agruparPorDia,
-  estadoExecucao, estadoInstagram, horaBrasilia,
+  estadoExecucao, estadoInstagram, horaBrasilia, resumoDiaInstagram,
 } from './agendaLogica.js';
 
 const AGORA = '2026-12-04T15:00:00Z'; // 12:00 em Brasília
@@ -62,4 +62,22 @@ test('estadoInstagram: postado, pendente e não postado', () => {
   assert.equal(estadoInstagram({ publicadoEm: AGORA, instagram: { publicado: true, publicadoEm: '2026-12-04T15:10:00Z' } }, AGORA).texto, 'Postado às 12:10');
   assert.equal(estadoInstagram({ publicadoEm: '2026-12-04T10:00:00Z', instagram: { publicado: false } }, AGORA).texto, 'Pendente');
   assert.equal(estadoInstagram({ publicadoEm: '2026-12-02T10:00:00Z', instagram: { publicado: false } }, AGORA).texto, 'Não postado');
+});
+
+test('resumoDiaInstagram: configuração padrão, reel em teste, modo antigo e desligado', () => {
+  const base = { ativo: true, horaInicio: 6, horaFim: 22, stories: true, trialReels: true };
+  assert.deepEqual(
+    resumoDiaInstagram({ ...base, horarios: [{ hora: 19, formato: 'carrossel' }, { hora: 7, formato: 'carrossel' }] }),
+    ['Carrossel às 07h30 e às 19h30.', 'Story de cada notícia nova entre 06h e 22h.'],
+  );
+  assert.deepEqual(
+    resumoDiaInstagram({ ...base, stories: false, horarios: [{ hora: 7, formato: 'carrossel' }, { hora: 12, formato: 'reel' }] }),
+    ['Carrossel às 07h30; Reel automático às 12h30 (como teste).', 'Sem Stories automáticos.'],
+  );
+  assert.equal(
+    resumoDiaInstagram({ ...base, trialReels: false, horarios: [{ hora: 12, formato: 'reel' }] })[0],
+    'Reel automático às 12h30.',
+  );
+  assert.equal(resumoDiaInstagram({ ...base, horarios: [] })[0], 'Um carrossel depois de cada coleta, entre 06h e 22h.');
+  assert.deepEqual(resumoDiaInstagram({ ...base, ativo: false }), ['A postagem no Instagram está desligada: nada sai no Instagram.']);
 });

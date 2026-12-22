@@ -173,3 +173,29 @@ export function estadoInstagram(item, agora) {
   const idade = Date.parse(agora) - Date.parse(item.publicadoEm);
   return idade <= 12 * 3600 * 1000 ? { texto: 'Pendente', tipo: 'aviso' } : { texto: 'Não postado', tipo: 'neutro' };
 }
+
+const juntarLista = (itens) => (itens.length > 1 ? `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}` : itens[0]);
+
+/** Linhas que descrevem, em linguagem simples, o que a configuração do Instagram faz num dia. */
+export function resumoDiaInstagram(ig = {}) {
+  if (!ig.ativo) return ['A postagem no Instagram está desligada: nada sai no Instagram.'];
+  const janela = `entre ${rotuloHora(ig.horaInicio)} e ${rotuloHora(ig.horaFim)}`;
+  const horarios = [...(ig.horarios || [])].sort((a, b) => a.hora - b.hora);
+  const linhas = [];
+  if (horarios.length === 0) {
+    linhas.push(`Um carrossel depois de cada coleta, ${janela}.`);
+  } else {
+    const grupos = new Map();
+    for (const { hora, formato } of horarios) {
+      const chave = formato === 'reel' ? 'reel' : 'carrossel';
+      grupos.set(chave, [...(grupos.get(chave) || []), `às ${rotuloHora(hora)}30`]);
+    }
+    const frases = [...grupos].map(([formato, horas]) => {
+      const teste = formato === 'reel' && ig.trialReels !== false ? ' (como teste)' : '';
+      return `${ROTULOS_FORMATO[formato]} ${juntarLista(horas)}${teste}`;
+    });
+    linhas.push(`${frases.join('; ')}.`);
+  }
+  linhas.push(ig.stories !== false ? `Story de cada notícia nova ${janela}.` : 'Sem Stories automáticos.');
+  return linhas;
+}

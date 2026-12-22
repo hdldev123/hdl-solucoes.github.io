@@ -1179,6 +1179,8 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-agenda-grupo > * + * { margin-top: 0; }
 .adm-agenda-grupo legend { padding: 0 6px; }
 .adm-agenda-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.adm-agenda-linha--horario { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+.adm-agenda-linha--horario > .adm-botao { width: auto; min-height: 44px; }
 .adm-agenda-previa p + p { margin-top: 6px; }
 .adm-agenda-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .adm-agenda-ok { color: var(--adm-ok-tx); font-weight: 600; }
@@ -1186,6 +1188,8 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 
 @media (max-width: 640px) {
   .adm-agenda-acoes .adm-botao { flex: 1 1 100%; }
+  .adm-agenda-linha--horario { grid-template-columns: minmax(0, 1fr); }
+  .adm-agenda-linha--horario > .adm-botao { justify-self: start; }
 }
 
 /* Link "Ver no GitHub" com o ícone na mesma linha. */
