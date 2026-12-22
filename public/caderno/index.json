@@ -1,8 +1,64 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21T21:04:53.692Z",
-  "proximaAtualizacao": "2026-12-22T01:05:00.000Z",
+  "atualizadoEm": "2026-12-22T01:09:33.981Z",
+  "proximaAtualizacao": "2026-12-22T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "anthropic-apresenta-claude-opus-5-6-e-sonnet-5-6-com-suporte-nativo-a-20261221",
+      "titulo": "Anthropic apresenta Claude Opus 5.6 e Sonnet 5.6 com suporte nativo a projetos 3D",
+      "subtitulo": "Novas versões da inteligência artificial introduzem criação de modelos tridimensionais, avanços expressivos em testes operacionais e salvaguardas adicionais para áreas críticas.",
+      "resumo": "A Anthropic lançou as versões 5.6 dos modelos Claude Opus e Sonnet, trazendo como destaque o recurso 3D Builds para criação de modelos tridimensionais, ganhos expressivos em testes práticos e novos filtros de segurança para pesquisas sensíveis.",
+      "categoria": "ia",
+      "tags": [
+        "anthropic",
+        "claude",
+        "inteligencia artificial",
+        "modelagem 3d",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-22T01:09:33.981Z",
+      "tempoLeitura": 5,
+      "destaque": 8.32,
+      "imagem": {
+        "url": "https://olhardigital.com.br/wp-content/uploads/2026/12/claude-opus-sonnet.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-com-ia-3d"
+        }
+      ],
+      "chave": [
+        "anthropic",
+        "sonnet",
+        "opus",
+        "3d",
+        "releases",
+        "models",
+        "enhanced",
+        "skills",
+        "lanca",
+        "claude",
+        "5.6",
+        "ia"
+      ],
+      "entidades": [
+        "sonnet",
+        "opus",
+        "3d",
+        "claude",
+        "5.6"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
+        "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-com-ia-3d"
+      ]
+    },
     {
       "slug": "openai-anuncia-programa-voyager-para-liberar-acesso-externo-a-modelos-20261221",
       "titulo": "OpenAI anuncia programa Voyager para liberar acesso externo a modelos avancados de inteligencia artificial",
