@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  CalendarClock, ExternalLink, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
+  CalendarClock, ExternalLink, Flame, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
 } from 'lucide-react';
 import { PAPEIS } from '../cms/permissoes.js';
 import { useTema, themeOptions } from '../tema.js';
@@ -18,6 +18,7 @@ import Midia from './telas/Midia.jsx';
 import Pessoas from './telas/Pessoas.jsx';
 import Registro from './telas/Registro.jsx';
 import Agendamentos from './telas/Agendamentos.jsx';
+import Radar from './telas/Radar.jsx';
 import Conta from './telas/Conta.jsx';
 
 const MSG_SAIR = 'Há alterações não salvas nesta seção. Elas continuam neste navegador enquanto o painel estiver aberto, mas ainda não estão no rascunho. Sair mesmo assim?';
@@ -59,6 +60,7 @@ function itemAtivo(rota) {
     case 'registro': return 'registro';
     case 'midia': return 'midia';
     case 'agendamentos': return 'agendamentos';
+    case 'radar': return 'radar';
     case 'pessoas': return 'pessoas';
     case 'conta': return 'conta';
     default: return '';
@@ -235,6 +237,7 @@ export default function Shell() {
       case 'pessoas': tela = podePessoas ? <Pessoas /> : <SemPermissao />; break;
       case 'registro': tela = podeRegistro ? <Registro /> : <SemPermissao />; break;
       case 'agendamentos': tela = <Agendamentos />; break;
+      case 'radar': tela = <Radar />; break;
       case 'conta': tela = <Conta />; break;
       default: tela = <NaoEncontrada />;
     }
@@ -279,6 +282,7 @@ export default function Shell() {
           <p className="adm-nav-grupo" id="adm-nav-relatorios">Relatórios</p>
           <ul aria-labelledby="adm-nav-relatorios">
             {item('agendamentos', '#/agendamentos', 'Agendamentos', CalendarClock)}
+            {item('radar', '#/radar', 'Radar', Flame)}
             {podeRevisoes && item('revisoes', '#/revisoes', 'Revisões', History)}
             {podeRegistro && item('registro', '#/registro', 'Registro de atividades', ScrollText)}
           </ul>

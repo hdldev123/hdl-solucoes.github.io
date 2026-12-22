@@ -24,6 +24,7 @@ import {
 import { lerJson } from './registro.js';
 import { salvarConfig } from '../caderno/agenda.js';
 import { montarPainelAgenda } from './agendamentos.js';
+import { procRadarGet, procRadarKit } from './radar.js';
 
 const LIMITE_JSON = 256 * 1024;
 const REGRAS_ENTRAR = [{ janela: 900, max: 10 }];
@@ -345,6 +346,8 @@ export const ROTAS = {
     { metodo: 'GET', permissao: 'logado', processar: procAgendaGet },
     { metodo: 'POST', permissao: 'agenda.editar', processar: procAgendaPost },
   ],
+  radar: { metodo: 'GET', permissao: 'logado', processar: procRadarGet },
+  'radar-kit': { metodo: 'POST', permissao: 'agenda.editar', processar: procRadarKit },
 };
 
 const dos = (v) => (Array.isArray(v) ? v : [v]);
@@ -483,7 +486,7 @@ export function criarHandlerCms(deps = {}) {
       }
 
       const corpo = req.method === 'POST' && !cfg.binario ? await lerCorpo(req, LIMITE_JSON) : {};
-      const r = await cfg.processar({ redis, req, corpo, query: lerQuery(req), usuario, sessaoHash, ipHash, agora, env, blob, fetch: deps.fetch });
+      const r = await cfg.processar({ redis, req, corpo, query: lerQuery(req), usuario, sessaoHash, ipHash, agora, env, blob, fetch: deps.fetch, caderno: deps.caderno });
       return responder(res, r.status, r.corpo, { ...sem, ...r.extras });
     } catch (e) {
       if (e instanceof ErroHttp) return responder(res, e.status, { erro: e.message }, sem);

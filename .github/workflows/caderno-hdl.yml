@@ -26,6 +26,10 @@ on:
         description: 'Somente listar clusters (não chama a IA nem grava)'
         type: boolean
         default: false
+      radar_previa:
+        description: 'Só gerar a prévia do radar e dos kits (não publica nada)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,7 +39,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  radar-previa:
+    if: ${{ inputs.radar_previa }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Gerar prévia do radar e dos kits
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CADERNO_MODELO: ${{ vars.CADERNO_MODELO }}
+          CADERNO_MODELO_RESERVA: ${{ vars.CADERNO_MODELO_RESERVA }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/caderno/radar-previa.mjs --saida=radar-previa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radar-previa
+          path: radar-previa
+
   coletar:
+    if: ${{ !inputs.radar_previa }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -62,6 +96,10 @@ jobs:
           # Agenda configurada no CMS (Agendamentos)
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          # Aviso por e-mail dos assuntos quentes do radar
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          CADERNO_REMETENTE_EMAIL: ${{ vars.CADERNO_REMETENTE_EMAIL }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             node scripts/caderno/coletar.mjs --max="$MAX_NOTICIAS" --dry-run
