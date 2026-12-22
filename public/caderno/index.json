@@ -1,8 +1,75 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-22T13:04:30.090Z",
-  "proximaAtualizacao": "2026-12-22T17:05:00.000Z",
+  "atualizadoEm": "2026-12-22T17:00:08.284Z",
+  "proximaAtualizacao": "2026-12-22T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "nintendo-revela-o-primeiro-trailer-e-o-elenco-do-filme-live-action-de-20261222",
+      "titulo": "Nintendo revela o primeiro trailer e o elenco do filme live-action de The Legend of Zelda",
+      "subtitulo": "Adaptação cinematográfica ganha prévia com visuais de Hyrule, confirmação de Ganondorf e estreia marcada para o primeiro semestre de 2027",
+      "resumo": "A Nintendo divulgou o primeiro trailer do aguardado filme live-action de The Legend of Zelda, com direção de Wes Ball e lançamento previsto para abril de 2027.",
+      "categoria": "hardware",
+      "tags": [
+        "nintendo",
+        "the legend of zelda",
+        "cinema",
+        "filme",
+        "streaming"
+      ],
+      "publicadoEm": "2026-12-22T17:00:08.284Z",
+      "tempoLeitura": 2,
+      "destaque": 19.71,
+      "imagem": {
+        "url": "https://i.guim.co.uk/img/media/fe935774f3a95002426ed5fb6bc59c6ec7bcf8e3/840_431_1744_1395/master/1744.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=275f7073b830db25652a248f13b07d17",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/entretenimento/filme-de-the-legend-of-zelda-ganha-1-trailer-e-confirma-elenco-com-ganondorf"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer"
+        }
+      ],
+      "chave": [
+        "legend",
+        "zelda",
+        "trailer",
+        "movie",
+        "first",
+        "hyrule",
+        "comes",
+        "life",
+        "greatest",
+        "hits",
+        "series",
+        "key",
+        "moments",
+        "released",
+        "filme",
+        "ganha",
+        "confirma",
+        "elenco",
+        "ganondorf"
+      ],
+      "entidades": [
+        "legend",
+        "zelda",
+        "ganondorf"
+      ],
+      "urls": [
+        "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+        "https://canaltech.com.br/entretenimento/filme-de-the-legend-of-zelda-ganha-1-trailer-e-confirma-elenco-com-ganondorf",
+        "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer",
+        "https://www.engadget.com/2353906/the-legend-of-zelda-first-movie-trailer"
+      ]
+    },
     {
       "slug": "congresso-dos-estados-unidos-aprova-leis-rigidas-para-controle-de-20261222",
       "titulo": "Congresso dos Estados Unidos aprova leis rígidas para controle de exportação de chips",

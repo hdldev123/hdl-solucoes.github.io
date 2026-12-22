@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "nintendo-revela-o-primeiro-trailer-e-o-elenco-do-filme-live-action-de-20261222",
+  "titulo": "Nintendo revela o primeiro trailer e o elenco do filme live-action de The Legend of Zelda",
+  "subtitulo": "Adaptação cinematográfica ganha prévia com visuais de Hyrule, confirmação de Ganondorf e estreia marcada para o primeiro semestre de 2027",
+  "resumo": "A Nintendo divulgou o primeiro trailer do aguardado filme live-action de The Legend of Zelda, com direção de Wes Ball e lançamento previsto para abril de 2027.",
+  "categoria": "hardware",
+  "tags": [
+    "nintendo",
+    "the legend of zelda",
+    "cinema",
+    "filme",
+    "streaming"
+  ],
+  "publicadoEm": "2026-12-22T17:00:08.284Z",
+  "atualizadoEm": "2026-12-22T17:00:08.284Z",
+  "tempoLeitura": 2,
+  "palavras": 366,
+  "pontosChave": [
+    "Primeiro trailer oficial do filme de Zelda foi lançado em transmissão ao vivo.",
+    "Elenco inclui Benjamin Evan Ainsworth como Link e Uli Latukefu como Ganondorf.",
+    "Estreia nos cinemas brasileiros está confirmada para abril de 2027.",
+    "Longa é uma parceria entre Nintendo e Columbia Pictures com direção de Wes Ball."
+  ],
+  "secoes": [
+    {
+      "titulo": "A chegada de Hyrule às telonas",
+      "paragrafos": [
+        "A franquia The Legend of Zelda deu um passo importante rumo ao cinema com a divulgação do primeiro trailer oficial da adaptação em live-action. A prévia foi apresentada por Shigeru Miyamoto durante uma transmissão ao vivo, revelando visuais detalhados do Reino de Hyrule e elementos clássicos conhecidos pelos fãs dos jogos ao longo de suas quatro décadas de história.",
+        "O vídeo exibe diversos cenários e símbolos marcantes, como a Triforça, a Espada Mestra, a fada Navi, as ilhas celestes e o castelo de Hyrule danificado por forças misteriosas. A direção do projeto ficou a cargo de Wes Ball, enquanto a produção é fruto de uma parceria estratégica entre a Nintendo e a Columbia Pictures."
+      ]
+    },
+    {
+      "titulo": "Elenco confirmado e personagens icônicos",
+      "paragrafos": [
+        "O trailer também serviu para detalhar o elenco principal que dará vida aos personagens nos cinemas. O jovem herói Link é interpretado por Benjamin Evan Ainsworth, enquanto a Princesa Zelda é vivida por Bo Bragason. Um dos destaques é a confirmação de Uli Latukefu no papel do grande antagonista, Ganondorf.",
+        "Outros nomes de peso completam o time de atores revelados pela produção. Dichen Lachman assume o papel de Impa, protetora da princesa, e Simon Helberg interpreta o comerciante Beedle. Além disso, o Rei Rhoam é vivido pelo falecido ator Sam Neill, em um de seus últimos trabalhos gravados antes de seu falecimento."
+      ]
+    },
+    {
+      "titulo": "Expectativa para o lançamento mundial",
+      "paragrafos": [
+        "Embora a prévia tenha exibido vários detalhes visuais e de enredo, uma dúvida clássica dos fãs permaneceu sem resposta definitiva no trailer: se o herói Link, tradicionalmente silencioso nos jogos eletrônicos, terá falas na produção cinematográfica. Nenhum personagem emite diálogos na amostra divulgada.",
+        "O filme live-action tem estreia marcada nos cinemas brasileiros para o final de abril de 2027, com direito a exibições em formatos especiais como o IMAX. O projeto consolida a expansão comercial da Nintendo para além do mercado de videogames, seguindo os passos de outras produções de entretenimento da empresa."
+      ]
+    }
+  ],
+  "porQueImporta": "A expansão de franquias clássicas dos videogames para o cinema representa uma estratégia cada vez mais relevante para gigantes da tecnologia e do entretenimento como a Nintendo. Para o mercado brasileiro, produções de grande escala em formatos premium como o IMAX reforçam o apetite do público por propriedades intelectuais consolidadas e movimentam a indústria de exibição cinematográfica.",
+  "chamada": "Trailer de The Legend of Zelda revelado",
+  "assuntosImagem": [
+    "The Legend of Zelda",
+    "Shigeru Miyamoto",
+    "Nintendo"
+  ],
+  "imagem": {
+    "url": "https://i.guim.co.uk/img/media/fe935774f3a95002426ed5fb6bc59c6ec7bcf8e3/840_431_1744_1395/master/1744.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=275f7073b830db25652a248f13b07d17",
+    "largura": 1200,
+    "altura": 630,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+      "titulo": "First trailer for The Legend of Zelda movie released",
+      "publicadoEm": "2026-12-22T15:02:18.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/entretenimento/filme-de-the-legend-of-zelda-ganha-1-trailer-e-confirma-elenco-com-ganondorf",
+      "titulo": "Filme de The Legend of Zelda ganha 1º trailer e confirma elenco com Ganondorf",
+      "publicadoEm": "2026-12-22T14:36:40.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer",
+      "titulo": "Hyrule comes to life in the first Legend of Zelda movie trailer",
+      "publicadoEm": "2026-12-22T14:09:36.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-22T17:00:08.284Z"
+  }
+}
