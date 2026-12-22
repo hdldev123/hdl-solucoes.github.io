@@ -15,7 +15,7 @@ import {
 import {
   conteudoPublico, obterRascunho, salvarRascunho, publicar, descartar, listarRevisoes, obterRevisao, reverter,
 } from './conteudo.js';
-import { listarMidia, enviarMidia, removerMidia, midiaDisponivel } from './midia.js';
+import { listarMidia, enviarMidia, removerMidia, lerArquivoMidia, midiaDisponivel } from './midia.js';
 import { gerarSegredo, conferirTotp, uriOtpauth } from './totp.js';
 import {
   chaveConfigurada, portaValida, lerCookieDoCabecalho, COOKIE_PORTA, emailPermitido,
@@ -271,6 +271,12 @@ async function procMidiaPost({ redis, req, usuario, ipHash, agora, env, blob }) 
   return { status: 201, corpo: { item } };
 }
 
+async function procMidiaArquivo({ redis, env, blob, query }) {
+  const arq = await lerArquivoMidia(redis, { pathname: query?.p, env, blob });
+  if (!arq) return { status: 404, corpo: { erro: 'Arquivo não encontrado.' }, extras: { 'Cache-Control': 'public, max-age=60' } };
+  return { status: 200, bytes: arq.bytes, tipo: arq.tipo };
+}
+
 async function procMidiaRemover({ redis, corpo, usuario, ipHash, agora, env, blob }) {
   const item = await removerMidia(redis, { url: corpo.url, env, blob });
   if (!item) return { status: 404, corpo: { erro: 'Imagem não encontrada na biblioteca.' } };
@@ -341,6 +347,7 @@ export const ROTAS = {
     { metodo: 'GET', permissao: 'conteudo.editar', processar: procMidiaGet },
     { metodo: 'POST', permissao: 'midia.enviar', binario: true, processar: procMidiaPost },
   ],
+  'midia-arquivo': { metodo: 'GET', permissao: null, publica: true, processar: procMidiaArquivo },
   'midia-remover': { metodo: 'POST', permissao: 'midia.remover', processar: procMidiaRemover },
   agenda: [
     { metodo: 'GET', permissao: 'logado', processar: procAgendaGet },
@@ -440,7 +447,14 @@ export function criarHandlerCms(deps = {}) {
       const blob = deps.blob ? async () => deps.blob : blobPadrao;
 
       if (cfg.publica) {
-        const r = await cfg.processar({ redis, env, agora });
+        const r = await cfg.processar({ redis, env, agora, blob, query: lerQuery(req) });
+        if (r.bytes) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', r.tipo);
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          return res.end(r.bytes);
+        }
         return responder(res, r.status, r.corpo, r.extras);
       }
 
