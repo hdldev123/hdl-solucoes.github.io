@@ -14,6 +14,8 @@ import { repararMojibakeProfundo } from './texto.mjs';
 import { lerIndex, proximaAtualizacao, publicarPost, escreverJsonAtomico, resumoAgenda, INTERVALO_MIN_MS } from './publicar.mjs';
 import { obterRedis } from '../../api/_lib/redis.js';
 import { lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
+import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
+import { avisarAssuntosQuentes } from './radar-aviso.mjs';
 
 export { INTERVALO_MIN_MS };
 
@@ -106,18 +108,63 @@ export async function coletarFontes() {
   return itens;
 }
 
+/**
+ * Atualiza o radar (grava no Redis e avisa por e-mail os assuntos quentes). Roda a cada rodada,
+ * mesmo com o portão de ritmo bloqueando a publicação. Qualquer falha só vira AVISO.
+ */
+export async function atualizarRadar({ clusters, index, config, redis, env = process.env, agora = new Date(), deps = {} } = {}) {
+  try {
+    const radar = montarRadar(clusters, index?.posts || [], agora);
+    const resumo = radar.assuntos.reduce((acc, a) => ({ ...acc, [a.nivel]: (acc[a.nivel] || 0) + 1 }), {});
+    console.log(`Radar: ${radar.assuntos.length} assunto(s) ${JSON.stringify(resumo)}.`);
+    if (!redis) {
+      console.log('Radar: Redis não configurado; sem gravação nem avisos.');
+      return radar;
+    }
+    await (deps.gravarRadar || gravarRadar)(redis, radar, agora);
+    const r = await (deps.avisarAssuntosQuentes || avisarAssuntosQuentes)({ redis, radar, config, env, agora });
+    if (r?.enviados) console.log(`Radar: ${r.enviados} aviso(s) enviado(s).`);
+    return radar;
+  } catch (e) {
+    console.warn(`AVISO: radar não atualizado: ${e?.message || e}`);
+    return null;
+  }
+}
+
 async function main() {
   const args = lerArgs(process.argv.slice(2));
   const temChave = !!process.env.GEMINI_API_KEY;
-  if (!args.dryRun && !temChave) {
+  const semChave = !args.dryRun && !temChave;
+
+  const config = await carregarAgenda();
+  const maxRodada = maximoDaRodada(args, config);
+  const index = await lerIndex(RAIZ);
+
+  console.log(`Buscando ${FONTES.length} fontes...`);
+  const todos = await coletarFontes();
+  const recentes = dentroDaJanela(todos, args.janelaHoras).filter((it) => !ehOferta(it.titulo));
+  console.log(`${todos.length} itens coletados, ${recentes.length} dentro da janela de ${args.janelaHoras}h.`);
+
+  const clusters = agrupar(recentes);
+  const candidatos = clusters.filter((c) => !jaPublicado(c, index.posts));
+  console.log(`${clusters.length} clusters, ${candidatos.length} ainda não publicados.`);
+
+  if (!args.dryRun) {
+    let redis = null;
+    try {
+      redis = obterRedis();
+    } catch (e) {
+      console.warn(`AVISO: Redis indisponível para o radar: ${e?.message || e}`);
+    }
+    await atualizarRadar({ clusters, index, config, redis });
+  }
+
+  if (semChave) {
     console.warn('AVISO: GEMINI_API_KEY não definida. Nada será publicado nesta rodada (use --dry-run para só listar os clusters).');
     resumoDaRodada([]);
     return 0;
   }
 
-  const config = await carregarAgenda();
-  const maxRodada = maximoDaRodada(args, config);
-  const index = await lerIndex(RAIZ);
   const portao = portaoDeRitmo(index.posts, { config });
   if (portao.pular) {
     console.log(portao.mensagem);
@@ -136,15 +183,6 @@ async function main() {
     }
     return 0;
   }
-  console.log(`Buscando ${FONTES.length} fontes...`);
-  const todos = await coletarFontes();
-  const recentes = dentroDaJanela(todos, args.janelaHoras).filter((it) => !ehOferta(it.titulo));
-  console.log(`${todos.length} itens coletados, ${recentes.length} dentro da janela de ${args.janelaHoras}h.`);
-
-  const clusters = agrupar(recentes);
-  const candidatos = clusters.filter((c) => !jaPublicado(c, index.posts));
-  console.log(`${clusters.length} clusters, ${candidatos.length} ainda não publicados.`);
-
   if (args.dryRun) {
     console.log('\nRanking de clusters (dry-run):');
     candidatos.slice(0, 15).forEach((c, i) => {

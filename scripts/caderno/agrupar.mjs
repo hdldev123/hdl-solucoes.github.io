@@ -223,7 +223,10 @@ export function jaPublicado(cluster, postsIndex, agora = Date.now()) {
 
 const RE_OFERTA = /\b(deals? (on|for)|best .* deals|on sale|black friday|cyber monday|cupom|cupons|desconto|descontos|promo[cç][aã]o|ofertas? (do dia|imperd\w*))\b|\d+% off/i;
 
+const RE_OFERTA_PT = /\d+\s?%\s+mais\s+barat[oa]s?|mais\s+barat[oa]s?\s+n[ao]\s+(amazon|mercado\s?livre|magalu|shopee|aliexpress|kabum)|menor\s+pre[cç]o|pre[cç]o\s+(m[ií]nimo|hist[oó]rico)/i;
+
 /** Descarta itens de ofertas/compras, que não são notícia. */
 export function ehOferta(titulo) {
-  return RE_OFERTA.test(String(titulo));
+  const t = String(titulo);
+  return RE_OFERTA.test(t) || RE_OFERTA_PT.test(t);
 }

@@ -5,7 +5,7 @@ import { criarUsuario } from '../_lib/cms/usuarios.js';
 import { criarSessao } from '../_lib/cms/sessao.js';
 import { PAPEIS, pode } from '../../src/cms/permissoes.js';
 import { CHAVE_CONFIG, chaveInstagramPublicado } from '../_lib/caderno/agenda.js';
-import { chaveMetricas } from '../_lib/caderno/metricas.js';
+import { CHAVE_AUTORAIS, chaveMetricas } from '../_lib/caderno/metricas.js';
 
 const AGORA = Date.parse('2026-12-04T15:00:00Z'); // 12:00 em Brasília
 
@@ -225,6 +225,25 @@ test('GET agenda: modo antigo não usa curadoria', async () => {
   assert.ok(c.previsao.instagramDetalhada.every((p) => p.formato === 'carrossel'));
 });
 
+test('GET agenda: desempenho inclui os Reels autorais da lista caderno:instagram:metricas:autorais', async () => {
+  const redis = criarRedis({ mget: true });
+  const autoral = (id, extra) => ({
+    slug: id, formato: 'reel-autoral', mediaId: id, categoria: null, publicadoEm: hora(5), alcance: 5000, curtidas: 1, comentarios: 0, salvamentos: 5, compartilhamentos: 500, tempoMedioAssistidoSeg: 12, permalink: `https://www.instagram.com/reel/${id}/`, ...extra,
+  });
+  redis.kv.set(CHAVE_AUTORAIS, JSON.stringify(['m1', 'm2', 'm3']));
+  redis.kv.set(chaveMetricas('reel-autoral', 'm1'), JSON.stringify(autoral('m1')));
+  redis.kv.set(chaveMetricas('reel-autoral', 'm2'), autoral('m2', { tempoMedioAssistidoSeg: 8 }));
+  const d = (await (await ambiente({ redis })).chamar(reqFalso())).corpo.desempenho;
+  assert.equal(d.total, 2);
+  const linha = d.porFormato.find((f) => f.formato === 'reel-autoral');
+  assert.equal(linha.posts, 2);
+  assert.equal(linha.tempoMedioAssistidoSeg, 10);
+  assert.equal(d.melhores[0].permalink.startsWith('https://www.instagram.com/reel/m'), true);
+  // lista ausente não quebra
+  const semLista = (await (await ambiente()).chamar(reqFalso())).corpo.desempenho;
+  assert.equal(semLista.total, 0);
+});
+
 test('GET agenda: desempenho resume métricas dos dois formatos; vazio e falha', async () => {
   const redis = criarRedis({ mget: true });
   const m = (formato, slug, extra) => ({
@@ -251,4 +270,17 @@ test('GET agenda: desempenho resume métricas dos dois formatos; vazio e falha',
   const r = (await (await ambiente({ redis: quebrado })).chamar(reqFalso())).corpo;
   assert.equal(r.desempenho, null);
   assert.ok(r.avisos.some((a) => /métricas/.test(a)));
+});
+
+test('GET agenda: Reel autoral fora dos últimos 30 dias não entra no desempenho', async () => {
+  const redis = criarRedis({ mget: true });
+  const autoral = (id, h) => ({
+    slug: id, formato: 'reel-autoral', mediaId: id, categoria: null, publicadoEm: hora(h), alcance: 100, curtidas: 1, comentarios: 0, salvamentos: 0, compartilhamentos: 0, permalink: `https://www.instagram.com/reel/${id}/`,
+  });
+  redis.kv.set(CHAVE_AUTORAIS, JSON.stringify(['novo', 'velho']));
+  redis.kv.set(chaveMetricas('reel-autoral', 'novo'), JSON.stringify(autoral('novo', 24 * 5)));
+  redis.kv.set(chaveMetricas('reel-autoral', 'velho'), JSON.stringify(autoral('velho', 24 * 40)));
+  const d = (await (await ambiente({ redis })).chamar(reqFalso())).corpo.desempenho;
+  assert.equal(d.total, 1);
+  assert.equal(d.porFormato.find((f) => f.formato === 'reel-autoral').posts, 1);
 });

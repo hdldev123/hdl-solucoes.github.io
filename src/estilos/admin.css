@@ -1200,3 +1200,7 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-agenda > *,
 .adm-agenda section,
 .adm-agenda-form > * { min-width: 0; }
+
+.adm-radar-legenda { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--adm-fundo, transparent); border: 1px solid var(--adm-borda-forte); border-radius: 8px; padding: 12px; }
+.adm-radar-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+.adm-radar-copiar { display: inline-flex; align-items: center; gap: 8px; }

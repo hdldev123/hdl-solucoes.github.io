@@ -54,6 +54,7 @@
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     },
     "api/caderno/voz.js": { "maxDuration": 60 },
+    "api/cms/[rota].js": { "maxDuration": 60 },
     "api/caderno/ig/[arquivo].js": {
       "includeFiles": "api/_assets/fontes/**",
       "memory": 1024

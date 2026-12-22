@@ -3,6 +3,7 @@
 
 const OFFSET_BRT_MS = -3 * 3600 * 1000;
 
+export const CHAVE_AUTORAIS = 'caderno:instagram:metricas:autorais';
 export const chaveMetricas = (formato, slug) => `caderno:instagram:metricas:${formato}:${slug}`;
 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -34,6 +35,13 @@ function somar(itens) {
   };
 }
 
+const FORMATOS_REEL = ['reel', 'reel-autoral'];
+
+function tempoMedioAssistido(itens) {
+  const valores = itens.map((m) => m.tempoMedioAssistidoSeg).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v))).map(Number);
+  return valores.length ? valores.reduce((t, v) => t + v, 0) / valores.length : null;
+}
+
 function horaDePublicacao(m) {
   const t = Date.parse(m.publicadoEm);
   return Number.isFinite(t) ? new Date(t + OFFSET_BRT_MS).getUTCHours() : null;
@@ -51,17 +59,22 @@ export function resumirMetricas(lista) {
     })
     .sort((a, b) => a.hora - b.hora);
   const porFormato = [...agrupar(itens, (m) => m.formato || null)]
-    .map(([formato, grupo]) => ({ formato, ...somar(grupo) }))
+    .map(([formato, grupo]) => ({
+      formato,
+      ...somar(grupo),
+      ...(FORMATOS_REEL.includes(formato) ? { tempoMedioAssistidoSeg: tempoMedioAssistido(grupo) } : {}),
+    }))
     .sort((a, b) => b.taxaEnvios - a.taxaEnvios);
   const melhores = itens
     .filter((m) => num(m.alcance) > 0)
     .map((m) => ({
       slug: m.slug,
       formato: m.formato,
-      categoria: m.categoria,
+      categoria: m.categoria ?? null,
       publicadoEm: m.publicadoEm,
       alcance: num(m.alcance),
       taxaEnvios: razao(num(m.compartilhamentos), num(m.alcance)),
+      ...(m.permalink ? { permalink: m.permalink } : {}),
     }))
     .sort((a, b) => b.taxaEnvios - a.taxaEnvios || b.alcance - a.alcance)
     .slice(0, 5);
