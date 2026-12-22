@@ -95,3 +95,32 @@ test('aguardarContainer: PUBLISHED conta como pronto e IN_PROGRESS espera', asyn
   assert.equal(r.status_code, 'PUBLISHED');
   assert.equal(f.chamadas.length, 2);
 });
+
+const item = (id, ts, produto = 'REELS') => ({ id, media_type: 'VIDEO', media_product_type: produto, timestamp: ts, caption: id === 'm3' ? undefined : `leg ${id}`, permalink: `https://ig/${id}` });
+
+test('listarMidias: segue paging.next, mapeia os campos e para na data', async () => {
+  const proxima = 'https://graph.facebook.com/v27.0/111/media?after=ABC';
+  const f = fetchFalso((url) => (url.includes('after=ABC')
+    ? { corpo: { data: [item('m3', '2026-12-10T00:00:00+0000'), item('m4', '2026-11-01T00:00:00+0000'), item('m5', '2026-10-01T00:00:00+0000')], paging: { next: 'https://x/nunca' } } }
+    : { corpo: { data: [item('m1', '2026-12-20T00:00:00+0000'), item('m2', '2026-12-15T00:00:00+0000', 'FEED')], paging: { next: proxima } } }));
+  const r = await cliente(f).listarMidias({ desde: '2026-12-01T00:00:00Z', limite: 50 });
+  assert.deepEqual(r.map((m) => m.id), ['m1', 'm2', 'm3']);
+  assert.deepEqual(r[0], { id: 'm1', tipo: 'VIDEO', produto: 'REELS', publicadoEm: '2026-12-20T00:00:00+0000', legenda: 'leg m1', permalink: 'https://ig/m1' });
+  assert.equal(r[2].legenda, '');
+  assert.equal(f.chamadas.length, 2);
+  assert.match(f.chamadas[0].url, /\/111\/media\?fields=id%2Cmedia_type%2Cmedia_product_type%2Ctimestamp%2Ccaption%2Cpermalink&limit=50$/);
+  assert.equal(f.chamadas[1].url, proxima);
+  assert.equal(f.chamadas[1].init.headers.Authorization, `Bearer ${TOKEN}`);
+});
+
+test('listarMidias: respeita o limite e não busca mais páginas', async () => {
+  const f = fetchFalso({ corpo: { data: [item('m1', '2026-12-20T00:00:00Z'), item('m2', '2026-12-19T00:00:00Z'), item('m3', '2026-12-18T00:00:00Z')], paging: { next: 'https://x/mais' } } });
+  const r = await cliente(f).listarMidias({ desde: '2026-01-01T00:00:00Z', limite: 2 });
+  assert.deepEqual(r.map((m) => m.id), ['m1', 'm2']);
+  assert.equal(f.chamadas.length, 1);
+});
+
+test('listarMidias: erro sem vazar o token', async () => {
+  const f = fetchFalso({ ok: false, status: 400, corpo: { error: { code: 100, message: `token ${TOKEN} inválido` } } });
+  await assert.rejects(cliente(f).listarMidias({ desde: new Date() }), (e) => e instanceof ErroInstagram && e.codigo === 100 && !e.message.includes(TOKEN));
+});

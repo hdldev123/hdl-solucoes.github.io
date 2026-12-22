@@ -4,7 +4,7 @@ import { SECOES_POR_ID } from '../cms/esquema.js';
 
 /* ---------------- Rotas ---------------- */
 
-const ROTAS_SIMPLES = ['conteudo', 'estrutura', 'configuracao', 'revisoes', 'midia', 'pessoas', 'registro', 'agendamentos', 'conta'];
+const ROTAS_SIMPLES = ['conteudo', 'estrutura', 'configuracao', 'revisoes', 'midia', 'pessoas', 'registro', 'agendamentos', 'radar', 'conta'];
 
 /** '#/editar/hero' -> { nome: 'editar', param: 'hero' }. Hash desconhecido vira 'naoEncontrada'. */
 export function parseHash(hash) {
@@ -157,6 +157,7 @@ export const ROTULOS_ACAO = {
   'midia-enviar': 'Imagem enviada',
   'midia-remover': 'Imagem removida',
   'agenda-salvar': 'Alterou os agendamentos',
+  'radar-kit': 'Gerou um kit de Reel no radar',
   '2fa-cadastrar': 'Verificação em 2 etapas cadastrada',
   'usuario-zerar-2fa': 'Verificação em 2 etapas redefinida',
 };

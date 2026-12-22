@@ -104,6 +104,7 @@ const HASHTAG_EDITORIA = {
   mobile: '#Smartphones',
   negocios: '#Startups',
   ciencia: '#Ciencia',
+  games: '#Games',
 };
 
 const HASHTAGS_NICHO = {
@@ -115,6 +116,7 @@ const HASHTAGS_NICHO = {
   mobile: ['#Celular', '#Android', '#iPhone'],
   negocios: ['#BigTech', '#Empreendedorismo', '#MercadoTech'],
   ciencia: ['#Astronomia', '#Espaco', '#Ciencia'],
+  games: ['#Gamer', '#NoticiasGames', '#IndustriaDeGames'],
 };
 const NICHO_PADRAO = ['#TecnologiaBrasil'];
 
@@ -181,6 +183,7 @@ const PEDIDOS_EDITORIA = {
   ciencia: ['Manda para quem curte espaço e ciência.'],
   desenvolvimento: ['Manda para o dev do seu time.'],
   nuvem: ['Manda para o dev do seu time.'],
+  games: ['Manda para aquele amigo gamer.'],
 };
 
 /** Pedido de compartilhar/salvar do fim da legenda: determinístico por slug, com frases da editoria. */

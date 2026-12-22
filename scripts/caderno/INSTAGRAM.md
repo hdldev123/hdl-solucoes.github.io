@@ -104,6 +104,10 @@ Em Settings > Secrets and variables > Actions:
 - Ao fim de cada rodada, o workflow coleta os insights (alcance, curtidas, comentários,
   salvamentos, compartilhamentos, visualizações) dos carrosséis e Reels com 48h ou mais, das
   últimos 12 dias, e grava em `caderno:instagram:metricas:{carrossel|reel}:{slug}`. Aparecem no CMS.
+- Reels publicados pelo app (não pela automação) também são medidos: o script lista as mídias dos
+  últimos 30 dias e, 48h depois, grava o formato "Reel autoral" (com tempo médio assistido, em
+  segundos) em `caderno:instagram:metricas:reel-autoral:{mediaId}`; a lista fica em
+  `caderno:instagram:metricas:autorais` (até 200).
 - O token precisa da permissão de insights: `instagram_manage_insights` (login unificado/Facebook)
   ou `instagram_business_manage_insights` (login do Instagram). Sem ela o job registra um AVISO e
   segue sem falhar. Para recoletar, apague a chave de métricas do post.

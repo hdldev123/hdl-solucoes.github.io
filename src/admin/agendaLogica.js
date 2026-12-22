@@ -85,7 +85,9 @@ export const ROTULOS_TIPO = {
   newsletter: 'Newsletter',
 };
 
-export const ROTULOS_FORMATO = { carrossel: 'Carrossel', reel: 'Reel' };
+export const ROTULOS_FORMATO = { carrossel: 'Carrossel', reel: 'Reel automático' };
+/** Rótulos do painel de desempenho: inclui o Reel autoral, que não é um horário fixo. */
+export const ROTULOS_FORMATO_DESEMPENHO = { ...ROTULOS_FORMATO, 'reel-autoral': 'Reel autoral' };
 
 /** Rótulo de um item do cronograma: "Carrossel no Instagram", "Reel no Instagram" ou o rótulo do tipo. */
 export function rotuloItem(item) {
@@ -98,6 +100,11 @@ const fmtPercentual = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1,
 
 /** 1234.5 -> "1.235". */
 export const formatarNumero = (v) => fmtNumero.format(Number.isFinite(v) ? v : 0);
+
+const fmtSegundos = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** 12.4 -> "12,4 s"; sem valor -> "—". */
+export const formatarSegundos = (v) => (Number.isFinite(v) ? `${fmtSegundos.format(v)} s` : '—');
 
 /** Fração 0-1 -> "2,5%". */
 export const formatarPercentual = (v) => `${fmtPercentual.format((Number.isFinite(v) ? v : 0) * 100)}%`;

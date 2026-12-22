@@ -39,6 +39,31 @@ test('resumirMetricas: taxas como soma sobre soma, hora de Brasília e ordenaç�
   assert.deepEqual(Object.keys(r.melhores[0]).sort(), ['alcance', 'categoria', 'formato', 'publicadoEm', 'slug', 'taxaEnvios']);
 });
 
+test('resumirMetricas: reel-autoral em porFormato (com tempo médio assistido) e em melhores (com permalink)', () => {
+  const autoral = (extra) => item({
+    formato: 'reel-autoral', categoria: null, alcance: 4000, compartilhamentos: 400, ...extra,
+  });
+  const r = resumirMetricas([
+    autoral({ slug: '111', tempoMedioAssistidoSeg: 10, permalink: 'https://www.instagram.com/reel/AAA/' }),
+    autoral({ slug: '222', tempoMedioAssistidoSeg: 14.8 }),
+    autoral({ slug: '333', tempoMedioAssistidoSeg: null }),
+    item({ slug: 'r', formato: 'reel', tempoMedioAssistidoSeg: null }),
+    item({ slug: 'c', formato: 'reel', tempoMedioAssistidoSeg: 6 }),
+    item({ slug: 'k' }),
+  ]);
+  const linha = (f) => r.porFormato.find((x) => x.formato === f);
+  assert.equal(linha('reel-autoral').posts, 3);
+  assert.equal(linha('reel-autoral').tempoMedioAssistidoSeg, 12.4);
+  assert.equal(linha('reel').tempoMedioAssistidoSeg, 6);
+  assert.equal('tempoMedioAssistidoSeg' in linha('carrossel'), false);
+  assert.equal(resumirMetricas([item({ formato: 'reel' })]).porFormato[0].tempoMedioAssistidoSeg, null);
+  const m111 = r.melhores.find((m) => m.slug === '111');
+  assert.equal(m111.permalink, 'https://www.instagram.com/reel/AAA/');
+  assert.equal(m111.categoria, null);
+  assert.equal('permalink' in r.melhores.find((m) => m.slug === '222'), false);
+  assert.equal(r.porEditoria.some((e) => e.categoria === null), false);
+});
+
 test('resumirMetricas: melhores limitado a 5 e empate decidido pelo alcance', () => {
   const lista = Array.from({ length: 7 }, (_, n) => item({ slug: `p${n}`, alcance: 1000 + n, compartilhamentos: 0 }));
   const r = resumirMetricas(lista);
