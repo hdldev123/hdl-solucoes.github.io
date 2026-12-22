@@ -1068,3 +1068,42 @@ test('textoAlternativo: slide de manchete usa título e subtítulo', () => {
   assert.equal(textoAlternativo({ tipo: 'manchete', titulo: 'Só título', subtitulo: '' }, { titulo: 'T' }), 'Só título');
   assert.equal(textoAlternativo({ tipo: 'manchete', titulo: '', subtitulo: '' }, { titulo: 'T' }), 'T');
 });
+
+test('modo antigo: notícia com story já feito no modo novo recebe o carrossel, sem segundo story e sem marca pendente', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const redis = redisFalso({ 'caderno:instagram:story:a': JSON.stringify({ mediaId: 's' }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 0);
+  assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'publicar').map((c) => c[1]), ['car1']);
+  assert.equal(marcaDe(redis, 'a').story, undefined);
+});
+
+test('modo antigo: story pendente na marca é ignorado quando a chave do story já existe', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const redis = redisFalso({
+    'caderno:instagram:publicado:a': JSON.stringify({ mediaId: 'x', story: 'pendente' }),
+    'caderno:instagram:story:a': JSON.stringify({ mediaId: 's' }),
+  });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.length, 0);
+});
+
+test('coleta (modo novo): espera o deploy da arte do story mais novo antes de publicar', async () => {
+  const raiz = await criarRaiz([post('a', 5), post('b', 1)]);
+  const redis = novoRedis();
+  const ig = igFalso();
+  let artaB = 0;
+  const fetchFn = async (url) => {
+    const ehArteB = String(url).endsWith('/b.story.jpg');
+    if (ehArteB && ++artaB <= 3) return { status: 404, headers: { get: () => 'text/html' } };
+    return { status: 200, headers: { get: () => 'image/jpeg' } };
+  };
+  let esperas = 0;
+  const esperar = async () => { esperas++; };
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, fetchFn, esperar })), 0);
+  assert.equal(esperas >= 3, true);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 2);
+  assert.ok(redis.m.has('caderno:instagram:story:b'));
+});

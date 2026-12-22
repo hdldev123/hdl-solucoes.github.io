@@ -331,6 +331,14 @@ export async function deployPronto(site, slug, fetchFn = fetch) {
   }
 }
 
+async function aguardarArteStory(site, slug, fetchFn, esperar) {
+  for (let i = 0; i < TENTATIVAS_DEPLOY; i++) {
+    if (await arteStoryPronta(site, slug, fetchFn)) return true;
+    if (i < TENTATIVAS_DEPLOY - 1) await esperar(ESPERA_DEPLOY_MS);
+  }
+  return false;
+}
+
 async function aguardarDeploy(site, slug, fetchFn, esperar) {
   for (let i = 0; i < TENTATIVAS_DEPLOY; i++) {
     if (await deployPronto(site, slug, fetchFn)) return true;
@@ -586,7 +594,10 @@ async function fluxoLegado(ctx) {
   } else {
     candidatos = selecionarCandidatos(posts, agora, publicados);
   }
-  const pendentes = storiesLigados ? selecionarStoriesPendentes(janela, agora, marcas, { ignorarJanela: Boolean(slugForcado) }) : [];
+  const storiesFeitos = storiesLigados ? await lerMarcas(redis, janela.map((p) => p.slug), chaveStory) : new Map();
+  const pendentes = storiesLigados
+    ? selecionarStoriesPendentes(janela, agora, marcas, { ignorarJanela: Boolean(slugForcado) }).filter((p) => !storiesFeitos.has(p.slug))
+    : [];
   if (!candidatos.length && !pendentes.length) {
     await aviso('Instagram: nenhuma notícia pendente de publicação. Nada a fazer.', env);
     return 0;
@@ -609,7 +620,9 @@ async function fluxoLegado(ctx) {
     await publicarStory({ ...ctx, ig, slug: pendente.slug, marca: marcas.get(pendente.slug) });
     return 0; // falha de story só avisa; o carrossel dessa notícia já está no ar
   }
-  return publicarNoticiaCarrossel(ctx, candidatos[0].slug);
+  const slug = candidatos[0].slug;
+  const storyJaFeito = storiesLigados && Boolean(await redis.get(chaveStory(slug)));
+  return publicarNoticiaCarrossel(ctx, slug, { storyJaFeito });
 }
 
 /** Coleta no modo novo: só Stories (até 2 por rodada) das notícias das últimas 12h sem story. */
@@ -650,6 +663,10 @@ async function fluxoStories(ctx) {
   }
   const ig = await abrirSessao(ctx);
   if (!ig) return 1;
+  const maisNova = [...pendentes].sort((a, b) => Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm))[0];
+  if (!(await aguardarArteStory(ctx.site, maisNova.slug, ctx.fetchFn, ctx.esperar))) {
+    await aviso(`AVISO: a arte do story de "${maisNova.slug}" não ficou pronta em 10 min (deploy). Segue pendente para a próxima rodada.`, env);
+  }
   for (const p of pendentes) await publicarStory({ ...ctx, ig, slug: p.slug, marca: marcas.get(p.slug) });
   return 0; // falha de story só avisa
 }
