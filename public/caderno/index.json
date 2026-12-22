@@ -1,8 +1,81 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-22T01:09:33.981Z",
-  "proximaAtualizacao": "2026-12-22T09:05:00.000Z",
+  "atualizadoEm": "2026-12-22T09:06:36.543Z",
+  "proximaAtualizacao": "2026-12-22T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "spacex-realiza-com-sucesso-o-decimo-sexto-voo-de-teste-da-starship-20261222",
+      "titulo": "SpaceX realiza com sucesso o décimo sexto voo de teste da Starship",
+      "subtitulo": "Missão recente marcou a captura do propulsor Super Heavy e a visibilidade do foguete nos céus de estados do Nordeste brasileiro.",
+      "resumo": "A SpaceX executou o 16º teste do foguete Starship com a recuperação bem-sucedida do propulsor Super Heavy e a implantação de satélites Starlink.",
+      "categoria": "ciencia",
+      "tags": [
+        "spacex",
+        "starship",
+        "super heavy",
+        "foguete",
+        "espaco"
+      ],
+      "publicadoEm": "2026-12-22T09:06:36.543Z",
+      "tempoLeitura": 3,
+      "destaque": 13.21,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311127293-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/ciencia-e-espaco/foguete-da-spacex-e-visto-nos-ceus-do-brasil-durante-missao-da-starship-veja-as-imagens"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "starship",
+        "finally",
+        "operational",
+        "yes",
+        "few",
+        "caveats",
+        "recovers",
+        "super",
+        "heavy",
+        "booster",
+        "second",
+        "double",
+        "catch",
+        "attempt",
+        "foguete",
+        "visto",
+        "ceus",
+        "brasil",
+        "durante",
+        "missao",
+        "veja",
+        "imagens"
+      ],
+      "entidades": [
+        "spacex",
+        "starship",
+        "yes",
+        "super",
+        "heavy",
+        "brasil"
+      ],
+      "urls": [
+        "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats",
+        "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16",
+        "https://olhardigital.com.br/2026/12/21/ciencia-e-espaco/foguete-da-spacex-e-visto-nos-ceus-do-brasil-durante-missao-da-starship-veja-as-imagens"
+      ]
+    },
     {
       "slug": "anthropic-apresenta-claude-opus-5-6-e-sonnet-5-6-com-suporte-nativo-a-20261221",
       "titulo": "Anthropic apresenta Claude Opus 5.6 e Sonnet 5.6 com suporte nativo a projetos 3D",
