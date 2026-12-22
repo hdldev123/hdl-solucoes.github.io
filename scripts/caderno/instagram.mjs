@@ -6,6 +6,7 @@ import {
   readFile, writeFile, appendFile, mkdir, mkdtemp, rm, copyFile,
 } from 'node:fs/promises';
 import os from 'node:os';
+import { ENTIDADES, entidadeNoTexto, palavraChavePrincipal } from './palavras-chave.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
@@ -138,13 +139,20 @@ export function montarHashtags(post) {
   const editoria = HASHTAG_EDITORIA[post.categoria] || hashtag(post.categoria);
   adicionar(editoria);
   let tags = 0;
+  let achouEntidade = false;
   for (const t of post.tags || []) {
     if (tags >= MAX_TAGS) break;
-    const h = hashtag(t);
-    const texto = h.slice(1);
+    const chave = hashtag(t).slice(1);
+    const h = Object.hasOwn(ENTIDADES, chave) ? `#${ENTIDADES[chave]}` : hashtag(t);
+    const texto = h.slice(1).toLowerCase();
     if (texto.length < 3 || TAGS_GENERICAS.has(texto) || h.toLowerCase() === editoria.toLowerCase()) continue;
-    if (adicionar(h)) tags++;
+    if (adicionar(h)) {
+      tags++;
+      if (Object.hasOwn(ENTIDADES, chave)) achouEntidade = true;
+    }
   }
+  const noTitulo = achouEntidade ? '' : entidadeNoTexto(post.titulo);
+  if (noTitulo) adicionar(`#${noTitulo}`);
   const nichos = HASHTAGS_NICHO[post.categoria] || NICHO_PADRAO;
   adicionar(nichos[somaCaracteres(post.slug) % nichos.length]);
   return saida;
@@ -157,7 +165,7 @@ export function textoAlternativo(slide, post) {
   let texto = '';
   if (slide?.tipo === 'capa') {
     const cabeca = [slide.rotulo, slide.titulo].filter(Boolean).join(': ');
-    texto = [`Caderno HDL${cabeca ? `, ${cabeca}` : ''}.`, slide.subtitulo].filter(Boolean).join(' ');
+    texto = [`Notícia de tecnologia sobre ${palavraChavePrincipal(post)} no Caderno HDL${cabeca ? `, ${cabeca}` : ''}.`, slide.subtitulo].filter(Boolean).join(' ');
   } else if (slide?.tipo === 'pontos') {
     texto = [slide.titulo, (slide.pontos || []).filter(Boolean).join('; ')].filter(Boolean).join(': ');
   } else if (slide?.tipo === 'manchete') {

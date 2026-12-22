@@ -1,0 +1,68 @@
+.siga-instagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 32px 0;
+  padding: 22px 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.siga-instagram-texto {
+  flex: 1 1 260px;
+}
+
+.siga-instagram h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.siga-instagram p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.siga-instagram-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.siga-instagram-botao:hover {
+  background: var(--accent-strong);
+}
+
+.siga-instagram-botao:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .siga-instagram-botao {
+    width: 100%;
+  }
+}
+
+@media print {
+  .siga-instagram {
+    display: none;
+  }
+}

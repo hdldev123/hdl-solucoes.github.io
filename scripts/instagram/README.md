@@ -53,3 +53,15 @@ Startups âmbar e Ciência & Espaço magenta. As cores ficam em `api/_lib/instag
 - `imagem` (opcional, em `capa`, `lista` e `cta`): JPEG ou PNG, caminho relativo ao JSON ou URL.
   A foto ocupa a metade de baixo do slide, fundida com o fundo escuro. WebP não é suportado.
 - O texto usa a fonte Inter (subset latino): emojis e setas como → são removidos. Use `›`.
+
+## Capas dos Destaques do perfil
+
+As capas dos Destaques (IA, Segurança, Hardware, Espaço, Games, Reels, Newsletter e Sobre a HDL) são
+círculos coloridos com um ícone, sobre fundo creme (JPEG 1080x1920). Todo o conteúdo fica no centro, porque o Instagram corta a capa em círculo.
+
+```bash
+node scripts/instagram/capas-destaques.mjs --saida=capas-destaques
+```
+
+Para subir, no app: perfil › Novo destaque (ou abrir o destaque › Editar) › Editar capa › escolher a
+imagem `<id>.jpg` da galeria. O nome do destaque aparece abaixo do círculo, por isso não vai na imagem.

@@ -6,6 +6,7 @@ import CartaoPost from './CartaoPost.jsx';
 import BarraAcoes from './artigo/BarraAcoes.jsx';
 import Comentarios from './artigo/Comentarios.jsx';
 import PlayerVoz from './artigo/PlayerVoz.jsx';
+import SigaInstagram from './artigo/SigaInstagram.jsx';
 import Newsletter from './Newsletter.jsx';
 import { useLeitorVoz } from './artigo/useLeitorVoz.js';
 import { AVISO_IA } from './artigo/exportar.js';
@@ -268,6 +269,8 @@ function ArtigoConteudo({ post, indice }) {
               <p id="artigo-importa-texto">{post.porQueImporta}</p>
             </aside>
           ) : null}
+
+          <SigaInstagram />
 
           {post.fontes?.length ? (
             <section className="fontes" id="artigo-fontes" aria-labelledby="fontes-titulo">
