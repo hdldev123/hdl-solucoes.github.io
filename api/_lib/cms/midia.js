@@ -7,6 +7,8 @@ const MAX_ITENS = 500;
 export const MAX_BYTES = 4 * 1024 * 1024;
 const TIPOS = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif']);
 
+const ROTA_ARQUIVO = '/api/cms/midia-arquivo';
+
 export const midiaDisponivel = (env) => Boolean(env?.BLOB_READ_WRITE_TOKEN);
 
 /** Detecta o tipo real pelos primeiros bytes (magic bytes). */
@@ -65,6 +67,56 @@ async function lerBinario(req) {
   return buf;
 }
 
+const nomeErro = (e) => e?.constructor?.name || e?.name || '';
+
+function lojaPrivada(e) {
+  const m = String(e?.message || '');
+  return /private (blob )?store|store is private|only (supports )?private|access.*private/i.test(m) && !/access denied/i.test(m);
+}
+
+/** Converte falhas do Vercel Blob em ErroHttp com motivo seguro (nunca expõe o token). */
+function traduzirErroBlob(e) {
+  if (e instanceof ErroHttp) return e;
+  console.error('[midia] falha no Blob:', e?.name, e?.message);
+  const msg = String(e?.message || '');
+  const nome = nomeErro(e);
+  if (nome === 'BlobAccessError' || /access denied/i.test(msg)) {
+    return new ErroHttp(502, 'O Vercel Blob recusou o acesso: confira o BLOB_READ_WRITE_TOKEN do projeto na Vercel.');
+  }
+  if (nome === 'BlobStoreNotFoundError' || /store does not exist/i.test(msg)) {
+    return new ErroHttp(502, 'O Vercel Blob não encontrou a loja: a loja não existe mais; crie uma e atualize o BLOB_READ_WRITE_TOKEN.');
+  }
+  if (nome === 'BlobStoreSuspendedError' || /suspended/i.test(msg)) {
+    return new ErroHttp(502, 'O Vercel Blob recusou o envio: a loja está suspensa.');
+  }
+  if (lojaPrivada(e)) {
+    return new ErroHttp(502, 'A loja do Vercel Blob está como privada e não pôde ser usada; crie uma loja pública (Storage › Blob › Create, acesso Public) e atualize o BLOB_READ_WRITE_TOKEN.');
+  }
+  if (nome.startsWith('Blob') || /^Vercel Blob:/.test(msg)) {
+    const seguro = msg.replace(/^Vercel Blob:\s*/, '').replace(/vercel_blob_rw_\S+/g, '[token]').slice(0, 200);
+    return new ErroHttp(502, `O Vercel Blob recusou o envio: ${seguro}`);
+  }
+  return e;
+}
+
+/** Lê um blob privado da biblioteca para a rota pública. -> { bytes, tipo } ou null. */
+export async function lerArquivoMidia(redis, { pathname, env, blob }) {
+  if (!midiaDisponivel(env) || typeof pathname !== 'string' || !pathname) return null;
+  const itens = (await redis.lrange(CHAVE, 0, MAX_ITENS - 1)) || [];
+  const item = itens.map(lerJson).find((i) => i && i.acesso === 'privado' && i.pathname === pathname);
+  if (!item) return null;
+  const { get } = await blob();
+  let r;
+  try {
+    r = await get(item.pathname, { access: 'private', token: env.BLOB_READ_WRITE_TOKEN });
+  } catch (e) {
+    throw traduzirErroBlob(e);
+  }
+  if (!r || r.statusCode !== 200 || !r.stream) return null;
+  const bytes = Buffer.from(await new Response(r.stream).arrayBuffer());
+  return { bytes, tipo: TIPOS.has(item.tipo) ? item.tipo : 'application/octet-stream' };
+}
+
 export async function listarMidia(redis, env) {
   const itens = ((await redis.lrange(CHAVE, 0, MAX_ITENS - 1)) || []).map(lerJson).filter(Boolean);
   return { disponivel: midiaDisponivel(env), itens };
@@ -80,15 +132,29 @@ export async function enviarMidia(redis, { req, quem, env, blob }, agora = Date.
 
   const nome = higienizarNome(req.headers?.['x-nome-arquivo']);
   const { put } = await blob();
-  const r = await put(`cms/${agora}-${nome}`, buf, { access: 'public', contentType: tipo, addRandomSuffix: true });
+  const caminho = `cms/${agora}-${nome}`;
+  let r;
+  let privado = false;
+  try {
+    r = await put(caminho, buf, { access: 'public', contentType: tipo, addRandomSuffix: true });
+  } catch (e) {
+    if (!lojaPrivada(e)) throw traduzirErroBlob(e);
+    privado = true;
+    try {
+      r = await put(caminho, buf, { access: 'private', contentType: tipo, addRandomSuffix: true });
+    } catch (e2) {
+      throw traduzirErroBlob(e2);
+    }
+  }
   const item = {
-    url: r.url,
+    url: privado ? `${ROTA_ARQUIVO}?p=${encodeURIComponent(r.pathname)}` : r.url,
     pathname: r.pathname,
     nome,
     tipo,
     tamanho: buf.length,
     enviadoEm: new Date(agora).toISOString(),
     enviadoPor: quem,
+    ...(privado ? { acesso: 'privado' } : {}),
   };
   await redis.lpush(CHAVE, JSON.stringify(item));
   await redis.ltrim(CHAVE, 0, MAX_ITENS - 1);
@@ -103,7 +169,11 @@ export async function removerMidia(redis, { url, env, blob }) {
   const item = itens.map(lerJson).find((i) => i && i.url === url);
   if (!item) return null;
   const { del } = await blob();
-  await del(url);
+  try {
+    await del(item.acesso === 'privado' ? item.pathname : url);
+  } catch (e) {
+    throw traduzirErroBlob(e);
+  }
   await redis.lrem(CHAVE, 1, JSON.stringify(item));
   return item;
 }

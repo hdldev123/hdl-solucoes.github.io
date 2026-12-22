@@ -270,30 +270,36 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
   return { dados, modelo: typeof versao === 'string' && versao ? versao : usado };
 }
 
-const encurtar = (t, max) => (t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…` : t);
-
-/** Gera o kit de produção do Reel para um assunto do radar. */
-export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs } = {}) {
+/** Pede JSON ao Gemini (principal/reserva, com orçamento). `prazo` (ms epoch) tem prioridade sobre `orcamentoMs`. */
+export async function pedirJsonGemini({ sistema, prompt, schema, env = process.env, fetchFn = globalThis.fetch, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs, espera = ESPERA_RETRY_MS, prazo, maxTokens = 8192 }) {
   const chave = env.GEMINI_API_KEY;
   if (!chave) throw new ErroKit('A chave da IA (GEMINI_API_KEY) não está configurada.', 500);
   const modelo = env.CADERNO_MODELO || 'gemini-3.8-flash';
   const reserva = env.CADERNO_MODELO_RESERVA || 'gemini-3.5-flash-lite';
   if (!MODELO_RE.test(modelo) || !MODELO_RE.test(reserva)) throw new ErroKit('Nome de modelo da IA inválido na configuração.', 500);
+  const corpo = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: maxTokens },
+  };
+  const limitePorChamada = limitePorChamadaMs ?? Math.max(15_000, Math.floor(orcamentoMs * 0.45));
+  return pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo: prazo ?? Date.now() + orcamentoMs, espera, limitePorChamada });
+}
 
+const encurtar = (t, max) => (t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…` : t);
+
+/** Gera o kit de produção do Reel para um assunto do radar. */
+export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs } = {}) {
+  if (!env.GEMINI_API_KEY) throw new ErroKit('A chave da IA (GEMINI_API_KEY) não está configurada.', 500);
   const prazo = Date.now() + orcamentoMs;
   const nonce = randomBytes(8).toString('hex');
   let erros = [];
   let validado = null;
-  let modeloUsado = modelo;
+  let modeloUsado = env.CADERNO_MODELO || 'gemini-3.8-flash';
   for (let tentativa = 0; tentativa < 2 && !validado; tentativa++) {
     if (tentativa > 0 && prazo - Date.now() < RESERVA_RETRY_MS) break;
-    const corpo = {
-      systemInstruction: { parts: [{ text: SISTEMA_KIT }] },
-      contents: [{ role: 'user', parts: [{ text: montarPrompt(assunto, { post, textos, nonce, erros }) }] }],
-      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA_KIT, maxOutputTokens: 8192 },
-    };
-    const limitePorChamada = limitePorChamadaMs ?? Math.max(15_000, Math.floor(orcamentoMs * 0.45));
-    const { dados, modelo: m } = await pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera, limitePorChamada });
+    const prompt = montarPrompt(assunto, { post, textos, nonce, erros });
+    const { dados, modelo: m } = await pedirJsonGemini({ sistema: SISTEMA_KIT, prompt, schema: SCHEMA_KIT, env, fetchFn, orcamentoMs, limitePorChamadaMs, espera, prazo });
     modeloUsado = m;
     const v = validarKit(dados);
     if (v.ok) validado = v.kit;

@@ -50,13 +50,14 @@ const assuntos = [
   { chave: 'b', titulo: 'Assunto B', placar: 5, nivel: 'frio', slug: null },
 ];
 
-function criarCaderno({ kits = {}, falhaRadar = false, erroKit = null } = {}) {
+function criarCaderno({ kits = {}, traducoes = {}, falhaRadar = false, erroKit = null } = {}) {
   const c = {
     gerados: [],
     salvos: [],
     async lerRadar() { if (falhaRadar) throw new Error('redis fora'); return { atualizadoEm: '2026-12-04T14:00:00Z', assuntos }; },
     async lerKit(_r, chave) { return kits[chave] ?? null; },
     async salvarKit(_r, kit) { c.salvos.push(kit); },
+    async lerTraducao(_r, chave) { return traducoes[chave] ?? null; },
     async gerarKit(assunto, opcoes) {
       c.gerados.push({ assunto, opcoes });
       if (erroKit) throw erroKit;
@@ -88,6 +89,16 @@ test('GET radar: devolve assuntos com kitDisponivel', async () => {
   assert.deepEqual(r.corpo.radar.assuntos.map((a) => [a.chave, a.kitDisponivel]), [['a', true], ['b', false]]);
   assert.deepEqual(r.corpo.avisos, []);
   assert.equal(r.corpo.agora, new Date(AGORA).toISOString());
+});
+
+test('GET radar: anexa tituloPt e resumoPt quando há tradução', async () => {
+  const amb = await ambiente({ caderno: criarCaderno({ traducoes: { a: { titulo: 'Título em português', resumo: 'Resumo.' } } }) });
+  const r = await amb.chamar(reqFalso());
+  const [a, b] = r.corpo.radar.assuntos;
+  assert.equal(a.tituloPt, 'Título em português');
+  assert.equal(a.resumoPt, 'Resumo.');
+  assert.equal(a.titulo, 'Assunto A');
+  assert.ok(!('tituloPt' in b));
 });
 
 test('GET radar: falha do Redis vira aviso e radar vazio, sem 500', async () => {
