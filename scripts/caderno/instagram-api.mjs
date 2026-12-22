@@ -8,6 +8,7 @@
 const HOSTS = { unificado: 'https://graph.facebook.com', instagram: 'https://graph.instagram.com' };
 const VERSOES = { unificado: 'v27.0', instagram: 'v24.0' };
 const TIMEOUT_MS = 30000;
+const LIMITE_ALT_TEXT = 1000;
 
 export class ErroInstagram extends Error {
   constructor({ status = 0, codigo = null, mensagem = 'Erro desconhecido' } = {}) {
@@ -27,7 +28,7 @@ function ocultar(texto, token) {
   return saida;
 }
 
-export function criarInstagram({ token, userId, versao, modo = 'unificado', fetchFn = fetch } = {}) {
+export function criarInstagram({ token, userId, versao, modo = 'unificado', fetchFn = fetch, aoAviso } = {}) {
   const unificado = modo !== 'instagram';
   const host = unificado ? HOSTS.unificado : HOSTS.instagram;
   const base = `${host}/${versao || (unificado ? VERSOES.unificado : VERSOES.instagram)}`;
@@ -88,9 +89,12 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
   return {
     obterUsuario,
 
-    async criarItemCarrossel(imageUrl) {
+    async criarItemCarrossel(imageUrl, altText) {
       const id = await resolverUserId();
-      const r = await chamar('POST', `${base}/${id}/media`, { params: { image_url: imageUrl, is_carousel_item: 'true' } });
+      const params = { image_url: imageUrl, is_carousel_item: 'true' };
+      const alt = typeof altText === 'string' ? altText.trim().slice(0, LIMITE_ALT_TEXT) : '';
+      if (alt) params.alt_text = alt;
+      const r = await chamar('POST', `${base}/${id}/media`, { params });
       return r.id;
     },
 
@@ -133,6 +137,15 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
     async publicar(creationId) {
       const id = await resolverUserId();
       const r = await chamar('POST', `${base}/${id}/media_publish`, { params: { creation_id: creationId } });
+      if (r?.config_issue) {
+        // Sucesso parcial: a mídia está publicada, então o aviso nunca pode quebrar o fluxo.
+        let texto = `AVISO: o Instagram publicou a mídia ${r.id}, mas respondeu config_issue=${r.config_issue}.`;
+        if (r.config_issue === 'CAPTION_NOT_ATTACHED') texto += ' O post saiu sem legenda: edite a legenda pelo app.';
+        if (r.config_issue === 'USER_TAGGING_FAILURE') texto += ' As marcações de usuário não foram aplicadas.';
+        try {
+          await aoAviso?.(texto);
+        } catch { /* o aviso é opcional */ }
+      }
       return r.id;
     },
 

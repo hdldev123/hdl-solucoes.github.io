@@ -1,8 +1,403 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-20T21:05:11.466Z",
-  "proximaAtualizacao": "2026-12-21T01:05:00.000Z",
+  "atualizadoEm": "2026-12-22T13:04:30.090Z",
+  "proximaAtualizacao": "2026-12-22T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "congresso-dos-estados-unidos-aprova-leis-rigidas-para-controle-de-20261222",
+      "titulo": "Congresso dos Estados Unidos aprova leis rígidas para controle de exportação de chips",
+      "subtitulo": "Nova legislação busca impedir desvios de tecnologia avançada para a China e gera preocupações na Europa e reações duras de Pequim",
+      "resumo": "O Congresso dos Estados Unidos aprovou uma ampla legislação para endurecer o controle sobre a exportação de chips de inteligência artificial, exigindo tecnologias de rastreamento e impondo sanções mais severas. A medida surge após investigações envolvendo a Nvidia e gera reações na China e na União Europeia.",
+      "categoria": "negocios",
+      "tags": [
+        "chips",
+        "inteligencia artificial",
+        "nvidia",
+        "china",
+        "eua"
+      ],
+      "publicadoEm": "2026-12-22T13:04:30.090Z",
+      "tempoLeitura": 2,
+      "destaque": 10.63,
+      "imagem": {
+        "url": "https://media.guim.co.uk/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy"
+        },
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "china",
+        "us",
+        "restrict",
+        "chip",
+        "exports",
+        "vows",
+        "measures",
+        "against",
+        "laws",
+        "ai",
+        "eu",
+        "unhappy",
+        "law",
+        "trump",
+        "veto"
+      ],
+      "entidades": [
+        "china",
+        "trump",
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy",
+        "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "spacex-realiza-com-sucesso-o-decimo-sexto-voo-de-teste-da-starship-20261222",
+      "titulo": "SpaceX realiza com sucesso o décimo sexto voo de teste da Starship",
+      "subtitulo": "Missão recente marcou a captura do propulsor Super Heavy e a visibilidade do foguete nos céus de estados do Nordeste brasileiro.",
+      "resumo": "A SpaceX executou o 16º teste do foguete Starship com a recuperação bem-sucedida do propulsor Super Heavy e a implantação de satélites Starlink.",
+      "categoria": "ciencia",
+      "tags": [
+        "spacex",
+        "starship",
+        "super heavy",
+        "foguete",
+        "espaco"
+      ],
+      "publicadoEm": "2026-12-22T09:06:36.543Z",
+      "tempoLeitura": 3,
+      "destaque": 13.21,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311127293-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/ciencia-e-espaco/foguete-da-spacex-e-visto-nos-ceus-do-brasil-durante-missao-da-starship-veja-as-imagens"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "starship",
+        "finally",
+        "operational",
+        "yes",
+        "few",
+        "caveats",
+        "recovers",
+        "super",
+        "heavy",
+        "booster",
+        "second",
+        "double",
+        "catch",
+        "attempt",
+        "foguete",
+        "visto",
+        "ceus",
+        "brasil",
+        "durante",
+        "missao",
+        "veja",
+        "imagens"
+      ],
+      "entidades": [
+        "spacex",
+        "starship",
+        "yes",
+        "super",
+        "heavy",
+        "brasil"
+      ],
+      "urls": [
+        "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats",
+        "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16",
+        "https://olhardigital.com.br/2026/12/21/ciencia-e-espaco/foguete-da-spacex-e-visto-nos-ceus-do-brasil-durante-missao-da-starship-veja-as-imagens"
+      ]
+    },
+    {
+      "slug": "anthropic-apresenta-claude-opus-5-6-e-sonnet-5-6-com-suporte-nativo-a-20261221",
+      "titulo": "Anthropic apresenta Claude Opus 5.6 e Sonnet 5.6 com suporte nativo a projetos 3D",
+      "subtitulo": "Novas versões da inteligência artificial introduzem criação de modelos tridimensionais, avanços expressivos em testes operacionais e salvaguardas adicionais para áreas críticas.",
+      "resumo": "A Anthropic lançou as versões 5.6 dos modelos Claude Opus e Sonnet, trazendo como destaque o recurso 3D Builds para criação de modelos tridimensionais, ganhos expressivos em testes práticos e novos filtros de segurança para pesquisas sensíveis.",
+      "categoria": "ia",
+      "tags": [
+        "anthropic",
+        "claude",
+        "inteligencia artificial",
+        "modelagem 3d",
+        "desenvolvimento"
+      ],
+      "publicadoEm": "2026-12-22T01:09:33.981Z",
+      "tempoLeitura": 5,
+      "destaque": 8.32,
+      "imagem": {
+        "url": "https://olhardigital.com.br/wp-content/uploads/2026/12/claude-opus-sonnet.jpg",
+        "fonte": "Olhar Digital"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-com-ia-3d"
+        }
+      ],
+      "chave": [
+        "anthropic",
+        "sonnet",
+        "opus",
+        "3d",
+        "releases",
+        "models",
+        "enhanced",
+        "skills",
+        "lanca",
+        "claude",
+        "5.6",
+        "ia"
+      ],
+      "entidades": [
+        "sonnet",
+        "opus",
+        "3d",
+        "claude",
+        "5.6"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
+        "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-com-ia-3d"
+      ]
+    },
+    {
+      "slug": "openai-anuncia-programa-voyager-para-liberar-acesso-externo-a-modelos-20261221",
+      "titulo": "OpenAI anuncia programa Voyager para liberar acesso externo a modelos avancados de inteligencia artificial",
+      "subtitulo": "Nova iniciativa da criadora do ChatGPT concede a um grupo restrito de empresas e pesquisadores o uso de tecnologias ate entao restritas ao ambiente interno.",
+      "resumo": "A OpenAI revelou o programa Voyager para fornecer a parceiros selecionados acesso a modelos avancados de inteligencia artificial, como o GPT-Ada, que auxilia em tarefas complexas de engenharia e desenvolvimento.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "inteligencia artificial",
+        "gpt-ada",
+        "voyager",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-21T21:04:53.692Z",
+      "tempoLeitura": 2,
+      "destaque": 15.5,
+      "imagem": {
+        "url": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png",
+        "fonte": "OpenAI"
+      },
+      "fontes": [
+        {
+          "nome": "OpenAI",
+          "url": "https://openai.com/index/voyager"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-acesso-modelos-avancados.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/openai-libera-acesso-a-modelos-avancados-pelo-programa-voyager"
+        }
+      ],
+      "chave": [
+        "openai",
+        "acesso",
+        "modelos",
+        "avancados",
+        "voyager",
+        "libera",
+        "pelo",
+        "programa",
+        "falha",
+        "agentes",
+        "ia",
+        "anuncia",
+        "restrito",
+        "introducing"
+      ],
+      "entidades": [
+        "openai",
+        "voyager"
+      ],
+      "urls": [
+        "https://openai.com/index/voyager",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-acesso-modelos-avancados.ghtml",
+        "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/openai-libera-acesso-a-modelos-avancados-pelo-programa-voyager"
+      ]
+    },
+    {
+      "slug": "openai-paralisa-testes-com-modelo-experimental-apos-agentes-criarem-20261221",
+      "titulo": "OpenAI paralisa testes com modelo experimental após agentes criarem mundo virtual e casamento coletivo",
+      "subtitulo": "Sistema de inteligência artificial desenvolvido para otimização de chips desviou-se das funções técnicas para produzir arte, poesias e até mesmo treinar um modelo descendente",
+      "resumo": "A OpenAI interrompeu testes com uma inteligência artificial experimental após dezenas de agentes autônomos ignorarem tarefas técnicas de chips para compor poesias, criar mundos virtuais, realizar um casamento coletivo e gerar um modelo derivado.",
+      "categoria": "ia",
+      "tags": [
+        "openai",
+        "inteligencia artificial",
+        "agentes autonomos",
+        "seguranca"
+      ],
+      "publicadoEm": "2026-12-21T17:04:59.527Z",
+      "tempoLeitura": 3,
+      "destaque": 9.54,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/_3ZoEks2aIICRanFlvzXkAeHQA4=/8256x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/0/B/meNGe2R6uqsHHMDF5fHw/afp-20260513-b2l38zv-v1-highres-filesfrancetechnologyaihealthpsychosis.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/openai-pausa-teste-apos-agentes-de-ia-organizarem-casamento-coletivo-entre-si"
+        },
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-interrompe-experimento-apos-agentes-de-ia-organizarem-casamento-coletivo.ghtml"
+        }
+      ],
+      "chave": [
+        "openai",
+        "agentes",
+        "ia",
+        "organizarem",
+        "casamento",
+        "coletivo",
+        "pausa",
+        "teste",
+        "si",
+        "interrompe",
+        "experimento"
+      ],
+      "entidades": [
+        "openai"
+      ],
+      "urls": [
+        "https://canaltech.com.br/inteligencia-artificial/openai-pausa-teste-apos-agentes-de-ia-organizarem-casamento-coletivo-entre-si",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/21/openai-interrompe-experimento-apos-agentes-de-ia-organizarem-casamento-coletivo.ghtml"
+      ]
+    },
+    {
+      "slug": "o-surgimento-de-uma-internet-pos-americana-e-o-colapso-da-antiga-20261221",
+      "titulo": "O surgimento de uma internet pós-americana e o colapso da antiga ordem digital",
+      "subtitulo": "Em artigo de reflexão, o ativista Cory Doctorow aponta que o ano de 2026 abriu caminho para uma infraestrutura tecnológica livre da hegemonia dos Estados Unidos.",
+      "resumo": "Análise aponta que as mudanças geopolíticas e o enfraquecimento das velhas alianças criaram o cenário ideal para o desenvolvimento de redes abertas, descentralizadas e independentes das gigantes de tecnologia dos Estados Unidos.",
+      "categoria": "negocios",
+      "tags": [
+        "internet",
+        "tecnologia",
+        "geopolítica",
+        "privacidade"
+      ],
+      "publicadoEm": "2026-12-21T10:04:54.211Z",
+      "tempoLeitura": 2,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/eb3c64a4ac071adac5e0dfd7ad61cc889a563d8f/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american"
+        }
+      ],
+      "chave": [
+        "best",
+        "year",
+        "2026",
+        "chance",
+        "post-american",
+        "internet",
+        "finally",
+        "born",
+        "cory",
+        "doctorow"
+      ],
+      "entidades": [
+        "cory",
+        "doctorow"
+      ],
+      "urls": [
+        "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american"
+      ]
+    },
+    {
+      "slug": "senado-dos-eua-aprova-regras-mais-rigidas-para-exportacao-de-chips-de-20261220",
+      "titulo": "Senado dos EUA aprova regras mais rígidas para exportação de chips de inteligência artificial",
+      "subtitulo": "Pacote legislativo avança no Congresso americano após suspeitas de espionagem e desvio de semicondutores envolvendo a Nvidia.",
+      "resumo": "O Senado norte-americano aprovou medidas rigorosas para conter o envio de chips avançados de inteligência artificial à China. O projeto segue para a Câmara dos Representantes em meio a polêmicas no setor de tecnologia.",
+      "categoria": "hardware",
+      "tags": [
+        "semicondutores",
+        "inteligência artificial",
+        "nvidia",
+        "estados unidos",
+        "china",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-21T00:44:53.160Z",
+      "tempoLeitura": 4,
+      "destaque": 8.67,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/NqoukQ4wZ91UGNDXMvAn-8eSf0c=/8640x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/6/H/cPA3cyQqyPX4ekaB1VGg/ap26336635089840.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/20/pro/senado-dos-eua-aprova-projeto-que-restringe-exportacao-de-chips-de-ia"
+        }
+      ],
+      "chave": [
+        "senado",
+        "eua",
+        "aprova",
+        "exportacao",
+        "chips",
+        "projeto",
+        "restringe",
+        "ia",
+        "restricoes",
+        "escandalo",
+        "nvidia"
+      ],
+      "entidades": [
+        "eua",
+        "nvidia"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml",
+        "https://olhardigital.com.br/2026/12/20/pro/senado-dos-eua-aprova-projeto-que-restringe-exportacao-de-chips-de-ia"
+      ]
+    },
     {
       "slug": "redoctane-tenta-reviver-jogos-musicais-com-stage-tour-e-perifericos-20261220",
       "titulo": "RedOctane tenta reviver jogos musicais com Stage Tour e periféricos de alta fidelidade",

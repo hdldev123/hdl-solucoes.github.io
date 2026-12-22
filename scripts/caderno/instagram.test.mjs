@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  lerArgs, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
+  lerArgs, textoAlternativo, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
 } from './instagram.mjs';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 
@@ -61,8 +61,8 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
       if (renovar === 'falha') throw new ErroInstagram({ status: 400, codigo: 100, mensagem: 'falhou' });
       return { access_token: 'NOVO-TOKEN', expires_in: 5184000 };
     },
-    async criarItemCarrossel(url) {
-      chamadas.push(['item', url, token]);
+    async criarItemCarrossel(url, alt) {
+      chamadas.push(['item', url, token, alt]);
       if (tokenAceito && token !== tokenAceito) throw new ErroInstagram({ status: 400, codigo: 190, mensagem: 'token inválido' });
       return `item${chamadas.length}`;
     },
@@ -103,7 +103,36 @@ test('legenda: estrutura, fontes únicas, aviso de IA e hashtags sanitizadas', (
   assert.match(l, /^Título a\n\nResumo da notícia\.\n\n📖 Notícia completa no Caderno HDL: link na bio\./);
   assert.match(l, /Fontes: G1, Folha\. Texto produzido com IA a partir das fontes citadas\./);
   const tags = montarHashtags(post('a', 1, { tags: ['IA Generativa!', 'ia generativa', 'Café', 'a', 'b', 'c', 'd'] }));
-  assert.deepEqual(tags, ['#CadernoHDL', '#HDLSolucoes', '#tecnologia', '#inteligenciaartificial', '#iagenerativa', '#cafe', '#a', '#b', '#c']);
+  assert.deepEqual(tags, ['#CadernoHDL', '#inteligenciaartificial', '#iagenerativa', '#cafe', '#TecnologiaBrasil']);
+});
+
+test('hashtags: editoria conhecida, tags genéricas ignoradas e nicho da lista da editoria', () => {
+  const p = post('a', 1, { categoria: 'ia', tags: ['inteligencia artificial', 'IA', 'openai', 'agentes autonomos', 'seguranca', 'google'] });
+  const tags = montarHashtags(p);
+  assert.equal(tags.length, 5);
+  assert.deepEqual(tags.slice(0, 4), ['#CadernoHDL', '#InteligenciaArtificial', '#openai', '#agentesautonomos']);
+  assert.ok(['#TecnologiaBrasil', '#FuturoDoTrabalho', '#IA'].includes(tags[4]));
+});
+
+test('hashtags: nunca passa de 5, mesmo com 20 tags', () => {
+  const tags20 = Array.from({ length: 20 }, (_, i) => `assunto numero ${i}`);
+  for (const categoria of ['ia', 'seguranca', 'ciencia', 'Inteligência Artificial', '', undefined]) {
+    const tags = montarHashtags(post('x', 1, { categoria, tags: tags20 }));
+    assert.ok(tags.length <= 5);
+    assert.equal(new Set(tags.map((t) => t.toLowerCase())).size, tags.length);
+  }
+});
+
+test('hashtags: categoria desconhecida cai no normalizador e no nicho padrão', () => {
+  assert.deepEqual(montarHashtags(post('z', 1, { categoria: 'Ótica Quântica', tags: [] })), ['#CadernoHDL', '#oticaquantica', '#TecnologiaBrasil']);
+  assert.deepEqual(montarHashtags(post('z', 1, { categoria: '', tags: [] })), ['#CadernoHDL', '#TecnologiaBrasil']);
+});
+
+test('hashtags: o nicho varia conforme o slug, sem repetir o que já existe', () => {
+  const nichos = new Set(['a', 'b', 'c', 'd', 'e', 'f'].map((s) => montarHashtags(post(s, 1, { categoria: 'mobile', tags: [] }))[2]));
+  assert.ok(nichos.size > 1);
+  const tags = montarHashtags(post('b', 1, { categoria: 'ciencia', tags: ['astronomia', 'espaco'] }));
+  assert.equal(new Set(tags.map((t) => t.toLowerCase())).size, tags.length);
 });
 
 test('legenda: limita a 2200 caracteres encurtando o resumo', () => {
@@ -603,6 +632,76 @@ test('cliente da API: criarStory envia media_type=STORIES e image_url, sem legen
   assert.equal(corpo.get('media_type'), 'STORIES');
   assert.equal(corpo.get('image_url'), 'https://x/a.story.jpg');
   assert.equal(corpo.has('caption'), false);
+});
+
+test('cliente da API: criarItemCarrossel envia alt_text (até 1000 caracteres) e criarStory não', async () => {
+  const corpos = [];
+  const fetchFn = async (url, init) => {
+    corpos.push(new URLSearchParams(init.body));
+    return { ok: true, status: 200, json: async () => ({ id: '77' }) };
+  };
+  const ig = criarInstagram({ token: 'T', userId: '9', fetchFn });
+  await ig.criarItemCarrossel('https://x/a.1.jpg', '  Uma descrição  ');
+  await ig.criarItemCarrossel('https://x/a.2.jpg', 'y'.repeat(1500));
+  await ig.criarItemCarrossel('https://x/a.3.jpg');
+  await ig.criarItemCarrossel('https://x/a.4.jpg', '   ');
+  await ig.criarStory('https://x/a.story.jpg', 'ignorado');
+  assert.equal(corpos[0].get('alt_text'), 'Uma descrição');
+  assert.equal(corpos[1].get('alt_text').length, 1000);
+  assert.equal(corpos[2].has('alt_text'), false);
+  assert.equal(corpos[3].has('alt_text'), false);
+  assert.equal(corpos[4].has('alt_text'), false);
+});
+
+test('textoAlternativo: capa, pontos, cta e slide ausente', () => {
+  const p = { titulo: 'Título do post' };
+  assert.equal(
+    textoAlternativo({ tipo: 'capa', rotulo: 'Inteligência Artificial', titulo: 'Título  do\npost', subtitulo: 'Sub' }, p),
+    'Caderno HDL, Inteligência Artificial: Título do post. Sub',
+  );
+  assert.equal(textoAlternativo({ tipo: 'capa', rotulo: '', titulo: 'T', subtitulo: '' }, p), 'Caderno HDL, T.');
+  assert.equal(textoAlternativo({ tipo: 'pontos', titulo: 'Pontos-chave', pontos: ['um', 'dois'] }, p), 'Pontos-chave: um; dois');
+  assert.equal(textoAlternativo({ tipo: 'cta', titulo: 'A notícia está no', destaque: 'link da bio.', newsletter: 'Assine.' }, p), 'A notícia está no link da bio. Assine.');
+  assert.equal(textoAlternativo(undefined, p), 'Título do post');
+  assert.equal(textoAlternativo({ tipo: 'pontos', titulo: 'x', pontos: ['z'.repeat(2000)] }, p).length, 1000);
+});
+
+test('fluxo: itens do carrossel recebem texto alternativo dos slides', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const descreverSlides = () => [
+    { tipo: 'capa', rotulo: 'IA', titulo: 'T', subtitulo: '' },
+    { tipo: 'pontos', titulo: 'Em resumo', pontos: ['p'] },
+    { tipo: 'cta', titulo: 'A', destaque: 'B', newsletter: 'C' },
+  ];
+  await executarInstagram(base({ raiz, redis: redisFalso(), instagram: ig.fabrica, env: envAtivo, renderizar: { ...renderizar, descreverSlides } }));
+  const alts = ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]);
+  assert.deepEqual(alts, ['Caderno HDL, IA: T.', 'Em resumo: p', 'A B C']);
+});
+
+test('fluxo: sem descreverSlides no renderizador, o texto alternativo é o título', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  await executarInstagram(base({ raiz, redis: redisFalso(), instagram: ig.fabrica, env: envAtivo }));
+  assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]), ['Título a', 'Título a', 'Título a']);
+});
+
+test('cliente da API: config_issue do media_publish vira aviso sem mudar o retorno', async () => {
+  const resposta = (corpo) => async () => ({ ok: true, status: 200, json: async () => corpo });
+  const avisos = [];
+  const ig = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm1', config_issue: 'CAPTION_NOT_ATTACHED' }), aoAviso: async (t) => { avisos.push(t); } });
+  assert.equal(await ig.publicar('c1'), 'm1');
+  assert.equal(avisos.length, 1);
+  assert.match(avisos[0], /CAPTION_NOT_ATTACHED/);
+  assert.match(avisos[0], /sem legenda/);
+
+  const quebrado = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm1', config_issue: 'USER_TAGGING_FAILURE' }), aoAviso: async () => { throw new Error('boom'); } });
+  assert.equal(await quebrado.publicar('c1'), 'm1');
+
+  const semAviso = [];
+  const limpo = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm2' }), aoAviso: async (t) => { semAviso.push(t); } });
+  assert.equal(await limpo.publicar('c1'), 'm2');
+  assert.equal(semAviso.length, 0);
 });
 
 test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e sem marca pendente', async () => {

@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "congresso-dos-estados-unidos-aprova-leis-rigidas-para-controle-de-20261222",
+  "titulo": "Congresso dos Estados Unidos aprova leis rígidas para controle de exportação de chips",
+  "subtitulo": "Nova legislação busca impedir desvios de tecnologia avançada para a China e gera preocupações na Europa e reações duras de Pequim",
+  "resumo": "O Congresso dos Estados Unidos aprovou uma ampla legislação para endurecer o controle sobre a exportação de chips de inteligência artificial, exigindo tecnologias de rastreamento e impondo sanções mais severas. A medida surge após investigações envolvendo a Nvidia e gera reações na China e na União Europeia.",
+  "categoria": "negocios",
+  "tags": [
+    "chips",
+    "inteligencia artificial",
+    "nvidia",
+    "china",
+    "eua"
+  ],
+  "publicadoEm": "2026-12-22T13:04:30.090Z",
+  "atualizadoEm": "2026-12-22T13:04:30.090Z",
+  "tempoLeitura": 2,
+  "palavras": 374,
+  "pontosChave": [
+    "Congresso americano aprova restrições severas à exportação de chips.",
+    "Proposta exige tecnologia de rastreamento de localização nos semicondutores.",
+    "União Europeia e China criticam a extraterritorialidade das medidas.",
+    "Futuro da lei depende de sanção ou veto do presidente Donald Trump."
+  ],
+  "secoes": [
+    {
+      "titulo": "Controle rigoroso e o impacto das investigações",
+      "paragrafos": [
+        "O Congresso dos Estados Unidos aprovou por ampla margem um pacote legislativo voltado para restringir o acesso da China a tecnologias avançadas de semicondutores. A movimentação ocorreu após audiências no Congresso que expuseram falhas na fiscalização, incluindo o envolvimento do diretor-executivo da Nvidia, Jensen Huang, em investigações sobre o desvio de chips potentes de inteligência artificial para o mercado chinês por meio de empresas intermediárias.",
+        "A nova lei estabelece obrigações severas para os fabricantes, que passam a ser compelidos a incluir tecnologia de verificação de localização e mecanismos de rastreamento nos componentes exportados. O objetivo central é evitar o contrabando de hardware sensível e ampliar a supervisão do governo sobre as decisões do Departamento de Comércio em relação ao setor tecnológico."
+      ]
+    },
+    {
+      "titulo": "Tensões geopolíticas e reações internacionais",
+      "paragrafos": [
+        "A aprovação do projeto gerou atritos imediatos com aliados estratégicos. A União Europeia, com destaque para a Holanda e para a fabricante de equipamentos ASML, criticou o caráter extraterritorial das normas que forçam parceiros internacionais a seguirem restrições unilaterais americanas sob pena de perderem o acesso a chips essenciais.",
+        "Do outro lado, o governo chinês manifestou oposição firme à nova legislação, acusando Washington de manipular o conceito de segurança nacional. Pequim ameaçou adotar medidas resolutas para proteger sua soberania, em um momento em que a trégua na guerra comercial bilateral aproxima-se do vencimento e o setor de minerais raros permanece como potencial instrumento de retaliação."
+      ]
+    },
+    {
+      "titulo": "O futuro da lei e a posição da Nvidia",
+      "paragrafos": [
+        "A sanção presidencial ainda permanece incerta, visto que Donald Trump já demonstrou reservas em relação a restrições excessivas ao comércio de chips e mantém laços estreitos com líderes do setor. Caso ocorra um veto, analistas apontam que o Congresso possui maioria suficiente para derrubá-lo, o que colocaria o Executivo em rota de colisão com parlamentares de ambos os partidos.",
+        "Enquanto o cenário político se define, a Nvidia já implementou mudanças operacionais, adotando modelos em que mantém a propriedade de sistemas integrados no exterior e utilizando ferramentas de monitoramento para rastrear a localização exata de seus produtos ao longo de toda a cadeia de suprimentos global."
+      ]
+    }
+  ],
+  "porQueImporta": "A nova legislação americana de controle de semicondutores altera de forma drástica a cadeia de suprimentos global de inteligência artificial, forçando empresas desenvolvedoras e fabricantes de hardware a reavaliar suas operações de exportação, conformidade regulatória e parcerias internacionais no Brasil e no mundo.",
+  "assuntosImagem": [
+    "Nvidia",
+    "Jensen Huang",
+    "Semiconductor"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy",
+      "titulo": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?",
+      "publicadoEm": "2026-12-22T03:55:45.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+      "titulo": "China vows measures against US laws to restrict AI chip exports",
+      "publicadoEm": "2026-12-21T15:54:41.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-22T13:04:30.090Z"
+  }
+}

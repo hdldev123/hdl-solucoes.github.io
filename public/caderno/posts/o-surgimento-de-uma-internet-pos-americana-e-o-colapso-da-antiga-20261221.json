@@ -1,0 +1,73 @@
+{
+  "versao": 1,
+  "slug": "o-surgimento-de-uma-internet-pos-americana-e-o-colapso-da-antiga-20261221",
+  "titulo": "O surgimento de uma internet pós-americana e o colapso da antiga ordem digital",
+  "subtitulo": "Em artigo de reflexão, o ativista Cory Doctorow aponta que o ano de 2026 abriu caminho para uma infraestrutura tecnológica livre da hegemonia dos Estados Unidos.",
+  "resumo": "Análise aponta que as mudanças geopolíticas e o enfraquecimento das velhas alianças criaram o cenário ideal para o desenvolvimento de redes abertas, descentralizadas e independentes das gigantes de tecnologia dos Estados Unidos.",
+  "categoria": "negocios",
+  "tags": [
+    "internet",
+    "tecnologia",
+    "geopolítica",
+    "privacidade"
+  ],
+  "publicadoEm": "2026-12-21T10:04:54.211Z",
+  "atualizadoEm": "2026-12-21T10:04:54.211Z",
+  "tempoLeitura": 2,
+  "palavras": 376,
+  "pontosChave": [
+    "A ordem mundial e o modelo tecnológico anterior sofreram rupturas profundas.",
+    "Atores globais criticam a submissão a regras comerciais impostas pelos Estados Unidos.",
+    "A nova visão propõe migrar dados para plataformas transparentes e auditáveis."
+  ],
+  "secoes": [
+    {
+      "titulo": "O fim da velha ordem global",
+      "paragrafos": [
+        "O cenário tecnológico e político internacional passou por transformações drásticas, marcadas pelo reconhecimento de que a antiga ordem mundial não atende mais às necessidades globais. Líderes políticos e analistas apontam que as antigas regras que moldavam as negociações internacionais ruíram, abrindo espaço para debates sobre soberania digital e autonomia econômica.",
+        "Historicamente, defensores dos direitos digitais enfrentavam barreiras severas ao propor reformas políticas em diversos países. O argumento recorrente de governos estrangeiros era o temor de retaliações comerciais e tarifas de exportação aplicadas pelos Estados Unidos caso houvesse desvio das diretrizes comerciais estabelecidas pela maior potência global."
+      ]
+    },
+    {
+      "titulo": "Em busca da soberania digital",
+      "paragrafos": [
+        "A proposta para o futuro envolve a migração massiva de dados para plataformas abertas, transparentes e controladas de forma comunitária ou soberana. A ideia central consiste na criação de redes sociais próprias que mantenham a interoperabilidade com sistemas legados, permitindo que usuários de diferentes serviços consigam se comunicar sem depender de um único ecossistema centralizado.",
+        "Outro ponto fundamental dessa transformação é a eliminação de barreiras legais que impedem consertos e modificações em dispositivos de propriedade dos próprios usuários, como veículos e maquinário agrícola. A remoção de restrições jurídicas sobre softwares proprietários permitiria o fortalecimento de indústrias locais e a proteção da privacidade financeira e digital em nível global."
+      ]
+    },
+    {
+      "titulo": "Desafios institucionais e novos horizontes",
+      "paragrafos": [
+        "Apesar das oportunidades evidentes para a construção de um ambiente digital descentralizado, persistem contradições na implementação de políticas públicas por parte de lideranças governamentais. Enquanto discursos apontam para a necessidade de rompimento com velhos monopólios, algumas administrações públicas continuam adotando medidas de corte de pessoal técnico qualificado para substituí-lo por ferramentas automatizadas baseadas em servidores estrangeiros.",
+        "A consolidação de uma infraestrutura digital independente exige esforço coordenado para mitigar a dependência de grandes corporações de tecnologia. O desenvolvimento de ferramentas mais baratas, eficientes e focadas na soberania local representa uma alternativa viável para reduzir o fluxo de recursos financeiros direcionados historicamente a monopólios internacionais."
+      ]
+    }
+  ],
+  "porQueImporta": "A discussão sobre uma internet pós-americana afeta diretamente empresas, desenvolvedores e usuários brasileiros ao colocar em pauta a importância da soberania digital e da redução da dependência de grandes plataformas estrangeiras. Para o mercado nacional, o incentivo a redes abertas, interoperáveis e livres de restrições abusivas de software abre espaço para a inovação local, maior proteção de dados e o fortalecimento de um ecossistema tecnológico mais competitivo e descentralizado.",
+  "assuntosImagem": [
+    "Internet",
+    "Digital rights",
+    "Technology"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/eb3c64a4ac071adac5e0dfd7ad61cc889a563d8f/0_0_5000_4000/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american",
+      "titulo": "The best year: In 2026, the chance of a post-American internet was finally born | Cory Doctorow",
+      "publicadoEm": "2026-12-21T07:00:30.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-21T10:04:54.211Z"
+  }
+}

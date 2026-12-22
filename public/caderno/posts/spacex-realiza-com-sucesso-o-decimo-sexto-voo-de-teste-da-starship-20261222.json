@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "spacex-realiza-com-sucesso-o-decimo-sexto-voo-de-teste-da-starship-20261222",
+  "titulo": "SpaceX realiza com sucesso o décimo sexto voo de teste da Starship",
+  "subtitulo": "Missão recente marcou a captura do propulsor Super Heavy e a visibilidade do foguete nos céus de estados do Nordeste brasileiro.",
+  "resumo": "A SpaceX executou o 16º teste do foguete Starship com a recuperação bem-sucedida do propulsor Super Heavy e a implantação de satélites Starlink.",
+  "categoria": "ciencia",
+  "tags": [
+    "spacex",
+    "starship",
+    "super heavy",
+    "foguete",
+    "espaco"
+  ],
+  "publicadoEm": "2026-12-22T09:06:36.543Z",
+  "atualizadoEm": "2026-12-22T09:06:36.543Z",
+  "tempoLeitura": 3,
+  "palavras": 427,
+  "pontosChave": [
+    "O décimo sexto voo da Starship ocorreu no Texas e teve como meta a recuperação de ambos os estágios.",
+    "Moradores do Nordeste do Brasil registraram o objeto luminoso devido à iluminação solar em alta altitude.",
+    "O propulsor Super Heavy foi capturado com sucesso pelos braços mecânicos da torre de lançamento.",
+    "A missão também colocou em órbita 24 satélites Starlink da versão três para ampliar a capacidade da constelação."
+  ],
+  "secoes": [
+    {
+      "titulo": "Lançamento e visibilidade no Brasil",
+      "paragrafos": [
+        "A SpaceX realizou o décimo sexto voo de teste do megafoguete Starship a partir de sua base localizada no estado norte-americano do Texas. O lançamento ocorreu no final da tarde e mobilizou especialistas e entusiastas da área espacial ao redor do mundo. Surpreendentemente, moradores de diversos estados da região Nordeste do Brasil conseguiram observar a passagem do foguete nos céus durante a noite.",
+        "O fenômeno visual ocorreu porque, embora já estivesse escuro para quem observava a partir do solo brasileiro, a trajetória e a altitude do veículo o mantinham em uma camada atmosférica ainda iluminada pela luz solar. Esse reflexo permitiu que a estrutura do foguete se destacasse como um ponto luminoso em trânsito, gerando registros em cidades de estados como Paraíba, Ceará, Piauí, Pernambuco, Rio Grande do Norte e Sergipe."
+      ]
+    },
+    {
+      "titulo": "Recuperação do propulsor Super Heavy",
+      "paragrafos": [
+        "Um dos principais marcos planejados para esta missão era o aprimoramento dos sistemas de propulsão e a recuperação dos dois estágios do sistema de transporte. A primeira etapa do plano foi concluída com êxito quando o propulsor Super Heavy retornou à base de lançamento poucos minutos após a descolagem e foi capturado com precisão pelos braços mecânicos da estrutura, conhecidos informalmente como Mechazilla.",
+        "A manobra bem-sucedida representou um avanço importante em relação ao teste anterior, no qual um problema com o nível de combustível impediu o retorno do propulsor à torre, forçando um pouso na água. Para evitar repetições, a equipe de engenharia ajustou o tempo de queima dos motores Raptor, economizando propelente suficiente para assegurar o retorno controlado do equipamento."
+      ]
+    },
+    {
+      "titulo": "Carga útil e perspectivas operacionais",
+      "paragrafos": [
+        "Além dos testes estruturais e de propulsão, a missão transportou e implantou vinte e quatro satélites Starlink de terceira versão em órbita terrestre baixa. A carga adicional foi projetada para incrementar a capacidade da rede de internet via satélite operada pela empresa. A espaçonave Starship permaneceu em órbita para cumprir etapas adicionais de longo prazo, incluindo manobras planejadas para avaliar a viabilidade de resgatar também a nave principal.",
+        "Com o avanço dos ciclos iterativos de desenvolvimento e os ajustes contínuos no projeto atual, a companhia busca consolidar a confiabilidade do veículo para missões comerciais regulares. Segundo Elon Musk, fundador e CEO da empresa, as pequenas alterações nos parâmetros de voo refletem o progresso técnico na busca por maior eficiência operacional e capacidade de carga para o futuro do programa espacial."
+      ]
+    }
+  ],
+  "porQueImporta": "O avanço contínuo nos testes de reutilização de foguetes pesados impacta diretamente a economia e a logística do setor aeroespacial global, reduzindo custos de lançamento e viabilizando o transporte frequente de grandes cargas e constelações de satélites que ampliam a conectividade digital em diversas regiões.",
+  "assuntosImagem": [
+    "Starship",
+    "SpaceX",
+    "Super Heavy"
+  ],
+  "imagem": {
+    "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311127293-1152x648.jpg",
+    "largura": 1152,
+    "altura": 648,
+    "tipo": "image/jpeg",
+    "fonte": "Ars Technica"
+  },
+  "fontes": [
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats",
+      "titulo": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+      "publicadoEm": "2026-12-22T03:49:39.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16",
+      "titulo": "SpaceX recovers Super Heavy booster in its second Starship double catch attempt",
+      "publicadoEm": "2026-12-22T02:11:05.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/21/ciencia-e-espaco/foguete-da-spacex-e-visto-nos-ceus-do-brasil-durante-missao-da-starship-veja-as-imagens",
+      "titulo": "Foguete da SpaceX é visto nos céus do Brasil durante missão da Starship; veja as imagens",
+      "publicadoEm": "2026-12-22T01:03:23.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-22T09:06:36.543Z"
+  }
+}
