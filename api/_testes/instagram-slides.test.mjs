@@ -242,6 +242,64 @@ test('logo (modo logo) renderiza inteiro e o crédito diz "Imagem:"', async () =
   }
 });
 
+/* ---------- chamada da capa e slide da manchete ---------- */
+
+const comChamada = {
+  ...comFoto,
+  titulo: 'Um título completo e bem longo da notícia, que na capa vira uma chamada curta e direta ao ponto',
+  chamada: 'Chip novo muda o jogo da IA',
+};
+
+test('com chamada: capa mostra a chamada e a manchete vem logo depois', () => {
+  const slides = descreverSlides(comChamada);
+  assert.deepEqual(slides.map((s) => s.tipo), ['capa', 'manchete', 'pontos', 'cta']);
+  assert.equal(slides[0].titulo, 'Chip novo muda o jogo da IA');
+  assert.equal(slides[0].comChamada, true);
+  assert.equal(slides[1].titulo, comChamada.titulo);
+  assert.equal(slides[1].subtitulo, 'Sub');
+  assert.equal(contarSlides(comChamada), contarSlides({ ...comChamada, chamada: undefined }) + 1);
+});
+
+test('sem chamada (ou vazia): slides iguais aos de antes', () => {
+  for (const chamada of [undefined, '', '   ']) {
+    const slides = descreverSlides({ ...comChamada, chamada });
+    assert.deepEqual(slides.map((s) => s.tipo), ['capa', 'pontos', 'cta']);
+    assert.equal(slides[0].titulo, comChamada.titulo);
+    assert.equal(slides[0].comChamada, undefined);
+  }
+});
+
+test('renderizarSlide gera o slide da manchete, com e sem foto', async () => {
+  for (const foto of [null, jpegFalso()]) {
+    const buf = await renderizarSlide(comChamada, 2, { foto });
+    assert.equal(buf[0], 0xFF);
+    assert.equal(buf[1], 0xD8);
+    const img = jpeg.decode(buf);
+    assert.equal(img.width, LARGURA);
+    assert.equal(img.height, ALTURA);
+  }
+});
+
+test('manchete baixa a foto e aceita título e subtítulo longos', async () => {
+  const longo = {
+    ...comChamada,
+    titulo: 'T'.repeat(10).repeat(12),
+    subtitulo: 'Subtítulo extenso '.repeat(13).trim().slice(0, 220),
+  };
+  const pedidas = [];
+  const fetchFn = async (url) => { pedidas.push(url); return respostaFoto(jpegFalso()); };
+  assert.equal(jpeg.decode(await renderizarSlide(longo, 2, { fetchFn })).height, ALTURA);
+  assert.deepEqual(pedidas, [comChamada.imagem.url]);
+  assert.equal(jpeg.decode(await renderizarSlide(longo, 2, { foto: null })).height, ALTURA);
+});
+
+test('renderizarStory com chamada renderiza com e sem foto', async () => {
+  for (const foto of [null, jpegFalso()]) {
+    const img = jpeg.decode(await renderizarStory(comChamada, { foto }));
+    assert.equal(img.height, ALTURA_STORY);
+  }
+});
+
 /* ---------- story ---------- */
 
 test('renderizarStory gera JPEG 1080x1920, com e sem foto', async () => {

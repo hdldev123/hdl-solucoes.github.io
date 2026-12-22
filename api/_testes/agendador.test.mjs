@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dispararWorkflow, executarAgendamento, AGENDAMENTOS, ATRASO_MAX_MS } from '../caderno/agendador.js';
+import { dispararWorkflow, executarAgendamento, AGENDAMENTOS, ATRASO_MAX_MS, ATRASO_MAX_INSTAGRAM_MS } from '../caderno/agendador.js';
 
 const ENV = { GITHUB_DISPATCH_TOKEN: 'ghp_teste' };
 
@@ -120,4 +120,69 @@ test('agendador: erro ao ler o Redis usa o padrão; newsletter ignora a config d
 test('vercel.json: a coleta é chamada de hora em hora (o agendador filtra pela janela)', () => {
   const config = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
   assert.equal(config.schedules['caderno-coleta'].schedule, '0 * * * *');
+});
+
+const metaIg = (agora) => ({ name: 'caderno-instagram', executionId: 'i', scheduledAt: new Date(agora.getTime() - 60000) });
+const redisIg = (instagram = {}) => redisComConfig({ ...cfgAgenda(), instagram: { ativo: true, horaInicio: 6, horaFim: 22, ...instagram } });
+
+test('agendador: caderno-instagram dispara com formato e agendado=true no horário fixo', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const agora = new Date('2026-11-26T15:30:00Z'); // 12h30 BRT: reel
+  const r = await executarAgendamento(metaIg(agora), { env: ENV, fetchFn: fn, agora, redis: redisComConfig(null) });
+  assert.deepEqual(r, { disparado: true, workflow: 'caderno-instagram.yml' });
+  assert.deepEqual(chamadas[0].corpo, { ref: 'main', inputs: { formato: 'reel', agendado: 'true' } });
+  assert.match(chamadas[0].url, /caderno-instagram\.yml\/dispatches$/);
+  assert.equal(AGENDAMENTOS['caderno-instagram'].workflow, 'caderno-instagram.yml');
+});
+
+test('agendador: caderno-instagram não dispara (inativo, modo antigo, hora sem slot)', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const agora = new Date('2026-11-26T15:30:00Z');
+  const inativo = await executarAgendamento(metaIg(agora), { env: ENV, fetchFn: fn, agora, redis: redisIg({ ativo: false }) });
+  assert.equal(inativo.disparado, false);
+  assert.match(inativo.motivo, /desativada/);
+  const antigo = await executarAgendamento(metaIg(agora), { env: ENV, fetchFn: fn, agora, redis: redisIg({ horarios: [] }) });
+  assert.equal(antigo.disparado, false);
+  assert.match(antigo.motivo, /modo antigo/);
+  const semSlot = new Date('2026-11-26T16:30:00Z'); // 13h30 BRT
+  const r = await executarAgendamento(metaIg(semSlot), { env: ENV, fetchFn: fn, agora: semSlot, redis: redisComConfig(null) });
+  assert.equal(r.disparado, false);
+  assert.match(r.motivo, /13h/);
+  const velha = { name: 'caderno-instagram', executionId: 'v', scheduledAt: new Date(agora.getTime() - ATRASO_MAX_MS - 60000) };
+  assert.deepEqual(await executarAgendamento(velha, { env: ENV, fetchFn: fn, agora, redis: redisComConfig(null) }), { disparado: false });
+  assert.equal(chamadas.length, 0);
+});
+
+test('agendador: caderno-instagram calcula o horário pelo agendamento, não pela entrega', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const meta = { name: 'caderno-instagram', executionId: 'a', scheduledAt: new Date('2026-11-26T14:30:00Z') }; // 11h30 BRT
+  const entrega = new Date('2026-11-26T15:10:00Z'); // 12h10 BRT
+  const r = await executarAgendamento(meta, { env: ENV, fetchFn: fn, agora: entrega, redis: redisComConfig(null) });
+  assert.equal(r.disparado, false);
+  assert.match(r.motivo, /11h/);
+  assert.equal(chamadas.length, 0);
+});
+
+test('agendador: caderno-instagram descarta entrega com mais de 50 min de atraso e aceita a pontual', async () => {
+  const { fn, chamadas } = fetchFalso();
+  const meta = { name: 'caderno-instagram', executionId: 'b', scheduledAt: new Date('2026-11-26T15:30:00Z') }; // 12h30 BRT
+  const tarde = new Date(Date.parse('2026-11-26T15:30:00Z') + ATRASO_MAX_INSTAGRAM_MS + 5 * 60000); // 13h25 BRT
+  const r = await executarAgendamento(meta, { env: ENV, fetchFn: fn, agora: tarde, redis: redisComConfig(null) });
+  assert.equal(r.disparado, false);
+  assert.match(r.motivo, /atraso/);
+  assert.equal(chamadas.length, 0);
+  const pontual = new Date('2026-11-26T15:31:00Z');
+  assert.equal((await executarAgendamento(meta, { env: ENV, fetchFn: fn, agora: pontual, redis: redisComConfig(null) })).disparado, true);
+  assert.deepEqual(chamadas[0].corpo.inputs, { formato: 'reel', agendado: 'true' });
+});
+
+test('vercel.json: caderno-instagram roda no minuto 30 de cada hora', () => {
+  const config = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+  assert.equal(config.schedules['caderno-instagram'].schedule, '30 * * * *');
+});
+
+test('dispararWorkflow: inputs opcionais se sobrepõem aos estáticos', async () => {
+  const { fn, chamadas } = fetchFalso();
+  await dispararWorkflow('caderno-coleta', { env: ENV, fetchFn: fn, inputs: { extra: '1' } });
+  assert.deepEqual(chamadas[0].corpo.inputs, { agendado: 'true', extra: '1' });
 });

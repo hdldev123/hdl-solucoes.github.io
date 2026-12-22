@@ -123,6 +123,18 @@ export function limparAssuntosImagem(lista) {
   return saida.slice(0, 4);
 }
 
+const RE_EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
+
+/** Texto de Instagram (gancho/chamada): opcional, nunca reprova a matéria; devolve '' se inadequado. */
+export function limparTextoInstagram(texto, min, max, titulo = '') {
+  if (typeof texto !== 'string') return '';
+  const t = texto.replace(/[<>{}[\]]/g, '').replace(/\s+/g, ' ').trim().replace(/^["'“”‘’«»]+|["'“”‘’«»]+$/g, '').trim();
+  if (t.length < min || t.length > max) return '';
+  if (RE_EMOJI.test(t) || t.includes('!')) return '';
+  if (typeof titulo === 'string' && titulo && t.toLowerCase() === titulo.toLowerCase()) return '';
+  return t;
+}
+
 export function validar(dados, textosFontes = []) {
   const erros = [];
   if (!dados || typeof dados !== 'object') return { ok: false, erros: ['retorno vazio'], post: null };
@@ -187,12 +199,17 @@ export function validar(dados, textosFontes = []) {
   }
 
   if (erros.length) return { ok: false, erros, post: null };
+  const limpoInsta = (v) => (RE_MOJIBAKE.test(v) ? '' : v);
+  const gancho = limpoInsta(limparTextoInstagram(dados.gancho, 40, 120, titulo));
+  const chamada = limpoInsta(limparTextoInstagram(dados.chamada, 25, 60, titulo));
   return {
     ok: true,
     erros: [],
     post: {
       titulo, subtitulo, resumo, categoria: dados.categoria, tags, pontosChave, secoes, porQueImporta, palavras,
       assuntosImagem: limparAssuntosImagem(dados.assuntosImagem),
+      ...(gancho ? { gancho } : {}),
+      ...(chamada ? { chamada } : {}),
     },
   };
 }

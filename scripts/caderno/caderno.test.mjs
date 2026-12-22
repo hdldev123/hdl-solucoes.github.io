@@ -6,9 +6,9 @@ import path from 'node:path';
 import { parseFeed, filtrarPorDominio, canonizarUrl, limparHtml } from './rss.mjs';
 import { tokens, entidades, jaccard, agrupar, scoreCluster, jaPublicado, chaveDoCluster, ehOferta, normalizarTitulo } from './agrupar.mjs';
 import { gerarSlug, proximaAtualizacao, publicarPost, SLUG_RE } from './publicar.mjs';
-import { validar, acharTrechoCopiado, acentuadosPor100, apararResumo, MAX_RESUMO, MOTIVO_SEM_ACENTO, MOTIVO_MOJIBAKE } from './validar.mjs';
+import { validar, limparTextoInstagram, acharTrechoCopiado, acentuadosPor100, apararResumo, MAX_RESUMO, MOTIVO_SEM_ACENTO, MOTIVO_MOJIBAKE } from './validar.mjs';
 import { repararMojibake, repararMojibakeProfundo } from './texto.mjs';
-import { redigir, ErroRodada, montarConteudoUsuario, SISTEMA } from './redigir.mjs';
+import { redigir, ErroRodada, montarConteudoUsuario, SISTEMA, SCHEMA } from './redigir.mjs';
 import { lerArgs, portaoDeRitmo, maximoDaRodada, INTERVALO_MIN_MS } from './coletar.mjs';
 import { FONTES } from './fontes.mjs';
 
@@ -506,6 +506,67 @@ test('publicarPost grava post e índice (ordenado, atômico, limite 300)', async
   assert.equal(post.secoes[0].titulo, null);
   assert.equal(post.fontes[0].nome, 'The Verge');
   await assert.rejects(access(path.join(raiz, 'posts', `${r1.slug}.json.tmp`)));
+});
+
+// ---------- Instagram: gancho e chamada ----------
+const GANCHO_OK = 'Empresa lança recurso que corta custos de nuvem pela metade';
+const CHAMADA_OK = 'Novo recurso corta custos de nuvem';
+
+test('SCHEMA exige gancho e chamada como texto', () => {
+  assert.equal(SCHEMA.properties.gancho.type, 'string');
+  assert.equal(SCHEMA.properties.chamada.type, 'string');
+  assert.ok(SCHEMA.required.includes('gancho'));
+  assert.ok(SCHEMA.required.includes('chamada'));
+  assert.match(SISTEMA, /^13\. Instagram:/m);
+});
+
+test('validar: mantém gancho e chamada válidos', () => {
+  const v = validar({ ...base(), gancho: `  “${GANCHO_OK}”  `, chamada: CHAMADA_OK }, []);
+  assert.equal(v.ok, true);
+  assert.equal(v.post.gancho, GANCHO_OK);
+  assert.equal(v.post.chamada, CHAMADA_OK);
+});
+
+test('validar: descarta gancho/chamada fora do tamanho, com "!", emoji ou igual ao título, sem reprovar', () => {
+  const d = base();
+  const casos = [
+    ['curto', 'Muito curto'],
+    ['longo', 'x'.repeat(121)],
+    ['exclamação', 'Empresa lança recurso que corta custos de nuvem!'],
+    ['emoji', 'Empresa lança recurso que corta custos de nuvem 🚀'],
+    ['igual ao título', d.titulo.toUpperCase()],
+  ];
+  for (const [nome, gancho] of casos) {
+    const v = validar({ ...d, gancho, chamada: 'x'.repeat(61) }, []);
+    assert.equal(v.ok, true, nome);
+    assert.equal('gancho' in v.post, false, nome);
+    assert.equal('chamada' in v.post, false, nome);
+  }
+  assert.equal(limparTextoInstagram('Isso é um gancho comum de teste com tamanho bom', 40, 120, 'ISSO É UM GANCHO COMUM DE TESTE COM TAMANHO BOM'), '');
+  assert.equal(limparTextoInstagram(42, 1, 10), '');
+  assert.equal(limparTextoInstagram('Corrompido AtenÃ§Ã£o aqui', 5, 60), 'Corrompido AtenÃ§Ã£o aqui');
+  const m = validar({ ...d, gancho: 'Empresa divulga atualização com AtenÃ§Ã£o no recurso novo', chamada: CHAMADA_OK }, []);
+  assert.equal('gancho' in m.post, false);
+});
+
+test('validar: sem gancho/chamada a matéria continua aprovada', () => {
+  const v = validar(base(), []);
+  assert.equal(v.ok, true);
+  assert.equal('gancho' in v.post, false);
+  assert.equal('chamada' in v.post, false);
+});
+
+test('publicarPost grava gancho e chamada no post, não no índice', async () => {
+  const raiz = await mkdtemp(path.join(tmpdir(), 'caderno-'));
+  const v = validar({ ...base(), gancho: GANCHO_OK, chamada: CHAMADA_OK }, []);
+  const item = { fonteNome: 'The Verge', url: 'https://theverge.com/a', titulo: 'T', publicadoEm: '2026-11-25T10:00:00.000Z', idioma: 'en' };
+  const r = await publicarPost(raiz, { conteudo: v.post, fontes: [item], modelo: 'm', destaque: 5, chave: ['a'] }, new Date('2026-11-25T13:07:00Z'));
+  const post = JSON.parse(await readFile(path.join(raiz, 'posts', `${r.slug}.json`), 'utf8'));
+  assert.equal(post.gancho, GANCHO_OK);
+  assert.equal(post.chamada, CHAMADA_OK);
+  const idx = JSON.parse(await readFile(path.join(raiz, 'index.json'), 'utf8'));
+  assert.equal('gancho' in idx.posts[0], false);
+  assert.equal('chamada' in idx.posts[0], false);
 });
 
 test('lerArgs', () => {

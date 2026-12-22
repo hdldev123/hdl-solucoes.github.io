@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarClock, ExternalLink, Instagram, Mail, Newspaper } from 'lucide-react';
-import { proximasColetas, proximasPostagens, validarConfig } from '../../../api/_lib/caderno/agenda.js';
+import { proximasColetas, proximasPostagensDetalhadas, validarConfig } from '../../../api/_lib/caderno/agenda.js';
 import { enviar, ler, mensagemDe } from '../api.js';
 import { rotuloCategoria } from '../../caderno/dados.js';
 import { useSessao } from '../Contexto.jsx';
 import { formatarData } from '../logica.js';
 import {
-  ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_TIPO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
-  horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, rotuloHora, rotuloIntervalo, tempoRelativo,
+  ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_FORMATO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
+  formatarNumero, formatarPercentual, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
 } from '../agendaLogica.js';
 import {
   Botao, Carregando, Mensagem, Pagina, Selo,
@@ -62,8 +62,10 @@ function Erro({ id, erros }) {
   return <p className="adm-campo-erro" id={id}>{erros.join(' ')}</p>;
 }
 
+const copiaInstagram = (ig) => ({ ...ig, horarios: (ig.horarios || []).map((h) => ({ ...h })) });
+
 function Formulario({ dados, podeEditar, aoSalvar }) {
-  const [form, setForm] = useState(() => ({ coleta: { ...dados.config.coleta }, instagram: { ...dados.config.instagram } }));
+  const [form, setForm] = useState(() => ({ coleta: { ...dados.config.coleta }, instagram: copiaInstagram(dados.config.instagram) }));
   const [estado, setEstado] = useState({ tipo: '', texto: '' });
   const [salvando, setSalvando] = useState(false);
 
@@ -84,7 +86,7 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
     const ultimaPublicacao = dados.historico?.[0]?.publicadoEm || null;
     const agora = new Date(dados.agora);
     const coletas = proximasColetas(form, { agora, ultimaPublicacao, quantidade: 4 });
-    const instagram = proximasPostagens(form, {
+    const instagram = proximasPostagensDetalhadas(form, {
       agora, ultimaPublicacao, pendentes: dados.pendentesInstagram || 0, quantidade: 3,
     });
     return { coletas, instagram };
@@ -106,8 +108,20 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
   };
 
   const restaurar = () => {
-    setForm({ coleta: { ...dados.padrao.coleta }, instagram: { ...dados.padrao.instagram } });
+    setForm({ coleta: { ...dados.padrao.coleta }, instagram: copiaInstagram(dados.padrao.instagram) });
     setEstado({ tipo: 'info', texto: 'Valores padrão preenchidos. Clique em Salvar para aplicar.' });
+  };
+
+  const horarios = form.instagram.horarios || [];
+  const maxHorarios = dados.limites.horarios?.max ?? 6;
+  const mudarHorario = (n, campo) => (valor) => {
+    mudar('instagram', 'horarios')(horarios.map((h, k) => (k === n ? { ...h, [campo]: valor } : h)));
+  };
+  const removerHorario = (n) => mudar('instagram', 'horarios')(horarios.filter((_, k) => k !== n));
+  const adicionarHorario = () => {
+    const usadas = new Set(horarios.map((h) => h.hora));
+    const livre = horasDoDia().find((h) => !usadas.has(h)) ?? 0;
+    mudar('instagram', 'horarios')([...horarios, { hora: livre, formato: 'carrossel' }]);
   };
 
   const { coleta: c, instagram: i } = form;
@@ -187,9 +201,49 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
           clicável, que leva à postagem, compartilhe pelo app (avião de papel → &quot;Adicionar post ao seu
           story&quot;) e deixe esta opção desligada.
         </p>
+        <Liga id="adm-ag-ig-trial" marcado={i.trialReels !== false} onChange={mudar('instagram', 'trialReels')}>
+          Publicar Reels como teste (Trial Reels): aparecem primeiro só para quem não segue o perfil
+        </Liga>
+
+        <div className="adm-campo" role="group" aria-labelledby="adm-ag-ig-horarios-titulo">
+          <p className="adm-rotulo" id="adm-ag-ig-horarios-titulo">Horários fixos</p>
+          {horarios.length === 0 && <p className="adm-ajuda">Nenhum horário fixo: modo antigo, com um carrossel depois de cada coleta.</p>}
+          {horarios.map((h, n) => (
+            <div className="adm-agenda-linha" key={n}>
+              <div className="adm-campo">
+                <label className="adm-rotulo" htmlFor={`adm-ag-ig-h-${n}-hora`}>{`Hora do horário ${n + 1}`}</label>
+                <SelectHora id={`adm-ag-ig-h-${n}-hora`} valor={h.hora} onChange={mudarHorario(n, 'hora')} erro={erros['instagram.horarios']} descricao="adm-ag-ig-horarios-erro" />
+              </div>
+              <div className="adm-campo">
+                <label className="adm-rotulo" htmlFor={`adm-ag-ig-h-${n}-formato`}>{`Formato do horário ${n + 1}`}</label>
+                <select
+                  id={`adm-ag-ig-h-${n}-formato`}
+                  className="adm-entrada"
+                  value={h.formato}
+                  onChange={(e) => mudarHorario(n, 'formato')(e.target.value)}
+                  aria-invalid={erros['instagram.horarios'] ? 'true' : undefined}
+                  aria-describedby="adm-ag-ig-horarios-erro"
+                >
+                  {Object.entries(ROTULOS_FORMATO).map(([v, rotulo]) => <option key={v} value={v}>{rotulo}</option>)}
+                </select>
+              </div>
+              <Botao type="button" className="adm-botao adm-botao--secundario" onClick={() => removerHorario(n)} aria-label={`Remover horário ${n + 1}`}>
+                Remover
+              </Botao>
+            </div>
+          ))}
+          <Erro id="adm-ag-ig-horarios-erro" erros={erros['instagram.horarios']} />
+          <Botao type="button" className="adm-botao adm-botao--secundario" onClick={adicionarHorario} disabled={horarios.length >= maxHorarios}>
+            Adicionar horário
+          </Botao>
+          <p className="adm-ajuda">
+            Carrosséis e Reels saem às HH:30 de Brasília nesses horários, escolhendo a notícia com maior potencial do dia.
+            Sem horários, volta ao modo antigo: um carrossel depois de cada coleta.
+          </p>
+        </div>
         <ul className="adm-ajuda adm-lista-simples">
           <li>A postagem só acontece se a variável INSTAGRAM_ATIVO do GitHub também estiver ligada.</li>
-          <li>O Instagram roda logo depois de cada coleta: horários fora da janela da coleta não têm postagem.</li>
+          <li>Os Stories saem depois de cada coleta, dentro da janela acima; carrosséis e Reels saem nos horários fixos.</li>
         </ul>
       </fieldset>
 
@@ -206,7 +260,7 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
             </p>
             <p>
               {previa.instagram.length
-                ? <>Posts no Instagram previstos: <strong>{previa.instagram.map((t) => dataHoraBrasilia(t)).join(', ')}</strong>.</>
+                ? <>Posts no Instagram previstos: <strong>{previa.instagram.map((p) => `${dataHoraBrasilia(p.iso)} (${ROTULOS_FORMATO[p.formato] || 'Carrossel'})`).join(', ')}</strong>.</>
                 : 'Com esta configuração, não há posts no Instagram previstos.'}
             </p>
             <p className="adm-ajuda">Horários de Brasília, aproximados: supõem que cada rodada elegível publica uma notícia.</p>
@@ -235,6 +289,87 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
         </p>
       )}
     </form>
+  );
+}
+
+function TabelaDesempenho({ legenda, colunas, linhas }) {
+  return (
+    <div className="adm-tabela-rolagem">
+      <table className="adm-tabela">
+        <caption className="adm-sr">{legenda}</caption>
+        <thead>
+          <tr>{colunas.map((c) => <th scope="col" key={c}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {linhas.map((l) => <tr key={l.chave}>{l.celulas.map((c, k) => <td key={k}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Desempenho({ desempenho }) {
+  if (!desempenho) return null;
+  const rotuloFormato = (f) => ROTULOS_FORMATO[f] || f;
+  return (
+    <section aria-labelledby="adm-ag-desempenho">
+      <h2 className="adm-agenda-secao" id="adm-ag-desempenho">Desempenho no Instagram (últimos 30 dias)</h2>
+      {desempenho.total === 0 ? (
+        <p className="adm-vazio">
+          Ainda não há métricas. Elas aparecem 48 h depois de cada post e exigem a permissão de insights no token da Meta.
+        </p>
+      ) : (
+        <div className="adm-agenda-dias">
+          <p className="adm-ajuda" role="status">{formatarNumero(desempenho.total)} posts medidos.</p>
+          <div className="adm-cartao">
+            <h3 className="adm-agenda-dia">Por editoria</h3>
+            <TabelaDesempenho
+              legenda="Desempenho por editoria"
+              colunas={['Editoria', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance']}
+              linhas={desempenho.porEditoria.map((e) => ({
+                chave: e.categoria,
+                celulas: [rotuloCategoria(e.categoria), formatarNumero(e.posts), formatarNumero(e.alcanceMedio), formatarPercentual(e.taxaEnvios), formatarPercentual(e.taxaSalvamentos)],
+              }))}
+            />
+          </div>
+          <div className="adm-cartao">
+            <h3 className="adm-agenda-dia">Por horário</h3>
+            <TabelaDesempenho
+              legenda="Desempenho por horário de publicação"
+              colunas={['Horário', 'Posts', 'Alcance médio', 'Envios por alcance']}
+              linhas={desempenho.porHora.map((h) => ({
+                chave: h.hora,
+                celulas: [rotuloHora(h.hora), formatarNumero(h.posts), formatarNumero(h.alcanceMedio), formatarPercentual(h.taxaEnvios)],
+              }))}
+            />
+          </div>
+          <div className="adm-cartao">
+            <h3 className="adm-agenda-dia">Por formato</h3>
+            <TabelaDesempenho
+              legenda="Desempenho por formato"
+              colunas={['Formato', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance']}
+              linhas={desempenho.porFormato.map((f) => ({
+                chave: f.formato,
+                celulas: [rotuloFormato(f.formato), formatarNumero(f.posts), formatarNumero(f.alcanceMedio), formatarPercentual(f.taxaEnvios), formatarPercentual(f.taxaSalvamentos)],
+              }))}
+            />
+          </div>
+          <div className="adm-cartao">
+            <h3 className="adm-agenda-dia">Melhores posts</h3>
+            <ol className="adm-agenda-lista">
+              {desempenho.melhores.map((m) => (
+                <li key={`${m.formato}-${m.slug}`}>
+                  <span>{m.slug}</span>
+                  <span className="adm-mudo">
+                    {rotuloFormato(m.formato)} · {rotuloCategoria(m.categoria)} · alcance {formatarNumero(m.alcance)} · {formatarPercentual(m.taxaEnvios)} de envios
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -294,7 +429,7 @@ export default function Agendamentos() {
                           <li key={`${it.tipo}-${it.iso}`}>
                             <time dateTime={it.iso} className="adm-nowrap">{horaBrasilia(it.iso)}</time>
                             <Icone size={16} aria-hidden="true" />
-                            <span>{ROTULOS_TIPO[it.tipo]}</span>
+                            <span>{rotuloItem(it)}</span>
                             <span className="adm-mudo">{tempoRelativo(it.iso, dados.agora)}</span>
                           </li>
                         );
@@ -310,9 +445,11 @@ export default function Agendamentos() {
             <h2 className="adm-agenda-secao" id="adm-ag-noticias">Últimas notícias</h2>
             {dados.pendentesInstagram > 0 && (
               <p className="adm-ajuda" role="status">
-                {dados.pendentesInstagram === 1
-                  ? '1 notícia das últimas 12 h ainda não foi postada no Instagram.'
-                  : `${dados.pendentesInstagram} notícias das últimas 12 h ainda não foram postadas no Instagram.`}
+                {dados.curadoria
+                  ? `${dados.pendentesInstagram} ${dados.pendentesInstagram === 1 ? 'notícia das últimas 24 h aguarda' : 'notícias das últimas 24 h aguardam'} curadoria para os horários fixos.`
+                  : dados.pendentesInstagram === 1
+                    ? '1 notícia das últimas 12 h ainda não foi postada no Instagram.'
+                    : `${dados.pendentesInstagram} notícias das últimas 12 h ainda não foram postadas no Instagram.`}
               </p>
             )}
             {dados.historico.length === 0 ? <p className="adm-vazio">Nenhuma notícia para mostrar.</p> : (
@@ -324,6 +461,7 @@ export default function Agendamentos() {
                       <th scope="col">Notícia</th>
                       <th scope="col">Publicada em</th>
                       <th scope="col">Instagram</th>
+                      <th scope="col">Reel e Story</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -334,6 +472,12 @@ export default function Agendamentos() {
                           <td>{n.titulo}{n.categoria && <> <span className="adm-mudo">· {rotuloCategoria(n.categoria)}</span></>}</td>
                           <td className="adm-nowrap"><time dateTime={n.publicadoEm}>{dataHoraBrasilia(n.publicadoEm)}</time></td>
                           <td><Selo tipo={s.tipo}>{s.texto}</Selo></td>
+                          <td>
+                            {n.instagram?.reel && <Selo tipo="ok">Reel</Selo>}
+                            {n.instagram?.reel && n.instagram?.story && ' '}
+                            {n.instagram?.story && <Selo tipo="ok">Story</Selo>}
+                            {!n.instagram?.reel && !n.instagram?.story && <span className="adm-mudo">—</span>}
+                          </td>
                         </tr>
                       );
                     })}
@@ -342,6 +486,8 @@ export default function Agendamentos() {
               </div>
             )}
           </section>
+
+          <Desempenho desempenho={dados.desempenho} />
 
           {dados.execucoes.length > 0 && (
             <section aria-labelledby="adm-ag-exec">

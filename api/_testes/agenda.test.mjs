@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   PADRAO, LIMITES, CHAVE_CONFIG, validarConfig, normalizarConfig, lerConfig, salvarConfig, horaBrt, dentroDaJanela,
   podeColetar, proximasColetas, proximaAtualizacao, proximasPostagens, podePostarInstagram, proximasNewsletters, MINUTO_PREVISTO,
+  formatoDoHorario, modoAntigo, proximasPostagensDetalhadas, MINUTO_INSTAGRAM, FORMATOS_INSTAGRAM,
 } from '../_lib/caderno/agenda.js';
 
 const cfg = (coleta = {}, instagram = {}) => ({
@@ -33,7 +34,9 @@ test('validarConfig: configuração válida (e campos ausentes assumem o padrão
   assert.deepEqual(r.erros, []);
   assert.deepEqual(r.config.coleta, { ativa: false, horaInicio: 8, horaFim: 20, intervaloHoras: 2, maxPorRodada: 2 });
   // stories ausente assume o padrão (ligado).
-  assert.deepEqual(r.config.instagram, { ativo: false, horaInicio: 9, horaFim: 18, stories: true });
+  assert.deepEqual(r.config.instagram, {
+    ativo: false, horaInicio: 9, horaFim: 18, stories: true, horarios: PADRAO.instagram.horarios.map((h) => ({ ...h })), trialReels: true,
+  });
   const vazia = validarConfig({});
   assert.equal(vazia.ok, true);
   assert.deepEqual(vazia.config, { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram } });
@@ -228,7 +231,7 @@ test('podePostarInstagram: desativado, fora da janela e ok', () => {
 
 test('proximasPostagens: janela do Instagram mais estreita que a da coleta', () => {
   const agora = new Date('2026-12-02T12:00:00Z');
-  const c = cfg({}, { horaInicio: 10, horaFim: 12 }); // 13:00Z-15:59Z
+  const c = cfg({}, { horaInicio: 10, horaFim: 12, horarios: [] }); // 13:00Z-15:59Z
   const r = proximasPostagens(c, { agora, quantidade: 3 });
   assert.ok(r.length >= 1);
   for (const iso of r) {
@@ -241,20 +244,20 @@ test('proximasPostagens: janela do Instagram mais estreita que a da coleta', () 
 
 test('proximasPostagens: pendentes primeiro, uma por rodada de hora em hora', () => {
   const agora = new Date('2026-12-02T12:00:00Z');
-  const r = proximasPostagens(cfg(), { agora, pendentes: 3, quantidade: 4 });
+  const r = proximasPostagens(cfg({}, { horarios: [] }), { agora, pendentes: 3, quantidade: 4 });
   assert.equal(r.length, 4);
   // as 3 primeiras são rodadas consecutivas (uma por hora) sem esperar o intervalo da coleta
   assert.deepEqual(r.slice(0, 3), ['2026-12-02T12:10:00.000Z', '2026-12-02T13:10:00.000Z', '2026-12-02T14:10:00.000Z']);
   assert.ok(Date.parse(r[3]) > Date.parse(r[2]));
   // sem pendentes, a primeira vem depois da próxima coleta prevista
-  const semPendentes = proximasPostagens(cfg(), { agora, quantidade: 1 });
+  const semPendentes = proximasPostagens(cfg({}, { horarios: [] }), { agora, quantidade: 1 });
   assert.equal(semPendentes[0], '2026-12-02T12:10:00.000Z');
 });
 
 test('proximasPostagens: Instagram ou coleta desativados → []', () => {
   const agora = new Date('2026-12-02T12:00:00Z');
-  assert.deepEqual(proximasPostagens(cfg({}, { ativo: false }), { agora, pendentes: 2 }), []);
-  assert.deepEqual(proximasPostagens(cfg({ ativa: false }), { agora, pendentes: 2 }), []);
+  assert.deepEqual(proximasPostagens(cfg({}, { ativo: false, horarios: [] }), { agora, pendentes: 2 }), []);
+  assert.deepEqual(proximasPostagens(cfg({ ativa: false }, { horarios: [] }), { agora, pendentes: 2 }), []);
 });
 
 /* ---------- Newsletter ---------- */
@@ -283,4 +286,73 @@ test('stories: campo do CMS validado e combinado com INSTAGRAM_STORIES', async (
   assert.equal(storiesLigados(ligado, { INSTAGRAM_STORIES: 'false' }), false);
   assert.equal(storiesLigados(desligado, {}), false);
   assert.equal(storiesLigados(desligado, { INSTAGRAM_STORIES: 'true' }), false);
+});
+
+/* ---------- Horários fixos do Instagram ---------- */
+
+test('validarConfig: horários fixos válidos são ordenados e copiados', () => {
+  const r = validarConfig({ instagram: { horarios: [{ hora: 19, formato: 'reel' }, { hora: 7, formato: 'carrossel' }], trialReels: false } });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.config.instagram.horarios, [{ hora: 7, formato: 'carrossel' }, { hora: 19, formato: 'reel' }]);
+  assert.equal(r.config.instagram.trialReels, false);
+  assert.deepEqual(FORMATOS_INSTAGRAM, ['carrossel', 'reel']);
+  assert.equal(MINUTO_INSTAGRAM, 30);
+  assert.equal(LIMITES.horarios.max, 6);
+});
+
+test('validarConfig: horário duplicado, formato ruim, hora ruim, mais de 6 e trialReels não booleano', () => {
+  const duplicado = validarConfig({ instagram: { horarios: [{ hora: 7, formato: 'reel' }, { hora: 7, formato: 'carrossel' }] } });
+  assert.deepEqual(campos(duplicado), ['instagram.horarios']);
+  assert.match(duplicado.erros[0].mensagem, /mais de um horário/);
+  assert.deepEqual(campos(validarConfig({ instagram: { horarios: [{ hora: 7, formato: 'video' }] } })), ['instagram.horarios']);
+  assert.deepEqual(campos(validarConfig({ instagram: { horarios: [{ hora: 24, formato: 'reel' }] } })), ['instagram.horarios']);
+  assert.deepEqual(campos(validarConfig({ instagram: { horarios: 'x' } })), ['instagram.horarios']);
+  const sete = Array.from({ length: 7 }, (_, h) => ({ hora: h, formato: 'carrossel' }));
+  assert.deepEqual(campos(validarConfig({ instagram: { horarios: sete } })), ['instagram.horarios']);
+  assert.equal(validarConfig({ instagram: { horarios: sete.slice(0, 6) } }).ok, true);
+  assert.deepEqual(campos(validarConfig({ instagram: { trialReels: 'sim' } })), ['instagram.trialReels']);
+});
+
+test('config antiga sem horarios assume o padrão; lista vazia é modo antigo; padrão não é compartilhado', () => {
+  const antiga = normalizarConfig({ instagram: { ativo: true, horaInicio: 6, horaFim: 22, stories: true } });
+  assert.deepEqual(antiga.instagram.horarios, [{ hora: 7, formato: 'carrossel' }, { hora: 12, formato: 'reel' }, { hora: 19, formato: 'carrossel' }]);
+  assert.equal(modoAntigo(antiga), false);
+  const vazia = validarConfig({ instagram: { horarios: [] } });
+  assert.equal(vazia.ok, true);
+  assert.equal(modoAntigo(vazia.config), true);
+  antiga.instagram.horarios[0].hora = 3;
+  assert.equal(PADRAO.instagram.horarios[0].hora, 7);
+  assert.notEqual(normalizarConfig(null).instagram.horarios, PADRAO.instagram.horarios);
+});
+
+test('formatoDoHorario: formato do slot da hora de Brasília ou null', () => {
+  const c = cfg();
+  assert.equal(formatoDoHorario(c, new Date('2026-12-02T10:30:00Z')), 'carrossel'); // 07h30
+  assert.equal(formatoDoHorario(c, new Date('2026-12-02T15:30:00Z')), 'reel'); // 12h30
+  assert.equal(formatoDoHorario(c, new Date('2026-12-02T16:30:00Z')), null); // 13h30
+  assert.equal(formatoDoHorario(cfg({}, { horarios: [] }), new Date('2026-12-02T10:30:00Z')), null);
+});
+
+test('proximasPostagens (horários fixos): slots às HH:30 de Brasília, só com Instagram ativo', () => {
+  const agora = new Date('2026-12-02T10:40:00Z'); // 07h40
+  const c = cfg();
+  assert.deepEqual(proximasPostagens(c, { agora, quantidade: 4 }), [
+    '2026-12-02T15:30:00.000Z', '2026-12-02T22:30:00.000Z', '2026-12-03T10:30:00.000Z', '2026-12-03T15:30:00.000Z',
+  ]);
+  assert.deepEqual(proximasPostagensDetalhadas(c, { agora, quantidade: 3 }), [
+    { iso: '2026-12-02T15:30:00.000Z', formato: 'reel' },
+    { iso: '2026-12-02T22:30:00.000Z', formato: 'carrossel' },
+    { iso: '2026-12-03T10:30:00.000Z', formato: 'carrossel' },
+  ]);
+  assert.deepEqual(proximasPostagens(cfg({}, { ativo: false }), { agora }), []);
+  // ignora a janela e a coleta desativada
+  assert.equal(proximasPostagens(cfg({ ativa: false }, { horaInicio: 10, horaFim: 11 }), { agora, quantidade: 1 }).length, 1);
+});
+
+test('proximasPostagensDetalhadas (modo antigo): carrossel em cada previsão', () => {
+  const agora = new Date('2026-12-02T12:00:00Z');
+  const c = cfg({}, { horarios: [] });
+  const det = proximasPostagensDetalhadas(c, { agora, pendentes: 2, quantidade: 3 });
+  assert.deepEqual(det.map((d) => d.iso), proximasPostagens(c, { agora, pendentes: 2, quantidade: 3 }));
+  assert.ok(det.every((d) => d.formato === 'carrossel'));
 });

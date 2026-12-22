@@ -119,6 +119,8 @@ export async function publicarPost(raiz, p, agora = new Date()) {
     pontosChave: c.pontosChave,
     secoes: c.secoes,
     porQueImporta: c.porQueImporta,
+    ...(c.gancho ? { gancho: c.gancho } : {}),
+    ...(c.chamada ? { chamada: c.chamada } : {}),
     ...(c.assuntosImagem?.length ? { assuntosImagem: c.assuntosImagem } : {}),
     ...(p.imagem ? { imagem: p.imagem } : {}),
     fontes: p.fontes.map((f) => ({ nome: f.fonteNome, url: f.url, titulo: f.titulo, publicadoEm: f.publicadoEm, idioma: f.idioma })),

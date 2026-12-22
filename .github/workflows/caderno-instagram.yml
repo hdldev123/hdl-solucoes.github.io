@@ -1,19 +1,22 @@
-# Publica cada notícia nova do Caderno HDL como carrossel e como story no Instagram da HDL Soluções.
+# Publica o Caderno HDL no Instagram da HDL Soluções: Stories, carrosséis, Reels e coleta de métricas.
 #
-# Fluxo: o workflow "Caderno HDL — coleta de notícias" publica uma notícia (commit na main) e,
-# ao terminar com sucesso, dispara este. O script escolhe a notícia mais antiga das últimas 12h
-# que ainda não tem marca no Redis (1 por rodada), espera o deploy da Vercel servir o JSON e os
-# slides (/api/caderno/ig/{slug}.{n}.jpg), cria os itens do carrossel e publica via
-# "Instagram API with Unified Login" (graph.facebook.com; INSTAGRAM_MODO=instagram usa o login
-# antigo do Instagram). Logo depois publica o story da notícia (arte 1080x1920 em
-# /api/caderno/ig/{slug}.story.jpg); se o story falhar, a marca fica com story=pendente e uma das
-# rodadas seguintes retenta (1 por rodada). INSTAGRAM_STORIES=false desliga os stories. Adicionar ao
-# destaque continua manual (a API da Meta não tem endpoint). A idempotência fica no Upstash Redis.
+# - Depois de cada coleta de notícias ("Caderno HDL — coleta de notícias", workflow_run) publica o
+#   story da notícia (arte 1080x1920 em /api/caderno/ig/{slug}.story.jpg); se falhar, a marca fica
+#   com story=pendente e uma das rodadas seguintes retenta. INSTAGRAM_STORIES=false desliga.
+# - Carrossel e Reel saem em horários fixos (CMS > Agendamentos): o agendador da Vercel
+#   (schedule caderno-instagram, minuto 30) dispara este workflow com o formato do horário
+#   (inputs formato=carrossel|reel, agendado=true). Lista de horários vazia = modo antigo
+#   (carrossel logo depois de cada coleta).
+# - Reel: vídeo montado com ffmpeg a partir dos slides, com narração do Gemini TTS (GEMINI_API_KEY);
+#   o envio é resumível, sem hospedagem. O ffmpeg é instalado só quando formato=reel.
+# - Depois de publicar, coleta as métricas (insights) dos posts com 48h ou mais (continue-on-error).
 #
+# Grupos de concorrência separados (coleta, carrossel, reel): uma rodada de horário fixo pendente nunca
+# é substituída por outra disparada pela coleta; as travas no Redis evitam publicação duplicada.
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
 # publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
-# se for revogado, gere outro no painel da Meta e atualize o secret.
-# Guia de configuração: scripts/caderno/INSTAGRAM.md
+# se for revogado, gere outro no painel da Meta e atualize o secret. A idempotência fica no
+# Upstash Redis. Guia de configuração: scripts/caderno/INSTAGRAM.md
 name: Caderno HDL — carrossel no Instagram
 
 on:
@@ -30,12 +33,23 @@ on:
         description: 'Forçar uma notícia específica (slug), ignorando a janela de 12h'
         type: string
         required: false
+      formato:
+        description: 'Formato a publicar no horário fixo ou no disparo manual'
+        type: choice
+        options:
+          - carrossel
+          - reel
+        default: carrossel
+      agendado:
+        description: 'Disparo do agendador da Vercel'
+        type: string
+        default: 'false'
 
 permissions:
   contents: read
 
 concurrency:
-  group: caderno-instagram
+  group: caderno-instagram-${{ github.event_name == 'workflow_run' && 'coleta' || inputs.formato || 'carrossel' }}
   cancel-in-progress: false
 
 jobs:
@@ -55,7 +69,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Publicar carrossel e story no Instagram
+      - name: Instalar ffmpeg
+        if: ${{ inputs.formato == 'reel' }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Publicar no Instagram
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
@@ -68,6 +86,10 @@ jobs:
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           SLUG: ${{ inputs.slug }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CADERNO_MODELO_VOZ: ${{ vars.CADERNO_MODELO_VOZ }}
+          CADERNO_VOZ: ${{ vars.CADERNO_VOZ }}
+          FORMATO: ${{ github.event_name == 'workflow_run' && 'coleta' || inputs.formato || 'carrossel' }}
         run: |
           ARGS=""
           if [ "$DRY_RUN" = "true" ]; then
@@ -76,8 +98,21 @@ jobs:
           if [ -n "$SLUG" ]; then
             ARGS="$ARGS --slug=$SLUG"
           fi
+          ARGS="$ARGS --formato=$FORMATO"
           # shellcheck disable=SC2086
           node scripts/caderno/instagram.mjs $ARGS
+
+      - name: Coletar métricas do Instagram
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+          INSTAGRAM_MODO: ${{ vars.INSTAGRAM_MODO }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: node scripts/caderno/instagram-metricas.mjs
 
       - name: Anexar prévia do dry-run
         if: ${{ inputs.dry_run }}

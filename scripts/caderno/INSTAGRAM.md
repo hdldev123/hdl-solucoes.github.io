@@ -1,9 +1,11 @@
-# Carrossel e story do Caderno HDL no Instagram
+# Carrossel, Reel e story do Caderno HDL no Instagram
 
-Cada notícia nova do Caderno vira um carrossel no Instagram da HDL Soluções. O workflow
-`.github/workflows/caderno-instagram.yml` roda depois da coleta, usa a "Instagram API with
-Unified Login" (host `graph.facebook.com`, token de usuário do sistema) e publica no máximo
-1 notícia por rodada, e em seguida publica o story da notícia (seção "Stories"). Os slides são servidos pelo site em `/api/caderno/ig/{slug}.{n}.jpg`.
+O Caderno vira carrosséis, Reels e stories no Instagram da HDL Soluções. O workflow
+`.github/workflows/caderno-instagram.yml` usa a "Instagram API with Unified Login" (host
+`graph.facebook.com`, token de usuário do sistema). Depois de cada coleta publica o story da
+notícia (seção "Stories"); carrosséis e Reels saem nos horários fixos (seção "Horários fixos e
+curadoria"); 48h depois de cada post as métricas são coletadas (seção "Métricas"). Os slides são
+servidos pelo site em `/api/caderno/ig/{slug}.{n}.jpg`.
 
 > Os nomes dos menus no painel da Meta mudam com frequência. Se algum nome abaixo não bater
 > com a tela, procure o equivalente: o que importa é o caso de uso (API do Instagram), a
@@ -52,6 +54,8 @@ Em Settings > Secrets and variables > Actions:
 | --- | --- | --- |
 | Secret | `INSTAGRAM_ACCESS_TOKEN` | token gerado no passo 3 |
 | Secret | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | mesmos valores do Redis na Vercel (lá podem aparecer como `KV_REST_API_URL` / `KV_REST_API_TOKEN`) |
+| Secret | `GEMINI_API_KEY` | opcional: chave do Gemini para a narração dos Reels (sem ela o Reel sai sem voz) |
+| Variável | `CADERNO_MODELO_VOZ` / `CADERNO_VOZ` | opcionais: modelo e voz do Gemini TTS da narração |
 | Variável | `SITE_URL` | URL pública do site, sem barra final |
 | Variável | `INSTAGRAM_ATIVO` | **`false`** no início |
 | Variável | `INSTAGRAM_STORIES` | opcional: `false` desliga os stories (padrão: ligados; também dá para desligar no CMS, em Agendamentos) |
@@ -63,17 +67,46 @@ Em Settings > Secrets and variables > Actions:
 
 1. Actions > "Caderno HDL — carrossel no Instagram" > Run workflow, marcando `dry_run`
    (opcionalmente informe um `slug`).
-2. Baixe o artifact `instagram-preview`: contém `{slug}-1.jpg` ..., `{slug}-story.jpg` (arte do story) e `{slug}-legenda.txt`.
+2. Baixe o artifact `instagram-preview`: contém `{slug}-1.jpg` ..., `{slug}-story.jpg` (arte do story), `{slug}-legenda.txt` e, com `formato=reel`, o `.mp4` do Reel.
    Revise visual, texto, fontes e hashtags. O dry-run não chama o Instagram nem grava no Redis.
 
 ## 6. Ligar
 
 1. Mude a variável `INSTAGRAM_ATIVO` para `true` (chave-mestra). No CMS, tela **Agendamentos**, deixe o Instagram ligado e ajuste a janela de horário (padrão 06h às 22h de Brasília). As duas chaves precisam estar ligadas.
-2. A partir da próxima coleta bem-sucedida, a notícia é publicada. Também dá para rodar o
-   workflow manualmente (sem dry-run) com um `slug`.
+2. Com horários fixos configurados no CMS, a publicação acontece nesses horários; sem horários
+   (lista vazia), vale o modo antigo: a notícia é publicada logo depois da próxima coleta
+   bem-sucedida. Também dá para rodar o workflow manualmente (sem dry-run) com um `slug` e o `formato`.
 3. Com `INSTAGRAM_ATIVO` diferente de `true`, o workflow só registra no resumo o que seria
    publicado.
 4. O carrossel diz "link na bio": configure o link da bio para `{SITE_URL}/caderno`.
+
+## Horários fixos e curadoria
+
+- Os horários de carrossel e de Reel são definidos no CMS, em **Agendamentos**. O agendador da
+  Vercel (schedule `caderno-instagram`, minuto 30) dispara o workflow no horário com o formato
+  correspondente (`formato` e `agendado=true`) e a curadoria escolhe a notícia.
+- **Stories** continuam saindo depois de cada coleta, independentemente dos horários.
+- **Lista de horários vazia = modo antigo:** o carrossel sai logo depois de cada coleta.
+
+## Reels
+
+- **Vídeo:** montado com ffmpeg a partir dos slides do carrossel (1080x1920, 30 fps, H.264/AAC).
+  O workflow instala o ffmpeg só quando `formato=reel`.
+- **Narração:** Gemini TTS, com o secret `GEMINI_API_KEY`; as variáveis opcionais
+  `CADERNO_MODELO_VOZ` e `CADERNO_VOZ` trocam modelo e voz. Sem a chave, ou se o TTS falhar,
+  o Reel sai sem voz, com durações fixas.
+- **Trial Reels:** ligados no CMS (Agendamentos); o Reel é mostrado primeiro a quem não segue a conta.
+- **Envio:** upload resumível direto ao Instagram (`rupload.facebook.com`); não precisa de hospedagem do vídeo.
+- **Marca:** `caderno:instagram:reel:{slug}` = `{ mediaId, publicadoEm, trial }`.
+
+## Métricas
+
+- Ao fim de cada rodada, o workflow coleta os insights (alcance, curtidas, comentários,
+  salvamentos, compartilhamentos, visualizações) dos carrosséis e Reels com 48h ou mais, das
+  últimos 12 dias, e grava em `caderno:instagram:metricas:{carrossel|reel}:{slug}`. Aparecem no CMS.
+- O token precisa da permissão de insights: `instagram_manage_insights` (login unificado/Facebook)
+  ou `instagram_business_manage_insights` (login do Instagram). Sem ela o job registra um AVISO e
+  segue sem falhar. Para recoletar, apague a chave de métricas do post.
 
 ## Stories
 
@@ -134,7 +167,7 @@ revogado ou inválido" no log do workflow). Nesse caso:
 
 ## Idempotência e limites
 
-- Marca de publicada: `caderno:instagram:publicado:{slug}` (sem TTL; JSON `{ mediaId, publicadoEm, story?, storyEm? }`). Travas de 15 min:
+- Marca de publicada (carrossel): `caderno:instagram:publicado:{slug}` (sem TTL; JSON `{ mediaId, publicadoEm, story?, storyEm? }`). Travas de 15 min:
   `caderno:instagram:trava:{slug}` (carrossel) e `caderno:instagram:trava-story:{slug}` (story). Para republicar uma notícia, apague a marca dela; para refazer só o story, troque `story` por `"pendente"` na marca.
 - A Meta limita a **50 publicações por 24h** por conta (um carrossel conta como 1, e cada story também). Com stories, cada
   notícia gera 2 publicações: ~14 por dia, bem abaixo. Ao atingir limite, o workflow avisa e sai sem erro.
