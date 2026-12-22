@@ -197,29 +197,34 @@ async function chamar(fetchFn, modelo, chave, corpo, timeoutMs) {
   }
 }
 
-/** Chama o Gemini uma vez (com 1 nova tentativa em 500/503/rede e queda para o modelo reserva). Devolve { dados, modelo }. */
+/**
+ * Chama o Gemini alternando principal e reserva enquanto houver orçamento (sobrecarga é passageira),
+ * com pausas crescentes. Devolve { dados, modelo }.
+ */
 async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera, limitePorChamada }) {
   const restante = () => Math.max(1, prazo - Date.now());
   // Um modelo que trava (sem responder 503) não pode consumir o orçamento inteiro: sobra tempo para o reserva.
   const tempoDaChamada = () => Math.min(restante(), limitePorChamada);
-  const comRetry = async (m) => {
-    let r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
-    const repetir = r.status === 500 || r.status === 503 || (r.erroRede && r.erroRede !== 'timeout');
-    if (repetir && restante() > espera + 2000) {
-      await dormir(espera);
-      r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
-    }
-    return r;
-  };
   const indisponivel = (x) => x.status === 429 || x.status === 500 || x.status === 503 || !!x.erroRede;
+  const sequencia = modelo === reserva ? [modelo, modelo, modelo] : [modelo, modelo, reserva, reserva, modelo, reserva];
 
-  let usado = modelo;
   const inicio = Date.now();
-  let r = await comRetry(usado);
-  if (indisponivel(r) && usado !== reserva && restante() > 3000) {
-    console.warn(`  [kit] modelo ${usado} ${r.erroRede ? `sem resposta (${r.erroRede})` : `respondeu ${r.status}`} em ${Math.round((Date.now() - inicio) / 1000)} s; tentando o reserva ${reserva}.`);
-    usado = reserva;
-    r = await comRetry(usado);
+  const segundos = () => Math.round((Date.now() - inicio) / 1000);
+  let usado = modelo;
+  let r = null;
+  for (let i = 0; i < sequencia.length; i++) {
+    const m = sequencia[i];
+    if (r) {
+      const cotaDoReserva = r.status === 429 && usado === reserva;
+      if (cotaDoReserva || restante() < 5000) break;
+      // Depois de travar ou de estourar a cota, não insiste no mesmo modelo.
+      if (m === usado && (r.erroRede === 'timeout' || r.status === 429)) continue;
+      if (m !== usado) console.warn(`  [kit] modelo ${usado} ${r.erroRede ? `sem resposta (${r.erroRede})` : `respondeu ${r.status}`} em ${segundos()} s; tentando ${m}.`);
+      await dormir(Math.min(espera * i, Math.max(0, restante() - 4000)));
+    }
+    usado = m;
+    r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
+    if (!indisponivel(r)) break;
   }
   if (r.status === 429) throw new ErroKit('A cota gratuita da IA esgotou. Tente de novo mais tarde.', 429);
   if (r.erroRede) throw new ErroKit(`Não foi possível falar com a IA (${r.erroRede}). Tente novamente.`, 504);

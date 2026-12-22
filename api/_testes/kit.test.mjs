@@ -232,9 +232,24 @@ test('gerarKit: modelo principal que trava não consome o orçamento e cai no re
     return Promise.resolve(resposta(dadosValidos()));
   };
   const inicio = Date.now();
-  const kit = await gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 5_000, limitePorChamadaMs: 200 });
+  const kit = await gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 10_000, limitePorChamadaMs: 200 });
   assert.equal(kit.formato, 'recorte-quente');
   assert.ok(Date.now() - inicio < 2_000);
   assert.equal(chamados.filter((u) => u.includes('/gemini-3.8-flash:')).length, 1);
   assert.ok(chamados.some((u) => u.includes('/gemini-3.5-flash-lite:')));
+});
+
+test('gerarKit: com os dois modelos sobrecarregados, insiste dentro do prazo até conseguir', async () => {
+  let n = 0;
+  const fetchFn = async () => (++n <= 3 ? resposta(null, 503) : resposta(dadosValidos()));
+  const kit = await gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 30_000, limitePorChamadaMs: 1_000 });
+  assert.equal(kit.formato, 'recorte-quente');
+  assert.equal(n, 4);
+});
+
+test('gerarKit: sobrecarga em todas as tentativas vira erro claro', async () => {
+  let n = 0;
+  const fetchFn = async () => { n++; return resposta(null, 503); };
+  await assert.rejects(gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 30_000, limitePorChamadaMs: 1_000 }), (e) => e instanceof ErroKit && /503/.test(e.mensagem));
+  assert.equal(n, 6);
 });
