@@ -152,6 +152,15 @@ test('hashtags: o nicho varia conforme o slug, sem repetir o que já existe', ()
   assert.equal(new Set(tags.map((t) => t.toLowerCase())).size, tags.length);
 });
 
+test('games: hashtags de editoria e de nicho e pedido específico', () => {
+  const tags = montarHashtags(post('zelda', 1, { categoria: 'games', tags: [] }));
+  assert.ok(tags.includes('#Games'));
+  assert.ok(['#Gamer', '#NoticiasGames', '#IndustriaDeGames'].some((h) => tags.includes(h)));
+  const pedidos = new Set(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((slug) => escolherPedido({ slug, categoria: 'games' })));
+  assert.ok(pedidos.has('Manda para aquele amigo gamer.'));
+  assert.ok(![...pedidos].some((p) => p.includes('ciência')));
+});
+
 test('legenda: limita a 2200 caracteres encurtando o resumo', () => {
   const l = montarLegenda(post('a', 1, { resumo: 'x'.repeat(5000) }), 'https://x');
   assert.ok(l.length <= 2200);

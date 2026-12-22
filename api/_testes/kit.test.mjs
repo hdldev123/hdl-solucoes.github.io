@@ -13,7 +13,7 @@ const dadosValidos = () => ({
     { cena: 2, fala: 'Ele roda em hardware comum.', tela: 'Tela verde sobre imagem oficial', segundos: 8 },
     { cena: 3, fala: 'Os testes da empresa mostram ganho de velocidade.', tela: 'Cartão de texto com o dado', segundos: 8 },
     { cena: 4, fala: 'Para o Brasil, isso barateia o uso em startups.', tela: 'Apresentador', segundos: 8 },
-    { cena: 5, fala: 'Siga o Caderno HDL para mais.', tela: 'Cartão final', segundos: 5 },
+    { cena: 5, fala: 'Na HDL, achamos que isso muda o jogo. E você, concorda? Manda este Reel para um colega dev.', tela: 'Cartão final', segundos: 5 },
   ],
   imagemOficial: [{ onde: 'Sala de imprensa da Acme', dica: 'Trecho de até 15 s da demonstração' }],
   abertura: 'A Acme lançou um novo modelo de IA que roda em hardware comum',
@@ -69,6 +69,16 @@ test('validarKit rejeita cada violação', () => {
     ['porQueImporta longo', (d) => { d.porQueImporta = 'x'.repeat(401); }, /porQueImporta/],
     ['categoria', (d) => { d.categoria = 'esportes'; }, /categoria/],
     ['tags', (d) => { d.tags = ['uma']; }, /tags/],
+    ['sem acentos', (d) => {
+      d.motivoFormato = 'O anuncio e recente e rende um comentario rapido sobre o impacto.';
+      d.ganchos = ['A Acme lancou um novo modelo de IA hoje', 'Novo modelo da Acme chega ao Brasil', 'A Acme mudou o jogo dos modelos abertos'];
+      d.roteiro.forEach((c) => { c.fala = 'A Acme lancou um modelo que roda em hardware comum. Manda para alguem.'; });
+      d.abertura = 'A Acme lancou um novo modelo de IA que roda em hardware comum';
+      d.contexto = 'A empresa apresentou o modelo em evento transmitido ao vivo e afirma ganho de velocidade.';
+      d.porQueImporta = 'Equipes brasileiras podem reduzir custos de infraestrutura ao testar o modelo.';
+    }, /sem acentua/],
+    ['última cena só resume', (d) => { d.roteiro[4].fala = 'Fim do resumo da notícia.'; }, /última cena/],
+    ['gancho com exclamação', (d) => { d.ganchos[1] = 'A Acme lançou um modelo novo!'; }, /exclamação/],
   ];
   for (const [nome, mexer, padrao] of casos) {
     const d = dadosValidos();
@@ -78,6 +88,23 @@ test('validarKit rejeita cada violação', () => {
     assert.ok(r.erros.some((e) => padrao.test(e)), `${nome}: ${r.erros.join('; ')}`);
   }
   assert.equal(validarKit(null).ok, false);
+});
+
+test('validarKit aceita a última cena com pergunta ou convite sem acento', () => {
+  for (const fala of ['O que você acha disso?', 'Envia este Reel para um amigo.', 'Compartilha com o time.', 'COMENTA sua opinião']) {
+    const d = dadosValidos();
+    d.roteiro[4].fala = fala;
+    assert.equal(validarKit(d).ok, true, fala);
+  }
+});
+
+test('gerarKit com categoria games usa hashtags e pedido de games, nunca o de ciência', async () => {
+  const d = dadosValidos();
+  d.categoria = 'games';
+  const kit = await gerarKit(assunto(), { env, fetchFn: async () => resposta(d) });
+  assert.ok(kit.hashtags.includes('#Games'), kit.hashtags.join(' '));
+  assert.ok(!kit.hashtags.includes('#Ciencia'));
+  assert.ok(!kit.legenda.includes('espaço e ciência'));
 });
 
 test('validarKit limpa espaços e limita tags a 5', () => {
