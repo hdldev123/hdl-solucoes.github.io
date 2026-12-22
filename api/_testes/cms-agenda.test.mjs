@@ -5,6 +5,7 @@ import { criarUsuario } from '../_lib/cms/usuarios.js';
 import { criarSessao } from '../_lib/cms/sessao.js';
 import { PAPEIS, pode } from '../../src/cms/permissoes.js';
 import { CHAVE_CONFIG, chaveInstagramPublicado } from '../_lib/caderno/agenda.js';
+import { chaveMetricas } from '../_lib/caderno/metricas.js';
 
 const AGORA = Date.parse('2026-12-04T15:00:00Z'); // 12:00 em Brasília
 
@@ -115,7 +116,7 @@ test('GET agenda: histórico, pendentes, previsão e execuções', async () => {
   assert.equal(r.statusCode, 200);
   const c = r.corpo;
   assert.deepEqual(c.historico.map((h) => h.slug), ['a', 'b', 'c']);
-  assert.deepEqual(c.historico[0].instagram, { publicado: false });
+  assert.deepEqual(c.historico[0].instagram, { publicado: false, reel: false, story: false });
   assert.equal(c.historico[1].instagram.publicado, true);
   assert.equal(c.historico[1].instagram.publicadoEm, hora(4.5));
   assert.equal(c.historico[2].instagram.publicado, true);
@@ -192,4 +193,62 @@ test('POST agenda: válida grava, registra atividade e GET reflete', async () =>
   assert.equal(ato.detalhe, 'Coleta 06h–22h a cada 3,5h, até 1/rodada; Instagram ligado 08h–21h, stories ligados');
   const g = await amb.chamar(reqFalso());
   assert.equal(g.corpo.config.instagram.horaInicio, 8);
+});
+
+test('GET agenda: reel, story, curadoria e previsão detalhada', async () => {
+  const redis = criarRedis({ mget: true });
+  redis.kv.set(chaveInstagramPublicado('b'), JSON.stringify({ mediaId: '1', publicadoEm: hora(4), story: 'ok' }));
+  redis.kv.set(chaveInstagramPublicado('c'), JSON.stringify({ mediaId: '2', publicadoEm: hora(29), story: 'pendente' }));
+  redis.kv.set('caderno:instagram:reel:a', JSON.stringify({ mediaId: '3' }));
+  redis.kv.set('caderno:instagram:story:a', '1');
+  const amb = await ambiente({ redis });
+  const c = (await amb.chamar(reqFalso())).corpo;
+  const por = Object.fromEntries(c.historico.map((h) => [h.slug, h.instagram]));
+  assert.equal(por.a.reel, true);
+  assert.equal(por.a.story, true);
+  assert.equal(por.a.publicado, false);
+  assert.equal(por.b.story, true);
+  assert.equal(por.b.reel, false);
+  assert.equal(por.c.story, false);
+  assert.equal(c.curadoria, true);
+  assert.equal(c.pendentesInstagram, 1);
+  assert.ok(c.previsao.instagramDetalhada.every((p) => ['carrossel', 'reel'].includes(p.formato)));
+  assert.deepEqual(c.previsao.instagramDetalhada.map((p) => p.iso), c.previsao.instagram);
+});
+
+test('GET agenda: modo antigo não usa curadoria', async () => {
+  const redis = criarRedis({ mget: true });
+  redis.kv.set(CHAVE_CONFIG, JSON.stringify({ instagram: { horarios: [] } }));
+  const amb = await ambiente({ redis });
+  const c = (await amb.chamar(reqFalso())).corpo;
+  assert.equal(c.curadoria, false);
+  assert.ok(c.previsao.instagramDetalhada.every((p) => p.formato === 'carrossel'));
+});
+
+test('GET agenda: desempenho resume métricas dos dois formatos; vazio e falha', async () => {
+  const redis = criarRedis({ mget: true });
+  const m = (formato, slug, extra) => ({
+    slug, formato, categoria: 'Direito', publicadoEm: hora(3), alcance: 1000, curtidas: 10, comentarios: 1, salvamentos: 20, compartilhamentos: 50, ...extra,
+  });
+  redis.kv.set(chaveMetricas('carrossel', 'b'), JSON.stringify(m('carrossel', 'b')));
+  redis.kv.set(chaveMetricas('reel', 'a'), m('reel', 'a', { compartilhamentos: 100 }));
+  const amb = await ambiente({ redis });
+  const d = (await amb.chamar(reqFalso())).corpo.desempenho;
+  assert.equal(d.total, 2);
+  assert.equal(d.porFormato.length, 2);
+  assert.equal(d.melhores[0].slug, 'a');
+  assert.equal(d.porEditoria[0].taxaEnvios, 150 / 2000);
+
+  const vazio = (await (await ambiente()).chamar(reqFalso())).corpo.desempenho;
+  assert.equal(vazio.total, 0);
+
+  const quebrado = criarRedis({ mget: true });
+  const mgetOk = quebrado.mget;
+  quebrado.mget = async (...ks) => {
+    if (ks[0].startsWith('caderno:instagram:metricas:')) throw new Error('redis fora');
+    return mgetOk(...ks);
+  };
+  const r = (await (await ambiente({ redis: quebrado })).chamar(reqFalso())).corpo;
+  assert.equal(r.desempenho, null);
+  assert.ok(r.avisos.some((a) => /métricas/.test(a)));
 });

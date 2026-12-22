@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chaveMetricas, resumirMetricas, pesosPorEditoria } from '../_lib/caderno/metricas.js';
+
+const item = (extra = {}) => ({
+  slug: 's', formato: 'carrossel', categoria: 'Direito', publicadoEm: '2026-12-02T10:30:00Z',
+  alcance: 1000, curtidas: 0, comentarios: 0, salvamentos: 0, compartilhamentos: 0, ...extra,
+});
+
+test('chaveMetricas', () => {
+  assert.equal(chaveMetricas('reel', 'x'), 'caderno:instagram:metricas:reel:x');
+});
+
+test('resumirMetricas: vazio', () => {
+  assert.deepEqual(resumirMetricas([]), {
+    total: 0, porEditoria: [], porHora: [], porFormato: [], melhores: [],
+  });
+  assert.equal(resumirMetricas(null).total, 0);
+});
+
+test('resumirMetricas: taxas como soma sobre soma, hora de Brasília e ordenações', () => {
+  const r = resumirMetricas([
+    item({ slug: 'a', alcance: 1000, compartilhamentos: 50, salvamentos: 10 }),
+    item({ slug: 'b', alcance: 3000, compartilhamentos: 30, salvamentos: 30, publicadoEm: '2026-12-02T22:30:00Z' }),
+    item({ slug: 'c', categoria: 'Tecnologia', formato: 'reel', alcance: 2000, compartilhamentos: 200, salvamentos: 0 }),
+    item({ slug: 'z', alcance: 0, compartilhamentos: 9 }),
+  ]);
+  assert.equal(r.total, 4);
+  const direito = r.porEditoria.find((e) => e.categoria === 'Direito');
+  assert.equal(direito.posts, 3);
+  assert.equal(direito.alcanceMedio, 2000);
+  assert.equal(direito.taxaEnvios, 80 / 4000);
+  assert.equal(direito.taxaSalvamentos, 40 / 4000);
+  assert.equal(r.porEditoria[0].categoria, 'Tecnologia');
+  assert.deepEqual(r.porHora.map((h) => h.hora), [7, 19]);
+  assert.equal(r.porHora[0].posts, 3);
+  assert.deepEqual(r.porFormato.map((f) => f.formato), ['reel', 'carrossel']);
+  assert.deepEqual(r.melhores.map((m) => m.slug), ['c', 'a', 'b']);
+  assert.deepEqual(Object.keys(r.melhores[0]).sort(), ['alcance', 'categoria', 'formato', 'publicadoEm', 'slug', 'taxaEnvios']);
+});
+
+test('resumirMetricas: melhores limitado a 5 e empate decidido pelo alcance', () => {
+  const lista = Array.from({ length: 7 }, (_, n) => item({ slug: `p${n}`, alcance: 1000 + n, compartilhamentos: 0 }));
+  const r = resumirMetricas(lista);
+  assert.equal(r.melhores.length, 5);
+  assert.equal(r.melhores[0].slug, 'p6');
+});
+
+test('pesosPorEditoria: {} com poucos dados, limites e mínimo de posts', () => {
+  assert.deepEqual(pesosPorEditoria(Array.from({ length: 9 }, () => item({ compartilhamentos: 10 }))), {});
+  const lista = [
+    ...Array.from({ length: 5 }, () => item({ categoria: 'A', compartilhamentos: 100 })),
+    ...Array.from({ length: 5 }, () => item({ categoria: 'B', compartilhamentos: 1 })),
+    ...Array.from({ length: 2 }, () => item({ categoria: 'C', compartilhamentos: 1 })),
+  ];
+  const pesos = pesosPorEditoria(lista);
+  assert.equal(pesos.A, 1.5);
+  assert.equal(pesos.B, 0.6);
+  assert.equal('C' in pesos, false);
+  const equilibrado = pesosPorEditoria([
+    ...Array.from({ length: 5 }, () => item({ categoria: 'A', compartilhamentos: 10, salvamentos: 10 })),
+    ...Array.from({ length: 5 }, () => item({ categoria: 'B', compartilhamentos: 10, salvamentos: 10 })),
+  ]);
+  assert.equal(equilibrado.A, 1);
+  assert.equal(equilibrado.B, 1);
+});

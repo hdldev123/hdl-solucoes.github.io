@@ -28,16 +28,19 @@ const ALTURA_FOTO = 760;
 export function descreverSlides(post) {
   const ed = editoria(post?.categoria);
   const urlFoto = typeof post?.imagem?.url === 'string' ? post.imagem.url : null;
+  const chamada = limpar(post?.chamada);
   const slides = [{
     tipo: 'capa',
     categoria: post?.categoria,
     rotulo: limpar(ed.rotulo),
-    titulo: limpar(post?.titulo),
+    titulo: chamada || limpar(post?.titulo),
     subtitulo: limpar(post?.subtitulo),
     foto: urlFoto,
     modo: urlFoto ? post?.imagem?.modo || null : null,
     credito: urlFoto ? textoCredito(post.imagem) : '',
+    ...(chamada ? { comChamada: true } : {}),
   }];
+  if (chamada) slides.push({ tipo: 'manchete', titulo: limpar(post?.titulo), subtitulo: limpar(post?.subtitulo) });
 
   const pontos = (Array.isArray(post?.pontosChave) ? post.pontosChave : [])
     .map(limpar)
@@ -93,11 +96,13 @@ const seloCaderno = () => selo('Caderno HDL', { fundo: CORES.laranja, cor: CORES
 function tamanhoTitulo(texto, comFoto) {
   const n = texto.length;
   if (comFoto) {
+    if (n <= 30) return 92;
     if (n <= 45) return 78;
     if (n <= 70) return 66;
     if (n <= 95) return 58;
     return 50;
   }
+  if (n <= 30) return 108;
   if (n <= 45) return 92;
   if (n <= 70) return 78;
   if (n <= 95) return 66;
@@ -215,7 +220,7 @@ function layoutCapaSemFoto(s) {
       manchete(partesUltimaPalavra(s.titulo), {
         tamanho: tamanhoTitulo(s.titulo, false), cor: CORES.tinta, corDestaque: ed.cor,
       }),
-      s.subtitulo ? apoio(s.subtitulo, CORES.cinza) : null,
+      s.subtitulo && !s.comChamada ? apoio(s.subtitulo, CORES.cinza) : null,
     ),
     rodapeClaro('Deslize ›', ed.cor),
   ];
@@ -253,6 +258,26 @@ function layoutPontos(s, n, total, { categoria, foto, imagem }) {
   ];
 }
 
+function layoutManchete(s, n, total, { categoria, foto, imagem }) {
+  const ed = editoria(categoria);
+  return [
+    ...topoInterno(foto, ed.cor, imagem?.modo),
+    div(
+      {
+        position: 'absolute', left: MARGEM, right: MARGEM, top: foto ? ALTURA_FAIXA + 60 : 230, bottom: foto ? 220 : 280, flexDirection: 'column', justifyContent: 'center', overflow: 'hidden',
+      },
+      div({ marginBottom: 28 }, rotulo('A notícia', { cor: CORES.tinta, corQuadrado: ed.cor })),
+      manchete(partesUltimaPalavra(s.titulo), {
+        tamanho: tamanhoTitulo(s.titulo, Boolean(foto)), cor: CORES.tinta, corDestaque: ed.cor,
+      }),
+      s.subtitulo ? div({
+        fontFamily: 'Inter', fontWeight: 400, fontSize: 32, lineHeight: 1.35, color: CORES.cinza, marginTop: 36, maxWidth: 920, lineClamp: 4,
+      }, s.subtitulo) : null,
+    ),
+    rodapeClaro(`${n}/${total}`, CORES.cinza),
+  ];
+}
+
 // Fechamento escuro: contraste com os slides creme e chamada para a bio.
 function layoutCta(s) {
   const palavras = (texto, destaque) => caixaAlta(texto).split(' ').filter(Boolean).map((t) => ({ texto: t, destaque }));
@@ -284,6 +309,7 @@ function vnodeSlide(s, n, total, contexto) {
   let fundo = CORES.creme;
   if (s.tipo === 'capa') conteudo = foto ? layoutCapaComFoto(s, foto, contexto.imagem) : layoutCapaSemFoto(s);
   else if (s.tipo === 'pontos') conteudo = layoutPontos(s, n, total, contexto);
+  else if (s.tipo === 'manchete') conteudo = layoutManchete(s, n, total, contexto);
   else {
     conteudo = layoutCta(s);
     fundo = CORES.escuro;

@@ -85,10 +85,31 @@ export const ROTULOS_TIPO = {
   newsletter: 'Newsletter',
 };
 
+export const ROTULOS_FORMATO = { carrossel: 'Carrossel', reel: 'Reel' };
+
+/** Rótulo de um item do cronograma: "Carrossel no Instagram", "Reel no Instagram" ou o rótulo do tipo. */
+export function rotuloItem(item) {
+  if (item.tipo === 'instagram' && ROTULOS_FORMATO[item.formato]) return `${ROTULOS_FORMATO[item.formato]} no Instagram`;
+  return ROTULOS_TIPO[item.tipo];
+}
+
+const fmtNumero = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const fmtPercentual = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** 1234.5 -> "1.235". */
+export const formatarNumero = (v) => fmtNumero.format(Number.isFinite(v) ? v : 0);
+
+/** Fração 0-1 -> "2,5%". */
+export const formatarPercentual = (v) => `${fmtPercentual.format((Number.isFinite(v) ? v : 0) * 100)}%`;
+
 /** Mistura coletas, posts e newsletters em ordem cronológica. */
 export function montarCronograma(previsao = {}) {
   const itens = [];
   for (const tipo of ['coleta', 'instagram', 'newsletter']) {
+    if (tipo === 'instagram' && Array.isArray(previsao.instagramDetalhada)) {
+      for (const { iso, formato } of previsao.instagramDetalhada) itens.push({ iso, tipo, formato });
+      continue;
+    }
     const lista = tipo === 'coleta' ? previsao.coletas : previsao[tipo];
     for (const iso of lista || []) itens.push({ iso, tipo });
   }
