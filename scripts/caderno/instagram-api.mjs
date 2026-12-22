@@ -162,6 +162,33 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       return saida;
     },
 
+    /** Mídias recentes da conta (mais novas primeiro), seguindo paging.next até passar de `desde` ou do `limite`. */
+    async listarMidias({ desde, limite = 50 } = {}) {
+      const id = await resolverUserId();
+      const corte = desde ? new Date(desde).getTime() : -Infinity;
+      const saida = [];
+      let alvo = `${base}/${id}/media`;
+      let params = { fields: 'id,media_type,media_product_type,timestamp,caption,permalink', limit: String(Math.min(limite, 100)) };
+      while (alvo && saida.length < limite) {
+        const r = await chamar('GET', alvo, { params });
+        let passou = false;
+        for (const m of r?.data || []) {
+          if (Date.parse(m.timestamp) < corte) {
+            passou = true;
+            break;
+          }
+          if (saida.length >= limite) break;
+          saida.push({
+            id: m.id, tipo: m.media_type, produto: m.media_product_type, publicadoEm: m.timestamp, legenda: m.caption || '', permalink: m.permalink,
+          });
+        }
+        if (passou) break;
+        alvo = r?.paging?.next || null;
+        params = {};
+      }
+      return saida;
+    },
+
     async statusContainer(containerId) {
       return chamar('GET', `${base}/${containerId}`, { params: { fields: 'status_code,status' } });
     },

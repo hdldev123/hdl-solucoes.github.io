@@ -34,10 +34,21 @@ const post = (slug, h) => ({ slug, categoria: 'Segurança', publicadoEm: hAtras(
 const marca = (mediaId, h) => JSON.stringify({ mediaId, publicadoEm: hAtras(h) });
 const ENV = { INSTAGRAM_ACCESS_TOKEN: 'tok' };
 
-function clienteFalso(fn) {
+function clienteFalso(fn, midias = []) {
   const chamadas = [];
-  return { chamadas, async insights(id, metricas) { chamadas.push({ id, metricas }); return fn(id, metricas, chamadas.length); } };
+  return {
+    chamadas,
+    async insights(id, metricas) { chamadas.push({ id, metricas }); return fn(id, metricas, chamadas.length); },
+    async listarMidias(opcoes) {
+      if (midias instanceof Error) throw midias;
+      this.opcoes = opcoes;
+      return midias;
+    },
+  };
 }
+
+const midia = (id, h, produto = 'REELS') => ({ id, tipo: 'VIDEO', produto, publicadoEm: hAtras(h), legenda: `legenda ${id}`, permalink: `https://ig/${id}` });
+const CHAVE_LISTA = 'caderno:instagram:metricas:autorais';
 
 test('coleta só o que tem ≥48h, mapeia os campos e pula o já coletado', async () => {
   const raiz = await criarRaiz([post('a', 60), post('b', 10), post('c', 70)]);
@@ -117,4 +128,100 @@ test('respeita o limite de chamadas e erro isolado não interrompe', async () =>
 
 test('sem Redis devolve 0', async () => {
   assert.equal(await executarMetricas({ redis: null, env: ENV }), 0);
+});
+
+test('autorais: só REELS fora da automação, ≥48h e ainda não coletados; converte o tempo médio', async () => {
+  const raiz = await criarRaiz([post('a', 60)]);
+  const redis = redisFalso({
+    'caderno:instagram:publicado:a': marca('MA', 60),
+    'caderno:instagram:metricas:carrossel:a': '{}',
+    'caderno:instagram:metricas:reel-autoral:R4': '{}',
+  });
+  const longa = { ...midia('R1', 100), legenda: 'x'.repeat(300) };
+  const ig = clienteFalso((id) => ({ reach: 50, likes: 4, views: 800, total_interactions: 9, ig_reels_avg_watch_time: 4250 }), [
+    longa, midia('MA', 60), midia('R2', 10), midia('FOTO', 90, 'FEED'), midia('R4', 80),
+  ]);
+  await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig });
+  assert.deepEqual(ig.chamadas.map((c) => c.id), ['R1']);
+  assert.ok(ig.chamadas[0].metricas.includes('ig_reels_avg_watch_time'));
+  assert.equal(ig.opcoes.desde.getTime(), AGORA.getTime() - 30 * 24 * 3600 * 1000);
+  const r = JSON.parse(redis.m.get('caderno:instagram:metricas:reel-autoral:R1'));
+  assert.equal(r.formato, 'reel-autoral');
+  assert.equal(r.slug, 'R1');
+  assert.equal(r.categoria, null);
+  assert.equal(r.tempoMedioAssistidoSeg, 4.3);
+  assert.equal(r.legenda.length, 120);
+  assert.equal(r.permalink, 'https://ig/R1');
+  assert.deepEqual(JSON.parse(redis.m.get(CHAVE_LISTA)), ['R1']);
+});
+
+test('autorais: código 100 repete sem views, total_interactions e tempo médio', async () => {
+  const raiz = await criarRaiz([]);
+  const redis = redisFalso();
+  const ig = clienteFalso((id, m, n) => {
+    if (n === 1) throw new ErroInstagram({ status: 400, codigo: 100, mensagem: 'metric inválida' });
+    return { reach: 3 };
+  }, [midia('R1', 100)]);
+  await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig });
+  assert.equal(ig.chamadas.length, 2);
+  assert.deepEqual(ig.chamadas[1].metricas, ['reach', 'likes', 'comments', 'saved', 'shares']);
+  const r = JSON.parse(redis.m.get('caderno:instagram:metricas:reel-autoral:R1'));
+  assert.equal(r.alcance, 3);
+  assert.equal(r.tempoMedioAssistidoSeg, null);
+});
+
+test('autorais: lista de índice com novos na frente, sem duplicar e no máximo 200', async () => {
+  const raiz = await criarRaiz([]);
+  const antigos = Array.from({ length: 200 }, (_, i) => `O${i}`);
+  const redis = redisFalso({ [CHAVE_LISTA]: JSON.stringify(['R2', ...antigos.slice(1)]) });
+  const ig = clienteFalso(() => ({ reach: 1 }), [midia('R1', 100), midia('R2', 110)]);
+  await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig });
+  const lista = JSON.parse(redis.m.get(CHAVE_LISTA));
+  assert.equal(lista.length, 200);
+  assert.deepEqual(lista.slice(0, 2), ['R1', 'R2']);
+  assert.equal(new Set(lista).size, 200);
+});
+
+test('autorais: o limite de chamadas é compartilhado com a coleta da automação', async () => {
+  const raiz = await criarRaiz([post('a', 60)]);
+  const redis = redisFalso({ 'caderno:instagram:publicado:a': marca('MA', 60) });
+  const ig = clienteFalso(() => ({ reach: 1 }), [midia('R1', 100), midia('R2', 100)]);
+  await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig, limite: 2 });
+  assert.deepEqual(ig.chamadas.map((c) => c.id), ['MA', 'R1']);
+  assert.equal(redis.m.has('caderno:instagram:metricas:reel-autoral:R2'), false);
+});
+
+test('autorais: falha na listagem dá um AVISO e erro de permissão interrompe', async () => {
+  const raiz = await criarRaiz([]);
+  const original = console.log;
+  for (const [erro, padrao] of [[new Error('rede'), /listar os Reels/], [new ErroInstagram({ status: 400, codigo: 10, mensagem: 'x' }), /instagram_manage_insights/]]) {
+    const logs = [];
+    console.log = (t) => logs.push(String(t));
+    try {
+      assert.equal(await executarMetricas({ redis: redisFalso(), env: ENV, agora: AGORA, raiz, instagram: clienteFalso(() => ({}), erro) }), 0);
+    } finally {
+      console.log = original;
+    }
+    const avisos = logs.filter((l) => l.startsWith('AVISO'));
+    assert.equal(avisos.length, 1);
+    assert.match(avisos[0], padrao);
+  }
+});
+
+test('autorais: erro em uma mídia dá AVISO e segue para a próxima', async () => {
+  const raiz = await criarRaiz([]);
+  const redis = redisFalso();
+  const ig = clienteFalso((id) => {
+    if (id === 'R1') throw new ErroInstagram({ status: 400, codigo: 1, mensagem: 'falha' });
+    return { reach: 2 };
+  }, [midia('R1', 100), midia('R2', 100)]);
+  const original = console.log;
+  console.log = () => {};
+  try {
+    await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig });
+  } finally {
+    console.log = original;
+  }
+  assert.equal(redis.m.has('caderno:instagram:metricas:reel-autoral:R1'), false);
+  assert.deepEqual(JSON.parse(redis.m.get(CHAVE_LISTA)), ['R2']);
 });
