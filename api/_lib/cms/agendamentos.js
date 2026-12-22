@@ -5,7 +5,7 @@ import {
   PADRAO, LIMITES, chaveInstagramPublicado, lerConfig, proximasColetas, proximasPostagens, proximasPostagensDetalhadas,
   proximasNewsletters, modoAntigo,
 } from '../caderno/agenda.js';
-import { chaveMetricas, resumirMetricas } from '../caderno/metricas.js';
+import { CHAVE_AUTORAIS, chaveMetricas, resumirMetricas } from '../caderno/metricas.js';
 import { lerJson } from './registro.js';
 
 const TIMEOUT_MS = 8000;
@@ -63,13 +63,22 @@ async function lerMarcas(redis, slugs) {
   });
 }
 
+async function lerAutorais(redis) {
+  const bruto = objeto(await redis.get(CHAVE_AUTORAIS));
+  const ids = Array.isArray(bruto) ? bruto.filter((id) => typeof id === 'string' || typeof id === 'number').map(String) : [];
+  if (!ids.length) return [];
+  const valores = await lerChaves(redis, ids.map((id) => chaveMetricas('reel-autoral', id)));
+  return valores.map(objeto).filter((m) => m && typeof m === 'object');
+}
+
 async function lerDesempenho(redis, posts, agoraMs) {
   const slugs = posts.filter((p) => agoraMs - Date.parse(p.publicadoEm) <= JANELA_DESEMPENHO_MS).map((p) => p.slug);
-  if (!slugs.length) return resumirMetricas([]);
+  if (!slugs.length) return resumirMetricas(await lerAutorais(redis));
   const valores = await lerChaves(redis, [
     ...slugs.map((s) => chaveMetricas('carrossel', s)), ...slugs.map((s) => chaveMetricas('reel', s)),
   ]);
   const lista = valores.map(objeto).filter((m) => m && typeof m === 'object');
+  lista.push(...await lerAutorais(redis));
   return resumirMetricas(lista);
 }
 
