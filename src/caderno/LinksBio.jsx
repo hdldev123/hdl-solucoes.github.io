@@ -23,7 +23,7 @@ function NoticiaLink({ post }) {
           height="135"
           loading="lazy"
           decoding="async"
-          alt={post.titulo}
+          alt=""
         />
         <span className="lb-texto">
           <span className="lb-titulo">{post.titulo}</span>
@@ -87,9 +87,11 @@ export default function LinksBio() {
         </header>
 
         {estado === 'carregando' ? (
-          <ul className="lb-lista" role="status" aria-label="Carregando notícias">
-            {[0, 1, 2, 3].map((i) => <li key={i} className="lb-esqueleto" />)}
-          </ul>
+          <div role="status" aria-label="Carregando notícias">
+            <ul className="lb-lista">
+              {[0, 1, 2, 3].map((i) => <li key={i} className="lb-esqueleto" />)}
+            </ul>
+          </div>
         ) : null}
 
         {estado === 'erro' ? (

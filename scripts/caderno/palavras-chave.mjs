@@ -27,15 +27,29 @@ export const ENTIDADES = {
 const SEM_ACENTO = /[̀-ͯ]/g;
 const normalizar = (texto) => String(texto ?? '').normalize('NFD').replace(SEM_ACENTO, '').toLowerCase();
 const palavrasDe = (texto) => normalizar(texto).split(/[^a-z0-9]+/).filter(Boolean);
+const SEGUINTES_DA_EMPRESA_META = new Set([
+  'lanca', 'lancou', 'anuncia', 'anunciou', 'apresenta', 'compra', 'testa', 'remove', 'libera', 'processa',
+  'investe', 'adiciona', 'atualiza', 'revela', 'encerra', 'confirma', 'aposta', 'enfrenta', 'cria', 'demite',
+  'quer', 'ai', 'platforms', 'quest', 'ray', 'superintelligence',
+]);
 
-/** Canônica da primeira entidade (palavra inteira) encontrada no texto; "meta" só conta capitalizada. */
+const tokensDe = (texto) => (String(texto ?? '').match(/[\p{L}\p{N}]+/gu) || [])
+  .map((original) => ({ original, norma: normalizar(original).replace(/[^a-z0-9]/g, '') }))
+  .filter((t) => t.norma);
+
+function metaEhEmpresa(tokens, i) {
+  if (!/^\p{Lu}/u.test(tokens[i].original)) return false;
+  if (i > 0) return true;
+  return SEGUINTES_DA_EMPRESA_META.has(tokens[1]?.norma);
+}
+
+/** Canônica da primeira entidade (palavra inteira) encontrada no texto; "meta" só conta como empresa em contexto. */
 export function entidadeNoTexto(texto) {
-  const original = String(texto ?? '').split(/[^\p{L}\p{N}]+/u);
-  const palavras = palavrasDe(texto);
-  for (let i = 0; i < palavras.length; i++) {
-    const chave = palavras[i];
+  const tokens = tokensDe(texto);
+  for (let i = 0; i < tokens.length; i++) {
+    const chave = tokens[i].norma;
     if (!Object.hasOwn(ENTIDADES, chave)) continue;
-    if (chave === 'meta' && original.length === palavras.length && !/^[A-Z]/.test(original[i])) continue;
+    if (chave === 'meta' && !metaEhEmpresa(tokens, i)) continue;
     return ENTIDADES[chave];
   }
   return '';
@@ -52,6 +66,6 @@ export function palavraChavePrincipal(post) {
 }
 
 export function termosParaPrompt() {
-  const linhas = Object.entries(TERMOS_POR_EDITORIA).map(([editoria, termos]) => `${editoria}: ${termos.slice(0, 4).join(', ')}`);
+  const linhas = Object.entries(TERMOS_POR_EDITORIA).filter(([editoria]) => editoria !== 'games').map(([editoria, termos]) => `${editoria}: ${termos.slice(0, 4).join(', ')}`);
   return `Termos que os leitores pesquisam, por editoria (use quando couberem de forma natural):\n${linhas.join('\n')}`;
 }

@@ -5,7 +5,7 @@ import { linkComUtm, capaInstagram, maisRecentes, filtrarNoticias } from './link
 test('linkComUtm monta o link da matéria com UTM do Instagram', () => {
   assert.equal(
     linkComUtm('novo-modelo-20261125'),
-    '/caderno/novo-modelo-20261125?utm_source=instagram&utm_medium=bio&utm_campaign=caderno',
+    '/caderno/novo-modelo-20261125/?utm_source=instagram&utm_medium=bio&utm_campaign=caderno',
   );
 });
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ENTIDADES, TERMOS_POR_EDITORIA, palavraChavePrincipal, termosParaPrompt } from './palavras-chave.mjs';
+import { ENTIDADES, TERMOS_POR_EDITORIA, entidadeNoTexto, palavraChavePrincipal, termosParaPrompt } from './palavras-chave.mjs';
 
 test('há termos para as 8 editorias e games', () => {
   for (const e of ['ia', 'seguranca', 'desenvolvimento', 'nuvem', 'hardware', 'mobile', 'negocios', 'ciencia', 'games']) {
@@ -30,4 +30,22 @@ test('termosParaPrompt é compacto e lista as editorias', () => {
   const t = termosParaPrompt();
   assert.match(t, /ia: inteligência artificial, IA, ChatGPT/);
   assert.ok(t.length <= 900);
+});
+
+test('"meta" minúscula ou entre pontuação não vira a empresa Meta', () => {
+  assert.equal(palavraChavePrincipal({ titulo: 'Governo define meta para IA.' }), 'tecnologia');
+  assert.equal(palavraChavePrincipal({ titulo: '"Bater a meta" vira lema' }), 'tecnologia');
+  assert.equal(entidadeNoTexto('"Bater a meta" vira lema'), '');
+  assert.equal(entidadeNoTexto('Governo define meta para IA.'), '');
+});
+
+test('"Meta" no início só conta com verbo de empresa em seguida', () => {
+  assert.equal(entidadeNoTexto('Meta lança novo modelo de IA'), 'Meta');
+  assert.equal(entidadeNoTexto('Meta de 2027 da Apple é ambiciosa'), 'Apple');
+  assert.equal(entidadeNoTexto('Executivos da Meta depõem no Senado.'), 'Meta');
+});
+
+test('termosParaPrompt não inclui editorias fora do pipeline de matérias', () => {
+  assert.doesNotMatch(termosParaPrompt(), /games:/);
+  assert.ok(TERMOS_POR_EDITORIA.games);
 });

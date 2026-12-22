@@ -5,7 +5,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/hdlsolucoes/';
 export const URL_TODAS_BIO = '/caderno/?utm_source=instagram&utm_medium=bio';
 
 export function linkComUtm(slug) {
-  return `/caderno/${slug}?utm_source=instagram&utm_medium=bio&utm_campaign=caderno`;
+  return `/caderno/${slug}/?utm_source=instagram&utm_medium=bio&utm_campaign=caderno`;
 }
 
 export function capaInstagram(slug) {

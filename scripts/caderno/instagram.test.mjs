@@ -1125,3 +1125,8 @@ test('montarHashtags: entidades saem com a grafia canônica e vêm do título qu
   );
   assert.ok(montarHashtags({ slug: 'a', categoria: 'ciencia', titulo: 'SpaceX testa Starship', tags: ['foguetes'] }).includes('#SpaceX'));
 });
+
+test('montarHashtags não trata "meta" comum como a empresa Meta', () => {
+  const tags = montarHashtags({ categoria: 'negocios', titulo: 'Startups batem meta de receita?', tags: ['receita', 'mercado'] });
+  assert.ok(!tags.includes('#Meta'));
+});
