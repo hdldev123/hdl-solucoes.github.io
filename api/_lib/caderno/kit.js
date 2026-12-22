@@ -17,6 +17,7 @@ const TTL_KIT_S = 7 * 24 * 3600;
 const LIMITE_LEGENDA = 2200;
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 const ORCAMENTO_MS = 45_000;
+const RESERVA_RETRY_MS = 8_000;
 const ESPERA_RETRY_MS = 3_000;
 const MODELO_RE = /^[a-z0-9][a-z0-9.\-]{2,60}$/;
 
@@ -164,7 +165,7 @@ function montarPrompt(assunto, { post, textos, nonce, erros }) {
   }
   (textos || []).forEach((t, i) => {
     const corpo = typeof t === 'string' ? t : t?.texto;
-    if (corpo) linhas.push('', `<${tag} indice="${i}">`, neutralizar(corpo).slice(0, 6000), `</${tag}>`);
+    if (corpo) linhas.push('', `<${tag} indice="${i}">`, neutralizar(corpo).slice(0, 3000), `</${tag}>`);
   });
   if (erros?.length) {
     linhas.push('', 'Atenção: a versão anterior foi reprovada na validação pelos motivos abaixo. Refaça o kit inteiro corrigindo todos:', ...erros.map((e) => `- ${neutralizar(e).slice(0, 300)}`));
@@ -235,19 +236,20 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
 const encurtar = (t, max) => (t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…` : t);
 
 /** Gera o kit de produção do Reel para um assunto do radar. */
-export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS } = {}) {
+export async function gerarKit(assunto, { post = null, textos = [], env = process.env, fetchFn = globalThis.fetch, agora = new Date(), espera = ESPERA_RETRY_MS, orcamentoMs = ORCAMENTO_MS } = {}) {
   const chave = env.GEMINI_API_KEY;
   if (!chave) throw new ErroKit('A chave da IA (GEMINI_API_KEY) não está configurada.', 500);
   const modelo = env.CADERNO_MODELO || 'gemini-3.8-flash';
   const reserva = env.CADERNO_MODELO_RESERVA || 'gemini-3.5-flash-lite';
   if (!MODELO_RE.test(modelo) || !MODELO_RE.test(reserva)) throw new ErroKit('Nome de modelo da IA inválido na configuração.', 500);
 
-  const prazo = Date.now() + ORCAMENTO_MS;
+  const prazo = Date.now() + orcamentoMs;
   const nonce = randomBytes(8).toString('hex');
   let erros = [];
   let validado = null;
   let modeloUsado = modelo;
   for (let tentativa = 0; tentativa < 2 && !validado; tentativa++) {
+    if (tentativa > 0 && prazo - Date.now() < RESERVA_RETRY_MS) break;
     const corpo = {
       systemInstruction: { parts: [{ text: SISTEMA_KIT }] },
       contents: [{ role: 'user', parts: [{ text: montarPrompt(assunto, { post, textos, nonce, erros }) }] }],

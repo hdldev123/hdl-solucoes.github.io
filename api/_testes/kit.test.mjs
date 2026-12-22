@@ -151,6 +151,23 @@ test('gerarKit falha com ErroKit se a segunda resposta também for inválida', a
   await assert.rejects(gerarKit(assunto(), { env, fetchFn: async () => resposta(ruim) }), (e) => e instanceof ErroKit && /inválido/.test(e.mensagem));
 });
 
+test('gerarKit corta cada fonte em 3000 caracteres no prompt', async () => {
+  const corpos = [];
+  const fetchFn = async (_u, init) => { corpos.push(init.body); return resposta(dadosValidos()); };
+  await gerarKit(assunto(), { env, fetchFn, textos: ['y'.repeat(5000)] });
+  assert.ok(corpos[0].includes('y'.repeat(3000)));
+  assert.ok(!corpos[0].includes('y'.repeat(3001)));
+});
+
+test('gerarKit sem tempo para a nova tentativa falha com os erros de validação, não com timeout', async () => {
+  const ruim = dadosValidos();
+  ruim.ganchos = ['só um'];
+  let chamadas = 0;
+  const fetchFn = async () => { chamadas++; return resposta(ruim); };
+  await assert.rejects(gerarKit(assunto(), { env, fetchFn, orcamentoMs: 5000 }), (e) => e instanceof ErroKit && /kit inválido/.test(e.mensagem) && /3 ganchos/.test(e.mensagem) && !/timeout/.test(e.mensagem));
+  assert.equal(chamadas, 1);
+});
+
 test('gerarKit usa o modelo reserva quando o principal responde 429', async () => {
   const urls = [];
   const fetchFn = async (url) => {

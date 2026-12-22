@@ -52,7 +52,7 @@ export async function gerarPrevia({ saida, env = process.env, agora = new Date()
       try {
         gerarKit ||= (await import('../../api/_lib/caderno/kit.js')).gerarKit;
         const textos = await extrairTextosDoAssunto(assunto, { max: 3, extrair: deps.extrair });
-        kit = await gerarKit(assunto, { post: null, textos, env, fetchFn, agora });
+        kit = await gerarKit(assunto, { post: null, textos, env, fetchFn, agora, orcamentoMs: 150_000 });
       } catch (e) {
         erro = e?.mensagem || e?.message || String(e);
       }
