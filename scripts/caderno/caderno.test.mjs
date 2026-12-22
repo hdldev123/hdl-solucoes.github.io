@@ -343,6 +343,12 @@ test('redigir: sucesso envia o corpo certo, ignora thought e grava modelVersion'
   for (const k of ['temperature', 'topP', 'topK', 'thinkingConfig']) assert.ok(!(k in c.corpo.generationConfig), k);
 });
 
+test('SISTEMA traz os termos de busca por editoria', () => {
+  assert.match(SISTEMA, /ChatGPT/);
+  assert.match(SISTEMA, /seguranca: golpe/);
+  assert.match(SISTEMA, /grafia usual/);
+});
+
 test('redigir: prompt exige acentuação e reforco acrescenta o aviso', async () => {
   assert.match(SISTEMA, /TODOS os acentos/);
   assert.match(SISTEMA, /"após", "pressão", "política", "liderança"/);

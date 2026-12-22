@@ -127,7 +127,7 @@ test('hashtags: editoria conhecida, tags genéricas ignoradas e nicho da lista d
   const p = post('a', 1, { categoria: 'ia', tags: ['inteligencia artificial', 'IA', 'openai', 'agentes autonomos', 'seguranca', 'google'] });
   const tags = montarHashtags(p);
   assert.equal(tags.length, 5);
-  assert.deepEqual(tags.slice(0, 4), ['#CadernoHDL', '#InteligenciaArtificial', '#openai', '#agentesautonomos']);
+  assert.deepEqual(tags.slice(0, 4), ['#CadernoHDL', '#InteligenciaArtificial', '#OpenAI', '#agentesautonomos']);
   assert.ok(['#TecnologiaBrasil', '#FuturoDoTrabalho', '#IA'].includes(tags[4]));
 });
 
@@ -680,12 +680,13 @@ test('cliente da API: criarItemCarrossel envia alt_text (até 1000 caracteres) e
 });
 
 test('textoAlternativo: capa, pontos, cta e slide ausente', () => {
-  const p = { titulo: 'Título do post' };
+  const p = { titulo: 'Título do post', categoria: 'ia' };
   assert.equal(
     textoAlternativo({ tipo: 'capa', rotulo: 'Inteligência Artificial', titulo: 'Título  do\npost', subtitulo: 'Sub' }, p),
-    'Caderno HDL, Inteligência Artificial: Título do post. Sub',
+    'Notícia de tecnologia sobre inteligência artificial no Caderno HDL, Inteligência Artificial: Título do post. Sub',
   );
-  assert.equal(textoAlternativo({ tipo: 'capa', rotulo: '', titulo: 'T', subtitulo: '' }, p), 'Caderno HDL, T.');
+  assert.equal(textoAlternativo({ tipo: 'capa', rotulo: '', titulo: 'T', subtitulo: '' }, p), 'Notícia de tecnologia sobre inteligência artificial no Caderno HDL, T.');
+  assert.match(textoAlternativo({ tipo: 'capa', titulo: 'T' }, { titulo: 'SpaceX testa Starship' }), /^Notícia de tecnologia sobre SpaceX no Caderno HDL/);
   assert.equal(textoAlternativo({ tipo: 'pontos', titulo: 'Pontos-chave', pontos: ['um', 'dois'] }, p), 'Pontos-chave: um; dois');
   assert.equal(textoAlternativo({ tipo: 'cta', titulo: 'A notícia está no', destaque: 'link da bio.', newsletter: 'Assine.' }, p), 'A notícia está no link da bio. Assine.');
   assert.equal(textoAlternativo(undefined, p), 'Título do post');
@@ -702,7 +703,7 @@ test('fluxo: itens do carrossel recebem texto alternativo dos slides', async () 
   ];
   await executarInstagram(base({ raiz, redis: redisFalso(), instagram: ig.fabrica, env: envAtivo, renderizar: { ...renderizar, descreverSlides } }));
   const alts = ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]);
-  assert.deepEqual(alts, ['Caderno HDL, IA: T.', 'Em resumo: p', 'A B C']);
+  assert.deepEqual(alts, ['Notícia de tecnologia sobre Google no Caderno HDL, IA: T.', 'Em resumo: p', 'A B C']);
 });
 
 test('fluxo: sem descreverSlides no renderizador, o texto alternativo é o título', async () => {
@@ -1115,4 +1116,12 @@ test('coleta (modo novo): espera o deploy da arte do story mais novo antes de pu
   assert.equal(esperas >= 3, true);
   assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 2);
   assert.ok(redis.m.has('caderno:instagram:story:b'));
+});
+
+test('montarHashtags: entidades saem com a grafia canônica e vêm do título quando as tags não têm', () => {
+  assert.deepEqual(
+    montarHashtags({ slug: 'a', categoria: 'ia', titulo: 'x', tags: ['chatgpt', 'iphone'] }).slice(2, 4),
+    ['#ChatGPT', '#iPhone'],
+  );
+  assert.ok(montarHashtags({ slug: 'a', categoria: 'ciencia', titulo: 'SpaceX testa Starship', tags: ['foguetes'] }).includes('#SpaceX'));
 });
