@@ -20,6 +20,9 @@ const TIMEOUT_MS = 15000;
 // com mais de 2h de atraso já foi substituída pela seguinte e é descartada.
 export const ATRASO_MAX_MS = 2 * 3600 * 1000;
 
+// O Instagram usa horários fixos: uma entrega com mais de 50 min de atraso cairia no horário errado.
+export const ATRASO_MAX_INSTAGRAM_MS = 50 * 60 * 1000;
+
 // Nome do schedule no vercel.json → workflow a disparar.
 export const AGENDAMENTOS = {
   'caderno-coleta': { workflow: 'caderno-hdl.yml', inputs: { agendado: 'true' } },
@@ -76,12 +79,18 @@ export async function executarAgendamento(metadata, {
   }
   let inputs;
   if (metadata.name === 'caderno-instagram') {
+    if (Number.isFinite(atraso) && atraso > ATRASO_MAX_INSTAGRAM_MS) {
+      const motivo = `entrega com ${Math.round(atraso / 60000)} min de atraso (limite do Instagram: ${ATRASO_MAX_INSTAGRAM_MS / 60000} min)`;
+      console.warn(`[agendador] ${metadata.name} (${metadata.executionId}) descartado: ${motivo}.`);
+      return { disparado: false, motivo };
+    }
     const config = await lerConfig(redis === undefined ? obterRedis(env) : redis);
-    const formato = formatoDoHorario(config, agora);
+    const quando = Number.isFinite(Date.parse(metadata.scheduledAt)) ? new Date(metadata.scheduledAt) : agora;
+    const formato = formatoDoHorario(config, quando);
     let motivo = '';
     if (!config.instagram.ativo) motivo = 'postagem no Instagram desativada no CMS (Agendamentos)';
     else if (modoAntigo(config)) motivo = 'sem horários fixos (modo antigo: o Instagram sai depois de cada coleta)';
-    else if (!formato) motivo = `nenhum horário fixo às ${horaBrt(agora)}h de Brasília`;
+    else if (!formato) motivo = `nenhum horário fixo às ${horaBrt(quando)}h de Brasília`;
     if (motivo) {
       console.log(`[agendador] ${metadata.name} (${metadata.executionId}) não disparado: ${motivo}.`);
       return { disparado: false, motivo };
