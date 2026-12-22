@@ -686,6 +686,24 @@ test('fluxo: sem descreverSlides no renderizador, o texto alternativo é o títu
   assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]), ['Título a', 'Título a', 'Título a']);
 });
 
+test('cliente da API: config_issue do media_publish vira aviso sem mudar o retorno', async () => {
+  const resposta = (corpo) => async () => ({ ok: true, status: 200, json: async () => corpo });
+  const avisos = [];
+  const ig = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm1', config_issue: 'CAPTION_NOT_ATTACHED' }), aoAviso: async (t) => { avisos.push(t); } });
+  assert.equal(await ig.publicar('c1'), 'm1');
+  assert.equal(avisos.length, 1);
+  assert.match(avisos[0], /CAPTION_NOT_ATTACHED/);
+  assert.match(avisos[0], /sem legenda/);
+
+  const quebrado = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm1', config_issue: 'USER_TAGGING_FAILURE' }), aoAviso: async () => { throw new Error('boom'); } });
+  assert.equal(await quebrado.publicar('c1'), 'm1');
+
+  const semAviso = [];
+  const limpo = criarInstagram({ token: 'T', userId: '9', fetchFn: resposta({ id: 'm2' }), aoAviso: async (t) => { semAviso.push(t); } });
+  assert.equal(await limpo.publicar('c1'), 'm2');
+  assert.equal(semAviso.length, 0);
+});
+
 test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e sem marca pendente', async () => {
   const agenda = JSON.stringify({
     coleta: { ativa: true, horaInicio: 0, horaFim: 23, intervaloHoras: 3.5, maxPorRodada: 1 },

@@ -259,7 +259,7 @@ async function abrirSessao({ instagram, redis, env, agora, fetchFn }) {
     ? instagram
     : instagram
       ? () => instagram
-      : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, modo: unificado ? 'unificado' : 'instagram', fetchFn });
+      : (token) => criarInstagram({ token, userId: env.INSTAGRAM_USER_ID || undefined, versao: env.INSTAGRAM_API_VERSION || undefined, modo: unificado ? 'unificado' : 'instagram', fetchFn, aoAviso: (texto) => aviso(texto, env) });
 
   const escolha = unificado
     // Login unificado: token de usuário do sistema (não expira); o Redis não guarda token.
