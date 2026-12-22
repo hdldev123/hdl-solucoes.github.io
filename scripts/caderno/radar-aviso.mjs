@@ -52,7 +52,8 @@ export async function extrairTextosDoAssunto(assunto, { max = 3, extrair } = {})
 }
 
 /** E-mail do aviso (puro): { assunto, html, texto }. */
-export function montarEmailAviso(assunto, kit, { site = '', agora = new Date() } = {}) {
+export function montarEmailAviso(assunto, kit, { site = '', agora = new Date(), traducao = null } = {}) {
+  const tituloPt = traducao?.titulo || '';
   const base = String(site || '').replace(/\/+$/, '');
   const rotulo = NIVEIS[assunto.nivel] || assunto.nivel;
   const quando = haQuanto(assunto.primeiroVisto, agora);
@@ -80,7 +81,9 @@ export function montarEmailAviso(assunto, kit, { site = '', agora = new Date() }
 
   const html = `<!doctype html><html lang="pt-BR"><body style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#111">
 <p><strong>${esc(rotulo)}</strong> · placar ${esc(assunto.placar)} · ${esc(assunto.nVeiculos)} veículos · apareceu ${esc(quando)}</p>
-<h1>${esc(assunto.titulo)}</h1>
+<h1>${esc(tituloPt || assunto.titulo)}</h1>
+${tituloPt ? `<p style="color:#666;font-size:13px">Manchete original: ${esc(assunto.titulo)}</p>` : ''}
+${tituloPt && traducao.resumo ? `<p>${esc(traducao.resumo)}</p>` : ''}
 <h3>Fontes</h3><ul>${fontes}</ul>
 ${linkPost ? `<p>Matéria no Caderno: <a href="${urlSegura(linkPost)}">${esc(linkPost)}</a></p>` : ''}
 ${blocoKit}
@@ -89,7 +92,8 @@ ${blocoKit}
 
   const linhas = [
     `${rotulo} · placar ${assunto.placar} · ${assunto.nVeiculos} veículos · apareceu ${quando}`,
-    assunto.titulo,
+    tituloPt || assunto.titulo,
+    ...(tituloPt ? [`Manchete original: ${assunto.titulo}`, ...(traducao.resumo ? ['', traducao.resumo] : [])] : []),
     '',
     'Fontes:',
     ...veic.map((v) => `- ${v.nome}: ${v.url}`),
@@ -101,7 +105,7 @@ ${blocoKit}
     linhas.push('', 'Imagem oficial:', ...(kit.imagemOficial || []).map((i) => `- ${i.onde}: ${i.dica}`), '', `Direitos: ${kit.direitos}`, '', 'Legenda:', kit.legenda);
   }
   linhas.push('', `Radar no CMS: ${linkRadar}`);
-  return { assunto: `Assunto quente: ${assunto.titulo}`, html, texto: linhas.join('\n') };
+  return { assunto: `Assunto quente: ${tituloPt || assunto.titulo}`, html, texto: linhas.join('\n') };
 }
 
 async function lerPost(slug) {
@@ -126,6 +130,28 @@ async function obterKit(assunto, ctx) {
     console.warn(`AVISO: kit gerado mas não salvo: ${e?.message || e}`);
   }
   return kit;
+}
+
+const temVeiculoPt = (assunto) => (assunto.veiculos || []).some((v) => String(v?.idioma || '').toLowerCase().startsWith('pt'));
+
+/** Tradução do assunto só em inglês: cache ou IA; qualquer falha mantém o original (null). */
+async function obterTraducao(assunto, ctx) {
+  if (temVeiculoPt(assunto)) return null;
+  const { redis, traduzirAssunto, lerTraducao, salvarTraducao, env, fetchFn } = ctx;
+  try {
+    const existente = await lerTraducao(redis, assunto.chave);
+    if (existente) return existente;
+    const t = await traduzirAssunto(assunto, { env, fetchFn });
+    try {
+      await salvarTraducao(redis, assunto.chave, t);
+    } catch (e) {
+      console.warn(`AVISO: tradução gerada mas não salva: ${e?.message || e}`);
+    }
+    return t;
+  } catch (e) {
+    console.warn(`AVISO: tradução não gerada para "${assunto.titulo}": ${e?.mensagem || e?.message || e}`);
+    return null;
+  }
 }
 
 async function enviarEmail(email, destinatarios, { env, fetchFn }) {
@@ -153,7 +179,7 @@ async function padraoPodeAvisar() {
 }
 
 /** Avisa por e-mail cada assunto quente ainda não avisado. Nunca lança; devolve { enviados, motivo }. */
-export async function avisarAssuntosQuentes({ redis, radar, config, env = process.env, agora = new Date(), fetchFn = globalThis.fetch, gerarKit, salvarKit, lerKit, extrairTextos, podeAvisarRadar, agoraMs = () => Date.now() } = {}) {
+export async function avisarAssuntosQuentes({ redis, radar, config, env = process.env, agora = new Date(), fetchFn = globalThis.fetch, gerarKit, salvarKit, lerKit, extrairTextos, traduzirAssunto, lerTraducao, salvarTraducao, podeAvisarRadar, agoraMs = () => Date.now() } = {}) {
   const inicioMs = agoraMs();
   try {
     const cfg = configDoRadar(config);
@@ -185,10 +211,16 @@ export async function avisarAssuntosQuentes({ redis, radar, config, env = proces
       salvarKit ||= kitMod.salvarKit;
       lerKit ||= kitMod.lerKit;
     }
+    if (!traduzirAssunto || !lerTraducao || !salvarTraducao) {
+      const trad = await import('../../api/_lib/caderno/traducao.js');
+      traduzirAssunto ||= trad.traduzirAssunto;
+      lerTraducao ||= trad.lerTraducao;
+      salvarTraducao ||= trad.salvarTraducao;
+    }
     extrairTextos ||= (a) => extrairTextosDoAssunto(a);
     const site = urlSite(env);
     const chaveContador = `caderno:radar:avisos:${new Date(agora.getTime() - BRT_MS).toISOString().slice(0, 10)}`;
-    const ctx = { redis, gerarKit, salvarKit, lerKit, extrairTextos, env, fetchFn, agora };
+    const ctx = { redis, gerarKit, salvarKit, lerKit, extrairTextos, traduzirAssunto, lerTraducao, salvarTraducao, env, fetchFn, agora };
 
     let enviados = 0;
     let parou = '';
@@ -222,7 +254,8 @@ export async function avisarAssuntosQuentes({ redis, radar, config, env = proces
         } catch (e) {
           console.warn(`AVISO: kit não gerado para "${assunto.titulo}": ${e?.mensagem || e?.message || e}`);
         }
-        await enviarEmail(montarEmailAviso(assunto, kit, { site, agora }), destinatarios, { env, fetchFn });
+        const traducao = await obterTraducao(assunto, ctx);
+        await enviarEmail(montarEmailAviso(assunto, kit, { site, agora, traducao }), destinatarios, { env, fetchFn });
         enviados++;
         await redis.incr(chaveContador);
         await redis.expire(chaveContador, TTL_CONTADOR);

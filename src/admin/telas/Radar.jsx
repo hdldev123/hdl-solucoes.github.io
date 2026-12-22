@@ -224,7 +224,8 @@ export default function Radar() {
                       <tr key={a.chave}>
                         <td>{i + 1}</td>
                         <th scope="row">
-                          {a.titulo}
+                          {a.tituloPt || a.titulo}
+                          {a.tituloPt && <div className="adm-ajuda">Manchete original: {a.titulo}</div>}
                           {a.slug && <div><a href={`/caderno/${a.slug}`} target="_blank" rel="noopener noreferrer">Virou notícia<span className="adm-sr"> (abre em nova aba)</span></a></div>}
                         </th>
                         <td><Selo tipo={nivel.tipo}>{a.nivel === 'quente' && <Flame size={12} aria-hidden="true" />} {nivel.rotulo}</Selo></td>
