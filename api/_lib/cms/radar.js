@@ -51,6 +51,20 @@ async function buscarPost(slug, { env, fetch: fetchFn }) {
   }
 }
 
+export async function procRadarKitGet({ redis, query, caderno: deps }) {
+  const chave = typeof query?.chave === 'string' ? query.chave.slice(0, 200) : '';
+  if (!chave) return { status: 422, corpo: { erro: 'Informe o assunto do radar.' } };
+  const caderno = await dependencias(deps);
+  let kit = null;
+  try {
+    kit = await caderno.lerKit(redis, chave);
+  } catch (e) {
+    console.error('[cms] radar-kit:', e?.message);
+  }
+  if (!kit) return { status: 404, corpo: { erro: 'Ainda não há kit de Reel para esse assunto.' } };
+  return { status: 200, corpo: { kit } };
+}
+
 const statusDoErro = (e) => (e?.status >= 500 && e.status < 600 ? e.status : 502);
 
 export async function procRadarKit(ctx) {
@@ -76,7 +90,7 @@ export async function procRadarKit(ctx) {
   const post = await buscarPost(assunto.slug, ctx);
   let kit;
   try {
-    kit = await caderno.gerarKit(assunto, { post, env });
+    kit = await caderno.gerarKit(assunto, { post, env, orcamentoMs: 50_000 });
   } catch (e) {
     if (e?.mensagem) return { status: statusDoErro(e), corpo: { erro: e.mensagem } };
     throw e;

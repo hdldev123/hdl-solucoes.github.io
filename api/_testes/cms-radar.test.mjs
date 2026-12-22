@@ -157,3 +157,27 @@ test('POST radar-kit: limita a 10 gerações por hora por pessoa', async () => {
   for (let i = 0; i < 10; i += 1) assert.equal((await amb.chamar(postKit({ chave: 'a', regerar: true }))).statusCode, 200);
   assert.equal((await amb.chamar(postKit({ chave: 'a', regerar: true }))).statusCode, 429);
 });
+
+const getKit = (chave) => reqFalso({ method: 'GET', url: `/api/cms/radar-kit?chave=${chave}` });
+
+test('GET radar-kit: redator lê o kit existente sem gerar', async () => {
+  const amb = await ambiente({ papel: 'redator', caderno: criarCaderno({ kits: { a: { chave: 'a', formato: 'testei' } } }) });
+  const r = await amb.chamar(getKit('a'));
+  assert.equal(r.statusCode, 200);
+  assert.equal(r.corpo.kit.formato, 'testei');
+  assert.equal(amb.caderno.gerados.length, 0);
+});
+
+test('GET radar-kit: sem kit devolve 404 em português e não gera', async () => {
+  const amb = await ambiente({ papel: 'redator' });
+  const r = await amb.chamar(getKit('b'));
+  assert.equal(r.statusCode, 404);
+  assert.match(r.corpo.erro, /kit/);
+  assert.equal(amb.caderno.gerados.length, 0);
+});
+
+test('POST radar-kit passa orcamentoMs de 50 s ao gerar', async () => {
+  const amb = await ambiente();
+  await amb.chamar(postKit({ chave: 'a' }));
+  assert.equal(amb.caderno.gerados[0].opcoes.orcamentoMs, 50_000);
+});

@@ -24,7 +24,7 @@ import {
 import { lerJson } from './registro.js';
 import { salvarConfig } from '../caderno/agenda.js';
 import { montarPainelAgenda } from './agendamentos.js';
-import { procRadarGet, procRadarKit } from './radar.js';
+import { procRadarGet, procRadarKit, procRadarKitGet } from './radar.js';
 
 const LIMITE_JSON = 256 * 1024;
 const REGRAS_ENTRAR = [{ janela: 900, max: 10 }];
@@ -347,7 +347,10 @@ export const ROTAS = {
     { metodo: 'POST', permissao: 'agenda.editar', processar: procAgendaPost },
   ],
   radar: { metodo: 'GET', permissao: 'logado', processar: procRadarGet },
-  'radar-kit': { metodo: 'POST', permissao: 'agenda.editar', processar: procRadarKit },
+  'radar-kit': [
+    { metodo: 'GET', permissao: 'logado', processar: procRadarKitGet },
+    { metodo: 'POST', permissao: 'agenda.editar', processar: procRadarKit },
+  ],
 };
 
 const dos = (v) => (Array.isArray(v) ? v : [v]);

@@ -137,6 +137,7 @@ export default function Radar() {
   const [kits, setKits] = useState({});
   const [aberto, setAberto] = useState(null);
   const [gerando, setGerando] = useState(null);
+  const [gerandoModo, setGerandoModo] = useState('gerar');
   const [erroKit, setErroKit] = useState({ chave: '', texto: '' });
 
   const carregar = useCallback(() => {
@@ -157,9 +158,12 @@ export default function Radar() {
       setAberto((a) => (a === chave ? null : chave));
       return;
     }
+    const soLer = !regerar && !podeGerar;
+    const lerExistente = !regerar && Boolean(assunto.kitDisponivel);
+    setGerandoModo(soLer || lerExistente ? 'ler' : 'gerar');
     setGerando(chave);
     setErroKit({ chave: '', texto: '' });
-    const r = await enviar('radar-kit', { chave, regerar });
+    const r = soLer || lerExistente ? await ler('radar-kit', { chave }) : await enviar('radar-kit', { chave, regerar });
     setGerando(null);
     if (!r.ok) {
       setErroKit({ chave, texto: mensagemDe(r, 'Não foi possível gerar o kit.') });
@@ -240,7 +244,7 @@ export default function Radar() {
                               <Sparkles size={16} aria-hidden="true" /> {disponivel ? 'Ver kit' : 'Gerar kit de Reel'}
                             </Botao>
                           ) : <span className="adm-mudo">Sem kit</span>}
-                          {gerando === a.chave && <p className="adm-ajuda" role="status">Gerando o kit (até 30 s)…</p>}
+                          {gerando === a.chave && <p className="adm-ajuda" role="status">{gerandoModo === 'ler' ? 'Carregando o kit…' : 'Gerando o kit (pode levar até 1 minuto)…'}</p>}
                           {erroKit.chave === a.chave && <p className="adm-campo-erro" role="alert">{erroKit.texto}</p>}
                         </td>
                       </tr>,
