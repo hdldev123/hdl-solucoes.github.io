@@ -7,7 +7,7 @@ import { useSessao } from '../Contexto.jsx';
 import { formatarData } from '../logica.js';
 import {
   ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_FORMATO, ROTULOS_FORMATO_DESEMPENHO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
-  formatarNumero, formatarPercentual, formatarSegundos, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
+  formatarNumero, formatarPercentual, formatarSegundos, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, resumoDiaInstagram, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
 } from '../agendaLogica.js';
 import {
   Botao, Carregando, Mensagem, Pagina, Selo,
@@ -47,10 +47,10 @@ function SelectHora({ id, valor, onChange, erro, descricao, desabilitado }) {
   );
 }
 
-function Liga({ id, marcado, onChange, children, desabilitado }) {
+function Liga({ id, marcado, onChange, children, desabilitado, descricao }) {
   return (
     <label className="adm-check" htmlFor={id}>
-      <input id={id} type="checkbox" checked={marcado} onChange={(e) => onChange(e.target.checked)} disabled={desabilitado} />
+      <input id={id} type="checkbox" checked={marcado} onChange={(e) => onChange(e.target.checked)} disabled={desabilitado} aria-describedby={descricao} />
       <span className="adm-check-caixa" aria-hidden="true" />
       <span>{children}</span>
     </label>
@@ -124,6 +124,7 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
   };
 
   const horarios = form.instagram.horarios || [];
+  const temReel = horarios.some((h) => h.formato === 'reel');
   const maxHorarios = dados.limites.horarios?.max ?? 6;
   const mudarHorario = (n, campo) => (valor) => {
     mudar('instagram', 'horarios')(horarios.map((h, k) => (k === n ? { ...h, [campo]: valor } : h)));
@@ -199,30 +200,40 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
         <div className="adm-agenda-linha">
           <div className="adm-campo">
             <label className="adm-rotulo" htmlFor="adm-ag-ig-inicio">Início da janela</label>
-            <SelectHora id="adm-ag-ig-inicio" valor={i.horaInicio} onChange={mudar('instagram', 'horaInicio')} erro={erros['instagram.horaInicio']} descricao="adm-ag-ig-inicio-erro" />
+            <SelectHora id="adm-ag-ig-inicio" valor={i.horaInicio} onChange={mudar('instagram', 'horaInicio')} erro={erros['instagram.horaInicio']} descricao="adm-ag-ig-inicio-erro adm-ag-ig-janela-ajuda" />
             <Erro id="adm-ag-ig-inicio-erro" erros={erros['instagram.horaInicio']} />
           </div>
           <div className="adm-campo">
             <label className="adm-rotulo" htmlFor="adm-ag-ig-fim">Fim da janela</label>
-            <SelectHora id="adm-ag-ig-fim" valor={i.horaFim} onChange={mudar('instagram', 'horaFim')} erro={erros['instagram.horaFim']} descricao="adm-ag-ig-fim-erro" />
+            <SelectHora id="adm-ag-ig-fim" valor={i.horaFim} onChange={mudar('instagram', 'horaFim')} erro={erros['instagram.horaFim']} descricao="adm-ag-ig-fim-erro adm-ag-ig-janela-ajuda" />
             <Erro id="adm-ag-ig-fim-erro" erros={erros['instagram.horaFim']} />
           </div>
         </div>
-        <Liga id="adm-ag-ig-stories" marcado={i.stories !== false} onChange={mudar('instagram', 'stories')}>Stories automáticos</Liga>
-        <p className="adm-ajuda">
+        <p className="adm-ajuda" id="adm-ag-ig-janela-ajuda">
+          A janela vale para os Stories automáticos (e para o modo antigo, sem horários fixos). Os carrosséis dos
+          horários fixos saem mesmo fora dela.
+        </p>
+        <Liga id="adm-ag-ig-stories" marcado={i.stories !== false} onChange={mudar('instagram', 'stories')} descricao="adm-ag-ig-stories-ajuda">Stories automáticos</Liga>
+        <p className="adm-ajuda" id="adm-ag-ig-stories-ajuda">
+          Cada notícia nova publicada no site vira um Story com a arte da notícia, até 2 por coleta, só dentro da janela.
           A API do Instagram só publica nos Stories a arte da notícia, sem link para o post. Para um story
           clicável, que leva à postagem, compartilhe pelo app (avião de papel → &quot;Adicionar post ao seu
           story&quot;) e deixe esta opção desligada.
         </p>
-        <Liga id="adm-ag-ig-trial" marcado={i.trialReels !== false} onChange={mudar('instagram', 'trialReels')}>
+        <Liga id="adm-ag-ig-trial" marcado={i.trialReels !== false} onChange={mudar('instagram', 'trialReels')} descricao="adm-ag-ig-trial-ajuda">
           Publicar Reels como teste (Trial Reels): aparecem primeiro só para quem não segue o perfil
         </Liga>
+        <p className="adm-ajuda" id="adm-ag-ig-trial-ajuda">
+          {temReel
+            ? 'Vale para os horários com Reel automático: o Reel aparece primeiro para quem não segue o perfil e só vai para os seguidores se for bem.'
+            : 'Nenhum horário usa Reel automático hoje, então esta opção não muda nada. Ela só vale para horários com o formato Reel automático.'}
+        </p>
 
         <div className="adm-campo" role="group" aria-labelledby="adm-ag-ig-horarios-titulo">
           <p className="adm-rotulo" id="adm-ag-ig-horarios-titulo">Horários fixos</p>
           {horarios.length === 0 && <p className="adm-ajuda">Nenhum horário fixo: modo antigo, com um carrossel depois de cada coleta.</p>}
           {horarios.map((h, n) => (
-            <div className="adm-agenda-linha" key={n}>
+            <div className="adm-agenda-linha adm-agenda-linha--horario" key={n}>
               <div className="adm-campo">
                 <label className="adm-rotulo" htmlFor={`adm-ag-ig-h-${n}-hora`}>{`Hora do horário ${n + 1}`}</label>
                 <SelectHora id={`adm-ag-ig-h-${n}-hora`} valor={h.hora} onChange={mudarHorario(n, 'hora')} erro={erros['instagram.horarios']} descricao="adm-ag-ig-horarios-erro" />
@@ -250,8 +261,10 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
             Adicionar horário
           </Botao>
           <p className="adm-ajuda">
-            Carrosséis e Reels saem às HH:30 de Brasília nesses horários, escolhendo a notícia com maior potencial do dia.
-            Sem horários, volta ao modo antigo: um carrossel depois de cada coleta.
+            Em cada horário (sempre aos 30 minutos, horário de Brasília), o sistema escolhe, entre as notícias das
+            últimas 24 horas que ainda não viraram carrossel, a de maior potencial: editoria, empresa conhecida,
+            ligação com o Brasil, se é recente e, com o tempo, o desempenho medido de cada editoria. As outras notícias
+            continuam no site e nos Stories. Sem horários, volta o modo antigo: um carrossel depois de cada coleta.
           </p>
         </div>
         <p className="adm-ajuda">
@@ -260,8 +273,11 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
         </p>
         <ul className="adm-ajuda adm-lista-simples">
           <li>A postagem só acontece se a variável INSTAGRAM_ATIVO do GitHub também estiver ligada.</li>
-          <li>Os Stories saem depois de cada coleta, dentro da janela acima; carrosséis e Reels saem nos horários fixos.</li>
         </ul>
+        <Mensagem tipo="info">
+          <p><strong>Como fica um dia com esta configuração</strong></p>
+          <ul className="adm-lista-simples">{resumoDiaInstagram(i).map((l) => <li key={l}>{l}</li>)}</ul>
+        </Mensagem>
       </fieldset>
 
       <fieldset className="adm-cartao adm-agenda-grupo" disabled={ro}>
