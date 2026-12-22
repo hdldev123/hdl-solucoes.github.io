@@ -7,6 +7,15 @@ import { SECOES_POR_ID } from '../cms/esquema.js';
 const ROTAS_SIMPLES = ['conteudo', 'estrutura', 'configuracao', 'revisoes', 'midia', 'pessoas', 'registro', 'agendamentos', 'radar', 'conta'];
 
 /** '#/editar/hero' -> { nome: 'editar', param: 'hero' }. Hash desconhecido vira 'naoEncontrada'. */
+/** Endereço completo de uma URL da biblioteca (as da loja privada são caminhos como /api/cms/midia-arquivo?p=...). */
+export function urlAbsoluta(url, origem) {
+  try {
+    return new URL(String(url || ''), origem).href;
+  } catch {
+    return String(url || '');
+  }
+}
+
 export function parseHash(hash) {
   const limpo = String(hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
   if (!limpo) return { nome: 'inicio', param: null };
