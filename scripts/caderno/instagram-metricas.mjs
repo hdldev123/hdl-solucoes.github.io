@@ -60,7 +60,7 @@ export async function executarMetricas({
     const index = JSON.parse(await readFile(path.join(raiz, 'index.json'), 'utf8'));
     const posts = (index.posts || []).filter((p) => {
       const t = Date.parse(p.publicadoEm);
-      return Number.isFinite(t) && agora.getTime() - t <= JANELA_MS;
+      return Number.isFinite(t) && agora.getTime() - t <= JANELA_AUTORAIS_MS;
     });
 
     const pendentes = [];
@@ -69,6 +69,7 @@ export async function executarMetricas({
       for (const formato of Object.keys(FORMATOS)) {
         const marca = lerJson(await redis.get(FORMATOS[formato](post.slug)));
         if (marca?.mediaId) idsAutomacao.add(String(marca.mediaId));
+        if (agora.getTime() - Date.parse(post.publicadoEm) > JANELA_MS) continue;
         const publicadoEm = Date.parse(marca?.publicadoEm);
         if (!marca?.mediaId || !Number.isFinite(publicadoEm) || agora.getTime() - publicadoEm < ESPERA_MS) continue;
         if (await redis.get(chaveMetricas(formato, post.slug)) != null) continue;

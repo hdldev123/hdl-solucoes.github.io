@@ -225,3 +225,16 @@ test('autorais: erro em uma mídia dá AVISO e segue para a próxima', async () 
   assert.equal(redis.m.has('caderno:instagram:metricas:reel-autoral:R1'), false);
   assert.deepEqual(JSON.parse(redis.m.get(CHAVE_LISTA)), ['R2']);
 });
+
+test('Reel automatizado de 20 dias não vira Reel autoral (exclusão cobre os 30 dias)', async () => {
+  const raiz = await criarRaiz([post('velho', 480)]);
+  const redis = redisFalso({
+    'caderno:instagram:publicado:velho': marca('MV', 480),
+    'caderno:instagram:reel:velho': marca('RV', 480),
+  });
+  const ig = clienteFalso(() => ({ reach: 1 }), [midia('RV', 480), midia('MV', 480), midia('AUT', 100)]);
+  await executarMetricas({ redis, env: ENV, agora: AGORA, raiz, instagram: ig });
+  assert.deepEqual(ig.chamadas.map((c) => c.id), ['AUT']);
+  assert.equal(redis.m.has('caderno:instagram:metricas:reel-autoral:RV'), false);
+  assert.equal(redis.m.has('caderno:instagram:metricas:carrossel:velho'), false);
+});

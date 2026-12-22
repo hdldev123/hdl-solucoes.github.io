@@ -63,22 +63,22 @@ async function lerMarcas(redis, slugs) {
   });
 }
 
-async function lerAutorais(redis) {
+async function lerAutorais(redis, agoraMs) {
   const bruto = objeto(await redis.get(CHAVE_AUTORAIS));
   const ids = Array.isArray(bruto) ? bruto.filter((id) => typeof id === 'string' || typeof id === 'number').map(String) : [];
   if (!ids.length) return [];
   const valores = await lerChaves(redis, ids.map((id) => chaveMetricas('reel-autoral', id)));
-  return valores.map(objeto).filter((m) => m && typeof m === 'object');
+  return valores.map(objeto).filter((m) => m && typeof m === 'object' && agoraMs - Date.parse(m.publicadoEm) <= JANELA_DESEMPENHO_MS);
 }
 
 async function lerDesempenho(redis, posts, agoraMs) {
   const slugs = posts.filter((p) => agoraMs - Date.parse(p.publicadoEm) <= JANELA_DESEMPENHO_MS).map((p) => p.slug);
-  if (!slugs.length) return resumirMetricas(await lerAutorais(redis));
+  if (!slugs.length) return resumirMetricas(await lerAutorais(redis, agoraMs));
   const valores = await lerChaves(redis, [
     ...slugs.map((s) => chaveMetricas('carrossel', s)), ...slugs.map((s) => chaveMetricas('reel', s)),
   ]);
   const lista = valores.map(objeto).filter((m) => m && typeof m === 'object');
-  lista.push(...await lerAutorais(redis));
+  lista.push(...await lerAutorais(redis, agoraMs));
   return resumirMetricas(lista);
 }
 
