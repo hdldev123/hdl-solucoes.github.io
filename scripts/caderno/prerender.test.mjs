@@ -8,6 +8,7 @@ import {
   obterSiteUrl,
   montarPaginaPost,
   montarPaginaLista,
+  montarPaginaLinks,
   gerarRss,
   gerarSitemap,
   prerender,
@@ -118,6 +119,7 @@ test('sitemap contém home, lista e posts com lastmod', () => {
   const xml = gerarSitemap([post()], SITE, new Date('2026-11-25T15:00:00Z'));
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/links\/<\/loc>\s*<lastmod>2026-11-25<\/lastmod>/);
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/novo-modelo-20261125\/<\/loc>\s*<lastmod>2026-11-25<\/lastmod>/);
 });
 
@@ -149,6 +151,7 @@ test('fluxo completo com dist falso, pulando post inválido', async () => {
   assert.match(html, /Título limpo para o fluxo completo \| Caderno HDL/);
   await fs.access(path.join(dist, 'caderno', 'index.html'));
   await fs.access(path.join(dist, 'caderno', 'feed.xml'));
+  await fs.access(path.join(dist, 'caderno', 'links', 'index.html'));
   assert.match(await fs.readFile(path.join(dist, 'sitemap.xml'), 'utf8'), /novo-modelo-20261125/);
   assert.match(await fs.readFile(path.join(dist, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/exemplo\.test\/sitemap\.xml/);
   await fs.rm(dir, { recursive: true, force: true });
@@ -190,4 +193,15 @@ test('imagemCompartilhamento: post sem foto (ou sem https) usa a reserva da edit
   const html = montarPaginaPost(TEMPLATE, post({ imagem: { url: 'https://img.fonte.test/b.png' } }), SITE);
   assert.match(html, /property="og:image" content="https:\/\/img\.fonte\.test\/b\.png"/);
   assert.doesNotMatch(html, /og:image:width/);
+});
+
+test('página /caderno/links tem título, descrição, canonical, OG e robots index', () => {
+  const html = montarPaginaLinks(TEMPLATE, [post()], SITE);
+  assert.match(html, /<title>Notícias de tecnologia · Caderno HDL<\/title>/);
+  assert.match(html, /name="description" content="Notícias de tecnologia explicadas para o Brasil: as matérias completas dos posts do @hdlsolucoes no Instagram\."/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/exemplo\.test\/caderno\/links\/" \/>/);
+  assert.match(html, /property="og:url" content="https:\/\/exemplo\.test\/caderno\/links\/"/);
+  assert.match(html, /name="robots" content="index, follow"/);
+  assert.doesNotMatch(html, /Antigo/);
+  assert.match(html, /<h1>Notícias de tecnologia do Caderno HDL<\/h1>/);
 });

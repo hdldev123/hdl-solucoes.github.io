@@ -253,6 +253,9 @@ test('e-mail diário: chips de zona, caixa "por que", rodapé e links com slug +
   assert.ok(html.includes('quarta-feira, 25 de novembro de 2026'));
   assert.ok(!/<script/i.test(html));
   assert.ok(texto.includes('{{ params.DES_1 }}') && texto.includes('{{ params.LINK_CANCELAR }}'));
+  const insta = 'https://www.instagram.com/hdlsolucoes/?utm_source=newsletter&utm_medium=email&utm_campaign=caderno';
+  assert.ok(html.includes('Siga o Caderno no Instagram') && html.includes(`href="${insta.replace(/&/g, '&amp;')}"`) && html.includes('>@hdlsolucoes<'));
+  assert.ok(texto.includes(`Siga o Caderno no Instagram: @hdlsolucoes ${insta}`));
 
   const tudo = montarEmailResumo({ posts, site: SITE, data: AGORA, prefs: { nivel: 0 } });
   assert.ok(tudo.html.includes('nível Tudo') && tudo.html.includes('Suba o seu nível'));
