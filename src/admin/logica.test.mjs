@@ -3,8 +3,15 @@ import assert from 'node:assert/strict';
 import {
   parseHash, hashPara, agruparErros, errosSob, secaoDoCaminho, moverItem, removerItem,
   chaveItem, herdarChave, tituloDoItem, formatarTamanho, formatarEspera, validarArquivoMidia,
-  rotuloAcao, idDoCampo, igual, formatarData,
+  rotuloAcao, idDoCampo, igual, formatarData, urlAbsoluta,
 } from './logica.js';
+
+test('urlAbsoluta: completa caminhos da loja privada e mantém URLs completas', () => {
+  const origem = 'https://www.hdlsolucoes.dev.br';
+  assert.equal(urlAbsoluta('/api/cms/midia-arquivo?p=cms%2F1-foto.png', origem), 'https://www.hdlsolucoes.dev.br/api/cms/midia-arquivo?p=cms%2F1-foto.png');
+  assert.equal(urlAbsoluta('https://abc.public.blob.vercel-storage.com/cms/1-foto.png', origem), 'https://abc.public.blob.vercel-storage.com/cms/1-foto.png');
+  assert.equal(urlAbsoluta('', origem), 'https://www.hdlsolucoes.dev.br/');
+});
 
 test('parseHash cobre todas as rotas', () => {
   assert.deepEqual(parseHash(''), { nome: 'inicio', param: null });

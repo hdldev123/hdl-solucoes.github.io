@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, ImageIcon, Trash2, UploadCloud } from 'lucide-react';
 import { enviar, enviarArquivo, ler, mensagemDe } from '../api.js';
 import { useSessao } from '../Contexto.jsx';
-import { formatarData, formatarTamanho, validarArquivoMidia } from '../logica.js';
+import { formatarData, formatarTamanho, urlAbsoluta, validarArquivoMidia } from '../logica.js';
 import { Carregando, Mensagem, Pagina } from '../ui.jsx';
 
 function copiar(texto) {
@@ -84,7 +84,7 @@ export function BibliotecaMidia({ modo = 'gerenciar', aoEscolher }) {
 
   const copiarUrl = async (item) => {
     try {
-      await copiar(item.url);
+      await copiar(urlAbsoluta(item.url, window.location.origin));
       setCopiado(item.url);
       window.setTimeout(() => setCopiado(''), 2000);
     } catch {
