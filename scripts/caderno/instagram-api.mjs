@@ -8,6 +8,8 @@
 const HOSTS = { unificado: 'https://graph.facebook.com', instagram: 'https://graph.instagram.com' };
 const VERSOES = { unificado: 'v27.0', instagram: 'v24.0' };
 const TIMEOUT_MS = 30000;
+const TIMEOUT_UPLOAD_MS = 120000;
+const HOST_UPLOAD = 'https://rupload.facebook.com';
 const LIMITE_ALT_TEXT = 1000;
 
 export class ErroInstagram extends Error {
@@ -31,7 +33,8 @@ function ocultar(texto, token) {
 export function criarInstagram({ token, userId, versao, modo = 'unificado', fetchFn = fetch, aoAviso } = {}) {
   const unificado = modo !== 'instagram';
   const host = unificado ? HOSTS.unificado : HOSTS.instagram;
-  const base = `${host}/${versao || (unificado ? VERSOES.unificado : VERSOES.instagram)}`;
+  const versaoApi = versao || (unificado ? VERSOES.unificado : VERSOES.instagram);
+  const base = `${host}/${versaoApi}`;
   let idUsuario = userId || '';
 
   async function chamar(metodo, url, { params = {}, comHeader = true } = {}) {
@@ -113,6 +116,51 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       return r.id;
     },
 
+    /** Container de Reel com upload resumível (o vídeo vai depois com enviarVideo); trial = Trial Reel. */
+    async criarReel({ legenda, trial = false, graduacao = 'SS_PERFORMANCE' } = {}) {
+      const id = await resolverUserId();
+      const params = { media_type: 'REELS', upload_type: 'resumable', caption: legenda || '' };
+      if (trial) params.trial_params = JSON.stringify({ graduation_strategy: graduacao });
+      const r = await chamar('POST', `${base}/${id}/media`, { params });
+      return { id: r.id, uri: r.uri };
+    },
+
+    /** Envia o MP4 (Buffer) ao container criado por criarReel. */
+    async enviarVideo(containerId, buffer) {
+      let resp;
+      try {
+        resp = await fetchFn(`${HOST_UPLOAD}/ig-api-upload/${versaoApi}/${containerId}`, {
+          method: 'POST',
+          headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(buffer.length) },
+          body: buffer,
+          signal: AbortSignal.timeout(TIMEOUT_UPLOAD_MS),
+        });
+      } catch (e) {
+        throw new ErroInstagram({ status: 0, mensagem: `Falha de rede ao enviar o vídeo ao Instagram: ${ocultar(e?.message, token)}` });
+      }
+      const corpo = await resp.json().catch(() => null);
+      if (!resp.ok || corpo?.error || corpo?.success === false) {
+        const erro = corpo?.error || {};
+        throw new ErroInstagram({
+          status: resp.status,
+          codigo: erro.code ?? null,
+          mensagem: ocultar(erro.message || corpo?.debug_info?.message || `Upload do vídeo falhou (${resp.status})`, token),
+        });
+      }
+      return corpo;
+    },
+
+    /** Métricas de uma mídia: { nome: número }. */
+    async insights(mediaId, metricas) {
+      const r = await chamar('GET', `${base}/${mediaId}/insights`, { params: { metric: metricas.join(',') } });
+      const saida = {};
+      for (const item of r?.data || []) {
+        const valor = item.total_value?.value ?? item.values?.[0]?.value;
+        if (item.name && typeof valor === 'number') saida[item.name] = valor;
+      }
+      return saida;
+    },
+
     async statusContainer(containerId) {
       return chamar('GET', `${base}/${containerId}`, { params: { fields: 'status_code,status' } });
     },
@@ -122,7 +170,7 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       for (let i = 0; i < tentativas; i++) {
         ultimo = await this.statusContainer(containerId);
         const codigo = ultimo.status_code;
-        if (codigo === 'FINISHED') return ultimo;
+        if (codigo === 'FINISHED' || codigo === 'PUBLISHED') return ultimo;
         if (codigo === 'ERROR' || codigo === 'EXPIRED') {
           throw new ErroInstagram({
             status: 400,
