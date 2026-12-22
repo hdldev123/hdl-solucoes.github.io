@@ -75,9 +75,9 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
     async criarCarrossel(filhos, legenda) { chamadas.push(['carrossel', filhos, legenda]); return 'car1'; },
     async criarReel(opcoes) {
       chamadas.push(['reel', opcoes]);
-      return 'cont-reel';
+      return { id: 'cont-reel', uri: 'https://rupload.facebook.com/ig-api-upload/v27.0/cont-reel' };
     },
-    async enviarVideo(id, buffer) { chamadas.push(['video', id, buffer]); },
+    async enviarVideo(id, buffer, uri) { chamadas.push(['video', id, buffer, uri]); },
     async criarStory(url) {
       chamadas.push(['story', url, token]);
       if (tokenAceito && token !== tokenAceito) throw new ErroInstagram({ status: 400, codigo: 190, mensagem: 'token inválido' });
@@ -973,6 +973,9 @@ test('reel: cria o container com trial do CMS, envia o vídeo, publica, grava a 
   assert.equal(criado.trial, true);
   assert.match(criado.legenda, /#CadernoHDL/);
   assert.equal(ig.chamadas.find((c) => c[0] === 'video')[2].toString(), 'VIDEO-BYTES');
+  assert.equal(ig.chamadas.find((c) => c[0] === 'video')[1], 'cont-reel');
+  assert.equal(ig.chamadas.find((c) => c[0] === 'video')[3], 'https://rupload.facebook.com/ig-api-upload/v27.0/cont-reel');
+  assert.ok(ig.chamadas.some((c) => c[0] === 'aguardar' && c[1] === 'cont-reel'));
   assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'publicar').map((c) => c[1]), ['cont-reel']);
   const chave = reelDe(redis, 'a');
   assert.equal(chave.mediaId, 'reelMedia1');

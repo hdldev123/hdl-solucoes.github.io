@@ -756,10 +756,10 @@ async function fluxoReel(ctx) {
 
     const trial = Boolean(config.instagram.trialReels);
     const mediaId = await ig.executar(async (cliente) => {
-      const container = await cliente.criarReel({ legenda, trial });
-      await cliente.enviarVideo(container, await readFile(video.arquivo));
-      await cliente.aguardarContainer(container, { esperar, tentativas: 60, intervaloMs: 5000 });
-      return cliente.publicar(container);
+      const { id, uri } = await cliente.criarReel({ legenda, trial });
+      await cliente.enviarVideo(id, await readFile(video.arquivo), uri);
+      await cliente.aguardarContainer(id, { esperar, tentativas: 60, intervaloMs: 5000 });
+      return cliente.publicar(id);
     });
     publicado = true;
     await redis.set(chaveReel(slug), JSON.stringify({

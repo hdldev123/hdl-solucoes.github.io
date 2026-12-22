@@ -125,11 +125,12 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       return { id: r.id, uri: r.uri };
     },
 
-    /** Envia o MP4 (Buffer) ao container criado por criarReel. */
-    async enviarVideo(containerId, buffer) {
+    /** Envia o MP4 (Buffer) ao container criado por criarReel (usa a uri devolvida, se válida). */
+    async enviarVideo(containerId, buffer, uri) {
       let resp;
       try {
-        resp = await fetchFn(`${HOST_UPLOAD}/ig-api-upload/${versaoApi}/${containerId}`, {
+        const destino = typeof uri === 'string' && uri.startsWith(`${HOST_UPLOAD}/`) ? uri : `${HOST_UPLOAD}/ig-api-upload/${versaoApi}/${containerId}`;
+        resp = await fetchFn(destino, {
           method: 'POST',
           headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(buffer.length) },
           body: buffer,

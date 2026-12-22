@@ -52,6 +52,14 @@ test('enviarVideo: url, cabeçalhos e corpo', async () => {
   assert.equal(init.body, buf);
 });
 
+test('enviarVideo: usa a uri do rupload quando válida e ignora uri de outro host', async () => {
+  const f = fetchFalso({ corpo: { success: true } });
+  await cliente(f).enviarVideo('abc', Buffer.from('x'), 'https://rupload.facebook.com/ig-api-upload/v27.0/abc-uri');
+  assert.equal(f.chamadas[0].url, 'https://rupload.facebook.com/ig-api-upload/v27.0/abc-uri');
+  await cliente(f).enviarVideo('abc', Buffer.from('x'), 'https://malicioso.example/x');
+  assert.equal(f.chamadas[1].url, 'https://rupload.facebook.com/ig-api-upload/v27.0/abc');
+});
+
 test('enviarVideo: erro sem vazar o token', async () => {
   const f = fetchFalso({ ok: false, status: 400, corpo: { error: { code: 100, message: `token ${TOKEN} inválido` } } });
   await assert.rejects(cliente(f).enviarVideo('abc', Buffer.from('x')), (e) => {
