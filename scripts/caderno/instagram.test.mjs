@@ -5,7 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   lerArgs, textoAlternativo, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
+  escolherPedido, pontuarNoticia, selecionarMelhor, carregarPesos, storyFeito,
 } from './instagram.mjs';
+import { PADRAO } from '../../api/_lib/caderno/agenda.js';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 
 const AGORA = new Date('2026-12-02T12:00:00Z');
@@ -29,8 +31,11 @@ async function criarRaiz(posts) {
   return raiz;
 }
 
-function redisFalso(inicial = {}) {
-  const m = new Map(Object.entries(inicial));
+// Config do CMS sem horários fixos: ativa o fluxo antigo (um carrossel por coleta).
+const CONFIG_LEGADA = JSON.stringify({ instagram: { ...PADRAO.instagram, horarios: [] } });
+
+function redisFalso(inicial = {}, { legado = true } = {}) {
+  const m = new Map(Object.entries(legado ? { 'caderno:agenda:config': CONFIG_LEGADA, ...inicial } : inicial));
   return {
     m,
     async get(k) { return m.has(k) ? m.get(k) : null; },
@@ -68,6 +73,11 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
     },
     async aguardarContainer(id) { chamadas.push(['aguardar', id]); },
     async criarCarrossel(filhos, legenda) { chamadas.push(['carrossel', filhos, legenda]); return 'car1'; },
+    async criarReel(opcoes) {
+      chamadas.push(['reel', opcoes]);
+      return 'cont-reel';
+    },
+    async enviarVideo(id, buffer) { chamadas.push(['video', id, buffer]); },
     async criarStory(url) {
       chamadas.push(['story', url, token]);
       if (tokenAceito && token !== tokenAceito) throw new ErroInstagram({ status: 400, codigo: 190, mensagem: 'token inválido' });
@@ -75,6 +85,7 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
     },
     async publicar(id) {
       chamadas.push(['publicar', id]);
+      if (id === 'cont-reel') return 'reelMedia1';
       if (id === 'cont-story') {
         if (falhaStory) throw falhaStory;
         return 'storyMedia1';
@@ -86,10 +97,16 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
   return { fabrica, chamadas };
 }
 
-const base = (extra) => ({ agora: AGORA, esperar: async () => {}, renderizar, fetchFn: fetchOk(), ...extra });
+const base = (extra) => ({
+  agora: AGORA, esperar: async () => {}, renderizar, fetchFn: fetchOk(), ...extra, args: { formato: 'coleta', ...extra?.args },
+});
 
 test('lerArgs', () => {
-  assert.deepEqual(lerArgs(['--dry-run', '--saida=x', '--slug=y']), { dryRun: true, saida: 'x', slug: 'y' });
+  assert.deepEqual(lerArgs(['--dry-run', '--saida=x', '--slug=y']), { dryRun: true, saida: 'x', slug: 'y', formato: 'carrossel' });
+  assert.equal(lerArgs(['--formato=reel']).formato, 'reel');
+  assert.equal(lerArgs(['--formato=coleta']).formato, 'coleta');
+  assert.equal(lerArgs(['--formato=outro']).formato, 'carrossel');
+  assert.equal(lerArgs([]).formato, 'carrossel');
 });
 
 test('seleção: janela de 12h, ordem e marca', () => {
@@ -100,7 +117,7 @@ test('seleção: janela de 12h, ordem e marca', () => {
 
 test('legenda: estrutura, fontes únicas, aviso de IA e hashtags sanitizadas', () => {
   const l = montarLegenda(post('a', 1, { tags: ['IA Generativa!', 'ia generativa', 'Café', 'a', 'b', 'c', 'd'] }), 'https://x');
-  assert.match(l, /^Título a\n\nResumo da notícia\.\n\n📖 Notícia completa no Caderno HDL: link na bio\./);
+  assert.match(l, /^Título a\n\nResumo da notícia\.\n\n[^\n]+\n\n📖 Matéria completa no Caderno HDL \(link na bio\)\n📬 Newsletter grátis toda manhã\n\nFontes: /);
   assert.match(l, /Fontes: G1, Folha\. Texto produzido com IA a partir das fontes citadas\./);
   const tags = montarHashtags(post('a', 1, { tags: ['IA Generativa!', 'ia generativa', 'Café', 'a', 'b', 'c', 'd'] }));
   assert.deepEqual(tags, ['#CadernoHDL', '#inteligenciaartificial', '#iagenerativa', '#cafe', '#TecnologiaBrasil']);
@@ -277,7 +294,7 @@ test('deploy não pronto sai 0 sem publicar', async () => {
   const fetchFn = async () => ({ status: 404, headers: { get: () => '' } });
   assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env, fetchFn })), 0);
   assert.equal(ig.chamadas.length, 0);
-  assert.equal(redis.m.size, 0);
+  assert.deepEqual([...redis.m.keys()], ['caderno:agenda:config']);
 });
 
 test('sem Redis com ativo=true sai 1', async () => {
@@ -414,7 +431,7 @@ test('modo unificado: erro 190 retorna 1 com orientação de gerar novo token, s
 
 test('agenda do CMS: Instagram desligado ou fora da janela não publica (e não chama a API)', async () => {
   const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
-  const cfg = (instagram) => JSON.stringify({ coleta: { ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1 }, instagram });
+  const cfg = (instagram) => JSON.stringify({ coleta: { ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1 }, instagram: { horarios: [], ...instagram } });
   for (const instagram of [
     { ativo: false, horaInicio: 6, horaFim: 22 },
     { ativo: true, horaInicio: 14, horaFim: 20 }, // AGORA = 09h BRT
@@ -432,7 +449,7 @@ test('agenda do CMS: Instagram desligado ou fora da janela não publica (e não 
 test('agenda do CMS: dentro da janela publica normalmente', async () => {
   const raiz = await criarRaiz([post('a', 1)]);
   const ig = igFalso();
-  const redis = redisFalso({ 'caderno:agenda:config': JSON.stringify({ instagram: { ativo: true, horaInicio: 8, horaFim: 10 } }) });
+  const redis = redisFalso({ 'caderno:agenda:config': JSON.stringify({ instagram: { ativo: true, horaInicio: 8, horaFim: 10, horarios: [] } }) });
   const env = { INSTAGRAM_ATIVO: 'true', INSTAGRAM_ACCESS_TOKEN: TOKEN_SECRET };
   assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env })), 0);
   assert.equal(ig.chamadas.filter((c) => c[0] === 'carrossel').length, 1);
@@ -707,7 +724,7 @@ test('cliente da API: config_issue do media_publish vira aviso sem mudar o retor
 test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e sem marca pendente', async () => {
   const agenda = JSON.stringify({
     coleta: { ativa: true, horaInicio: 0, horaFim: 23, intervaloHoras: 3.5, maxPorRodada: 1 },
-    instagram: { ativo: true, horaInicio: 0, horaFim: 23, stories: false },
+    instagram: { ativo: true, horaInicio: 0, horaFim: 23, stories: false, horarios: [] },
   });
   const raiz = await criarRaiz([post('a', 1)]);
   const ig = igFalso();
@@ -716,4 +733,334 @@ test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e 
   assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 0);
   assert.equal(ig.chamadas.filter((c) => c[0] === 'publicar').length, 1);
   assert.deepEqual(Object.keys(marcaDe(redis, 'a')).sort(), ['mediaId', 'publicadoEm']);
+});
+
+// --- Pacote de alcance: legenda, curadoria, stories desacoplados, horários fixos e Reels
+
+const novoRedis = (inicial = {}) => redisFalso(inicial, { legado: false });
+const reelDe = (redis, slug) => JSON.parse(redis.m.get(`caderno:instagram:reel:${slug}`));
+
+test('escolherPedido: determinístico por slug e usa frases da editoria', () => {
+  const p = { slug: 'abc', categoria: 'ia' };
+  assert.equal(escolherPedido(p), escolherPedido({ ...p }));
+  const vistos = new Set(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((slug) => escolherPedido({ slug, categoria: 'ia' })));
+  assert.ok(vistos.has('Manda para aquele amigo que vive falando de IA.'));
+  assert.ok(vistos.size > 1);
+  assert.equal(escolherPedido({ slug: 'x', categoria: 'desconhecida' }).length > 0, true);
+  assert.ok(['Manda para o dev do seu time.', 'Manda para alguém que precisa saber disso.', 'Salva este post para consultar depois.', 'O que você acha? Conta nos comentários.']
+    .includes(escolherPedido({ slug: 'nuvem1', categoria: 'nuvem' })));
+});
+
+test('legenda: abre com o gancho, inclui "Por que importa" e o rodapé em um só bloco', () => {
+  const l = montarLegenda(post('a', 1, { categoria: 'ia', gancho: 'Você vai usar isso amanhã', porQueImporta: 'Muda o seu dia a dia.' }), 'https://x');
+  const blocos = l.split('\n\n');
+  assert.equal(blocos[0], 'Você vai usar isso amanhã');
+  assert.equal(blocos[1], 'Resumo da notícia.');
+  assert.equal(blocos[2], 'Por que importa: Muda o seu dia a dia.');
+  assert.equal(blocos[3], escolherPedido({ slug: 'a', categoria: 'ia' }));
+  assert.equal(blocos[4], '📖 Matéria completa no Caderno HDL (link na bio)\n📬 Newsletter grátis toda manhã');
+  assert.match(blocos[5], /^Fontes: G1, Folha\. Texto produzido com IA/);
+  assert.match(blocos[6], /^#CadernoHDL/);
+  const semGancho = montarLegenda(post('a', 1), 'https://x');
+  assert.ok(semGancho.startsWith('Título a\n\n'));
+  assert.ok(!semGancho.includes('Por que importa'));
+});
+
+test('legenda: acima de 2200 encurta primeiro o "Por que importa", depois o resumo; hashtags ficam', () => {
+  const longo = post('a', 1, { resumo: 'r'.repeat(900), porQueImporta: 'p'.repeat(2000) });
+  const l1 = montarLegenda(longo, 'https://x');
+  assert.ok(l1.length <= 2200);
+  assert.ok(l1.includes('r'.repeat(900)));
+  assert.match(l1, /Por que importa: p+…/);
+  assert.match(l1, /#CadernoHDL/);
+
+  const l2 = montarLegenda(post('a', 1, { resumo: 'r'.repeat(1900), porQueImporta: 'p'.repeat(100) }), 'https://x');
+  assert.ok(l2.length <= 2200);
+  assert.ok(!l2.includes('Por que importa'));
+  assert.ok(l2.includes('r'.repeat(1900)));
+
+  const l3 = montarLegenda(post('a', 1, { resumo: 'r'.repeat(5000), porQueImporta: 'p'.repeat(300) }), 'https://x');
+  assert.ok(l3.length <= 2200);
+  assert.ok(!l3.includes('Por que importa'));
+  assert.match(l3, /r…/);
+  assert.match(l3, /#CadernoHDL/);
+});
+
+test('pontuarNoticia: editoria, entidade, Brasil, destaque, imagem, frescor e pesos', () => {
+  const p = (extra) => ({ slug: 's', titulo: 'Algo qualquer', resumo: 'Texto.', tags: [], categoria: 'ia', publicadoEm: AGORA.toISOString(), ...extra });
+  assert.equal(pontuarNoticia(p(), AGORA), 3);
+  assert.equal(pontuarNoticia(p({ categoria: 'desconhecida' }), AGORA), 1);
+  assert.equal(pontuarNoticia(p({ titulo: 'OpenAI lança modelo' }), AGORA), 5);
+  assert.equal(pontuarNoticia(p({ titulo: 'Tecnologia metade do ano', tags: ['metadados'] }), AGORA), 3); // "meta" só vale como palavra inteira
+  assert.equal(pontuarNoticia(p({ tags: ['Google'] }), AGORA), 5);
+  assert.equal(pontuarNoticia(p({ resumo: 'Chega ao Brasil em breve' }), AGORA), 5);
+  assert.equal(pontuarNoticia(p({ resumo: 'Pagamento por Pix' }), AGORA), 5);
+  assert.equal(pontuarNoticia(p({ resumo: 'Custa R$ 10' }), AGORA), 5);
+  assert.equal(pontuarNoticia(p({ resumo: 'Compra pixel de tela' }), AGORA), 3);
+  assert.equal(pontuarNoticia(p({ destaque: true, imagem: 'x.jpg' }), AGORA), 4.5);
+  assert.equal(pontuarNoticia(p({ publicadoEm: hAtras(24) }), AGORA), 1.5);
+  assert.ok(Math.abs(pontuarNoticia(p({ publicadoEm: hAtras(100) }), AGORA) - 0.9) < 1e-9);
+  assert.equal(pontuarNoticia(p(), AGORA, { ia: 1.5 }), 4.5);
+});
+
+test('selecionarMelhor: janela, excluir, futuro e empate pela mais recente', () => {
+  const ia = (slug, h, extra) => post(slug, h, { categoria: 'ia', titulo: 'Sem entidade', ...extra });
+  const posts = [ia('velha', 20), ia('nova', 2, { categoria: 'nuvem' }), ia('fora', 30), ia('futura', -3), ia('marcada', 1)];
+  assert.equal(selecionarMelhor(posts, AGORA)?.slug, 'marcada'); // ia fresca vence nuvem
+  assert.equal(selecionarMelhor(posts, AGORA, { excluir: new Set(['marcada']) })?.slug, 'velha'); // ia de 20h (3 x 0,58) > nuvem
+  assert.equal(selecionarMelhor(posts, AGORA, { excluir: new Set(['marcada', 'velha', 'nova']) }), null);
+  assert.equal(selecionarMelhor(posts, AGORA, { janelaHoras: 48, excluir: new Set(['marcada', 'velha', 'nova']) })?.slug, 'fora');
+  assert.equal(selecionarMelhor([], AGORA), null);
+  const empate = [ia('a', 5, { publicadoEm: hAtras(5) }), ia('b', 5, { publicadoEm: hAtras(5) })];
+  assert.equal(selecionarMelhor(empate, AGORA)?.slug, 'a'); // mesmo instante: fica o primeiro
+  const pesos = selecionarMelhor([ia('x', 2, { categoria: 'seguranca' }), ia('y', 2, { categoria: 'ia' })], AGORA, { pesos: { ia: 1.5, seguranca: 0.6 } });
+  assert.equal(pesos.slug, 'y');
+});
+
+test('carregarPesos: lê as métricas de carrossel e Reel dos últimos 30 dias e calcula pesos; erro vira {}', async () => {
+  const posts = Array.from({ length: 12 }, (_, i) => post(`p${i}`, 1 + i, { categoria: i < 6 ? 'ia' : 'nuvem' }));
+  const inicial = {};
+  for (const p of posts) {
+    const forte = p.categoria === 'ia';
+    inicial[`caderno:instagram:metricas:carrossel:${p.slug}`] = JSON.stringify({ alcance: 1000, compartilhamentos: forte ? 100 : 10, salvamentos: 0 });
+  }
+  const lidas = [];
+  const redis = redisFalso(inicial);
+  const get = redis.get;
+  redis.get = async (k) => { lidas.push(k); return get(k); };
+  const pesos = await carregarPesos(redis, [...posts, post('antigo', 24 * 40)], AGORA);
+  assert.equal(pesos.ia, 1.5);
+  assert.ok(pesos.nuvem < 1);
+  assert.ok(lidas.every((k) => k.startsWith('caderno:instagram:metricas:')));
+  assert.ok(!lidas.some((k) => k.endsWith(':antigo')));
+  assert.equal(lidas.length, 24);
+  assert.deepEqual(await carregarPesos({ get: async () => { throw new Error('boom'); } }, posts, AGORA), {});
+  assert.deepEqual(await carregarPesos(redisFalso(), posts, AGORA), {});
+});
+
+test('storyFeito: chave do story, story publicado na marca ou marca antiga sem o campo', () => {
+  assert.equal(storyFeito('a', null, null), false);
+  assert.equal(storyFeito('a', null, { mediaId: 's' }), true);
+  assert.equal(storyFeito('a', { mediaId: 'm', story: 'st1' }, null), true);
+  assert.equal(storyFeito('a', { mediaId: 'm', story: 'pendente' }, null), false);
+  assert.equal(storyFeito('a', { mediaId: 'm' }, null), true);
+});
+
+test('coleta (modo novo): publica até 2 stories, grava as chaves e não publica carrossel', async () => {
+  const raiz = await criarRaiz([post('a', 5), post('b', 3), post('c', 1)]);
+  const ig = igFalso();
+  const redis = novoRedis();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 2);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'carrossel' || c[0] === 'item').length, 0);
+  assert.equal(JSON.parse(redis.m.get('caderno:instagram:story:a')).mediaId, 'storyMedia1');
+  assert.ok(redis.m.has('caderno:instagram:story:b'));
+  assert.equal(redis.m.has('caderno:instagram:story:c'), false); // limite de 2 por rodada
+  assert.equal(redis.m.has('caderno:instagram:publicado:a'), false);
+});
+
+test('coleta (modo novo): pula story feito (chave, marca com story, marca antiga) e reescreve a marca pendente', async () => {
+  const raiz = await criarRaiz([post('a', 6), post('b', 5), post('c', 4), post('d', 3)]);
+  const redis = novoRedis({
+    'caderno:instagram:story:a': JSON.stringify({ mediaId: 's' }),
+    'caderno:instagram:publicado:b': JSON.stringify({ mediaId: 'm', story: 'st9' }),
+    'caderno:instagram:publicado:c': JSON.stringify({ mediaId: 'm' }),
+    'caderno:instagram:publicado:d': JSON.stringify({ mediaId: 'm', story: 'pendente' }),
+  });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.filter((c) => c[0] === 'story').length, 1);
+  assert.equal(marcaDe(redis, 'd').story, 'storyMedia1');
+  assert.equal(marcaDe(redis, 'd').mediaId, 'm');
+  assert.ok(redis.m.has('caderno:instagram:story:d'));
+});
+
+test('coleta (modo novo): respeita a janela do Instagram e os stories desligados', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const foraDaJanela = novoRedis({ 'caderno:agenda:config': JSON.stringify({ instagram: { ...PADRAO.instagram, horaInicio: 14, horaFim: 20 } }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis: foraDaJanela, instagram: ig.fabrica, env: envAtivo })), 0);
+  assert.equal(ig.chamadas.length, 0);
+
+  const semStories = novoRedis();
+  const { resultado, saida } = await capturar(() => executarInstagram(base({ raiz, redis: semStories, instagram: ig.fabrica, env: { ...envAtivo, INSTAGRAM_STORIES: 'false' } })));
+  assert.equal(resultado, 0);
+  assert.match(saida, /stories desligados/);
+  assert.equal(ig.chamadas.length, 0);
+});
+
+test('coleta (modo novo): falha de story só avisa e libera a trava', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso({ falhaStory: new ErroInstagram({ status: 500, mensagem: 'instável' }) });
+  const redis = novoRedis();
+  const { resultado, saida } = await capturar(() => executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo })));
+  assert.equal(resultado, 0);
+  assert.match(saida, /AVISO: falha ao publicar o story de "a"/);
+  assert.equal(redis.m.has('caderno:instagram:story:a'), false);
+  assert.equal(redis.m.has('caderno:instagram:trava-story:a'), false);
+});
+
+test('horário de carrossel: escolhe a melhor (não a mais antiga), ignora a janela e publica o story junto', async () => {
+  const raiz = await criarRaiz([
+    post('velha', 10, { categoria: 'nuvem' }),
+    post('melhor', 2, { categoria: 'ia', titulo: 'OpenAI anuncia novidade', destaque: true }),
+  ]);
+  const cfg = JSON.stringify({ instagram: { ...PADRAO.instagram, horaInicio: 14, horaFim: 20 } }); // AGORA = 09h BRT: fora da janela
+  const redis = novoRedis({ 'caderno:agenda:config': cfg });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: { formato: 'carrossel' } })), 0);
+  assert.equal(ig.chamadas.find((c) => c[0] === 'item')[1], 'https://site.com/api/caderno/ig/melhor.1.jpg');
+  assert.equal(marcaDe(redis, 'melhor').story, 'storyMedia1');
+  assert.equal(marcaDe(redis, 'melhor').mediaId, 'media1');
+  assert.ok(redis.m.has('caderno:instagram:story:melhor'));
+  assert.equal(redis.m.has('caderno:instagram:publicado:velha'), false);
+
+  const ig2 = igFalso(); // segunda rodada pega a que sobrou
+  await executarInstagram(base({ raiz, redis, instagram: ig2.fabrica, env: envAtivo, args: { formato: 'carrossel' } }));
+  assert.equal(ig2.chamadas.find((c) => c[0] === 'item')[1], 'https://site.com/api/caderno/ig/velha.1.jpg');
+});
+
+test('horário de carrossel: CMS desligado não publica; story já feito não é repetido', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const desligado = novoRedis({ 'caderno:agenda:config': JSON.stringify({ instagram: { ...PADRAO.instagram, ativo: false } }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis: desligado, instagram: ig.fabrica, env: envAtivo, args: { formato: 'carrossel' } })), 0);
+  assert.equal(ig.chamadas.length, 0);
+
+  const redis = novoRedis({ 'caderno:instagram:story:a': JSON.stringify({ mediaId: 's' }) });
+  const ig2 = igFalso();
+  await executarInstagram(base({ raiz, redis, instagram: ig2.fabrica, env: envAtivo, args: { formato: 'carrossel' } }));
+  assert.equal(ig2.chamadas.filter((c) => c[0] === 'story').length, 0);
+  assert.equal(marcaDe(redis, 'a').story, undefined);
+});
+
+test('horário de carrossel: --slug respeita a marca; desativado só lista', async () => {
+  const raiz = await criarRaiz([post('velha', 30)]);
+  const redis = novoRedis({ 'caderno:instagram:publicado:velha': JSON.stringify({ mediaId: 'x' }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: { formato: 'carrossel', slug: 'velha' } })), 0);
+  assert.equal(ig.chamadas.length, 0);
+
+  const raiz2 = await criarRaiz([post('nova', 1)]);
+  const lista = await capturar(() => executarInstagram(base({ raiz: raiz2, redis: novoRedis(), instagram: ig.fabrica, env: {}, args: { formato: 'carrossel' } })));
+  assert.match(lista.saida, /- nova/);
+  assert.equal(ig.chamadas.length, 0);
+});
+
+function reelFalso({ falha } = {}) {
+  const dirs = [];
+  const gerar = async (post, opcoes) => {
+    dirs.push(opcoes.dir);
+    if (falha) throw new Error(falha);
+    const arquivo = path.join(opcoes.dir, 'reel.mp4');
+    await writeFile(arquivo, 'VIDEO-BYTES');
+    return { arquivo, duracao: 31.5, narrado: true };
+  };
+  return { gerar, dirs };
+}
+
+const argsReel = { formato: 'reel' };
+const fala = async () => null;
+
+test('reel: cria o container com trial do CMS, envia o vídeo, publica, grava a chave e limpa a pasta temporária', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = novoRedis();
+  const reel = reelFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: argsReel, gerarReel: reel.gerar, gerarFala: fala })), 0);
+  const criado = ig.chamadas.find((c) => c[0] === 'reel')[1];
+  assert.equal(criado.trial, true);
+  assert.match(criado.legenda, /#CadernoHDL/);
+  assert.equal(ig.chamadas.find((c) => c[0] === 'video')[2].toString(), 'VIDEO-BYTES');
+  assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'publicar').map((c) => c[1]), ['cont-reel']);
+  const chave = reelDe(redis, 'a');
+  assert.equal(chave.mediaId, 'reelMedia1');
+  assert.equal(chave.trial, true);
+  assert.equal(chave.narrado, true);
+  assert.equal(chave.duracao, 31.5);
+  await assert.rejects(readFile(path.join(reel.dirs[0], 'reel.mp4')));
+});
+
+test('reel: trial desligado no CMS e notícia que já tem Reel é pulada', async () => {
+  const raiz = await criarRaiz([post('a', 1), post('b', 3)]);
+  const cfg = JSON.stringify({ instagram: { ...PADRAO.instagram, trialReels: false } });
+  const redis = novoRedis({ 'caderno:agenda:config': cfg, 'caderno:instagram:reel:a': JSON.stringify({ mediaId: 'x' }) });
+  const ig = igFalso();
+  await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: argsReel, gerarReel: reelFalso().gerar, gerarFala: fala }));
+  assert.equal(ig.chamadas.find((c) => c[0] === 'reel')[1].trial, false);
+  assert.equal(reelDe(redis, 'b').trial, false);
+  assert.equal(JSON.parse(redis.m.get('caderno:instagram:reel:a')).mediaId, 'x');
+});
+
+test('reel: falha ao gerar o vídeo retorna 1, não chama a API e libera a trava', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const redis = novoRedis();
+  const reel = reelFalso({ falha: 'ffmpeg quebrou' });
+  const erros = [];
+  const original = console.error;
+  console.error = (...a) => erros.push(a.join(' '));
+  let r;
+  try {
+    r = await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: argsReel, gerarReel: reel.gerar, gerarFala: fala }));
+  } finally {
+    console.error = original;
+  }
+  assert.equal(r, 1);
+  assert.match(erros.join('\n'), /ERRO ao gerar o Reel: ffmpeg quebrou/);
+  assert.equal(ig.chamadas.length, 0);
+  assert.equal(redis.m.has('caderno:instagram:trava-reel:a'), false);
+  assert.equal(redis.m.has('caderno:instagram:reel:a'), false);
+});
+
+test('reel: trava ativa pula; limite da API vira aviso (0); erro 4xx libera a trava e retorna 1', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis: novoRedis({ 'caderno:instagram:trava-reel:a': '1' }), instagram: ig.fabrica, env: envAtivo, args: argsReel, gerarReel: reelFalso().gerar, gerarFala: fala })), 0);
+  assert.equal(ig.chamadas.length, 0);
+
+  const limite = igFalso({ falhaPublicar: new ErroInstagram({ status: 400, codigo: 4, mensagem: 'limite' }) });
+  limite.fabrica = ((orig) => (t) => ({ ...orig(t), publicar: async () => { throw new ErroInstagram({ status: 400, codigo: 4, mensagem: 'limite' }); } }))(limite.fabrica);
+  assert.equal(await executarInstagram(base({ raiz, redis: novoRedis(), instagram: limite.fabrica, env: envAtivo, args: argsReel, gerarReel: reelFalso().gerar, gerarFala: fala })), 0);
+
+  const ruim = igFalso();
+  ruim.fabrica = ((orig) => (t) => ({ ...orig(t), publicar: async () => { throw new ErroInstagram({ status: 400, codigo: 100, mensagem: 'inválido' }); } }))(ruim.fabrica);
+  const redis = novoRedis();
+  const original = console.error;
+  console.error = () => {};
+  let r;
+  try {
+    r = await executarInstagram(base({ raiz, redis, instagram: ruim.fabrica, env: envAtivo, args: argsReel, gerarReel: reelFalso().gerar, gerarFala: fala }));
+  } finally {
+    console.error = original;
+  }
+  assert.equal(r, 1);
+  assert.equal(redis.m.has('caderno:instagram:trava-reel:a'), false);
+  assert.equal(redis.m.has('caderno:instagram:reel:a'), false);
+});
+
+test('reel: CMS desligado não publica', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const redis = novoRedis({ 'caderno:agenda:config': JSON.stringify({ instagram: { ...PADRAO.instagram, ativo: false } }) });
+  const ig = igFalso();
+  assert.equal(await executarInstagram(base({ raiz, redis, instagram: ig.fabrica, env: envAtivo, args: argsReel, gerarReel: reelFalso().gerar, gerarFala: fala })), 0);
+  assert.equal(ig.chamadas.length, 0);
+});
+
+test('reel: dry-run grava {slug}-reel.mp4 e a legenda, sem API nem Redis', async () => {
+  const raiz = await criarRaiz([post('antiga', 40)]);
+  const saida = await mkdtemp(path.join(os.tmpdir(), 'ig-out-'));
+  const reel = reelFalso();
+  const r = await executarInstagram(base({ raiz, env: {}, args: { dryRun: true, saida, formato: 'reel' }, gerarReel: reel.gerar, gerarFala: fala }));
+  assert.equal(r, 0);
+  assert.deepEqual((await readdir(saida)).sort(), ['antiga-legenda.txt', 'antiga-reel.mp4']);
+  assert.equal((await readFile(path.join(saida, 'antiga-reel.mp4'))).toString(), 'VIDEO-BYTES');
+  assert.match(await readFile(path.join(saida, 'antiga-legenda.txt'), 'utf8'), /#CadernoHDL/);
+  await assert.rejects(readFile(path.join(reel.dirs[0], 'reel.mp4')));
+});
+
+test('textoAlternativo: slide de manchete usa título e subtítulo', () => {
+  assert.equal(textoAlternativo({ tipo: 'manchete', titulo: 'A  manchete', subtitulo: 'O detalhe' }, { titulo: 'T' }), 'A manchete. O detalhe');
+  assert.equal(textoAlternativo({ tipo: 'manchete', titulo: 'Só título', subtitulo: '' }, { titulo: 'T' }), 'Só título');
+  assert.equal(textoAlternativo({ tipo: 'manchete', titulo: '', subtitulo: '' }, { titulo: 'T' }), 'T');
 });
