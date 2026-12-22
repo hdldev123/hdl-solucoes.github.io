@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  lerArgs, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
+  lerArgs, textoAlternativo, selecionarCandidatos, selecionarStoriesPendentes, montarLegenda, montarHashtags, executarInstagram, deployPronto,
 } from './instagram.mjs';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 
@@ -61,8 +61,8 @@ function igFalso({ falhaPublicar, falhaStory, tokenAceito, renovar } = {}) {
       if (renovar === 'falha') throw new ErroInstagram({ status: 400, codigo: 100, mensagem: 'falhou' });
       return { access_token: 'NOVO-TOKEN', expires_in: 5184000 };
     },
-    async criarItemCarrossel(url) {
-      chamadas.push(['item', url, token]);
+    async criarItemCarrossel(url, alt) {
+      chamadas.push(['item', url, token, alt]);
       if (tokenAceito && token !== tokenAceito) throw new ErroInstagram({ status: 400, codigo: 190, mensagem: 'token inválido' });
       return `item${chamadas.length}`;
     },
@@ -632,6 +632,58 @@ test('cliente da API: criarStory envia media_type=STORIES e image_url, sem legen
   assert.equal(corpo.get('media_type'), 'STORIES');
   assert.equal(corpo.get('image_url'), 'https://x/a.story.jpg');
   assert.equal(corpo.has('caption'), false);
+});
+
+test('cliente da API: criarItemCarrossel envia alt_text (até 1000 caracteres) e criarStory não', async () => {
+  const corpos = [];
+  const fetchFn = async (url, init) => {
+    corpos.push(new URLSearchParams(init.body));
+    return { ok: true, status: 200, json: async () => ({ id: '77' }) };
+  };
+  const ig = criarInstagram({ token: 'T', userId: '9', fetchFn });
+  await ig.criarItemCarrossel('https://x/a.1.jpg', '  Uma descrição  ');
+  await ig.criarItemCarrossel('https://x/a.2.jpg', 'y'.repeat(1500));
+  await ig.criarItemCarrossel('https://x/a.3.jpg');
+  await ig.criarItemCarrossel('https://x/a.4.jpg', '   ');
+  await ig.criarStory('https://x/a.story.jpg', 'ignorado');
+  assert.equal(corpos[0].get('alt_text'), 'Uma descrição');
+  assert.equal(corpos[1].get('alt_text').length, 1000);
+  assert.equal(corpos[2].has('alt_text'), false);
+  assert.equal(corpos[3].has('alt_text'), false);
+  assert.equal(corpos[4].has('alt_text'), false);
+});
+
+test('textoAlternativo: capa, pontos, cta e slide ausente', () => {
+  const p = { titulo: 'Título do post' };
+  assert.equal(
+    textoAlternativo({ tipo: 'capa', rotulo: 'Inteligência Artificial', titulo: 'Título  do\npost', subtitulo: 'Sub' }, p),
+    'Caderno HDL, Inteligência Artificial: Título do post. Sub',
+  );
+  assert.equal(textoAlternativo({ tipo: 'capa', rotulo: '', titulo: 'T', subtitulo: '' }, p), 'Caderno HDL, T.');
+  assert.equal(textoAlternativo({ tipo: 'pontos', titulo: 'Pontos-chave', pontos: ['um', 'dois'] }, p), 'Pontos-chave: um; dois');
+  assert.equal(textoAlternativo({ tipo: 'cta', titulo: 'A notícia está no', destaque: 'link da bio.', newsletter: 'Assine.' }, p), 'A notícia está no link da bio. Assine.');
+  assert.equal(textoAlternativo(undefined, p), 'Título do post');
+  assert.equal(textoAlternativo({ tipo: 'pontos', titulo: 'x', pontos: ['z'.repeat(2000)] }, p).length, 1000);
+});
+
+test('fluxo: itens do carrossel recebem texto alternativo dos slides', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  const descreverSlides = () => [
+    { tipo: 'capa', rotulo: 'IA', titulo: 'T', subtitulo: '' },
+    { tipo: 'pontos', titulo: 'Em resumo', pontos: ['p'] },
+    { tipo: 'cta', titulo: 'A', destaque: 'B', newsletter: 'C' },
+  ];
+  await executarInstagram(base({ raiz, redis: redisFalso(), instagram: ig.fabrica, env: envAtivo, renderizar: { ...renderizar, descreverSlides } }));
+  const alts = ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]);
+  assert.deepEqual(alts, ['Caderno HDL, IA: T.', 'Em resumo: p', 'A B C']);
+});
+
+test('fluxo: sem descreverSlides no renderizador, o texto alternativo é o título', async () => {
+  const raiz = await criarRaiz([post('a', 1)]);
+  const ig = igFalso();
+  await executarInstagram(base({ raiz, redis: redisFalso(), instagram: ig.fabrica, env: envAtivo }));
+  assert.deepEqual(ig.chamadas.filter((c) => c[0] === 'item').map((c) => c[3]), ['Título a', 'Título a', 'Título a']);
 });
 
 test('stories desligados no CMS (Agendamentos): publica o carrossel sem story e sem marca pendente', async () => {

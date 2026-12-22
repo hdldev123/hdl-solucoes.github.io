@@ -132,6 +132,22 @@ export function montarHashtags(post) {
   return saida;
 }
 
+const LIMITE_ALT_TEXT = 1000;
+
+/** Texto alternativo (acessibilidade) de um slide descrito por descreverSlides. */
+export function textoAlternativo(slide, post) {
+  let texto = '';
+  if (slide?.tipo === 'capa') {
+    const cabeca = [slide.rotulo, slide.titulo].filter(Boolean).join(': ');
+    texto = [`Caderno HDL${cabeca ? `, ${cabeca}` : ''}.`, slide.subtitulo].filter(Boolean).join(' ');
+  } else if (slide?.tipo === 'pontos') {
+    texto = [slide.titulo, (slide.pontos || []).filter(Boolean).join('; ')].filter(Boolean).join(': ');
+  } else if (slide?.tipo === 'cta') {
+    texto = [slide.titulo, slide.destaque, slide.newsletter].filter(Boolean).join(' ');
+  }
+  return (texto || String(post?.titulo || '')).replace(/\s+/g, ' ').trim().slice(0, LIMITE_ALT_TEXT);
+}
+
 export function montarLegenda(post, site) {
   void site; // o link do Caderno fica na bio; o parâmetro é mantido para evoluções futuras
   const nomes = [...new Set((post.fontes || []).map((f) => String(f?.nome || '').trim()).filter(Boolean))];
@@ -181,7 +197,7 @@ function lerJson(valor) {
 async function carregarRenderizador(renderizar) {
   if (renderizar) return renderizar;
   const m = await import('../../api/_lib/instagram-slides.js');
-  return { contarSlides: m.contarSlides, renderizarSlide: m.renderizarSlide, renderizarStory: m.renderizarStory };
+  return { contarSlides: m.contarSlides, descreverSlides: m.descreverSlides, renderizarSlide: m.renderizarSlide, renderizarStory: m.renderizarStory };
 }
 
 async function lerPostCompleto(raiz, slug) {
@@ -473,6 +489,7 @@ export async function executarInstagram({
     const completo = await lerPostCompleto(raiz, slug);
     const total = render.contarSlides(completo);
     const legenda = montarLegenda(completo, site);
+    const slides = render.descreverSlides?.(completo);
 
     const ig = await abrirSessao(sessao);
     if (!ig) return 1;
@@ -480,7 +497,7 @@ export async function executarInstagram({
     const mediaId = await ig.executar(async (cliente) => {
       const filhos = [];
       for (let n = 1; n <= total; n++) {
-        filhos.push(await cliente.criarItemCarrossel(`${site}/api/caderno/ig/${slug}.${n}.jpg`));
+        filhos.push(await cliente.criarItemCarrossel(`${site}/api/caderno/ig/${slug}.${n}.jpg`, textoAlternativo(slides?.[n - 1], completo)));
       }
       for (const id of filhos) await cliente.aguardarContainer(id, { esperar });
       const carrossel = await cliente.criarCarrossel(filhos, legenda);
