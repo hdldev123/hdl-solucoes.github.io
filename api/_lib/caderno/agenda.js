@@ -22,6 +22,10 @@ export const MINUTO_PREVISTO = 5;
 // Newsletter: horários fixos do vercel.json ("0,30 7-9 * * *", America/Sao_Paulo). Só leitura.
 export const NEWSLETTER_HORARIOS = ['07:00', '07:30', '08:00', '08:30', '09:00', '09:30'];
 
+export const FORMATOS_INSTAGRAM = Object.freeze(['carrossel', 'reel']);
+// Minuto (Brasília) em que o agendador dispara os horários fixos do Instagram.
+export const MINUTO_INSTAGRAM = 30;
+
 export const PADRAO = Object.freeze({
   coleta: Object.freeze({
     ativa: true, horaInicio: 6, horaFim: 22, intervaloHoras: 3.5, maxPorRodada: 1,
@@ -29,7 +33,17 @@ export const PADRAO = Object.freeze({
   // stories: publica também a arte da notícia nos Stories (a API da Meta não compartilha o post
   // em si: isso só pelo app, em "Adicionar post ao seu story").
   instagram: Object.freeze({
-    ativo: true, horaInicio: 6, horaFim: 22, stories: true,
+    ativo: true,
+    horaInicio: 6,
+    horaFim: 22,
+    stories: true,
+    // Horários fixos de carrossel/Reel (HH:30 de Brasília). Lista vazia = modo antigo.
+    horarios: Object.freeze([
+      Object.freeze({ hora: 7, formato: 'carrossel' }),
+      Object.freeze({ hora: 12, formato: 'reel' }),
+      Object.freeze({ hora: 19, formato: 'carrossel' }),
+    ]),
+    trialReels: true,
   }),
 });
 
@@ -37,9 +51,14 @@ export const LIMITES = Object.freeze({
   intervaloHoras: { min: 1, max: 24, passo: 0.5 },
   maxPorRodada: { min: 1, max: 3 },
   hora: { min: 0, max: 23 },
+  horarios: { max: 6 },
 });
 
-const copiaPadrao = () => ({ coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram } });
+const copiaHorarios = (lista) => lista.map((h) => ({ hora: h.hora, formato: h.formato }));
+const copiaPadrao = () => ({
+  coleta: { ...PADRAO.coleta },
+  instagram: { ...PADRAO.instagram, horarios: copiaHorarios(PADRAO.instagram.horarios) },
+});
 
 /* ---------- Validação ---------- */
 
@@ -49,6 +68,41 @@ function hora(valor, campo, erros) {
     return null;
   }
   return valor;
+}
+
+function validarHorarios(valor, erros) {
+  const campo = 'instagram.horarios';
+  if (!Array.isArray(valor)) {
+    erros.push({ campo, mensagem: 'Os horários fixos precisam ser uma lista.' });
+    return [];
+  }
+  if (valor.length > LIMITES.horarios.max) {
+    erros.push({ campo, mensagem: `No máximo ${LIMITES.horarios.max} horários fixos por dia.` });
+  }
+  const vistas = new Set();
+  const saida = [];
+  valor.forEach((item, n) => {
+    const posicao = `Horário ${n + 1}`;
+    if (!item || typeof item !== 'object') {
+      erros.push({ campo, mensagem: `${posicao}: formato inválido.` });
+      return;
+    }
+    if (!Number.isInteger(item.hora) || item.hora < LIMITES.hora.min || item.hora > LIMITES.hora.max) {
+      erros.push({ campo, mensagem: `${posicao}: hora inválida (use de 0 a 23).` });
+      return;
+    }
+    if (!FORMATOS_INSTAGRAM.includes(item.formato)) {
+      erros.push({ campo, mensagem: `${posicao}: escolha Carrossel ou Reel.` });
+      return;
+    }
+    if (vistas.has(item.hora)) {
+      erros.push({ campo, mensagem: `Há mais de um horário às ${hh(item.hora)}: use cada hora uma só vez.` });
+      return;
+    }
+    vistas.add(item.hora);
+    saida.push({ hora: item.hora, formato: item.formato });
+  });
+  return saida.sort((a, b) => a.hora - b.hora);
 }
 
 /**
@@ -74,6 +128,9 @@ export function validarConfig(entrada) {
   const iff = hora(i.horaFim, 'instagram.horaFim', erros);
   if (ii !== null && iff !== null && ii > iff) erros.push({ campo: 'instagram.horaFim', mensagem: 'O fim precisa ser igual ou depois do início.' });
 
+  if (typeof i.trialReels !== 'boolean') erros.push({ campo: 'instagram.trialReels', mensagem: 'Use verdadeiro ou falso.' });
+  const horarios = validarHorarios(i.horarios, erros);
+
   const { min, max, passo } = LIMITES.intervaloHoras;
   if (typeof c.intervaloHoras !== 'number' || !Number.isFinite(c.intervaloHoras) || c.intervaloHoras < min || c.intervaloHoras > max
     || Math.abs(c.intervaloHoras / passo - Math.round(c.intervaloHoras / passo)) > 1e-9) {
@@ -88,7 +145,7 @@ export function validarConfig(entrada) {
       ativa: c.ativa, horaInicio: c.horaInicio, horaFim: c.horaFim, intervaloHoras: c.intervaloHoras, maxPorRodada: c.maxPorRodada,
     },
     instagram: {
-      ativo: i.ativo, horaInicio: i.horaInicio, horaFim: i.horaFim, stories: i.stories,
+      ativo: i.ativo, horaInicio: i.horaInicio, horaFim: i.horaFim, stories: i.stories, horarios, trialReels: i.trialReels,
     },
   };
   return { ok: erros.length === 0, erros, config };
@@ -205,7 +262,41 @@ export function proximaAtualizacao(config, opcoes = {}) {
  * (de hora em hora, na janela da coleta) e posta 1 notícia por rodada, se estiver na sua janela.
  * `pendentes` = notícias já publicadas no Caderno e ainda não postadas (vão primeiro).
  */
-export function proximasPostagens(config, { agora = new Date(), ultimaPublicacao = null, pendentes = 0, quantidade = 4 } = {}) {
+export function proximasPostagens(config, opcoes = {}) {
+  return proximasPostagensDetalhadas(config, opcoes).map((p) => p.iso);
+}
+
+/** Modo antigo: sem horários fixos, publica um carrossel depois de cada coleta. */
+export function modoAntigo(config) {
+  return !(config.instagram.horarios || []).length;
+}
+
+/** Formato do slot cuja hora (Brasília) é a de `agora`, ou null. */
+export function formatoDoHorario(config, agora = new Date()) {
+  const h = horaBrt(agora);
+  return (config.instagram.horarios || []).find((s) => s.hora === h)?.formato ?? null;
+}
+
+/** Igual a proximasPostagens, mas devolve [{ iso, formato }]. */
+export function proximasPostagensDetalhadas(config, opcoes = {}) {
+  if (!modoAntigo(config)) {
+    const { agora = new Date(), quantidade = 4 } = opcoes;
+    if (!config.instagram.ativo) return [];
+    const agoraMs = new Date(agora).getTime();
+    const saida = [];
+    let h = inicioDaHora(agoraMs);
+    for (let passo = 0; passo < 24 * 8 && saida.length < quantidade; passo += 1, h += 3600000) {
+      const t = h + MINUTO_INSTAGRAM * 60000;
+      if (t <= agoraMs) continue;
+      const slot = config.instagram.horarios.find((s) => s.hora === horaBrt(t));
+      if (slot) saida.push({ iso: new Date(t).toISOString(), formato: slot.formato });
+    }
+    return saida;
+  }
+  return proximasPostagensAntigo(config, opcoes).map((iso) => ({ iso, formato: 'carrossel' }));
+}
+
+function proximasPostagensAntigo(config, { agora = new Date(), ultimaPublicacao = null, pendentes = 0, quantidade = 4 } = {}) {
   const ig = config.instagram;
   const c = config.coleta;
   if (!ig.ativo || !c.ativa) return [];
