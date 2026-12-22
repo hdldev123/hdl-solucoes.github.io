@@ -2,12 +2,18 @@
 // situação no Instagram e execuções recentes dos fluxos do GitHub Actions. Toda falha externa
 // (índice do Caderno, Redis, GitHub) vira aviso: a tela nunca recebe 500 por causa disso.
 import {
-  PADRAO, LIMITES, chaveInstagramPublicado, lerConfig, proximasColetas, proximasPostagens, proximasNewsletters,
+  PADRAO, LIMITES, chaveInstagramPublicado, lerConfig, proximasColetas, proximasPostagens, proximasPostagensDetalhadas,
+  proximasNewsletters, modoAntigo,
 } from '../caderno/agenda.js';
+import { chaveMetricas, resumirMetricas } from '../caderno/metricas.js';
 import { lerJson } from './registro.js';
 
 const TIMEOUT_MS = 8000;
 const JANELA_PENDENTES_MS = 12 * 3600 * 1000;
+const JANELA_CURADORIA_MS = 24 * 3600 * 1000;
+const JANELA_DESEMPENHO_MS = 30 * 24 * 3600 * 1000;
+const chaveReel = (slug) => `caderno:instagram:reel:${slug}`;
+const chaveStory = (slug) => `caderno:instagram:story:${slug}`;
 const FLUXOS = [
   { fluxo: 'coleta', arquivo: 'caderno-hdl.yml' },
   { fluxo: 'instagram', arquivo: 'caderno-instagram.yml' },
@@ -33,17 +39,38 @@ async function lerIndice(fetchFn, env) {
     .sort((a, b) => Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm));
 }
 
+async function lerChaves(redis, chaves) {
+  if (typeof redis.mget === 'function') return redis.mget(...chaves);
+  return Promise.all(chaves.map((c) => redis.get(c)));
+}
+
+const objeto = (v) => (typeof v === 'string' ? lerJson(v) : v);
+
 async function lerMarcas(redis, slugs) {
-  const chaves = slugs.map(chaveInstagramPublicado);
-  let valores;
-  if (typeof redis.mget === 'function') valores = await redis.mget(...chaves);
-  else valores = await Promise.all(chaves.map((c) => redis.get(c)));
-  return valores.map((v) => {
-    if (!v) return null;
-    const obj = typeof v === 'string' ? lerJson(v) : v;
-    if (!obj || typeof obj !== 'object') return { publicadoEm: null };
-    return { publicadoEm: obj.publicadoEm || null };
+  const valores = await lerChaves(redis, [
+    ...slugs.map(chaveInstagramPublicado), ...slugs.map(chaveReel), ...slugs.map(chaveStory),
+  ]);
+  const n = slugs.length;
+  return slugs.map((_, i) => {
+    const v = valores[i];
+    const reel = Boolean(valores[n + i]);
+    const storyChave = Boolean(valores[2 * n + i]);
+    if (!v) return reel || storyChave ? { semCarrossel: true, publicadoEm: null, reel, story: storyChave } : null;
+    const obj = objeto(v);
+    if (!obj || typeof obj !== 'object') return { publicadoEm: null, reel, story: storyChave };
+    const story = storyChave || Boolean(obj.story && obj.story !== 'pendente');
+    return { publicadoEm: obj.publicadoEm || null, reel, story };
   });
+}
+
+async function lerDesempenho(redis, posts, agoraMs) {
+  const slugs = posts.filter((p) => agoraMs - Date.parse(p.publicadoEm) <= JANELA_DESEMPENHO_MS).map((p) => p.slug);
+  if (!slugs.length) return resumirMetricas([]);
+  const valores = await lerChaves(redis, [
+    ...slugs.map((s) => chaveMetricas('carrossel', s)), ...slugs.map((s) => chaveMetricas('reel', s)),
+  ]);
+  const lista = valores.map(objeto).filter((m) => m && typeof m === 'object');
+  return resumirMetricas(lista);
 }
 
 async function lerExecucoes(fetchFn, env) {
@@ -96,8 +123,8 @@ export async function montarPainelAgenda({ redis, env, agora, fetch: fetchInjeta
   const recentes = posts.slice(0, 10);
   let marcas = [];
   if (posts.length) {
-    // Marcas dos 10 últimos + das últimas 12h (para contar pendentes).
-    const limite = agoraDate.getTime() - JANELA_PENDENTES_MS;
+    // Marcas dos 10 últimos + das últimas 24h (para contar pendentes).
+    const limite = agoraDate.getTime() - JANELA_CURADORIA_MS;
     const janela = posts.filter((p) => Date.parse(p.publicadoEm) >= limite && Date.parse(p.publicadoEm) <= agoraDate.getTime());
     const slugs = [...new Set([...recentes, ...janela].map((p) => p.slug))];
     const porSlug = new Map();
@@ -118,16 +145,22 @@ export async function montarPainelAgenda({ redis, env, agora, fetch: fetchInjeta
       titulo: p.titulo || p.slug,
       categoria: p.categoria || '',
       publicadoEm: p.publicadoEm,
-      instagram: m ? { publicado: true, ...(m.publicadoEm ? { publicadoEm: m.publicadoEm } : {}) } : { publicado: false },
+      instagram: {
+        ...(m && !m.semCarrossel ? { publicado: true, ...(m.publicadoEm ? { publicadoEm: m.publicadoEm } : {}) } : { publicado: false }),
+        reel: Boolean(m?.reel),
+        story: Boolean(m?.story),
+      },
     };
   });
 
+  const curadoria = !modoAntigo(config);
   let pendentesInstagram = 0;
   if (marcas.ok) {
-    const limite = agoraDate.getTime() - JANELA_PENDENTES_MS;
+    const limite = agoraDate.getTime() - (curadoria ? JANELA_CURADORIA_MS : JANELA_PENDENTES_MS);
     pendentesInstagram = posts.filter((p) => {
       const t = Date.parse(p.publicadoEm);
-      return t >= limite && t <= agoraDate.getTime() && !marca(p.slug);
+      const m = marca(p.slug);
+      return t >= limite && t <= agoraDate.getTime() && (!m || m.semCarrossel);
     }).length;
   }
 
@@ -135,8 +168,16 @@ export async function montarPainelAgenda({ redis, env, agora, fetch: fetchInjeta
   const previsao = {
     coletas: proximasColetas(config, { agora: agoraDate, ultimaPublicacao, quantidade: 6 }),
     instagram: proximasPostagens(config, { agora: agoraDate, ultimaPublicacao, pendentes: pendentesInstagram, quantidade: 4 }),
+    instagramDetalhada: proximasPostagensDetalhadas(config, { agora: agoraDate, ultimaPublicacao, pendentes: pendentesInstagram, quantidade: 4 }),
     newsletter: proximasNewsletters(agoraDate, 3),
   };
+
+  let desempenho = null;
+  try {
+    desempenho = await lerDesempenho(redis, posts, agoraDate.getTime());
+  } catch {
+    avisos.push('Não foi possível ler as métricas de desempenho do Instagram.');
+  }
 
   const { execucoes, aviso } = await lerExecucoes(fetchFn, env);
   if (aviso) avisos.push(aviso);
@@ -149,6 +190,8 @@ export async function montarPainelAgenda({ redis, env, agora, fetch: fetchInjeta
     previsao,
     historico,
     pendentesInstagram,
+    curadoria,
+    desempenho,
     execucoes,
     avisos,
   };
