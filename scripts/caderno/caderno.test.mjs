@@ -113,6 +113,11 @@ test('ehOferta', () => {
   for (const t of ['Best Apple deals this week', 'Deals on iPhone 17 at Amazon', 'Galaxy S26 is on sale', 'Cyber Monday: SSD 40% off', 'Cupom de desconto no Kabum', 'Promoção de notebooks', 'Ofertas imperdíveis de TV']) assert.ok(ehOferta(t), t);
 });
 
+test('ehOferta: padrões de oferta em português, sem falso positivo em notícia de preço', () => {
+  for (const t of ['TV Samsung Neo QLED 55″ sai 24% mais barata na Amazon', 'Fone sai 30 % mais barato', 'Notebook mais barato no Mercado Livre', 'Galaxy A56 no menor preço do ano', 'PS5 atinge preço mínimo', 'SSD com preço histórico na Kabum']) assert.ok(ehOferta(t), t);
+  for (const t of ['HBO Max aumenta preços de planos no Brasil com reajustes de até 23,4%', 'Samsung homologa baterias do Galaxy S27']) assert.ok(!ehOferta(t), t);
+});
+
 test('dedupe: mesma história EN/PT bloqueada, histórias diferentes da mesma empresa não', () => {
   const agora = Date.now();
   const mk2 = (fonteId, titulo, url) => ({ fonteId, fonteNome: fonteId, titulo, url, publicadoEm: new Date(agora - 3600e3).toISOString(), idioma: 'en' });
