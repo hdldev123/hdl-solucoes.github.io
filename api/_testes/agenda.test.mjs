@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import {
   PADRAO, LIMITES, CHAVE_CONFIG, validarConfig, normalizarConfig, lerConfig, salvarConfig, horaBrt, dentroDaJanela,
   podeColetar, proximasColetas, proximaAtualizacao, proximasPostagens, podePostarInstagram, proximasNewsletters, MINUTO_PREVISTO,
-  formatoDoHorario, modoAntigo, proximasPostagensDetalhadas, MINUTO_INSTAGRAM, FORMATOS_INSTAGRAM,
+  formatoDoHorario, modoAntigo, proximasPostagensDetalhadas, MINUTO_INSTAGRAM, FORMATOS_INSTAGRAM, podeAvisarRadar,
 } from '../_lib/caderno/agenda.js';
 
 const cfg = (coleta = {}, instagram = {}) => ({
   coleta: { ...PADRAO.coleta, ...coleta },
   instagram: { ...PADRAO.instagram, ...instagram },
+  radar: { ...PADRAO.radar, destinatarios: [] },
 });
+
+const HORARIOS_COM_REEL = [{ hora: 7, formato: 'carrossel' }, { hora: 12, formato: 'reel' }, { hora: 19, formato: 'carrossel' }];
 
 function redisFalso({ valor = null, erro = null } = {}) {
   const gravados = [];
@@ -39,7 +42,7 @@ test('validarConfig: configuração válida (e campos ausentes assumem o padrão
   });
   const vazia = validarConfig({});
   assert.equal(vazia.ok, true);
-  assert.deepEqual(vazia.config, { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram } });
+  assert.deepEqual(vazia.config, { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram }, radar: { ...PADRAO.radar } });
 });
 
 test('validarConfig: horas invertidas ou fora de 0-23', () => {
@@ -80,7 +83,7 @@ test('validarConfig: entrada que não é objeto', () => {
 });
 
 test('normalizarConfig: mescla com o padrão, e inválida ou vazia volta ao padrão', () => {
-  assert.deepEqual(normalizarConfig(null), { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram } });
+  assert.deepEqual(normalizarConfig(null), { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram }, radar: { ...PADRAO.radar } });
   assert.deepEqual(normalizarConfig('lixo'), normalizarConfig(null));
   assert.equal(normalizarConfig({ coleta: { intervaloHoras: 99 } }).coleta.intervaloHoras, PADRAO.coleta.intervaloHoras);
   const parcial = normalizarConfig({ coleta: { horaInicio: 9 } });
@@ -97,7 +100,7 @@ test('normalizarConfig: mescla com o padrão, e inválida ou vazia volta ao padr
 /* ---------- lerConfig / salvarConfig ---------- */
 
 test('lerConfig: sem chave, redis nulo ou erro devolvem o padrão', async () => {
-  const padrao = { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram }, meta: null };
+  const padrao = { coleta: { ...PADRAO.coleta }, instagram: { ...PADRAO.instagram }, radar: { ...PADRAO.radar }, meta: null };
   assert.deepEqual(await lerConfig(redisFalso()), padrao);
   assert.deepEqual(await lerConfig(null), padrao);
   assert.deepEqual(await lerConfig(undefined), padrao);
@@ -315,7 +318,8 @@ test('validarConfig: horário duplicado, formato ruim, hora ruim, mais de 6 e tr
 
 test('config antiga sem horarios assume o padrão; lista vazia é modo antigo; padrão não é compartilhado', () => {
   const antiga = normalizarConfig({ instagram: { ativo: true, horaInicio: 6, horaFim: 22, stories: true } });
-  assert.deepEqual(antiga.instagram.horarios, [{ hora: 7, formato: 'carrossel' }, { hora: 12, formato: 'reel' }, { hora: 19, formato: 'carrossel' }]);
+  assert.deepEqual(antiga.instagram.horarios, [{ hora: 7, formato: 'carrossel' }, { hora: 19, formato: 'carrossel' }]);
+  assert.deepEqual(PADRAO.instagram.horarios.map((h) => h.formato), ['carrossel', 'carrossel']);
   assert.equal(modoAntigo(antiga), false);
   const vazia = validarConfig({ instagram: { horarios: [] } });
   assert.equal(vazia.ok, true);
@@ -326,16 +330,20 @@ test('config antiga sem horarios assume o padrão; lista vazia é modo antigo; p
 });
 
 test('formatoDoHorario: formato do slot da hora de Brasília ou null', () => {
-  const c = cfg();
+  const c = cfg({}, { horarios: HORARIOS_COM_REEL });
   assert.equal(formatoDoHorario(c, new Date('2026-12-02T10:30:00Z')), 'carrossel'); // 07h30
   assert.equal(formatoDoHorario(c, new Date('2026-12-02T15:30:00Z')), 'reel'); // 12h30
+  assert.equal(formatoDoHorario(cfg(), new Date('2026-12-02T15:30:00Z')), null); // padrão: sem Reel automático
   assert.equal(formatoDoHorario(c, new Date('2026-12-02T16:30:00Z')), null); // 13h30
   assert.equal(formatoDoHorario(cfg({}, { horarios: [] }), new Date('2026-12-02T10:30:00Z')), null);
 });
 
 test('proximasPostagens (horários fixos): slots às HH:30 de Brasília, só com Instagram ativo', () => {
   const agora = new Date('2026-12-02T10:40:00Z'); // 07h40
-  const c = cfg();
+  const c = cfg({}, { horarios: HORARIOS_COM_REEL });
+  assert.deepEqual(proximasPostagens(cfg(), { agora, quantidade: 3 }), [
+    '2026-12-02T22:30:00.000Z', '2026-12-03T10:30:00.000Z', '2026-12-03T22:30:00.000Z',
+  ]);
   assert.deepEqual(proximasPostagens(c, { agora, quantidade: 4 }), [
     '2026-12-02T15:30:00.000Z', '2026-12-02T22:30:00.000Z', '2026-12-03T10:30:00.000Z', '2026-12-03T15:30:00.000Z',
   ]);
@@ -355,4 +363,67 @@ test('proximasPostagensDetalhadas (modo antigo): carrossel em cada previsão', (
   const det = proximasPostagensDetalhadas(c, { agora, pendentes: 2, quantidade: 3 });
   assert.deepEqual(det.map((d) => d.iso), proximasPostagens(c, { agora, pendentes: 2, quantidade: 3 }));
   assert.ok(det.every((d) => d.formato === 'carrossel'));
+});
+
+/* ---------- Radar ---------- */
+
+const radar = (r) => ({ radar: { ...PADRAO.radar, destinatarios: [], ...r } });
+
+test('PADRAO.radar e LIMITES.radar', () => {
+  assert.deepEqual(PADRAO.radar, { avisoAtivo: true, destinatarios: [], limiteDia: 3, horaInicio: 7, horaFim: 22 });
+  assert.deepEqual(LIMITES.radar, { destinatarios: 10, limiteDia: { min: 1, max: 10 } });
+});
+
+test('validarConfig: radar válido normaliza e-mails (minúsculas, sem espaços)', () => {
+  const r = validarConfig(radar({ destinatarios: [' Ana@HDL.com ', 'bia@exemplo.com.br'], limiteDia: 5, horaInicio: 8, horaFim: 20, avisoAtivo: false }));
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.config.radar, { avisoAtivo: false, destinatarios: ['ana@hdl.com', 'bia@exemplo.com.br'], limiteDia: 5, horaInicio: 8, horaFim: 20 });
+});
+
+test('validarConfig: radar.destinatarios (inválido, repetido, mais de 10, não lista)', () => {
+  const invalido = validarConfig(radar({ destinatarios: ['sem-arroba', 'a@b'] }));
+  assert.deepEqual(campos(invalido), ['radar.destinatarios', 'radar.destinatarios']);
+  const repetido = validarConfig(radar({ destinatarios: ['a@hdl.com', 'A@HDL.com'] }));
+  assert.deepEqual(campos(repetido), ['radar.destinatarios']);
+  assert.match(repetido.erros[0].mensagem, /repetido/);
+  const onze = Array.from({ length: 11 }, (_, n) => `p${n}@hdl.com`);
+  assert.deepEqual(campos(validarConfig(radar({ destinatarios: onze }))), ['radar.destinatarios']);
+  assert.equal(validarConfig(radar({ destinatarios: onze.slice(0, 10) })).ok, true);
+  assert.deepEqual(campos(validarConfig(radar({ destinatarios: 'a@hdl.com' }))), ['radar.destinatarios']);
+});
+
+test('validarConfig: radar.limiteDia, horas e avisoAtivo', () => {
+  for (const limiteDia of [0, 11, 2.5, '3']) assert.deepEqual(campos(validarConfig(radar({ limiteDia }))), ['radar.limiteDia']);
+  assert.equal(validarConfig(radar({ limiteDia: 1 })).ok, true);
+  assert.equal(validarConfig(radar({ limiteDia: 10 })).ok, true);
+  assert.deepEqual(campos(validarConfig(radar({ horaInicio: 20, horaFim: 8 }))), ['radar.horaFim']);
+  assert.deepEqual(campos(validarConfig(radar({ horaInicio: -1 }))), ['radar.horaInicio']);
+  assert.deepEqual(campos(validarConfig(radar({ horaFim: 24 }))), ['radar.horaFim']);
+  assert.deepEqual(campos(validarConfig(radar({ avisoAtivo: 'sim' }))), ['radar.avisoAtivo']);
+});
+
+test('config antiga sem radar assume o padrão, com cópias independentes', () => {
+  const antiga = normalizarConfig({ coleta: { horaInicio: 8 } });
+  assert.deepEqual(antiga.radar, PADRAO.radar);
+  antiga.radar.destinatarios.push('x@y.com');
+  assert.deepEqual(PADRAO.radar.destinatarios, []);
+  assert.notEqual(normalizarConfig(null).radar.destinatarios, PADRAO.radar.destinatarios);
+  assert.notEqual(validarConfig({}).config.radar.destinatarios, PADRAO.radar.destinatarios);
+});
+
+test('podeAvisarRadar: desligado, sem destinatário, fora da janela e pode', () => {
+  const dentro = new Date('2026-12-02T15:00:00Z'); // 12h BRT
+  const c = (r) => ({ ...cfg(), ...radar({ destinatarios: ['a@hdl.com'], ...r }) });
+  assert.deepEqual(podeAvisarRadar(c(), { agora: dentro }), { pode: true, motivo: '' });
+  const desligado = podeAvisarRadar(c({ avisoAtivo: false }), { agora: dentro });
+  assert.equal(desligado.pode, false);
+  assert.match(desligado.motivo, /desligado no CMS/);
+  const semDest = podeAvisarRadar(c({ destinatarios: [] }), { agora: dentro });
+  assert.equal(semDest.pode, false);
+  assert.match(semDest.motivo, /Nenhum destinatário/);
+  const fora = podeAvisarRadar(c(), { agora: new Date('2026-12-02T09:00:00Z') }); // 06h BRT
+  assert.equal(fora.pode, false);
+  assert.equal(fora.motivo, 'Fora da janela do aviso (07h–22h de Brasília).');
+  assert.equal(podeAvisarRadar(c(), { agora: new Date('2026-12-02T10:00:00Z') }).pode, true); // 07h
+  assert.equal(podeAvisarRadar(c(), { agora: new Date('2026-12-03T02:00:00Z') }).pode, false); // 23h
 });

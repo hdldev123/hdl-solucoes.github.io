@@ -37,13 +37,20 @@ export const PADRAO = Object.freeze({
     horaInicio: 6,
     horaFim: 22,
     stories: true,
-    // Horários fixos de carrossel/Reel (HH:30 de Brasília). Lista vazia = modo antigo.
+    // Horários fixos de carrossel (HH:30 de Brasília); o Reel automático é opcional. Lista vazia = modo antigo.
     horarios: Object.freeze([
       Object.freeze({ hora: 7, formato: 'carrossel' }),
-      Object.freeze({ hora: 12, formato: 'reel' }),
       Object.freeze({ hora: 19, formato: 'carrossel' }),
     ]),
     trialReels: true,
+  }),
+  // Radar de assunto quente: aviso por e-mail ao plantão.
+  radar: Object.freeze({
+    avisoAtivo: true,
+    destinatarios: Object.freeze([]),
+    limiteDia: 3,
+    horaInicio: 7,
+    horaFim: 22,
   }),
 });
 
@@ -52,13 +59,42 @@ export const LIMITES = Object.freeze({
   maxPorRodada: { min: 1, max: 3 },
   hora: { min: 0, max: 23 },
   horarios: { max: 6 },
+  radar: { destinatarios: 10, limiteDia: { min: 1, max: 10 } },
 });
 
 const copiaHorarios = (lista) => lista.map((h) => ({ hora: h.hora, formato: h.formato }));
 const copiaPadrao = () => ({
   coleta: { ...PADRAO.coleta },
   instagram: { ...PADRAO.instagram, horarios: copiaHorarios(PADRAO.instagram.horarios) },
+  radar: { ...PADRAO.radar, destinatarios: [...PADRAO.radar.destinatarios] },
 });
+
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+function validarDestinatarios(valor, erros) {
+  const campo = 'radar.destinatarios';
+  if (!Array.isArray(valor)) {
+    erros.push({ campo, mensagem: 'Os e-mails do plantão precisam ser uma lista.' });
+    return [];
+  }
+  if (valor.length > LIMITES.radar.destinatarios) {
+    erros.push({ campo, mensagem: `No máximo ${LIMITES.radar.destinatarios} e-mails no plantão.` });
+  }
+  const vistos = new Set();
+  const saida = [];
+  for (const item of valor) {
+    const email = typeof item === 'string' ? item.trim().toLowerCase() : '';
+    if (!email || email.length > 254 || !EMAIL.test(email)) {
+      erros.push({ campo, mensagem: `E-mail inválido: ${typeof item === 'string' ? item.trim() || '(vazio)' : '(vazio)'}.` });
+    } else if (vistos.has(email)) {
+      erros.push({ campo, mensagem: `E-mail repetido: ${email}.` });
+    } else {
+      vistos.add(email);
+      saida.push(email);
+    }
+  }
+  return saida;
+}
 
 /* ---------- Validação ---------- */
 
@@ -131,6 +167,17 @@ export function validarConfig(entrada) {
   if (typeof i.trialReels !== 'boolean') erros.push({ campo: 'instagram.trialReels', mensagem: 'Use verdadeiro ou falso.' });
   const horarios = validarHorarios(i.horarios, erros);
 
+  const r = { ...base.radar, ...(entrada.radar && typeof entrada.radar === 'object' ? entrada.radar : {}) };
+  if (typeof r.avisoAtivo !== 'boolean') erros.push({ campo: 'radar.avisoAtivo', mensagem: 'Use verdadeiro ou falso.' });
+  const destinatarios = validarDestinatarios(r.destinatarios, erros);
+  const lim = LIMITES.radar.limiteDia;
+  if (!Number.isInteger(r.limiteDia) || r.limiteDia < lim.min || r.limiteDia > lim.max) {
+    erros.push({ campo: 'radar.limiteDia', mensagem: `De ${lim.min} a ${lim.max} avisos por dia.` });
+  }
+  const ri = hora(r.horaInicio, 'radar.horaInicio', erros);
+  const rf = hora(r.horaFim, 'radar.horaFim', erros);
+  if (ri !== null && rf !== null && ri > rf) erros.push({ campo: 'radar.horaFim', mensagem: 'O fim precisa ser igual ou depois do início.' });
+
   const { min, max, passo } = LIMITES.intervaloHoras;
   if (typeof c.intervaloHoras !== 'number' || !Number.isFinite(c.intervaloHoras) || c.intervaloHoras < min || c.intervaloHoras > max
     || Math.abs(c.intervaloHoras / passo - Math.round(c.intervaloHoras / passo)) > 1e-9) {
@@ -146,6 +193,9 @@ export function validarConfig(entrada) {
     },
     instagram: {
       ativo: i.ativo, horaInicio: i.horaInicio, horaFim: i.horaFim, stories: i.stories, horarios, trialReels: i.trialReels,
+    },
+    radar: {
+      avisoAtivo: r.avisoAtivo, destinatarios, limiteDia: r.limiteDia, horaInicio: r.horaInicio, horaFim: r.horaFim,
     },
   };
   return { ok: erros.length === 0, erros, config };
@@ -344,6 +394,17 @@ export function podePostarInstagram(config, { agora = new Date() } = {}) {
   if (!dentroDaJanela(agora, config.instagram)) {
     const { horaInicio, horaFim } = config.instagram;
     return { pode: false, motivo: `Fora da janela do Instagram (${hh(horaInicio)}–${hh(horaFim)} de Brasília).` };
+  }
+  return { pode: true, motivo: '' };
+}
+
+/** O radar pode avisar o plantão agora? */
+export function podeAvisarRadar(config, { agora = new Date() } = {}) {
+  const r = config.radar || PADRAO.radar;
+  if (!r.avisoAtivo) return { pode: false, motivo: 'Aviso do radar desligado no CMS (Agendamentos).' };
+  if (!(r.destinatarios || []).length) return { pode: false, motivo: 'Nenhum destinatário cadastrado no plantão do radar.' };
+  if (!dentroDaJanela(agora, r)) {
+    return { pode: false, motivo: `Fora da janela do aviso (${hh(r.horaInicio)}–${hh(r.horaFim)} de Brasília).` };
   }
   return { pode: true, motivo: '' };
 }
