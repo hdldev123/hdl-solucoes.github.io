@@ -11,6 +11,8 @@
 #   o envio é resumível, sem hospedagem. O ffmpeg é instalado só quando formato=reel.
 # - Depois de publicar, coleta as métricas (insights) dos posts com 48h ou mais (continue-on-error).
 #
+# Grupos de concorrência separados (coleta, carrossel, reel): uma rodada de horário fixo pendente nunca
+# é substituída por outra disparada pela coleta; as travas no Redis evitam publicação duplicada.
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
 # publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
 # se for revogado, gere outro no painel da Meta e atualize o secret. A idempotência fica no
@@ -47,7 +49,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: caderno-instagram
+  group: caderno-instagram-${{ github.event_name == 'workflow_run' && 'coleta' || inputs.formato || 'carrossel' }}
   cancel-in-progress: false
 
 jobs:
