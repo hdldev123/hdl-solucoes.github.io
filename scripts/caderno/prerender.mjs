@@ -277,6 +277,40 @@ export function montarPaginaLista(template, posts, site) {
   return aplicarTemplate(template, montarHeadLista(site), montarCorpoLista(posts));
 }
 
+const TITULO_LINKS = 'Notícias de tecnologia · Caderno HDL';
+const DESC_LINKS =
+  'Notícias de tecnologia explicadas para o Brasil: as matérias completas dos posts do @hdlsolucoes no Instagram.';
+
+export function montarHeadLinks(site) {
+  const url = `${site}/caderno/links/`;
+  return [
+    `<title>${escapar(TITULO_LINKS)}</title>`,
+    meta('name', 'description', DESC_LINKS),
+    meta('name', 'robots', 'index, follow'),
+    `<link rel="canonical" href="${escapar(url)}" />`,
+    LINK_RSS,
+    ...blocoOgComum({ site, titulo: TITULO_LINKS, descricao: DESC_LINKS, url, tipo: 'website' }),
+  ].join('\n    ');
+}
+
+export function montarCorpoLinks(posts) {
+  const partes = [
+    '<main>',
+    '<h1>Notícias de tecnologia do Caderno HDL</h1>',
+    '<p>As notícias que você viu no Instagram, com a matéria completa.</p>',
+    '<ul>',
+  ];
+  for (const p of posts.slice(0, 15)) {
+    partes.push(`<li><a href="/caderno/${escapar(p.slug)}/">${escapar(p.titulo)}</a></li>`);
+  }
+  partes.push('</ul>', '</main>');
+  return partes.join('\n      ');
+}
+
+export function montarPaginaLinks(template, posts, site) {
+  return aplicarTemplate(template, montarHeadLinks(site), montarCorpoLinks(posts));
+}
+
 // ---------- RSS / sitemap / robots ----------
 
 export function gerarRss(posts, site, agora = new Date()) {
@@ -382,6 +416,8 @@ export async function prerender({ distDir, site, agora = new Date(), log = conso
     await fs.writeFile(path.join(pasta, 'index.html'), montarPaginaPost(template, post, base));
   }
   await fs.writeFile(path.join(cadernoDir, 'index.html'), montarPaginaLista(template, posts, base));
+  await fs.mkdir(path.join(cadernoDir, 'links'), { recursive: true });
+  await fs.writeFile(path.join(cadernoDir, 'links', 'index.html'), montarPaginaLinks(template, posts, base));
   await fs.writeFile(path.join(cadernoDir, 'feed.xml'), gerarRss(posts, base, agora));
   await fs.writeFile(path.join(dist, 'sitemap.xml'), gerarSitemap(posts, base, agora));
 

@@ -43,6 +43,7 @@ import './estilos/global.css';
 import './estilos/cms-site.css';
 
 const Newsletter = lazy(() => import('./caderno/Newsletter.jsx'));
+const LinksBio = lazy(() => import('./caderno/LinksBio.jsx'));
 const CadernoLista = lazy(() => import('./caderno/CadernoLista.jsx'));
 const CadernoArtigo = lazy(() => import('./caderno/CadernoArtigo.jsx'));
 const Painel = lazy(() => import('./admin/Painel.jsx'));
@@ -983,6 +984,10 @@ function App() {
 
   if (pathname === '/caderno/') {
     return <Suspense fallback={<PaginaCarregando />}><CadernoLista /></Suspense>;
+  }
+
+  if (pathname === '/caderno/links/') {
+    return <Suspense fallback={<PaginaCarregando />}><LinksBio /></Suspense>;
   }
 
   if (slugDaUrl(pathname)) {
