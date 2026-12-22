@@ -351,9 +351,11 @@ ${xmlItens}
 
 export function gerarSitemap(posts, site, agora = new Date()) {
   const hoje = agora.toISOString().slice(0, 10);
+  const ultimaNoticia = iso(posts[0]?.atualizadoEm || posts[0]?.publicadoEm)?.slice(0, 10) || hoje;
   const urls = [
     { loc: `${site}/`, lastmod: hoje },
-    { loc: `${site}/caderno/`, lastmod: iso(posts[0]?.atualizadoEm || posts[0]?.publicadoEm)?.slice(0, 10) || hoje },
+    { loc: `${site}/caderno/`, lastmod: ultimaNoticia },
+    { loc: `${site}/caderno/links/`, lastmod: ultimaNoticia },
     ...posts.map((p) => ({ loc: urlPost(site, p.slug), lastmod: iso(p.atualizadoEm || p.publicadoEm)?.slice(0, 10) })),
   ];
   const corpo = urls
