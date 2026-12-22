@@ -156,12 +156,53 @@ test('avisar: ignora assuntos que não são quentes', async () => {
 
 test('avisar: respeita o limite diário', async () => {
   const { args, chamadas } = ambiente();
-  args.radar.assuntos = [assuntoQuente({ chave: ['a'] }), assuntoQuente({ chave: ['b'] }), assuntoQuente({ chave: ['c'] })];
+  args.radar.assuntos = ['a', 'b', 'c'].map((k) => assuntoQuente({ chave: k, veiculos: [{ nome: 'V', titulo: 't', url: `https://x.test/${k}` }] }));
   args.config.radar.limiteDia = 2;
   const r = await avisarAssuntosQuentes(args);
   assert.equal(r.enviados, 2);
   assert.equal(chamadas.enviar.length, 2);
   assert.match(r.motivo, /limite/);
+});
+
+const tres = (args) => {
+  args.radar.assuntos = ['a', 'b', 'c'].map((k) => assuntoQuente({ chave: k, veiculos: [{ nome: 'V', titulo: 't', url: `https://x.test/${k}` }] }));
+  args.config.radar.limiteDia = 10;
+};
+
+test('avisar: envia no máximo 2 avisos por rodada', async () => {
+  const { args, chamadas } = ambiente();
+  tres(args);
+  const r = await avisarAssuntosQuentes(args);
+  assert.equal(r.enviados, 2);
+  assert.equal(chamadas.enviar.length, 2);
+  assert.match(r.motivo, /rodada/);
+});
+
+test('avisar: para de iniciar avisos depois do prazo de 5 minutos', async () => {
+  const { args, chamadas } = ambiente();
+  tres(args);
+  let t = 0;
+  args.agoraMs = () => t;
+  args.gerarKit = async () => { chamadas.gerar++; t += 6 * 60000; return KIT; };
+  const r = await avisarAssuntosQuentes(args);
+  assert.equal(r.enviados, 1);
+  assert.match(r.motivo, /prazo/);
+});
+
+test('avisar: não repete a mesma história se qualquer URL de fonte já foi avisada', async () => {
+  const { args, chamadas, redis } = ambiente();
+  args.radar.assuntos = [assuntoQuente({ chave: 'a', veiculos: [{ nome: 'V', titulo: 't', url: 'https://x.test/1' }, { nome: 'W', titulo: 't', url: 'https://x.test/2' }] })];
+  assert.equal((await avisarAssuntosQuentes(args)).enviados, 1);
+  assert.ok([...redis.m.keys()].filter((k) => k.startsWith('caderno:radar:avisado-url:')).length === 2);
+  args.radar.assuntos = [assuntoQuente({ chave: 'outra', veiculos: [{ nome: 'W', titulo: 't', url: 'https://x.test/2' }, { nome: 'Z', titulo: 't', url: 'https://x.test/3' }] })];
+  assert.equal((await avisarAssuntosQuentes(args)).enviados, 0);
+  assert.equal(chamadas.enviar.length, 1);
+});
+
+test('avisar: falha do Brevo também libera as marcas por URL', async () => {
+  const { args, redis } = ambiente({ fetchFn: async () => ({ ok: false, status: 500 }) });
+  await avisarAssuntosQuentes(args);
+  assert.ok(![...redis.m.keys()].some((k) => k.startsWith('caderno:radar:avisado-url:')));
 });
 
 test('avisar: falha do Brevo libera a marca de avisado e não lança', async () => {
@@ -197,7 +238,7 @@ test('montarEmailAviso: escapa HTML e traz o kit completo', () => {
   assert.ok(!html.includes('<script>'));
   assert.match(html, /&lt;script&gt;/);
   assert.ok(!html.includes('<b>1</b>'));
-  for (const trecho of ['Testei pra você', 'G1', 'Print do anúncio', 'Use trechos curtos.', '<pre', 'Legenda &amp; hashtags', 'https://site.exemplo/admin/radar', 'https://site.exemplo/caderno/post-1', 'placar', '4 veículos']) {
+  for (const trecho of ['Testei pra você', 'G1', 'Print do anúncio', 'Use trechos curtos.', '<pre', 'Legenda &amp; hashtags', 'https://site.exemplo/admin/#/radar', 'https://site.exemplo/caderno/post-1', 'placar', '4 veículos']) {
     assert.ok(html.includes(trecho), trecho);
   }
   assert.match(texto, /Roteiro:/);

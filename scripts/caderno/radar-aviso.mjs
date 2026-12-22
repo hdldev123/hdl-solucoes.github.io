@@ -3,11 +3,13 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { remetente, urlSite } from '../../api/_lib/brevo.js';
-import { textoDaChave } from '../../api/_lib/caderno/radar.js';
+import { idDoAssunto, textoDaChave } from '../../api/_lib/caderno/radar.js';
 
 const RAIZ_POSTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno/posts');
 const URL_BREVO = 'https://api.brevo.com/v3/smtp/email';
 const TTL_AVISADO = 7 * 86400;
+const MAX_POR_RODADA = 2;
+const PRAZO_RODADA_MS = 5 * 60 * 1000;
 const TTL_CONTADOR = 2 * 86400;
 const BRT_MS = 3 * 3600 * 1000;
 const PADRAO_RADAR = { avisoAtivo: true, destinatarios: [], limiteDia: 3, horaInicio: 7, horaFim: 22 };
@@ -56,7 +58,7 @@ export function montarEmailAviso(assunto, kit, { site = '', agora = new Date() }
   const quando = haQuanto(assunto.primeiroVisto, agora);
   const veic = assunto.veiculos || [];
   const linkPost = assunto.slug ? `${base}/caderno/${assunto.slug}` : '';
-  const linkRadar = `${base}/admin/radar`;
+  const linkRadar = `${base}/admin/#/radar`;
   const fontes = veic.map((v) => `<li><a href="${urlSegura(v.url)}">${esc(v.nome)}</a> — ${esc(v.titulo)}</li>`).join('');
 
   let blocoKit;
@@ -117,7 +119,7 @@ async function obterKit(assunto, ctx) {
   if (existente) return existente;
   const textos = await extrairTextos(assunto);
   const post = await lerPost(assunto.slug);
-  const kit = await gerarKit(assunto, { post, textos, env, fetchFn, agora });
+  const kit = await gerarKit(assunto, { post, textos, env, fetchFn, agora, orcamentoMs: 120_000 });
   try {
     await salvarKit(redis, kit);
   } catch (e) {
@@ -151,7 +153,8 @@ async function padraoPodeAvisar() {
 }
 
 /** Avisa por e-mail cada assunto quente ainda não avisado. Nunca lança; devolve { enviados, motivo }. */
-export async function avisarAssuntosQuentes({ redis, radar, config, env = process.env, agora = new Date(), fetchFn = globalThis.fetch, gerarKit, salvarKit, lerKit, extrairTextos, podeAvisarRadar } = {}) {
+export async function avisarAssuntosQuentes({ redis, radar, config, env = process.env, agora = new Date(), fetchFn = globalThis.fetch, gerarKit, salvarKit, lerKit, extrairTextos, podeAvisarRadar, agoraMs = () => Date.now() } = {}) {
+  const inicioMs = agoraMs();
   try {
     const cfg = configDoRadar(config);
     const quentes = (radar?.assuntos || []).filter((a) => a.nivel === 'quente');
@@ -194,9 +197,24 @@ export async function avisarAssuntosQuentes({ redis, radar, config, env = proces
         parou = 'limite diário atingido';
         break;
       }
+      if (enviados >= MAX_POR_RODADA) {
+        parou = 'limite por rodada atingido';
+        break;
+      }
+      if (agoraMs() - inicioMs >= PRAZO_RODADA_MS) {
+        parou = 'prazo da rodada esgotado';
+        break;
+      }
       const chaveAvisado = `caderno:radar:avisado:${textoDaChave(assunto.chave)}`;
+      const chavesUrl = [...new Set((assunto.veiculos || []).map((v) => v?.url).filter(Boolean))].map((url) => `caderno:radar:avisado-url:${idDoAssunto([{ url }])}`);
+      let urlJaAvisada = false;
+      for (const k of chavesUrl) {
+        if (await redis.get(k)) { urlJaAvisada = true; break; }
+      }
+      if (urlJaAvisada) continue;
       const marcou = await redis.set(chaveAvisado, '1', { nx: true, ex: TTL_AVISADO });
       if (!marcou) continue;
+      for (const k of chavesUrl) await redis.set(k, '1', { ex: TTL_AVISADO });
       try {
         let kit = null;
         try {
@@ -213,6 +231,7 @@ export async function avisarAssuntosQuentes({ redis, radar, config, env = proces
         console.warn(`AVISO: falha ao avisar "${assunto.titulo}": ${e?.message || e}`);
         try {
           await redis.del(chaveAvisado);
+          for (const k of chavesUrl) await redis.del(k);
         } catch { /* melhor esforço */ }
         parou = 'falha no envio';
         break;
