@@ -55,6 +55,20 @@ function veiculosDoCluster(itens) {
   return out;
 }
 
+// Identidade do assunto entre coletas: os tokens do cluster mudam quando um veículo novo entra,
+// mas o item mais antigo do grupo continua o mesmo; o id é um hash curto (FNV-1a) da URL dele.
+export function idDoAssunto(itens) {
+  const lista = (itens || []).filter((it) => it?.url);
+  if (!lista.length) return '';
+  const maisAntigo = lista.reduce((a, b) => ((Date.parse(b.publicadoEm) || Infinity) < (Date.parse(a.publicadoEm) || Infinity) ? b : a));
+  let h = 0x811c9dc5;
+  for (const ch of String(maisAntigo.url)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `a${h.toString(36)}`;
+}
+
 /** Monta o radar (10 maiores placares) a partir de clusters já agrupados. `primeiroVisto` é provisório (agora) até `gravarRadar`. */
 export function montarRadar(clusters, postsIndex, agora = new Date()) {
   const ms = agora instanceof Date ? agora.getTime() : Date.parse(agora);
@@ -65,7 +79,7 @@ export function montarRadar(clusters, postsIndex, agora = new Date()) {
     const nVeiculos = veiculos.length;
     const ultima = Math.max(...c.itens.map((it) => Date.parse(it.publicadoEm)).filter(Number.isFinite));
     return {
-      chave: chaveDoCluster(c),
+      chave: idDoAssunto(c.itens) || textoDaChave(chaveDoCluster(c)),
       titulo: escolherTitulo(c.itens),
       placar,
       nivel: nivelDoAssunto({ nVeiculos, placar }),

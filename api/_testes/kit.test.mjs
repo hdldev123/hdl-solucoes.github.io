@@ -61,7 +61,7 @@ test('validarKit rejeita cada violação', () => {
     ['muitas cenas', (d) => { d.roteiro = Array.from({ length: 8 }, () => ({ ...d.roteiro[0] })); }, /4 a 7 cenas/],
     ['fala longa', (d) => { d.roteiro[0].fala = 'x'.repeat(221); }, /fala passa de 220/],
     ['segundos fora', (d) => { d.roteiro[0].segundos = 13; }, /segundos/],
-    ['duração curta', (d) => { d.roteiro.forEach((c) => { c.segundos = 3; }); }, /entre 30 e 45/],
+    ['duração curta', (d) => { d.roteiro.forEach((c) => { c.segundos = 3; }); }, /entre 25 e 60/],
     ['sem imagem', (d) => { d.imagemOficial = []; }, /imagemOficial/],
     ['4 imagens', (d) => { d.imagemOficial = Array.from({ length: 4 }, () => ({ onde: 'a', dica: 'b' })); }, /imagemOficial/],
     ['abertura curta', (d) => { d.abertura = 'curta'; }, /abertura/],

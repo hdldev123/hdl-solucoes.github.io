@@ -121,8 +121,8 @@ export function validarKit(dados) {
     return { cena: i + 1, fala, tela, segundos };
   });
   kit.duracaoSegundos = kit.roteiro.reduce((t, c) => t + (Number.isInteger(c.segundos) ? c.segundos : 0), 0);
-  if (cenas.length && (kit.duracaoSegundos < 30 || kit.duracaoSegundos > 45)) {
-    erros.push(`a duração total do roteiro deve ficar entre 30 e 45 segundos (soma atual ${kit.duracaoSegundos})`);
+  if (cenas.length && (kit.duracaoSegundos < 25 || kit.duracaoSegundos > 60)) {
+    erros.push(`a duração total do roteiro deve ficar entre 25 e 60 segundos (o ideal é de 30 a 45) (soma atual ${kit.duracaoSegundos})`);
   }
 
   const imagens = Array.isArray(d.imagemOficial) ? d.imagemOficial : [];

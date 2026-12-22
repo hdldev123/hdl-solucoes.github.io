@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { montarRadar, gravarRadar, lerRadar, nivelDoAssunto, LIMIAR_QUENTE, CHAVE_RADAR } from '../_lib/caderno/radar.js';
+import { idDoAssunto, montarRadar, gravarRadar, lerRadar, nivelDoAssunto, LIMIAR_QUENTE, CHAVE_RADAR } from '../_lib/caderno/radar.js';
 import { avisarAssuntosQuentes, montarEmailAviso } from '../../scripts/caderno/radar-aviso.mjs';
 import { atualizarRadar } from '../../scripts/caderno/coletar.mjs';
 import { agrupar } from '../../scripts/caderno/agrupar.mjs';
@@ -221,4 +221,15 @@ test('atualizarRadar: grava e avisa; falha de gravação só gera aviso', async 
   assert.equal(falho, null);
   const semRedis = await atualizarRadar({ clusters, index: { posts: [] }, config: {}, redis: null, agora: AGORA });
   assert.equal(semRedis.assuntos.length, 1);
+});
+
+test('idDoAssunto: estável quando um veículo novo entra no assunto', () => {
+  const antigo = { url: 'https://exemplo.com/a', publicadoEm: '2026-12-22T10:00:00Z' };
+  const outro = { url: 'https://exemplo.com/b', publicadoEm: '2026-12-22T11:00:00Z' };
+  const novo = { url: 'https://exemplo.com/c', publicadoEm: '2026-12-22T15:00:00Z' };
+  const id = idDoAssunto([outro, antigo]);
+  assert.match(id, /^a[0-9a-z]+$/);
+  assert.equal(idDoAssunto([novo, antigo, outro]), id);
+  assert.notEqual(idDoAssunto([outro]), id);
+  assert.equal(idDoAssunto([]), '');
 });
