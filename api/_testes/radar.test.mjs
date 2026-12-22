@@ -104,9 +104,12 @@ function assuntoQuente(extra = {}) {
   return { ...radar.assuntos[0], ...extra };
 }
 
+const TRADUCAO = { titulo: 'FTC processa a Roblox por promessas vazias sobre segurança infantil', resumo: 'A agência americana abriu um processo contra a Roblox e seu CEO.' };
+
 function ambiente(over = {}) {
   const redis = redisFalso();
-  const chamadas = { enviar: [], gerar: 0, salvar: 0, extrair: 0 };
+  const chamadas = { enviar: [], gerar: 0, salvar: 0, extrair: 0, traduzir: 0, traducaoSalva: [] };
+  const cacheTraducao = new Map();
   const base = {
     redis,
     radar: { atualizadoEm: AGORA.toISOString(), assuntos: [assuntoQuente()] },
@@ -118,6 +121,9 @@ function ambiente(over = {}) {
     salvarKit: async () => { chamadas.salvar++; },
     lerKit: async () => null,
     extrairTextos: async () => { chamadas.extrair++; return [{ nome: 'A', url: 'u', titulo: 't', texto: 'x' }]; },
+    traduzirAssunto: async () => { chamadas.traduzir++; return TRADUCAO; },
+    lerTraducao: async (_r, chave) => cacheTraducao.get(chave) ?? null,
+    salvarTraducao: async (_r, chave, t) => { cacheTraducao.set(chave, t); chamadas.traducaoSalva.push(chave); },
     podeAvisarRadar: () => ({ pode: true, motivo: '' }),
   };
   return { args: { ...base, ...over }, chamadas, redis: over.redis || redis };
@@ -229,6 +235,51 @@ test('avisar: falha ao gerar o kit ainda envia o aviso, sem o kit', async () => 
   const { args, chamadas } = ambiente({ gerarKit: async () => { throw new Error('sem cota'); } });
   assert.equal((await avisarAssuntosQuentes(args)).enviados, 1);
   assert.match(chamadas.enviar[0].corpo.htmlContent, /kit de produção não pôde ser gerado/);
+});
+
+test('avisar: traduz o assunto só em inglês uma vez, grava no cache e usa o título em português', async () => {
+  const { args, chamadas } = ambiente();
+  assert.equal((await avisarAssuntosQuentes(args)).enviados, 1);
+  assert.equal(chamadas.traduzir, 1);
+  assert.equal(chamadas.traducaoSalva.length, 1);
+  const corpo = chamadas.enviar[0].corpo;
+  assert.equal(corpo.subject, `Assunto quente: ${TRADUCAO.titulo}`);
+  assert.match(corpo.htmlContent, new RegExp(`<h1>${TRADUCAO.titulo}</h1>`));
+  assert.match(corpo.htmlContent, /Manchete original:/);
+  assert.match(corpo.textContent, /Manchete original:/);
+});
+
+test('avisar: usa a tradução do cache sem chamar o tradutor', async () => {
+  const { args, chamadas } = ambiente({ lerTraducao: async () => ({ titulo: 'Título em cache', resumo: 'Resumo em cache.' }) });
+  await avisarAssuntosQuentes(args);
+  assert.equal(chamadas.traduzir, 0);
+  assert.equal(chamadas.enviar[0].corpo.subject, 'Assunto quente: Título em cache');
+});
+
+test('avisar: não traduz quando algum veículo é em português', async () => {
+  const { args, chamadas } = ambiente();
+  args.radar.assuntos = [assuntoQuente({ veiculos: [{ nome: 'G1', titulo: 'Título', url: 'https://g1.test/1', idioma: 'pt' }, { nome: 'V', titulo: 'T', url: 'https://v.test/1', idioma: 'en' }] })];
+  await avisarAssuntosQuentes(args);
+  assert.equal(chamadas.traduzir, 0);
+  assert.ok(!chamadas.enviar[0].corpo.htmlContent.includes('Manchete original'));
+});
+
+test('avisar: falha na tradução mantém o título original e envia mesmo assim', async () => {
+  const { args, chamadas } = ambiente({ traduzirAssunto: async () => { throw new Error('sem cota'); } });
+  assert.equal((await avisarAssuntosQuentes(args)).enviados, 1);
+  assert.ok(!chamadas.enviar[0].corpo.htmlContent.includes('Manchete original'));
+  assert.equal(chamadas.traducaoSalva.length, 0);
+});
+
+test('montarEmailAviso: título em português no assunto e no H1, com a manchete original', () => {
+  const a = assuntoQuente({ titulo: 'FTC sues Roblox' });
+  const { assunto, html, texto } = montarEmailAviso(a, null, { site: 'https://site.exemplo', agora: AGORA, traducao: TRADUCAO });
+  assert.equal(assunto, `Assunto quente: ${TRADUCAO.titulo}`);
+  assert.ok(html.includes(`<h1>${TRADUCAO.titulo}</h1>`));
+  assert.ok(html.includes('Manchete original: FTC sues Roblox'));
+  assert.ok(html.includes(TRADUCAO.resumo));
+  assert.ok(texto.includes('Manchete original: FTC sues Roblox'));
+  assert.ok(texto.includes(TRADUCAO.resumo));
 });
 
 test('montarEmailAviso: escapa HTML e traz o kit completo', () => {

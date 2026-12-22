@@ -11,6 +11,7 @@ const MSG_REDIS = 'Não foi possível ler o radar agora. Tente novamente em inst
 const carregarPadrao = async () => ({
   ...(await import('../caderno/radar.js')),
   ...(await import('../caderno/kit.js')),
+  ...(await import('../caderno/traducao.js')),
 });
 
 const dependencias = (deps) => deps || carregarPadrao();
@@ -23,6 +24,14 @@ async function kitExiste(caderno, redis, chave) {
   }
 }
 
+async function traducaoExistente(caderno, redis, chave) {
+  try {
+    return (await caderno.lerTraducao?.(redis, chave)) || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function procRadarGet({ redis, agora, caderno: deps }) {
   const iso = new Date(agora).toISOString();
   let radar = { atualizadoEm: null, assuntos: [] };
@@ -32,7 +41,15 @@ export async function procRadarGet({ redis, agora, caderno: deps }) {
     const lido = await caderno.lerRadar(redis);
     const assuntos = Array.isArray(lido?.assuntos) ? lido.assuntos : [];
     const disponiveis = await Promise.all(assuntos.map((a) => kitExiste(caderno, redis, a.chave)));
-    radar = { atualizadoEm: lido?.atualizadoEm ?? null, assuntos: assuntos.map((a, i) => ({ ...a, kitDisponivel: disponiveis[i] })) };
+    const traducoes = await Promise.all(assuntos.map((a) => traducaoExistente(caderno, redis, a.chave)));
+    radar = {
+      atualizadoEm: lido?.atualizadoEm ?? null,
+      assuntos: assuntos.map((a, i) => ({
+        ...a,
+        kitDisponivel: disponiveis[i],
+        ...(traducoes[i] ? { tituloPt: traducoes[i].titulo, resumoPt: traducoes[i].resumo } : {}),
+      })),
+    };
   } catch (e) {
     console.error('[cms] radar:', e?.message);
     avisos.push(MSG_REDIS);

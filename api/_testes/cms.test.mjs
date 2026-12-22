@@ -41,15 +41,25 @@ function criarRedisFalso() {
 function criarBlobFalso() {
   const enviados = [];
   const removidos = [];
+  const leituras = [];
+  const privados = new Map();
   return {
     enviados,
     removidos,
+    leituras,
     async put(caminho, buf, op) {
       enviados.push({ caminho, tamanho: buf.length, op });
       const pathname = caminho.replace(/(\.[a-z0-9]+)?$/, '-abc123$1');
       return { url: `https://blob.test/${pathname}`, pathname };
     },
     async del(url) { removidos.push(url); },
+    privados,
+    async get(pathname, op) {
+      leituras.push({ pathname, op });
+      const b = privados.get(pathname);
+      if (!b) return null;
+      return { statusCode: 200, stream: new Blob([b]).stream(), headers: new Headers(), blob: {} };
+    },
   };
 }
 
@@ -66,7 +76,7 @@ function reqFalso({ method = 'GET', rota, query = {}, body, headers = {}, json =
 function resFalso() {
   const r = { headers: {}, statusCode: 200, corpo: null };
   r.setHeader = (k, v) => { r.headers[k.toLowerCase()] = v; };
-  r.end = (s) => { r.corpo = s ? JSON.parse(s) : null; };
+  r.end = (s) => { if (Buffer.isBuffer(s)) { r.bytes = s; return; } r.corpo = s ? JSON.parse(s) : null; };
   return r;
 }
 
@@ -886,4 +896,66 @@ test('vercel.json: /admin só é servido com o cookie de porta; ?acesso vai para
     const fontes = admin.filter((r) => r.destination === destino).map((r) => r.source).sort();
     assert.deepEqual(fontes, ['/admin', '/admin/', '/admin/:path*'], destino);
   }
+});
+
+class BlobError extends Error {
+  constructor(m) { super(`Vercel Blob: ${m}`); }
+}
+class BlobAccessError extends BlobError {
+  constructor() { super('Access denied, please provide a valid token for this resource.'); }
+}
+
+test('midia: acesso negado no Blob vira 502 em português, sem expor o token', async () => {
+  const amb = ambiente();
+  const cookie = await instalar(amb);
+  amb.blob.put = async () => { throw new BlobAccessError(); };
+  const r = await enviar(amb, cookie, PNG);
+  assert.equal(r.statusCode, 502);
+  assert.match(r.corpo.erro, /O Vercel Blob recusou o acesso: confira o BLOB_READ_WRITE_TOKEN/);
+  assert.ok(!JSON.stringify(r.corpo).includes('token-blob'));
+  assert.equal((await get(amb, 'midia', cookie)).corpo.itens.length, 0);
+});
+
+test('midia: erro genérico do Blob vira 502 com o motivo', async () => {
+  const amb = ambiente();
+  const cookie = await instalar(amb);
+  amb.blob.put = async () => { throw new BlobError('Bad request'); };
+  const r = await enviar(amb, cookie, PNG);
+  assert.equal(r.statusCode, 502);
+  assert.equal(r.corpo.erro, 'O Vercel Blob recusou o envio: Bad request');
+});
+
+test('midia: loja privada refaz o envio como privado e serve pelo proxy só o que está na lista', async () => {
+  const amb = ambiente();
+  const cookie = await instalar(amb);
+  const tentativas = [];
+  amb.blob.put = async (caminho, buf, op) => {
+    tentativas.push(op.access);
+    if (op.access === 'public') throw new BlobError('Cannot use public access on a private store');
+    const pathname = `${caminho}-xyz`;
+    amb.blob.privados.set(pathname, buf);
+    return { url: `https://blob.test/${pathname}`, pathname };
+  };
+  const r = await enviar(amb, cookie, PNG, { nome: 'foto.png' });
+  assert.equal(r.statusCode, 201);
+  assert.deepEqual(tentativas, ['public', 'private']);
+  assert.equal(r.corpo.item.acesso, 'privado');
+  assert.match(r.corpo.item.url, /^\/api\/cms\/midia-arquivo\?p=cms%2F\d+-foto\.png-xyz$/);
+
+  const url = new URL(r.corpo.item.url, 'http://site.test');
+  const ok = await amb.chamar(reqFalso({ rota: 'midia-arquivo', query: { p: url.searchParams.get('p') } }));
+  assert.equal(ok.statusCode, 200);
+  assert.equal(ok.headers['content-type'], 'image/png');
+  assert.equal(ok.headers['cache-control'], 'public, max-age=31536000, immutable');
+  assert.deepEqual(ok.bytes, PNG);
+  assert.equal(amb.blob.leituras[0].op.access, 'private');
+
+  amb.blob.privados.set('cms/segredo.png', PNG);
+  const fora = await amb.chamar(reqFalso({ rota: 'midia-arquivo', query: { p: 'cms/segredo.png' } }));
+  assert.equal(fora.statusCode, 404);
+  assert.equal((await amb.chamar(reqFalso({ rota: 'midia-arquivo' }))).statusCode, 404);
+
+  const rem = await post(amb, 'midia-remover', cookie, { url: r.corpo.item.url });
+  assert.equal(rem.statusCode, 200);
+  assert.deepEqual(amb.blob.removidos, [r.corpo.item.pathname]);
 });
