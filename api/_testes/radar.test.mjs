@@ -274,3 +274,20 @@ test('idDoAssunto: estável quando um veículo novo entra no assunto', () => {
   assert.notEqual(idDoAssunto([outro]), id);
   assert.equal(idDoAssunto([]), '');
 });
+
+test('montarRadar: título em português quando o grupo tem fonte em português', () => {
+  const agora = new Date('2026-12-22T16:00:00Z');
+  const item = (fonteId, titulo, idioma, url) => ({ fonteId, fonteNome: fonteId, titulo, idioma, url, publicadoEm: '2026-12-22T15:00:00Z' });
+  const comPt = {
+    tokens: ['zelda', 'trailer'], entidades: [],
+    itens: [
+      item('theverge', 'First trailer for The Legend of Zelda movie released', 'en', 'https://v.example/1'),
+      item('canaltech', 'Filme de The Legend of Zelda ganha 1º trailer', 'pt', 'https://c.example/1'),
+    ],
+  };
+  const soIngles = { tokens: ['xbox'], entidades: [], itens: [item('theverge', 'Xbox is down', 'en', 'https://v.example/2')] };
+  const r = montarRadar([comPt, soIngles], [], agora);
+  const titulos = r.assuntos.map((a) => a.titulo);
+  assert.ok(titulos.includes('Filme de The Legend of Zelda ganha 1º trailer'));
+  assert.ok(titulos.includes('Xbox is down'));
+});

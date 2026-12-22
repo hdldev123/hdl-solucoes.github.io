@@ -31,8 +31,11 @@ function pesoDaFonte(fonteId) {
 }
 
 /** Título do item da fonte de maior peso (empate: o mais recente). */
+// O time lê em português: com uma fonte em português no grupo, o título vem dela.
 function escolherTitulo(itens) {
-  const melhor = [...itens].sort((a, b) => pesoDaFonte(b.fonteId) - pesoDaFonte(a.fonteId) || Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm))[0];
+  const emPortugues = itens.filter((it) => String(it.idioma || '').toLowerCase().startsWith('pt'));
+  const candidatos = emPortugues.length ? emPortugues : itens;
+  const melhor = [...candidatos].sort((a, b) => pesoDaFonte(b.fonteId) - pesoDaFonte(a.fonteId) || Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm))[0];
   return melhor?.titulo || '';
 }
 
