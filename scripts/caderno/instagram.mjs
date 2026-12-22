@@ -744,7 +744,7 @@ async function fluxoReel(ctx) {
       const gerarReel = await carregarDependenciaReel(ctx.gerarReel, './instagram-reel.mjs', 'gerarReel');
       const gerarFala = await carregarDependenciaReel(ctx.gerarFala, '../../api/caderno/voz.js', 'gerarFala');
       video = await gerarReel(completo, {
-        renderizarSlide: (p, n) => render.renderizarSlide(p, n + 1), descreverSlides: render.descreverSlides, gerarFala, dir, env,
+        renderizarSlide: render.renderizarSlide, descreverSlides: render.descreverSlides, gerarFala, dir, env,
       });
     } catch (e) {
       console.error('ERRO ao gerar o Reel:', e?.message || e);
@@ -803,7 +803,7 @@ async function fluxoDryRun(ctx) {
       const gerarReel = await carregarDependenciaReel(ctx.gerarReel, './instagram-reel.mjs', 'gerarReel');
       const gerarFala = await carregarDependenciaReel(ctx.gerarFala, '../../api/caderno/voz.js', 'gerarFala');
       const video = await gerarReel(completo, {
-        renderizarSlide: (p, n) => render.renderizarSlide(p, n + 1), descreverSlides: render.descreverSlides, gerarFala, dir, env,
+        renderizarSlide: render.renderizarSlide, descreverSlides: render.descreverSlides, gerarFala, dir, env,
       });
       await copyFile(video.arquivo, path.join(destino, `${post.slug}-reel.mp4`));
       await aviso(`Instagram (dry-run): Reel de "${post.titulo}" (${Math.round(video.duracao || 0)}s, ${video.narrado ? 'narrado' : 'sem narração'}) e legenda (${legenda.length} caracteres) em ${destino}`, env);

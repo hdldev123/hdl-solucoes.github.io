@@ -63,7 +63,9 @@ test('gerarReel narrado: durações vêm do tamanho do PCM', async () => {
   assert.equal(video.args.filter((a) => a.endsWith('.jpg')).length, 3);
   assert.ok(video.args.includes('libx264') && video.args.includes('aac') && video.args.includes('-shortest'));
   assert.match(video.args.join(' '), /pad=1080:1920:0:285:color=0xF5F1E8/);
-  assert.equal(await readFile(path.join(dir, 'slide-1.jpg'), 'utf8'), 'jpg1');
+  // O renderizador conta os slides a partir de 1.
+  assert.equal(await readFile(path.join(dir, 'slide-0.jpg'), 'utf8'), 'jpg1');
+  assert.equal(await readFile(path.join(dir, 'slide-2.jpg'), 'utf8'), 'jpg3');
 });
 
 test('gerarReel: gerarFala que falha → sem narração e durações fixas', async () => {

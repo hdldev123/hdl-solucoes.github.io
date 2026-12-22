@@ -68,7 +68,7 @@ export async function gerarReel(post, {
   const arquivosSlide = [];
   for (let n = 0; n < slides.length; n++) {
     const arquivo = path.join(dir, `slide-${n}.jpg`);
-    await writeFile(arquivo, await renderizarSlide(post, n));
+    await writeFile(arquivo, await renderizarSlide(post, n + 1));
     arquivosSlide.push(arquivo);
   }
 
