@@ -13,8 +13,8 @@ const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
 const JANELA_MS = 12 * 3600 * 1000;
 const RENOVAR_APOS_MS = 3 * 24 * 3600 * 1000;
 const LIMITE_LEGENDA = 2200;
-const MAX_HASHTAGS = 30;
-const MAX_TAGS = 5;
+const MAX_HASHTAGS = 5;
+const MAX_TAGS = 2;
 const TRAVA_SEGUNDOS = 900;
 const ESPERA_DEPLOY_MS = 20000;
 const TENTATIVAS_DEPLOY = 30; // 30 x 20s = 10 min
@@ -79,24 +79,56 @@ function hashtag(texto) {
   return limpo ? `#${limpo}` : '';
 }
 
+const HASHTAG_EDITORIA = {
+  ia: '#InteligenciaArtificial',
+  seguranca: '#Ciberseguranca',
+  desenvolvimento: '#Programacao',
+  nuvem: '#CloudComputing',
+  hardware: '#Hardware',
+  mobile: '#Smartphones',
+  negocios: '#Startups',
+  ciencia: '#Ciencia',
+};
+
+const HASHTAGS_NICHO = {
+  ia: ['#TecnologiaBrasil', '#FuturoDoTrabalho', '#IA'],
+  seguranca: ['#SegurancaDigital', '#Privacidade', '#Golpes'],
+  desenvolvimento: ['#DesenvolvimentoDeSoftware', '#Dev', '#TecnologiaBrasil'],
+  nuvem: ['#Cloud', '#DevOps', '#TecnologiaBrasil'],
+  hardware: ['#Chips', '#Semicondutores', '#PCGamer'],
+  mobile: ['#Celular', '#Android', '#iPhone'],
+  negocios: ['#BigTech', '#Empreendedorismo', '#MercadoTech'],
+  ciencia: ['#Astronomia', '#Espaco', '#Ciencia'],
+};
+const NICHO_PADRAO = ['#TecnologiaBrasil'];
+
+const TAGS_GENERICAS = new Set(['tecnologia', 'tech', 'ia', 'ai', 'inteligenciaartificial', 'seguranca', 'noticias', 'cadernohdl', 'hdlsolucoes']);
+
+const somaCaracteres = (texto) => [...String(texto || '')].reduce((soma, c) => soma + c.charCodeAt(0), 0);
+
 export function montarHashtags(post) {
   const vistas = new Set();
   const saida = [];
   const adicionar = (h) => {
     const k = h.toLowerCase();
-    if (!h || vistas.has(k) || saida.length >= MAX_HASHTAGS) return;
+    if (!h || vistas.has(k) || saida.length >= MAX_HASHTAGS) return false;
     vistas.add(k);
     saida.push(h);
+    return true;
   };
-  ['#CadernoHDL', '#HDLSolucoes', '#tecnologia'].forEach(adicionar);
-  adicionar(hashtag(post.categoria));
+  adicionar('#CadernoHDL');
+  const editoria = HASHTAG_EDITORIA[post.categoria] || hashtag(post.categoria);
+  adicionar(editoria);
   let tags = 0;
   for (const t of post.tags || []) {
     if (tags >= MAX_TAGS) break;
-    const antes = saida.length;
-    adicionar(hashtag(t));
-    if (saida.length > antes) tags++;
+    const h = hashtag(t);
+    const texto = h.slice(1);
+    if (texto.length < 3 || TAGS_GENERICAS.has(texto) || h.toLowerCase() === editoria.toLowerCase()) continue;
+    if (adicionar(h)) tags++;
   }
+  const nichos = HASHTAGS_NICHO[post.categoria] || NICHO_PADRAO;
+  adicionar(nichos[somaCaracteres(post.slug) % nichos.length]);
   return saida;
 }
 

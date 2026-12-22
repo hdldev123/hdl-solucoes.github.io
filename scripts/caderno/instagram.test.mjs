@@ -103,7 +103,36 @@ test('legenda: estrutura, fontes únicas, aviso de IA e hashtags sanitizadas', (
   assert.match(l, /^Título a\n\nResumo da notícia\.\n\n📖 Notícia completa no Caderno HDL: link na bio\./);
   assert.match(l, /Fontes: G1, Folha\. Texto produzido com IA a partir das fontes citadas\./);
   const tags = montarHashtags(post('a', 1, { tags: ['IA Generativa!', 'ia generativa', 'Café', 'a', 'b', 'c', 'd'] }));
-  assert.deepEqual(tags, ['#CadernoHDL', '#HDLSolucoes', '#tecnologia', '#inteligenciaartificial', '#iagenerativa', '#cafe', '#a', '#b', '#c']);
+  assert.deepEqual(tags, ['#CadernoHDL', '#inteligenciaartificial', '#iagenerativa', '#cafe', '#TecnologiaBrasil']);
+});
+
+test('hashtags: editoria conhecida, tags genéricas ignoradas e nicho da lista da editoria', () => {
+  const p = post('a', 1, { categoria: 'ia', tags: ['inteligencia artificial', 'IA', 'openai', 'agentes autonomos', 'seguranca', 'google'] });
+  const tags = montarHashtags(p);
+  assert.equal(tags.length, 5);
+  assert.deepEqual(tags.slice(0, 4), ['#CadernoHDL', '#InteligenciaArtificial', '#openai', '#agentesautonomos']);
+  assert.ok(['#TecnologiaBrasil', '#FuturoDoTrabalho', '#IA'].includes(tags[4]));
+});
+
+test('hashtags: nunca passa de 5, mesmo com 20 tags', () => {
+  const tags20 = Array.from({ length: 20 }, (_, i) => `assunto numero ${i}`);
+  for (const categoria of ['ia', 'seguranca', 'ciencia', 'Inteligência Artificial', '', undefined]) {
+    const tags = montarHashtags(post('x', 1, { categoria, tags: tags20 }));
+    assert.ok(tags.length <= 5);
+    assert.equal(new Set(tags.map((t) => t.toLowerCase())).size, tags.length);
+  }
+});
+
+test('hashtags: categoria desconhecida cai no normalizador e no nicho padrão', () => {
+  assert.deepEqual(montarHashtags(post('z', 1, { categoria: 'Ótica Quântica', tags: [] })), ['#CadernoHDL', '#oticaquantica', '#TecnologiaBrasil']);
+  assert.deepEqual(montarHashtags(post('z', 1, { categoria: '', tags: [] })), ['#CadernoHDL', '#TecnologiaBrasil']);
+});
+
+test('hashtags: o nicho varia conforme o slug, sem repetir o que já existe', () => {
+  const nichos = new Set(['a', 'b', 'c', 'd', 'e', 'f'].map((s) => montarHashtags(post(s, 1, { categoria: 'mobile', tags: [] }))[2]));
+  assert.ok(nichos.size > 1);
+  const tags = montarHashtags(post('b', 1, { categoria: 'ciencia', tags: ['astronomia', 'espaco'] }));
+  assert.equal(new Set(tags.map((t) => t.toLowerCase())).size, tags.length);
 });
 
 test('legenda: limita a 2200 caracteres encurtando o resumo', () => {
