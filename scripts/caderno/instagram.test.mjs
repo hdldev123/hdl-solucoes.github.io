@@ -953,6 +953,7 @@ function reelFalso({ falha } = {}) {
     dirs.push(opcoes.dir);
     if (falha) throw new Error(falha);
     const arquivo = path.join(opcoes.dir, 'reel.mp4');
+    assert.equal((await opcoes.renderizarSlide(post, 0)).toString(), 'jpg1'); // gerarReel conta de 0, o renderizador de 1
     await writeFile(arquivo, 'VIDEO-BYTES');
     return { arquivo, duracao: 31.5, narrado: true };
   };
