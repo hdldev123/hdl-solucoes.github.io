@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CalendarClock, ExternalLink, Instagram, Mail, Newspaper } from 'lucide-react';
+import { CalendarClock, ExternalLink, Flame, Instagram, Mail, Newspaper } from 'lucide-react';
 import { proximasColetas, proximasPostagensDetalhadas, validarConfig } from '../../../api/_lib/caderno/agenda.js';
 import { enviar, ler, mensagemDe } from '../api.js';
 import { rotuloCategoria } from '../../caderno/dados.js';
 import { useSessao } from '../Contexto.jsx';
 import { formatarData } from '../logica.js';
 import {
-  ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_FORMATO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
-  formatarNumero, formatarPercentual, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
+  ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_FORMATO, ROTULOS_FORMATO_DESEMPENHO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
+  formatarNumero, formatarPercentual, formatarSegundos, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
 } from '../agendaLogica.js';
 import {
   Botao, Carregando, Mensagem, Pagina, Selo,
@@ -63,9 +63,14 @@ function Erro({ id, erros }) {
 }
 
 const copiaInstagram = (ig) => ({ ...ig, horarios: (ig.horarios || []).map((h) => ({ ...h })) });
+const copiaRadar = (r) => ({ ...r, destinatarios: [...(r?.destinatarios || [])] });
+const emailsDoTexto = (texto) => texto.split(/[\n,;]+/).map((e) => e.trim()).filter(Boolean);
 
 function Formulario({ dados, podeEditar, aoSalvar }) {
-  const [form, setForm] = useState(() => ({ coleta: { ...dados.config.coleta }, instagram: copiaInstagram(dados.config.instagram) }));
+  const [form, setForm] = useState(() => ({
+    coleta: { ...dados.config.coleta }, instagram: copiaInstagram(dados.config.instagram), radar: copiaRadar(dados.config.radar),
+  }));
+  const [textoEmails, setTextoEmails] = useState(() => (dados.config.radar?.destinatarios || []).join('\n'));
   const [estado, setEstado] = useState({ tipo: '', texto: '' });
   const [salvando, setSalvando] = useState(false);
 
@@ -108,8 +113,14 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
   };
 
   const restaurar = () => {
-    setForm({ coleta: { ...dados.padrao.coleta }, instagram: copiaInstagram(dados.padrao.instagram) });
+    setForm({ coleta: { ...dados.padrao.coleta }, instagram: copiaInstagram(dados.padrao.instagram), radar: copiaRadar(dados.padrao.radar) });
+    setTextoEmails((dados.padrao.radar?.destinatarios || []).join('\n'));
     setEstado({ tipo: 'info', texto: 'Valores padrão preenchidos. Clique em Salvar para aplicar.' });
+  };
+
+  const mudarEmails = (texto) => {
+    setTextoEmails(texto);
+    mudar('radar', 'destinatarios')(emailsDoTexto(texto));
   };
 
   const horarios = form.instagram.horarios || [];
@@ -124,10 +135,12 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
     mudar('instagram', 'horarios')([...horarios, { hora: livre, formato: 'carrossel' }]);
   };
 
-  const { coleta: c, instagram: i } = form;
+  const { coleta: c, instagram: i, radar: r } = form;
   const lim = dados.limites;
   const intervalos = opcoesIntervalo(lim.intervaloHoras);
   const maximos = Array.from({ length: lim.maxPorRodada.max - lim.maxPorRodada.min + 1 }, (_, k) => lim.maxPorRodada.min + k);
+  const limitesRadar = lim.radar || { destinatarios: 10, limiteDia: { min: 1, max: 10 } };
+  const avisosPorDia = Array.from({ length: limitesRadar.limiteDia.max - limitesRadar.limiteDia.min + 1 }, (_, k) => limitesRadar.limiteDia.min + k);
   const meta = dados.config.meta;
   const ro = !podeEditar;
 
@@ -241,10 +254,70 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
             Sem horários, volta ao modo antigo: um carrossel depois de cada coleta.
           </p>
         </div>
+        <p className="adm-ajuda">
+          O Reel automático é opcional. O padrão publica só carrosséis às 07h30 e 19h30: para ter Reel automático,
+          adicione um horário com o formato Reel automático.
+        </p>
         <ul className="adm-ajuda adm-lista-simples">
           <li>A postagem só acontece se a variável INSTAGRAM_ATIVO do GitHub também estiver ligada.</li>
           <li>Os Stories saem depois de cada coleta, dentro da janela acima; carrosséis e Reels saem nos horários fixos.</li>
         </ul>
+      </fieldset>
+
+      <fieldset className="adm-cartao adm-agenda-grupo" disabled={ro}>
+        <legend className="adm-cartao-titulo"><Flame size={18} aria-hidden="true" /> Radar de assunto quente</legend>
+        <Liga id="adm-ag-radar-ativo" marcado={r.avisoAtivo} onChange={mudar('radar', 'avisoAtivo')}>
+          Avisar o plantão por e-mail quando surgir um assunto quente
+        </Liga>
+        <Erro id="adm-ag-radar-ativo-erro" erros={erros['radar.avisoAtivo']} />
+        <div className="adm-campo">
+          <label className="adm-rotulo" htmlFor="adm-ag-radar-emails">E-mails do plantão</label>
+          <textarea
+            id="adm-ag-radar-emails"
+            className="adm-entrada"
+            rows={4}
+            value={textoEmails}
+            onChange={(e) => mudarEmails(e.target.value)}
+            spellCheck={false}
+            autoComplete="off"
+            aria-invalid={erros['radar.destinatarios'] ? 'true' : undefined}
+            aria-describedby={`adm-ag-radar-emails-ajuda${erros['radar.destinatarios'] ? ' adm-ag-radar-emails-erro' : ''}`}
+          />
+          <p className="adm-ajuda" id="adm-ag-radar-emails-ajuda">Um e-mail por linha, até {limitesRadar.destinatarios}.</p>
+          <Erro id="adm-ag-radar-emails-erro" erros={erros['radar.destinatarios']} />
+        </div>
+        <div className="adm-agenda-linha">
+          <div className="adm-campo">
+            <label className="adm-rotulo" htmlFor="adm-ag-radar-limite">Máximo de avisos por dia</label>
+            <select
+              id="adm-ag-radar-limite"
+              className="adm-entrada"
+              value={r.limiteDia}
+              onChange={(e) => mudar('radar', 'limiteDia')(Number(e.target.value))}
+              aria-invalid={erros['radar.limiteDia'] ? 'true' : undefined}
+              aria-describedby="adm-ag-radar-limite-erro"
+            >
+              {avisosPorDia.map((v) => <option key={v} value={v}>{v}</option>)}
+            </select>
+            <Erro id="adm-ag-radar-limite-erro" erros={erros['radar.limiteDia']} />
+          </div>
+        </div>
+        <div className="adm-agenda-linha">
+          <div className="adm-campo">
+            <label className="adm-rotulo" htmlFor="adm-ag-radar-inicio">Início da janela</label>
+            <SelectHora id="adm-ag-radar-inicio" valor={r.horaInicio} onChange={mudar('radar', 'horaInicio')} erro={erros['radar.horaInicio']} descricao="adm-ag-radar-inicio-erro" />
+            <Erro id="adm-ag-radar-inicio-erro" erros={erros['radar.horaInicio']} />
+          </div>
+          <div className="adm-campo">
+            <label className="adm-rotulo" htmlFor="adm-ag-radar-fim">Fim da janela</label>
+            <SelectHora id="adm-ag-radar-fim" valor={r.horaFim} onChange={mudar('radar', 'horaFim')} erro={erros['radar.horaFim']} descricao="adm-ag-radar-fim-erro" />
+            <Erro id="adm-ag-radar-fim-erro" erros={erros['radar.horaFim']} />
+          </div>
+        </div>
+        <p className="adm-ajuda">
+          O radar é atualizado a cada coleta. Um assunto vira quente quando 3 ou mais veículos o cobrem com placar alto.
+          Cada assunto quente é avisado uma vez, com o kit de produção do Reel.
+        </p>
       </fieldset>
 
       <section className="adm-cartao adm-agenda-previa" aria-labelledby="adm-ag-previa">
@@ -310,7 +383,7 @@ function TabelaDesempenho({ legenda, colunas, linhas }) {
 
 function Desempenho({ desempenho }) {
   if (!desempenho) return null;
-  const rotuloFormato = (f) => ROTULOS_FORMATO[f] || f;
+  const rotuloFormato = (f) => ROTULOS_FORMATO_DESEMPENHO[f] || f;
   return (
     <section aria-labelledby="adm-ag-desempenho">
       <h2 className="adm-agenda-secao" id="adm-ag-desempenho">Desempenho no Instagram (últimos 30 dias)</h2>
@@ -347,10 +420,10 @@ function Desempenho({ desempenho }) {
             <h3 className="adm-agenda-dia">Por formato</h3>
             <TabelaDesempenho
               legenda="Desempenho por formato"
-              colunas={['Formato', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance']}
+              colunas={['Formato', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance', 'Tempo médio assistido']}
               linhas={desempenho.porFormato.map((f) => ({
                 chave: f.formato,
-                celulas: [rotuloFormato(f.formato), formatarNumero(f.posts), formatarNumero(f.alcanceMedio), formatarPercentual(f.taxaEnvios), formatarPercentual(f.taxaSalvamentos)],
+                celulas: [rotuloFormato(f.formato), formatarNumero(f.posts), formatarNumero(f.alcanceMedio), formatarPercentual(f.taxaEnvios), formatarPercentual(f.taxaSalvamentos), formatarSegundos(f.tempoMedioAssistidoSeg)],
               }))}
             />
           </div>
@@ -359,9 +432,14 @@ function Desempenho({ desempenho }) {
             <ol className="adm-agenda-lista">
               {desempenho.melhores.map((m) => (
                 <li key={`${m.formato}-${m.slug}`}>
-                  <span>{m.slug}</span>
+                  {m.permalink ? (
+                    <a className="adm-agenda-link" href={m.permalink} target="_blank" rel="noopener noreferrer">
+                      {m.slug} <ExternalLink size={14} aria-hidden="true" />
+                      <span className="adm-sr"> (abre em nova aba)</span>
+                    </a>
+                  ) : <span>{m.slug}</span>}
                   <span className="adm-mudo">
-                    {rotuloFormato(m.formato)} · {rotuloCategoria(m.categoria)} · alcance {formatarNumero(m.alcance)} · {formatarPercentual(m.taxaEnvios)} de envios
+                    {rotuloFormato(m.formato)} · {m.categoria ? rotuloCategoria(m.categoria) : '—'} · alcance {formatarNumero(m.alcance)} · {formatarPercentual(m.taxaEnvios)} de envios
                   </span>
                 </li>
               ))}
