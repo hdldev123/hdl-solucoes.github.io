@@ -256,6 +256,8 @@ test('GET agenda: desempenho resume métricas dos dois formatos; vazio e falha',
   assert.equal(d.total, 2);
   assert.equal(d.porFormato.length, 2);
   assert.equal(d.melhores[0].slug, 'a');
+  assert.equal(d.melhores[0].titulo, 'Mais recente');
+  assert.equal(d.melhores[1].titulo, 'Segunda');
   assert.equal(d.porEditoria[0].taxaEnvios, 150 / 2000);
 
   const vazio = (await (await ambiente()).chamar(reqFalso())).corpo.desempenho;
