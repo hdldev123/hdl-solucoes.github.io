@@ -36,7 +36,8 @@ test('resumirMetricas: taxas como soma sobre soma, hora de Brasília e ordenaç�
   assert.equal(r.porHora[0].posts, 3);
   assert.deepEqual(r.porFormato.map((f) => f.formato), ['reel', 'carrossel']);
   assert.deepEqual(r.melhores.map((m) => m.slug), ['c', 'a', 'b']);
-  assert.deepEqual(Object.keys(r.melhores[0]).sort(), ['alcance', 'categoria', 'formato', 'publicadoEm', 'slug', 'taxaEnvios']);
+  assert.deepEqual(Object.keys(r.melhores[0]).sort(), ['alcance', 'categoria', 'formato', 'publicadoEm', 'slug', 'taxaEnvios', 'titulo']);
+  assert.equal(r.melhores[0].titulo, null);
 });
 
 test('resumirMetricas: reel-autoral em porFormato (com tempo médio assistido) e em melhores (com permalink)', () => {
@@ -88,4 +89,13 @@ test('pesosPorEditoria: {} com poucos dados, limites e mínimo de posts', () => 
   ]);
   assert.equal(equilibrado.A, 1);
   assert.equal(equilibrado.B, 1);
+});
+
+test('resumirMetricas: melhores levam o título da notícia ou a legenda do Reel autoral', () => {
+  const r = resumirMetricas([
+    item({ slug: 'noticia', titulo: 'Nintendo revela o trailer', alcance: 500, compartilhamentos: 10 }),
+    item({ slug: '999', formato: 'reel-autoral', categoria: null, legenda: 'Bastidores do estúdio', alcance: 400, compartilhamentos: 4 }),
+  ]);
+  assert.equal(r.melhores.find((m) => m.slug === 'noticia').titulo, 'Nintendo revela o trailer');
+  assert.equal(r.melhores.find((m) => m.slug === '999').titulo, 'Bastidores do estúdio');
 });

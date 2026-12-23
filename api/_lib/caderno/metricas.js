@@ -69,6 +69,7 @@ export function resumirMetricas(lista) {
     .filter((m) => num(m.alcance) > 0)
     .map((m) => ({
       slug: m.slug,
+      titulo: m.titulo || m.legenda || null,
       formato: m.formato,
       categoria: m.categoria ?? null,
       publicadoEm: m.publicadoEm,

@@ -77,7 +77,9 @@ async function lerDesempenho(redis, posts, agoraMs) {
   const valores = await lerChaves(redis, [
     ...slugs.map((s) => chaveMetricas('carrossel', s)), ...slugs.map((s) => chaveMetricas('reel', s)),
   ]);
-  const lista = valores.map(objeto).filter((m) => m && typeof m === 'object');
+  const titulos = new Map(posts.map((p) => [p.slug, p.titulo]));
+  const lista = valores.map(objeto).filter((m) => m && typeof m === 'object')
+    .map((m) => (m.titulo || !titulos.get(m.slug) ? m : { ...m, titulo: titulos.get(m.slug) }));
   lista.push(...await lerAutorais(redis, agoraMs));
   return resumirMetricas(lista);
 }
