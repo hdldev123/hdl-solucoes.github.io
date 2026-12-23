@@ -1,8 +1,56 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-23T18:03:34.565Z",
-  "proximaAtualizacao": "2026-12-23T22:05:00.000Z",
+  "atualizadoEm": "2026-12-23T22:05:24.035Z",
+  "proximaAtualizacao": "2026-12-24T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "tesla-entrega-o-primeiro-cybercab-autonomo-sem-volante-a-comprador-20261223",
+      "titulo": "Tesla entrega o primeiro Cybercab autônomo sem volante a comprador particular no Texas",
+      "subtitulo": "Veículo autônomo de dois lugares chega a cliente em Austin por quase trinta mil dólares, mas enfrenta restrições de uso e investigação federal",
+      "resumo": "A Tesla realizou a entrega do primeiro Cybercab totalmente autônomo e sem controles tradicionais a um comprador particular em Austin, Texas. O modelo de dois lugares custa cerca de trinta mil dólares, exige uma assinatura mensal e enfrenta restrições contratuais e regulatórias.",
+      "categoria": "hardware",
+      "tags": [
+        "tesla",
+        "cybercab",
+        "carros autonomos",
+        "elon musk"
+      ],
+      "publicadoEm": "2026-12-23T22:05:24.035Z",
+      "tempoLeitura": 3,
+      "destaque": 9.86,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/HaP6QUwbsAAtafc.jpeg?quality=90&strip=all&crop=0%2C10.737777045019%2C100%2C78.524445909961&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer"
+        }
+      ],
+      "chave": [
+        "tesla",
+        "delivers",
+        "first",
+        "cybercab",
+        "private",
+        "steering-wheel-less",
+        "buyer",
+        "customer"
+      ],
+      "entidades": [
+        "cybercab",
+        "texas"
+      ],
+      "urls": [
+        "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+        "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer"
+      ]
+    },
     {
       "slug": "colar-de-inteligencia-artificial-friend-aumenta-para-us-999-por-mes-20261223",
       "titulo": "Colar de Inteligência Artificial Friend Aumenta para US$ 999 por Mês",
