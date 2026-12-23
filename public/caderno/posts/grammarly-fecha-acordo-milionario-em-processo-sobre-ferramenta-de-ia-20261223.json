@@ -1,0 +1,83 @@
+{
+  "versao": 1,
+  "slug": "grammarly-fecha-acordo-milionario-em-processo-sobre-ferramenta-de-ia-20261223",
+  "titulo": "Grammarly fecha acordo milionário em processo sobre ferramenta de IA",
+  "subtitulo": "Empresa controladora vai pagar até 3,5 milhões de dólares após usar nomes de autores e jornalistas sem autorização em recurso de revisão.",
+  "resumo": "A controladora da Grammarly concordou em pagar até 3,5 milhões de dólares para encerrar uma ação coletiva movida por autores e jornalistas devido ao uso não autorizado de seus nomes em uma ferramenta de inteligência artificial.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "ia",
+    "grammarly",
+    "processo",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-23T14:05:37.870Z",
+  "atualizadoEm": "2026-12-23T14:05:37.870Z",
+  "tempoLeitura": 2,
+  "palavras": 400,
+  "pontosChave": [
+    "Acordo judicial varia de 3 a 3,5 milhões de dólares.",
+    "Ferramenta usava nomes de autores sem consentimento.",
+    "Recurso foi desativado no início do ano passado.",
+    "Empresa criará painel consultivo com especialistas."
+  ],
+  "secoes": [
+    {
+      "titulo": "O Acordo Judicial e os Termos",
+      "paragrafos": [
+        "A Superhuman, empresa controladora da Grammarly, concordou em pagar uma quantia entre 3 milhões e 3,5 milhões de dólares para resolver um processo coletivo movido por autores e jornalistas. A ação judicial foi iniciada após a introdução de uma ferramenta de inteligência artificial chamada de revisão especializada, que utilizava nomes de profissionais conhecidos para simular sugestões de edição de texto.",
+        "O valor do acordo, que ainda precisa de aprovação judicial, supera de forma significativa a receita obtida pela empresa com a ferramenta enquanto ela esteve disponível no mercado. Os fundos arrecadados serão divididos entre os milhares de autores afetados, após a dedução dos honorários advocatícios e dos custos operacionais do processo."
+      ]
+    },
+    {
+      "titulo": "Origem da Controvérsia",
+      "paragrafos": [
+        "A controvérsia começou quando a ferramenta de IA passou a fornecer conselhos de escrita e, em seguida, indicava que as sugestões eram inspiradas no trabalho de autores e jornalistas famosos. Entre os nomes vinculados sem permissão estavam figuras conhecidas da literatura, da ciência e do jornalismo, abrangendo tanto profissionais vivos quanto falecidos.",
+        "A jornalista Julia Angwin liderou a ação coletiva inicial, argumentando que a prática violava leis de privacidade e de proteção de imagem vigentes em Nova York e na Califórnia. O recurso também foi acusado de criar uma falsa impressão de endosso por parte das personalidades citadas, o que levou a uma forte repercussão negativa e a críticas severas da comunidade artística e jornalística."
+      ]
+    },
+    {
+      "titulo": "Mudanças e Futuro da Ferramenta",
+      "paragrafos": [
+        "A Grammarly desativou o recurso de revisão especializada após enfrentar intensa reação negativa por parte dos autores afetados. O diretor executivo da Superhuman reconheceu publicamente que o recurso era inadequado e registrava baixo uso, destacando que a empresa buscou repensar sua abordagem em relação ao uso de nomes de especialistas.",
+        "Como parte do acordo firmado, a Superhuman compromete-se a implementar novas políticas programáticas pelos próximos três anos. Caso a empresa decida relançar uma funcionalidade comercial semelhante, será obrigada a obter consentimento prévio dos autores, pagar uma compensação financeira acordada e estabelecer um painel consultivo para orientar a participação desses profissionais em produtos futuros."
+      ]
+    }
+  ],
+  "porQueImporta": "O desfecho deste caso estabelece um precedente importante para o mercado de inteligência artificial, lembrando às empresas de tecnologia que o uso de propriedade intelectual, nomes e imagens de autores sem consentimento explícito acarreta sérias consequências jurídicas e financeiras. Para desenvolvedores e organizações no Brasil e no exterior, o caso reforça a necessidade de transparência, conformidade legal e respeito aos direitos autorais na criação de ferramentas baseadas em modelos de linguagem.",
+  "chamada": "Grammarly fecha acordo em processo de IA",
+  "assuntosImagem": [
+    "Grammarly",
+    "Artificial intelligence",
+    "Class action"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100",
+    "largura": 990,
+    "altura": 523,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "titulo": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "publicadoEm": "2026-12-22T22:54:35.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool",
+      "titulo": "Grammarly agrees to pay up to $3.5 million to settle lawsuit over 'expert review' AI tool",
+      "publicadoEm": "2026-12-23T07:12:08.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-23T14:05:37.870Z"
+  }
+}

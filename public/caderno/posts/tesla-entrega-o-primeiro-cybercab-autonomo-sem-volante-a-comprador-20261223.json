@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "tesla-entrega-o-primeiro-cybercab-autonomo-sem-volante-a-comprador-20261223",
+  "titulo": "Tesla entrega o primeiro Cybercab autônomo sem volante a comprador particular no Texas",
+  "subtitulo": "Veículo autônomo de dois lugares chega a cliente em Austin por quase trinta mil dólares, mas enfrenta restrições de uso e investigação federal",
+  "resumo": "A Tesla realizou a entrega do primeiro Cybercab totalmente autônomo e sem controles tradicionais a um comprador particular em Austin, Texas. O modelo de dois lugares custa cerca de trinta mil dólares, exige uma assinatura mensal e enfrenta restrições contratuais e regulatórias.",
+  "categoria": "hardware",
+  "tags": [
+    "tesla",
+    "cybercab",
+    "carros autonomos",
+    "elon musk"
+  ],
+  "publicadoEm": "2026-12-23T22:05:24.035Z",
+  "atualizadoEm": "2026-12-23T22:05:24.035Z",
+  "tempoLeitura": 3,
+  "palavras": 427,
+  "pontosChave": [
+    "Primeiro Cybercab foi entregue de forma autônoma a Matt Holm em Austin",
+    "Veículo não possui volante ou pedais e custa cerca de 30 mil dólares",
+    "Contrato proíbe uso comercial, limitando a circulação pessoal"
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Tesla concluiu a primeira entrega de um Cybercab autônomo para um comprador particular na cidade de Austin, no Texas. O veículo realizou o percurso sozinho desde a fábrica da empresa até a residência de Matt Holm, fundador do clube de proprietários da marca na região. A entrega atende a uma promessa feita pelo executivo-chefe Elon Musk de comercializar o veículo autônomo antes de 2027 por um valor próximo de trinta mil dólares.",
+        "O modelo entregue possui capacidade para dois passageiros e destaca-se pela ausência completa de controles manuais tradicionais, como volante e pedais. Imediatamente após a chegada do automóvel, o proprietário utilizou uma tela sensível ao toque com um controle virtual do tipo joystick para manobrar o veículo até a entrada de sua garagem a uma velocidade reduzida de até duas milhas por hora."
+      ]
+    },
+    {
+      "titulo": "Restrições de uso e exigências de assinatura",
+      "paragrafos": [
+        "Apesar da aquisição por parte de clientes particulares, a utilidade prática do Cybercab apresenta limitações contratuais e geográficas rigorosas. O veículo opera exclusivamente em áreas aprovadas pelo serviço de robotáxi da companhia, como Austin, Dallas e Miami. Além disso, os proprietários precisam arcar com uma assinatura mensal de 299 dólares para manter o sistema de autonomia em funcionamento.",
+        "As regras iniciais do contrato estabelecem que o veículo deve ser utilizado estritamente para fins pessoais e não comerciais. Essa determinação impede que os novos proprietários utilizem o automóvel em redes de transporte de passageiros ou de entrega de mercadorias para abater o custo da mensalidade, contrariando a premissa econômica inicial de que os donos poderiam faturar com o carro enquanto estivessem ocupados."
+      ]
+    },
+    {
+      "titulo": "Investigação regulatória e contexto de mercado",
+      "paragrafos": [
+        "A chegada do Cybercab aos consumidores ocorre em meio a um cenário de escrutínio por parte das autoridades regulatórias de trânsito. A Administração Nacional de Segurança no Tráfego Rodoviário dos Estados Unidos iniciou investigações para apurar se o veículo atende aos padrões federais de segurança, que exigem tradicionalmente a presença de comandos manuais e retrovisores físicos.",
+        "Enquanto a montadora reorganiza sua rede de atendimento e centros de serviços para focar nos veículos elétricos autônomos, a entrega também marcou o desfecho de uma aposta pública envolvendo um criador de conteúdo digital. Apenas dois compradores iniciais foram identificados publicamente até o momento, enquanto a empresa expande gradualmente a operação e o aprendizado sobre a gestão dessa nova frota."
+      ]
+    }
+  ],
+  "porQueImporta": "Para o mercado de tecnologia e mobilidade, a comercialização de veículos totalmente desprovidos de comandos manuais marca um teste prático sobre a viabilidade regulatória e comercial da direção autônoma integral. As restrições contratuais e a exigência de assinaturas mensais apontam novos modelos de negócio e barreiras operacionais que impactarão o futuro do transporte autônomo globalmente.",
+  "gancho": "Tesla entrega o primeiro Cybercab sem volante a comprador particular após promessa de Elon Musk.",
+  "chamada": "Primeiro Cybercab sem volante é entregue",
+  "assuntosImagem": [
+    "Tesla Cybercab",
+    "Tesla",
+    "Autonomous car"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/HaP6QUwbsAAtafc.jpeg?quality=90&strip=all&crop=0%2C10.737777045019%2C100%2C78.524445909961&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+      "titulo": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
+      "publicadoEm": "2026-12-23T21:09:22.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer",
+      "titulo": "Tesla delivers its first Cybercab to a private customer",
+      "publicadoEm": "2026-12-23T19:27:01.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-23T22:05:24.035Z"
+  }
+}

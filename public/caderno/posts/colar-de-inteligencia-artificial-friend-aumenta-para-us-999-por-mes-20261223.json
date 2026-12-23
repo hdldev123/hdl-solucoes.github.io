@@ -1,0 +1,84 @@
+{
+  "versao": 1,
+  "slug": "colar-de-inteligencia-artificial-friend-aumenta-para-us-999-por-mes-20261223",
+  "titulo": "Colar de Inteligência Artificial Friend Aumenta para US$ 999 por Mês",
+  "subtitulo": "A startup responsável pelo acessório de companhia digital reposiciona o produto como um agente autônomo com novo pacote de preços elevados",
+  "resumo": "O colar de inteligência artificial Friend passa por uma reformulação completa e passa a custar US$ 999 por mês, transformando-se de um simples companheiro de conversas em um agente capaz de realizar compras e navegar na internet.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "ia",
+    "gadgets",
+    "wearables",
+    "startup"
+  ],
+  "publicadoEm": "2026-12-23T18:03:34.565Z",
+  "atualizadoEm": "2026-12-23T18:03:34.565Z",
+  "tempoLeitura": 3,
+  "palavras": 464,
+  "pontosChave": [
+    "O pacote com hardware e software do colar Friend custa agora US$ 999 mensais.",
+    "A alta de preço é justificada pelos altos custos de inferência, estimados entre US$ 500 e US$ 900 por usuário ativo.",
+    "O dispositivo passa a atuar como um agente de inteligência artificial, capaz de navegar na web e realizar compras.",
+    "O serviço isolado de chat via web oferece 50 mensagens gratuitas e passa a cobrar US$ 199 por mês após esse limite."
+  ],
+  "secoes": [
+    {
+      "titulo": "Nova Fase e Mudança de Rota",
+      "paragrafos": [
+        "O dispositivo vestível de inteligência artificial conhecido como Friend passou por uma reformulação profunda após enfrentar dificuldades para conquistar o público de massa desde o seu lançamento inicial, que ocorreu há cerca de dois anos por um valor bem mais acessível. Embora a empresa tenha adicionado um alto-falante em julho para permitir interações por voz, a estratégia não foi suficiente para impulsionar a adoção do produto como um simples colar de companhia.",
+        "Diante do cenário, o fundador Avi Schiffmann anunciou uma nova direção para o projeto. O acessório deixa de funcionar apenas como um chatbot amigável para assumir funções de um agente autônomo. Entre as novas capacidades, o sistema passa a navegar pela internet e realizar compras de forma proativa em nome do usuário, além de iniciar mensagens por iniciativa própria e apresentar respostas com maior profundidade emocional e inteligência."
+      ]
+    },
+    {
+      "titulo": "O Custo Elevado da Operação",
+      "paragrafos": [
+        "A mudança de foco veio acompanhada de um reajuste drástico nos valores cobrados dos consumidores. O pacote que combina o hardware atualizado e o software passou a custar US$ 999 por mês, o que representa um salto considerável em relação ao preço anterior de US$ 249 e ao custo inicial de lançamento do produto. Para os proprietários atuais do colar, a empresa estipulou que os primeiros três meses de acesso ao novo serviço serão gratuitos.",
+        "Em postagens em uma rede social, Schiffmann defendeu a nova tabela de preços argumentando que os custos computacionais de inferência necessários para manter a inteligência artificial funcionando adequadamente giram entre US$ 500 e US$ 900 mensais por usuário ativo. O fundador afirmou que espera ver uma redução nos gastos com inferência ao longo do tempo, mas ressaltou que esse é o preço atual para quem deseja ter a tecnologia em sua rotina."
+      ]
+    },
+    {
+      "titulo": "Opções de Acesso Sem o Dispositivo",
+      "paragrafos": [
+        "Para os usuários que preferem interagir com a tecnologia sem adquirir o hardware físico, a empresa manteve uma modalidade de atendimento restrita ao navegador web. Essa alternativa funciona como um chatbot autônomo, oferecendo um limite de cinquenta mensagens gratuitas por mês.",
+        "Caso o volume de interações ultrapasse a franquia inicial gratuita, o valor da assinatura para utilizar o serviço de software de forma isolada subiu de US$ 9,99 para US$ 199 mensais. No aspecto físico, a nova versão do colar traz melhorias como bateria com duração de até 40 horas, reconhecimento de voz aprimorado, opções de acessórios coloridos e a garantia de substituições e atualizações gratuitas quando necessário."
+      ]
+    }
+  ],
+  "porQueImporta": "A guinada drástica no modelo de negócios do Friend ilustra os desafios financeiros extremos que startups de inteligência artificial enfrentam para sustentar serviços baseados em modelos avançados de linguagem. O caso demonstra como os elevados custos de processamento e inferência podem forçar empresas a abandonar o apelo de massa em favor de nichos de altíssima renda, redefinindo as expectativas do mercado sobre a viabilidade econômica de assistentes pessoais proativos.",
+  "gancho": "O colar de inteligência artificial Friend agora custa US$ 999 por mês para operar.",
+  "chamada": "Colar de IA custa US$ 999 mensais",
+  "assuntosImagem": [
+    "Wearable technology",
+    "Artificial intelligence",
+    "Startup"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+      "titulo": "Friend’s AI pendant is now $999 per month",
+      "publicadoEm": "2026-12-23T14:03:21.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month",
+      "titulo": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "publicadoEm": "2026-12-22T21:13:30.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-23T18:03:34.565Z"
+  }
+}

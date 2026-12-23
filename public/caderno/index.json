@@ -1,8 +1,219 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-22T21:04:40.893Z",
-  "proximaAtualizacao": "2026-12-23T01:05:00.000Z",
+  "atualizadoEm": "2026-12-23T22:05:24.035Z",
+  "proximaAtualizacao": "2026-12-24T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "tesla-entrega-o-primeiro-cybercab-autonomo-sem-volante-a-comprador-20261223",
+      "titulo": "Tesla entrega o primeiro Cybercab autônomo sem volante a comprador particular no Texas",
+      "subtitulo": "Veículo autônomo de dois lugares chega a cliente em Austin por quase trinta mil dólares, mas enfrenta restrições de uso e investigação federal",
+      "resumo": "A Tesla realizou a entrega do primeiro Cybercab totalmente autônomo e sem controles tradicionais a um comprador particular em Austin, Texas. O modelo de dois lugares custa cerca de trinta mil dólares, exige uma assinatura mensal e enfrenta restrições contratuais e regulatórias.",
+      "categoria": "hardware",
+      "tags": [
+        "tesla",
+        "cybercab",
+        "carros autonomos",
+        "elon musk"
+      ],
+      "publicadoEm": "2026-12-23T22:05:24.035Z",
+      "tempoLeitura": 3,
+      "destaque": 9.86,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/HaP6QUwbsAAtafc.jpeg?quality=90&strip=all&crop=0%2C10.737777045019%2C100%2C78.524445909961&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer"
+        }
+      ],
+      "chave": [
+        "tesla",
+        "delivers",
+        "first",
+        "cybercab",
+        "private",
+        "steering-wheel-less",
+        "buyer",
+        "customer"
+      ],
+      "entidades": [
+        "cybercab",
+        "texas"
+      ],
+      "urls": [
+        "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+        "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer"
+      ]
+    },
+    {
+      "slug": "colar-de-inteligencia-artificial-friend-aumenta-para-us-999-por-mes-20261223",
+      "titulo": "Colar de Inteligência Artificial Friend Aumenta para US$ 999 por Mês",
+      "subtitulo": "A startup responsável pelo acessório de companhia digital reposiciona o produto como um agente autônomo com novo pacote de preços elevados",
+      "resumo": "O colar de inteligência artificial Friend passa por uma reformulação completa e passa a custar US$ 999 por mês, transformando-se de um simples companheiro de conversas em um agente capaz de realizar compras e navegar na internet.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "gadgets",
+        "wearables",
+        "startup"
+      ],
+      "publicadoEm": "2026-12-23T18:03:34.565Z",
+      "tempoLeitura": 3,
+      "destaque": 9.41,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month"
+        }
+      ],
+      "chave": [
+        "friend",
+        "ai",
+        "pendant",
+        "999",
+        "month",
+        "errands",
+        "whopping"
+      ],
+      "entidades": [
+        "inteligencia",
+        "artificial",
+        "friend",
+        "aumenta",
+        "mes"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+        "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month"
+      ]
+    },
+    {
+      "slug": "grammarly-fecha-acordo-milionario-em-processo-sobre-ferramenta-de-ia-20261223",
+      "titulo": "Grammarly fecha acordo milionário em processo sobre ferramenta de IA",
+      "subtitulo": "Empresa controladora vai pagar até 3,5 milhões de dólares após usar nomes de autores e jornalistas sem autorização em recurso de revisão.",
+      "resumo": "A controladora da Grammarly concordou em pagar até 3,5 milhões de dólares para encerrar uma ação coletiva movida por autores e jornalistas devido ao uso não autorizado de seus nomes em uma ferramenta de inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "grammarly",
+        "processo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-23T14:05:37.870Z",
+      "tempoLeitura": 2,
+      "destaque": 7.97,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool"
+        }
+      ],
+      "chave": [
+        "grammarly",
+        "lawsuit",
+        "ai",
+        "expert",
+        "review",
+        "settles",
+        "authors",
+        "feature",
+        "agrees",
+        "pay",
+        "3.5",
+        "million",
+        "settle",
+        "tool"
+      ],
+      "entidades": [
+        "3.5"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool"
+      ]
+    },
+    {
+      "slug": "roblox-e-seu-ceo-sao-processados-pela-ftc-por-falhas-na-seguranca-20261223",
+      "titulo": "Roblox e seu CEO são processados pela FTC por falhas na segurança infantil",
+      "subtitulo": "Órgão regulador dos Estados Unidos acusa a plataforma de jogos e seu principal executivo de priorizarem lucros e engajamento em detrimento da proteção de menores",
+      "resumo": "A Federal Trade Commission, junto com os estados de Utah e Pensilvânia, entrou com uma ação contra o Roblox e o CEO David Baszucki. O processo alega que a plataforma enganou pais sobre ferramentas de controle parental e violou leis de privacidade infantil.",
+      "categoria": "negocios",
+      "tags": [
+        "roblox",
+        "ftc",
+        "seguranca",
+        "criancas"
+      ],
+      "publicadoEm": "2026-12-23T09:08:19.708Z",
+      "tempoLeitura": 3,
+      "destaque": 13.53,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ceb1/live/a9362ce0-fdf9-11f1-9c21-952c94c219bc.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit"
+        }
+      ],
+      "chave": [
+        "ftc",
+        "sues",
+        "roblox",
+        "child",
+        "safety",
+        "allegedly",
+        "parents",
+        "misleading",
+        "deceiving",
+        "ceo",
+        "empty",
+        "promises",
+        "claims"
+      ],
+      "entidades": [
+        "ftc",
+        "roblox"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+        "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety",
+        "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit"
+      ]
+    },
     {
       "slug": "samsung-revela-o-processador-exynos-2700-com-foco-em-ia-e-20261222",
       "titulo": "Samsung revela o processador Exynos 2700 com foco em IA e resfriamento aprimorado",

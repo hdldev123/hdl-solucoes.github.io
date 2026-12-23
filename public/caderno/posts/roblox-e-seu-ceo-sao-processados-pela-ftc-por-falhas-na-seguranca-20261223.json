@@ -1,0 +1,89 @@
+{
+  "versao": 1,
+  "slug": "roblox-e-seu-ceo-sao-processados-pela-ftc-por-falhas-na-seguranca-20261223",
+  "titulo": "Roblox e seu CEO são processados pela FTC por falhas na segurança infantil",
+  "subtitulo": "Órgão regulador dos Estados Unidos acusa a plataforma de jogos e seu principal executivo de priorizarem lucros e engajamento em detrimento da proteção de menores",
+  "resumo": "A Federal Trade Commission, junto com os estados de Utah e Pensilvânia, entrou com uma ação contra o Roblox e o CEO David Baszucki. O processo alega que a plataforma enganou pais sobre ferramentas de controle parental e violou leis de privacidade infantil.",
+  "categoria": "negocios",
+  "tags": [
+    "roblox",
+    "ftc",
+    "seguranca",
+    "criancas"
+  ],
+  "publicadoEm": "2026-12-23T09:08:19.708Z",
+  "atualizadoEm": "2026-12-23T09:08:19.708Z",
+  "tempoLeitura": 3,
+  "palavras": 416,
+  "pontosChave": [
+    "FTC processa Roblox e o CEO David Baszucki.",
+    "Acusações incluem negligência com a segurança infantil e propaganda enganosa.",
+    "Empresa afirma discordar das alegações e destaca certificações de privacidade."
+  ],
+  "secoes": [
+    {
+      "titulo": "Ação judicial e acusações centrais",
+      "paragrafos": [
+        "A Comissão Federal de Comércio dos Estados Unidos, conhecida como FTC, em conjunto com os estados da Pensilvânia e de Utah, abriu um processo formal contra a plataforma de jogos Roblox e o seu diretor-executivo, David Baszucki. De acordo com os documentos apresentados em um tribunal federal de Utah, a empresa é acusada de realizar escolhas deliberadas de design que colocam o engajamento dos usuários e a receita acima da segurança de crianças e adolescentes.",
+        "O órgão regulador aponta que a companhia fez promessas vazias sobre a proteção infantil e enganou os pais acerca da eficácia das ferramentas de controle parental. O processo argumenta que a plataforma divulgava a existência de mecanismos que permitiriam restringir interações ou desativar o chat completamente, mas tais recursos seriam falhos ou insuficientes na prática."
+      ]
+    },
+    {
+      "titulo": "Violação de leis e riscos aos usuários",
+      "paragrafos": [
+        "A denúncia detalha que o Roblox violou diversas normativas federais e estaduais, incluindo a Lei de Proteção à Privacidade Online das Crianças, conhecida pela sigla COPPA. Segundo os investigadores, a plataforma permitiu que menores de treze anos compartilhassem publicamente informações pessoais por meio de chats de texto e de voz sem o consentimento prévio dos responsáveis.",
+        "Como consequência dessas falhas estruturais, o processo afirma que usuários jovens ficaram expostos a graves riscos, como aliciamento por predadores sexuais, exploração e contato indesejado. O caso se soma a outras dezenas de ações judiciais movidas por procuradores estaduais e grupos de defesa dos direitos da infância nos Estados Unidos."
+      ]
+    },
+    {
+      "titulo": "Posicionamento oficial da empresa",
+      "paragrafos": [
+        "Em resposta às acusações, porta-vozes da plataforma declararam que a empresa discorda das alegações falhas apresentadas pela agência governamental. A companhia destacou que possui certificação de um programa aprovado pela própria FTC voltado para a privacidade online de menores e que foi uma das pioneiras do setor a exigir verificação real de idade antes de permitir o uso do chat.",
+        "O diretor-executivo David Baszucki também se manifestou publicamente sobre o assunto, argumentando que adotar medidas restritivas isoladas contra o Roblox apenas deslocaria o público infantil para outros ambientes digitais desregulados. A empresa reiterou o interesse em colaborar com reguladores na criação de padrões de segurança aplicáveis a toda a indústria."
+      ]
+    }
+  ],
+  "porQueImporta": "O processo movido contra o Roblox evidencia o cerco regulatório que big techs e plataformas voltadas para o público jovem enfrentam em relação à proteção de dados e moderação de conteúdo. Para empresas e desenvolvedores, o caso serve como um alerta severo sobre a responsabilidade jurídica associada a ferramentas de comunicação e controles parentais, indicando que o mercado global caminha para exigências cada vez mais rigorosas de conformidade e transparência.",
+  "gancho": "A FTC processa o Roblox e o CEO por priorizarem lucros em vez da segurança infantil.",
+  "chamada": "Roblox processado nos EUA",
+  "assuntosImagem": [
+    "Roblox",
+    "David Baszucki",
+    "Federal Trade Commission"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ceb1/live/a9362ce0-fdf9-11f1-9c21-952c94c219bc.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+      "titulo": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+      "publicadoEm": "2026-12-22T11:56:42.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety",
+      "titulo": "FTC sues Roblox for allegedly deceiving parents about child safety",
+      "publicadoEm": "2026-12-22T16:36:21.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+      "titulo": "FTC sues Roblox for allegedly misleading parents about child safety",
+      "publicadoEm": "2026-12-22T15:19:40.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-23T09:08:19.708Z"
+  }
+}
