@@ -384,84 +384,112 @@ function Formulario({ dados, podeEditar, aoSalvar }) {
 function TabelaDesempenho({ legenda, colunas, linhas }) {
   return (
     <div className="adm-tabela-rolagem">
-      <table className="adm-tabela">
+      <table className="adm-tabela adm-tabela--desempenho">
         <caption className="adm-sr">{legenda}</caption>
         <thead>
-          <tr>{colunas.map((c) => <th scope="col" key={c}>{c}</th>)}</tr>
+          <tr>{colunas.map((c, i) => <th scope="col" key={c} className={i > 0 ? 'adm-num' : undefined}>{c}</th>)}</tr>
         </thead>
         <tbody>
-          {linhas.map((l) => <tr key={l.chave}>{l.celulas.map((c, k) => <td key={k}>{c}</td>)}</tr>)}
+          {linhas.map((l) => (
+            <tr key={l.chave}>
+              {l.celulas.map((c, k) => (k === 0
+                ? <th scope="row" key={k}>{c}</th>
+                : <td key={k} className="adm-num">{c}</td>))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   );
 }
 
+const FORMATOS_COM_TEMPO = new Set(['reel', 'reel-autoral']);
+
+// Post do Instagram (Reel autoral) ou notícia do Caderno (carrossel e Reel da automação).
+function linkDoPost(m) {
+  if (m.permalink) return m.permalink;
+  if ((m.formato === 'carrossel' || m.formato === 'reel') && /^[a-z0-9-]+$/.test(m.slug || '')) return `/caderno/${m.slug}/`;
+  return null;
+}
+
 function Desempenho({ desempenho }) {
   if (!desempenho) return null;
   const rotuloFormato = (f) => ROTULOS_FORMATO_DESEMPENHO[f] || f;
+  const comTempo = desempenho.porFormato?.some((f) => FORMATOS_COM_TEMPO.has(f.formato));
   return (
-    <section aria-labelledby="adm-ag-desempenho">
+    <section aria-labelledby="adm-ag-desempenho" className="adm-desempenho-secao">
       <h2 className="adm-agenda-secao" id="adm-ag-desempenho">Desempenho no Instagram (últimos 30 dias)</h2>
       {desempenho.total === 0 ? (
         <p className="adm-vazio">
           Ainda não há métricas. Elas aparecem 48 h depois de cada post e exigem a permissão de insights no token da Meta.
         </p>
       ) : (
-        <div className="adm-agenda-dias">
-          <p className="adm-ajuda" role="status">{formatarNumero(desempenho.total)} posts medidos.</p>
-          <div className="adm-cartao">
-            <h3 className="adm-agenda-dia">Por editoria</h3>
-            <TabelaDesempenho
-              legenda="Desempenho por editoria"
-              colunas={['Editoria', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance']}
-              linhas={desempenho.porEditoria.map((e) => ({
-                chave: e.categoria,
-                celulas: [rotuloCategoria(e.categoria), formatarNumero(e.posts), formatarNumero(e.alcanceMedio), formatarPercentual(e.taxaEnvios), formatarPercentual(e.taxaSalvamentos)],
-              }))}
-            />
+        <>
+          <p className="adm-ajuda" role="status">
+            {formatarNumero(desempenho.total)} posts medidos. Envios e salvamentos aparecem em porcentagem do alcance: é o sinal que o Instagram mais usa para mostrar o post a quem não segue a conta.
+          </p>
+          <div className="adm-desempenho">
+            <div className="adm-cartao">
+              <h3 className="adm-agenda-dia">Por editoria</h3>
+              <TabelaDesempenho
+                legenda="Desempenho por editoria"
+                colunas={['Editoria', 'Posts', 'Alcance médio', 'Envios', 'Salvos']}
+                linhas={desempenho.porEditoria.map((e) => ({
+                  chave: e.categoria,
+                  celulas: [rotuloCategoria(e.categoria), formatarNumero(e.posts), formatarNumero(e.alcanceMedio), formatarPercentual(e.taxaEnvios), formatarPercentual(e.taxaSalvamentos)],
+                }))}
+              />
+            </div>
+            <div className="adm-cartao">
+              <h3 className="adm-agenda-dia">Por horário</h3>
+              <TabelaDesempenho
+                legenda="Desempenho por horário de publicação"
+                colunas={['Horário', 'Posts', 'Alcance médio', 'Envios']}
+                linhas={desempenho.porHora.map((h) => ({
+                  chave: h.hora,
+                  celulas: [rotuloHora(h.hora), formatarNumero(h.posts), formatarNumero(h.alcanceMedio), formatarPercentual(h.taxaEnvios)],
+                }))}
+              />
+            </div>
+            <div className="adm-cartao">
+              <h3 className="adm-agenda-dia">Por formato</h3>
+              <TabelaDesempenho
+                legenda="Desempenho por formato"
+                colunas={['Formato', 'Posts', 'Alcance médio', 'Envios', 'Salvos', ...(comTempo ? ['Tempo assistido'] : [])]}
+                linhas={desempenho.porFormato.map((f) => ({
+                  chave: f.formato,
+                  celulas: [
+                    rotuloFormato(f.formato), formatarNumero(f.posts), formatarNumero(f.alcanceMedio), formatarPercentual(f.taxaEnvios), formatarPercentual(f.taxaSalvamentos),
+                    ...(comTempo ? [formatarSegundos(f.tempoMedioAssistidoSeg)] : []),
+                  ],
+                }))}
+              />
+            </div>
+            <div className="adm-cartao">
+              <h3 className="adm-agenda-dia">Melhores posts</h3>
+              <ol className="adm-desempenho-melhores">
+                {desempenho.melhores.map((m) => {
+                  const href = linkDoPost(m);
+                  const externo = Boolean(m.permalink);
+                  const nome = m.titulo || m.slug;
+                  return (
+                    <li key={`${m.formato}-${m.slug}`}>
+                      {href ? (
+                        <a className="adm-desempenho-titulo" href={href} {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                          {nome}
+                          {externo && <><ExternalLink size={14} aria-hidden="true" /><span className="adm-sr"> (abre em nova aba)</span></>}
+                        </a>
+                      ) : <span>{nome}</span>}
+                      <span className="adm-mudo">
+                        {[rotuloFormato(m.formato), m.categoria ? rotuloCategoria(m.categoria) : null, `alcance ${formatarNumero(m.alcance)}`, `${formatarPercentual(m.taxaEnvios)} de envios`].filter(Boolean).join(' · ')}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
-          <div className="adm-cartao">
-            <h3 className="adm-agenda-dia">Por horário</h3>
-            <TabelaDesempenho
-              legenda="Desempenho por horário de publicação"
-              colunas={['Horário', 'Posts', 'Alcance médio', 'Envios por alcance']}
-              linhas={desempenho.porHora.map((h) => ({
-                chave: h.hora,
-                celulas: [rotuloHora(h.hora), formatarNumero(h.posts), formatarNumero(h.alcanceMedio), formatarPercentual(h.taxaEnvios)],
-              }))}
-            />
-          </div>
-          <div className="adm-cartao">
-            <h3 className="adm-agenda-dia">Por formato</h3>
-            <TabelaDesempenho
-              legenda="Desempenho por formato"
-              colunas={['Formato', 'Posts', 'Alcance médio', 'Envios por alcance', 'Salvamentos por alcance', 'Tempo médio assistido']}
-              linhas={desempenho.porFormato.map((f) => ({
-                chave: f.formato,
-                celulas: [rotuloFormato(f.formato), formatarNumero(f.posts), formatarNumero(f.alcanceMedio), formatarPercentual(f.taxaEnvios), formatarPercentual(f.taxaSalvamentos), formatarSegundos(f.tempoMedioAssistidoSeg)],
-              }))}
-            />
-          </div>
-          <div className="adm-cartao">
-            <h3 className="adm-agenda-dia">Melhores posts</h3>
-            <ol className="adm-agenda-lista">
-              {desempenho.melhores.map((m) => (
-                <li key={`${m.formato}-${m.slug}`}>
-                  {m.permalink ? (
-                    <a className="adm-agenda-link" href={m.permalink} target="_blank" rel="noopener noreferrer">
-                      {m.slug} <ExternalLink size={14} aria-hidden="true" />
-                      <span className="adm-sr"> (abre em nova aba)</span>
-                    </a>
-                  ) : <span>{m.slug}</span>}
-                  <span className="adm-mudo">
-                    {rotuloFormato(m.formato)} · {m.categoria ? rotuloCategoria(m.categoria) : '—'} · alcance {formatarNumero(m.alcance)} · {formatarPercentual(m.taxaEnvios)} de envios
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        </>
       )}
     </section>
   );

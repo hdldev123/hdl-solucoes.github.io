@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-22T17:00:08.284Z",
-  "proximaAtualizacao": "2026-12-22T21:05:00.000Z",
+  "atualizadoEm": "2026-12-22T21:04:40.893Z",
+  "proximaAtualizacao": "2026-12-23T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "samsung-revela-o-processador-exynos-2700-com-foco-em-ia-e-20261222",
+      "titulo": "Samsung revela o processador Exynos 2700 com foco em IA e resfriamento aprimorado",
+      "subtitulo": "Novo chip de dois nanômetros da fabricante sul-coreana traz avanços em processamento e gráficos, mas fica sem suporte à memória LPDDR6.",
+      "resumo": "A Samsung apresentou oficialmente o processador Exynos 2700, fabricado em processo de 2 nanômetros. O chip traz dez núcleos de CPU, melhorias na GPU Xclipse 970 e nova arquitetura térmica, embora mantenha a compatibilidade com a memória RAM LPDDR5X.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "smartphone",
+        "processador",
+        "samsung"
+      ],
+      "publicadoEm": "2026-12-22T21:04:40.893Z",
+      "tempoLeitura": 3,
+      "destaque": 9.24,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/12/captura-de-tela-2026-12-22-115502.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/samsung-lanca-chip-exynos-2700-cotado-para-o-galaxy-s27"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/chip-do-galaxy-s27-chega-sem-tecnologia-que-deixa-celular-mais-rapido"
+        }
+      ],
+      "chave": [
+        "chip",
+        "galaxy",
+        "s27",
+        "samsung",
+        "lanca",
+        "exynos",
+        "2700",
+        "cotado",
+        "chega",
+        "tecnologia",
+        "deixa",
+        "celular",
+        "rapido"
+      ],
+      "entidades": [
+        "exynos",
+        "galaxy",
+        "s27"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/samsung-lanca-chip-exynos-2700-cotado-para-o-galaxy-s27",
+        "https://canaltech.com.br/smartphone/chip-do-galaxy-s27-chega-sem-tecnologia-que-deixa-celular-mais-rapido"
+      ]
+    },
     {
       "slug": "nintendo-revela-o-primeiro-trailer-e-o-elenco-do-filme-live-action-de-20261222",
       "titulo": "Nintendo revela o primeiro trailer e o elenco do filme live-action de The Legend of Zelda",

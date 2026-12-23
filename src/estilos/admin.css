@@ -1200,6 +1200,24 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
   white-space: nowrap;
 }
 
+/* Desempenho no Instagram: duas colunas largas; tabelas compactas, números à direita, sem quebra no meio da palavra. */
+.adm-desempenho-secao > * + * { margin-top: 12px; }
+.adm-desempenho { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; align-items: start; }
+.adm-desempenho > * { min-width: 0; }
+.adm-tabela--desempenho th,
+.adm-tabela--desempenho td { padding: 10px 12px; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.adm-tabela--desempenho tbody th { font-weight: 600; }
+.adm-tabela--desempenho .adm-num { text-align: right; font-variant-numeric: tabular-nums; }
+.adm-desempenho-melhores { display: grid; gap: 12px; list-style: decimal; padding-left: 22px; margin: 0; }
+.adm-desempenho-melhores li { padding-left: 4px; }
+.adm-desempenho-melhores li > * { display: block; }
+.adm-desempenho-melhores li > * + * { margin-top: 2px; }
+.adm-desempenho-melhores li::marker { color: var(--adm-mudo); font-variant-numeric: tabular-nums; }
+.adm-desempenho-melhores .adm-mudo { font-size: 0.875rem; }
+.adm-desempenho-titulo { font-weight: 600; text-wrap: pretty; }
+.adm-desempenho-titulo svg { display: inline; vertical-align: -2px; margin-left: 4px; }
+.adm-desempenho-melhores .adm-desempenho-titulo { width: fit-content; }
+
 /* Itens da grade da tela não podem esticar a coluna (tabelas largas rolam dentro do contêiner). */
 .adm-agenda > *,
 .adm-agenda section,
