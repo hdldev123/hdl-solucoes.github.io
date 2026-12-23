@@ -1,8 +1,62 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-23T09:08:19.708Z",
-  "proximaAtualizacao": "2026-12-23T13:05:00.000Z",
+  "atualizadoEm": "2026-12-23T14:05:37.870Z",
+  "proximaAtualizacao": "2026-12-23T18:05:00.000Z",
   "posts": [
+    {
+      "slug": "grammarly-fecha-acordo-milionario-em-processo-sobre-ferramenta-de-ia-20261223",
+      "titulo": "Grammarly fecha acordo milionário em processo sobre ferramenta de IA",
+      "subtitulo": "Empresa controladora vai pagar até 3,5 milhões de dólares após usar nomes de autores e jornalistas sem autorização em recurso de revisão.",
+      "resumo": "A controladora da Grammarly concordou em pagar até 3,5 milhões de dólares para encerrar uma ação coletiva movida por autores e jornalistas devido ao uso não autorizado de seus nomes em uma ferramenta de inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "grammarly",
+        "processo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-23T14:05:37.870Z",
+      "tempoLeitura": 2,
+      "destaque": 7.97,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool"
+        }
+      ],
+      "chave": [
+        "grammarly",
+        "lawsuit",
+        "ai",
+        "expert",
+        "review",
+        "settles",
+        "authors",
+        "feature",
+        "agrees",
+        "pay",
+        "3.5",
+        "million",
+        "settle",
+        "tool"
+      ],
+      "entidades": [
+        "3.5"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "https://www.engadget.com/2354978/grammarly-settle-lawsuit-expert-review-ai-tool"
+      ]
+    },
     {
       "slug": "roblox-e-seu-ceo-sao-processados-pela-ftc-por-falhas-na-seguranca-20261223",
       "titulo": "Roblox e seu CEO são processados pela FTC por falhas na segurança infantil",
