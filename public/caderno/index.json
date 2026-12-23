@@ -1,8 +1,66 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-22T21:04:40.893Z",
-  "proximaAtualizacao": "2026-12-23T09:05:00.000Z",
+  "atualizadoEm": "2026-12-23T09:08:19.708Z",
+  "proximaAtualizacao": "2026-12-23T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "roblox-e-seu-ceo-sao-processados-pela-ftc-por-falhas-na-seguranca-20261223",
+      "titulo": "Roblox e seu CEO são processados pela FTC por falhas na segurança infantil",
+      "subtitulo": "Órgão regulador dos Estados Unidos acusa a plataforma de jogos e seu principal executivo de priorizarem lucros e engajamento em detrimento da proteção de menores",
+      "resumo": "A Federal Trade Commission, junto com os estados de Utah e Pensilvânia, entrou com uma ação contra o Roblox e o CEO David Baszucki. O processo alega que a plataforma enganou pais sobre ferramentas de controle parental e violou leis de privacidade infantil.",
+      "categoria": "negocios",
+      "tags": [
+        "roblox",
+        "ftc",
+        "seguranca",
+        "criancas"
+      ],
+      "publicadoEm": "2026-12-23T09:08:19.708Z",
+      "tempoLeitura": 3,
+      "destaque": 13.53,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ceb1/live/a9362ce0-fdf9-11f1-9c21-952c94c219bc.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit"
+        }
+      ],
+      "chave": [
+        "ftc",
+        "sues",
+        "roblox",
+        "child",
+        "safety",
+        "allegedly",
+        "parents",
+        "misleading",
+        "deceiving",
+        "ceo",
+        "empty",
+        "promises",
+        "claims"
+      ],
+      "entidades": [
+        "ftc",
+        "roblox"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+        "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety",
+        "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit"
+      ]
+    },
     {
       "slug": "samsung-revela-o-processador-exynos-2700-com-foco-em-ia-e-20261222",
       "titulo": "Samsung revela o processador Exynos 2700 com foco em IA e resfriamento aprimorado",
