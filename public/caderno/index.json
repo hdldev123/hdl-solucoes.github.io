@@ -1,8 +1,59 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-24T17:10:19.862Z",
-  "proximaAtualizacao": "2026-12-24T21:05:00.000Z",
+  "atualizadoEm": "2026-12-24T21:05:38.471Z",
+  "proximaAtualizacao": "2026-12-25T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "microsoft-alerta-para-falha-sem-correcao-no-smb-do-windows-e-20261224",
+      "titulo": "Microsoft alerta para falha sem correção no SMB do Windows e recomenda mitigações",
+      "subtitulo": "Vulnerabilidade no protocolo de rede permite adulterar ou ler arquivos compartilhados sem autenticação prévia em versões do Windows 11 e Windows Server.",
+      "resumo": "A Microsoft emitiu um alerta sobre uma vulnerabilidade no protocolo SMB que atinge o Windows 11 e o Windows Server. O erro possibilita que invasores leiam e modifiquem arquivos em redes corporativas por meio de interceptação de tráfego, enquanto um pacote definitivo de correção segue em desenvolvimento.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "microsoft",
+        "windows 11",
+        "smb",
+        "redes",
+        "vulnerabilidade"
+      ],
+      "publicadoEm": "2026-12-24T21:05:38.471Z",
+      "tempoLeitura": 3,
+      "destaque": 9.36,
+      "imagem": {
+        "url": "https://image.theregister.com/5274310.jpg?imageId=5274310&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw"
+        }
+      ],
+      "chave": [
+        "mitigations",
+        "unpatched",
+        "windows",
+        "smb",
+        "apply",
+        "bug",
+        "microsoft",
+        "shares",
+        "flaw"
+      ],
+      "entidades": [
+        "windows",
+        "smb"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
+        "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw"
+      ]
+    },
     {
       "slug": "roblox-pagara-us-75-milhoes-no-texas-para-encerrar-processo-sobre-20261224",
       "titulo": "Roblox pagará US$ 75 milhões no Texas para encerrar processo sobre segurança infantil",
