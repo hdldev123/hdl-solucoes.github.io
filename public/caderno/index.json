@@ -1,8 +1,65 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-24T13:10:28.819Z",
-  "proximaAtualizacao": "2026-12-24T17:05:00.000Z",
+  "atualizadoEm": "2026-12-24T17:10:19.862Z",
+  "proximaAtualizacao": "2026-12-24T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "roblox-pagara-us-75-milhoes-no-texas-para-encerrar-processo-sobre-20261224",
+      "titulo": "Roblox pagará US$ 75 milhões no Texas para encerrar processo sobre segurança infantil",
+      "subtitulo": "Acordo judicial impõe auditorias independentes, verificação etária mais rígida e limite de tempo de tela para menores de 13 anos na plataforma de jogos.",
+      "resumo": "A Roblox concordou em pagar US$ 75 milhões ao estado do Texas após processo sobre segurança infantil. O acordo estabelece limites de tempo de tela, restrições de contato com adultos e auditorias externas.",
+      "categoria": "seguranca",
+      "tags": [
+        "roblox",
+        "segurança digital",
+        "jogos online",
+        "privacidade",
+        "proteção de dados"
+      ],
+      "publicadoEm": "2026-12-24T17:10:19.862Z",
+      "tempoLeitura": 3,
+      "destaque": 8.79,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton/l-intro-1798110259.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton"
+        }
+      ],
+      "chave": [
+        "roblox",
+        "pay",
+        "settle",
+        "texas",
+        "lawsuit",
+        "75m",
+        "child",
+        "safety",
+        "75",
+        "million",
+        "ag",
+        "ken",
+        "paxton"
+      ],
+      "entidades": [
+        "75m",
+        "texas",
+        "ag",
+        "ken",
+        "paxton"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit",
+        "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton"
+      ]
+    },
     {
       "slug": "justica-holandesa-proibe-venda-de-oculos-inteligentes-da-meta-por-20261224",
       "titulo": "Justiça holandesa proíbe venda de óculos inteligentes da Meta por riscos à privacidade",
