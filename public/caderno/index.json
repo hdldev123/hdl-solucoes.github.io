@@ -1,8 +1,78 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-23T22:05:24.035Z",
-  "proximaAtualizacao": "2026-12-24T09:05:00.000Z",
+  "atualizadoEm": "2026-12-24T09:05:11.369Z",
+  "proximaAtualizacao": "2026-12-24T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "spacex-impos-trava-de-velocidade-fisica-no-starlink-na-ucrania-apos-20261224",
+      "titulo": "SpaceX impôs trava de velocidade física no Starlink na Ucrânia após uso em drones",
+      "subtitulo": "Empresa de Elon Musk restringiu conectividade de terminais em movimento rápido e acelerou transferência da rede militar para o governo dos EUA.",
+      "resumo": "A SpaceX confirmou que limitou a velocidade de locomoção de terminais Starlink a 80 mph na Ucrânia em outubro, justificando que o contrato militar proibia o uso dos satélites comerciais em drones de ataque.",
+      "categoria": "negocios",
+      "tags": [
+        "spacex",
+        "starlink",
+        "elon musk",
+        "big tech",
+        "defesa",
+        "satelites"
+      ],
+      "publicadoEm": "2026-12-24T09:05:11.369Z",
+      "tempoLeitura": 4,
+      "destaque": 20.82,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1a33/live/2a8196d0-ff6d-11f1-857b-116d6e26972c.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "starlink",
+        "ukraine",
+        "drone",
+        "use",
+        "deliberately",
+        "slowed",
+        "prevent",
+        "misuse",
+        "facing",
+        "congressional",
+        "inquiries",
+        "details",
+        "restrictions",
+        "throttled",
+        "connection",
+        "due",
+        "unauthorized",
+        "musk",
+        "restricted"
+      ],
+      "entidades": [
+        "spacex",
+        "starlink",
+        "ukraine",
+        "ucrania"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+        "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine",
+        "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+        "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use"
+      ]
+    },
     {
       "slug": "tesla-entrega-o-primeiro-cybercab-autonomo-sem-volante-a-comprador-20261223",
       "titulo": "Tesla entrega o primeiro Cybercab autônomo sem volante a comprador particular no Texas",
