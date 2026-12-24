@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-24T09:05:11.369Z",
-  "proximaAtualizacao": "2026-12-24T13:05:00.000Z",
+  "atualizadoEm": "2026-12-24T13:10:28.819Z",
+  "proximaAtualizacao": "2026-12-24T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "justica-holandesa-proibe-venda-de-oculos-inteligentes-da-meta-por-20261224",
+      "titulo": "Justiça holandesa proíbe venda de óculos inteligentes da Meta por riscos à privacidade",
+      "subtitulo": "Tribunal impõe suspensão comercial imediata, barra uso de imagens para treinar inteligência artificial e estipula multas diárias que podem chegar a 10 milhões de euros.",
+      "resumo": "Um tribunal da Holanda ordenou que a Meta interrompa imediatamente a venda de seus óculos inteligentes no país e cesse o uso de gravações de cidadãos para treinar modelos de inteligência artificial, sob pena de multas de até 10 milhões de euros.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "privacidade",
+        "meta",
+        "smart glasses",
+        "segurança digital"
+      ],
+      "publicadoEm": "2026-12-24T13:10:28.819Z",
+      "tempoLeitura": 4,
+      "destaque": 14.95,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/0e46/live/2be357a0-ff97-11f1-9dfe-497ae87e6995.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns"
+        }
+      ],
+      "chave": [
+        "meta",
+        "smart",
+        "glasses",
+        "netherlands",
+        "ordered",
+        "stop",
+        "selling",
+        "bans",
+        "sales",
+        "privacy",
+        "concerns",
+        "sale",
+        "banned"
+      ],
+      "entidades": [
+        "netherlands",
+        "meta"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+        "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns"
+      ]
+    },
     {
       "slug": "spacex-impos-trava-de-velocidade-fisica-no-starlink-na-ucrania-apos-20261224",
       "titulo": "SpaceX impôs trava de velocidade física no Starlink na Ucrânia após uso em drones",
