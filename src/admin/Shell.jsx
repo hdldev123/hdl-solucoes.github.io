@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  CalendarClock, ExternalLink, Flame, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
+  CalendarClock, CalendarHeart, ExternalLink, Flame, FileText, History, Image, Layers, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, Users, X,
 } from 'lucide-react';
 import { PAPEIS } from '../cms/permissoes.js';
 import { useTema, themeOptions } from '../tema.js';
@@ -18,6 +18,7 @@ import Midia from './telas/Midia.jsx';
 import Pessoas from './telas/Pessoas.jsx';
 import Registro from './telas/Registro.jsx';
 import Agendamentos from './telas/Agendamentos.jsx';
+import Datas from './telas/Datas.jsx';
 import Radar from './telas/Radar.jsx';
 import Conta from './telas/Conta.jsx';
 
@@ -60,6 +61,7 @@ function itemAtivo(rota) {
     case 'registro': return 'registro';
     case 'midia': return 'midia';
     case 'agendamentos': return 'agendamentos';
+    case 'datas': return 'datas';
     case 'radar': return 'radar';
     case 'pessoas': return 'pessoas';
     case 'conta': return 'conta';
@@ -237,6 +239,7 @@ export default function Shell() {
       case 'pessoas': tela = podePessoas ? <Pessoas /> : <SemPermissao />; break;
       case 'registro': tela = podeRegistro ? <Registro /> : <SemPermissao />; break;
       case 'agendamentos': tela = <Agendamentos />; break;
+      case 'datas': tela = <Datas />; break;
       case 'radar': tela = <Radar />; break;
       case 'conta': tela = <Conta />; break;
       default: tela = <NaoEncontrada />;
@@ -278,6 +281,7 @@ export default function Shell() {
             {item('estrutura', '#/estrutura', 'Estrutura', Layers)}
             {item('configuracao', '#/configuracao', 'Configuração', Settings2)}
             {item('midia', '#/midia', 'Mídia', Image)}
+            {item('datas', '#/datas', 'Datas comemorativas', CalendarHeart)}
           </ul>
           <p className="adm-nav-grupo" id="adm-nav-relatorios">Relatórios</p>
           <ul aria-labelledby="adm-nav-relatorios">

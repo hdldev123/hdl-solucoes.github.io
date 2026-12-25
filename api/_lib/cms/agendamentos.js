@@ -39,7 +39,7 @@ async function lerIndice(fetchFn, env) {
     .sort((a, b) => Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm));
 }
 
-async function lerChaves(redis, chaves) {
+export async function lerChaves(redis, chaves) {
   if (typeof redis.mget === 'function') return redis.mget(...chaves);
   return Promise.all(chaves.map((c) => redis.get(c)));
 }
