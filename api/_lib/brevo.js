@@ -191,8 +191,11 @@ export function criarBrevo({ apiKey = process.env.BREVO_API_KEY, fetch = globalT
         throw e;
       }
     },
-    async enviarTransacional({ para, assunto, html, texto, tags }) {
-      const corpo = { sender: remetente(env), to: [{ email: para }], subject: assunto, htmlContent: html };
+    async enviarTransacional({ para, responderPara, nomeRemetente, assunto, html, texto, tags }) {
+      const sender = remetente(env);
+      if (nomeRemetente) sender.name = nomeRemetente;
+      const corpo = { sender, to: [{ email: para }], subject: assunto, htmlContent: html };
+      if (responderPara) corpo.replyTo = { email: responderPara };
       if (texto) corpo.textContent = texto;
       if (tags) corpo.tags = tags;
       const r = await chamar('POST', '/smtp/email', corpo);
