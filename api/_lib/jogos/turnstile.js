@@ -41,7 +41,8 @@ export async function verificarTurnstile(token, { env = process.env, fetchFn = f
     }
     return { ok: true };
   } catch (e) {
-    reportarErro(e, { origem: 'jogos:turnstile', nivel: 'warning' });
+    const motivo = e?.name === 'AbortError' ? 'tempo esgotado' : 'falha de rede';
+    reportarErro(`O Cloudflare Turnstile não respondeu: ${motivo}.`, { origem: 'jogos:turnstile', nivel: 'warning' });
     return { ok: false, motivo: 'falha' };
   } finally {
     clearTimeout(timer);

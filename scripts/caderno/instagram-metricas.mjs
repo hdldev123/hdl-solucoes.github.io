@@ -131,7 +131,7 @@ export async function executarMetricas({
         await redis.set(chaveMetricas(formato, post.slug), JSON.stringify(registro));
       } catch (e) {
         if (await interromper(e)) return 0;
-        await aviso(`AVISO: não foi possível coletar as métricas de ${formato} ${post.slug}: ${e?.message || e}`, env);
+        await aviso(`AVISO: não foi possível coletar as métricas de ${formato} "${post.slug}": ${e?.message || e}`, env);
       }
     }
 
@@ -176,7 +176,7 @@ export async function executarMetricas({
           novos.push(String(m.id));
         } catch (e) {
           if (await interromper(e)) break;
-          await aviso(`AVISO: não foi possível coletar as métricas do Reel autoral ${m.id}: ${e?.message || e}`, env);
+          await aviso(`AVISO: não foi possível coletar as métricas do Reel autoral "${m.id}": ${e?.message || e}`, env);
         }
       }
       if (novos.length === 0) return;

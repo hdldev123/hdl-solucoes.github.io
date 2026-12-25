@@ -7,15 +7,20 @@ const EXTENSAO = /(?:chrome|moz|safari-web|safari)-extension:\/\//;
 // dynamically imported module", que é uma parte do site que não carregou.
 const REDE = /^(?:Failed to fetch|Load failed)(?: \(.+\))?$|^NetworkError when attempting to fetch resource\.?$/;
 const MODULO = /dynamically imported module: (https?:\/\/\S+)/;
+const MODULO_SAFARI = /^Importing a module script failed/; // não diz o arquivo: pode ser a internet do visitante
 
 const RECURSOS = { IMG: 'Uma imagem', SCRIPT: 'Um arquivo de código', LINK: 'Um arquivo de estilo ou ícone' };
 const IMAGENS_DO_PAINEL = /\.public\.blob\.vercel-storage\.com$/;
 
-/** Erros que não são do site: extensões, rede do visitante e requisições canceladas. */
+// O nome dos arquivos muda a cada publicação (Jogos-Ab12Cd34.js): sem isto, cada deploy abriria itens novos.
+const semVersao = (caminho) => caminho.replace(/-[\w-]{8}(?=\.\w+$)/, '');
+
+/** Erros que não são do site (extensões, rede do visitante, cancelamentos) ou que já saem por outro caminho. */
 export function deveIgnorar(erro) {
   if (erro.name === 'AbortError') return true;
   if (REDE.test(erro.message)) return true;
   if (/^ResizeObserver loop/.test(erro.message)) return true;
+  if (/^Unable to preload CSS/.test(erro.message)) return true; // a falha do próprio <link> já avisa
   return EXTENSAO.test(erro.stack || '');
 }
 
@@ -71,6 +76,10 @@ export function iniciarMonitoramento(config, { janela = window, carregar = () =>
       vistos.add(chave);
       const modulo = MODULO.exec(erro.message)?.[1];
       if (modulo && !await motivoDaFalta(modulo)) return;
+      if (modulo) grupo = ['recurso', semVersao(new URL(modulo).pathname)];
+      else if (MODULO_SAFARI.test(erro.message)) nivel = 'warning';
+      // Texto puro não tem pilha própria: sem isto, falhas diferentes cairiam no mesmo item.
+      else if (erro !== motivo) grupo ||= [origem || pagina, erro.message];
       relator ||= carregar().then((m) => m.criarRelator(config, buscar));
       (await relator)(erro, { etiquetas: { parte: 'navegador', pagina, origem, status }, nivel, grupo });
     } catch {
@@ -80,14 +89,17 @@ export function iniciarMonitoramento(config, { janela = window, carregar = () =>
   relatarAtual = relatar;
 
   const relatarRecurso = async (alvo) => {
-    const url = new URL(alvo.currentSrc || alvo.src || alvo.href, janela.location.href);
+    const endereco = alvo.currentSrc || alvo.src || alvo.href;
+    // modulepreload é só adiantamento: se o arquivo faltar, o import dele avisa.
+    if (!endereco || /preload/.test(alvo.rel || '')) return;
+    const url = new URL(endereco, janela.location.href);
     if (url.origin !== janela.location.origin && !IMAGENS_DO_PAINEL.test(url.hostname)) return;
     const falta = await motivoDaFalta(url.href);
     if (!falta) return;
     relatar(`${RECURSOS[alvo.tagName]} do site não carregou (${falta}): ${url.pathname}`, {
       origem: 'recurso',
       nivel: alvo.tagName === 'IMG' ? 'warning' : 'error',
-      grupo: ['recurso', url.pathname],
+      grupo: ['recurso', semVersao(url.pathname)],
     });
   };
 

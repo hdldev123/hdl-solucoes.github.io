@@ -12,7 +12,8 @@ rastreio de desempenho e sem estatística de visita. **Sem `SENTRY_DSN`, nada é
 **Nível:** `error` é algo que não funcionou; `warning` é algo que o site contornou (voz natural, revisão por IA,
 trecho do Deezer) ou uma ressalva do robô.
 
-Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante, extensões do
+Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante (só o formulário de
+contato avisa, como alerta), extensões do
 navegador, rodada de robô pulada de propósito e as páginas estáticas do app Luz de Minas (`public/rotaluzdeminas/`).
 Rodada de robô em `dry_run` avisa com o ambiente `ensaio`.
 

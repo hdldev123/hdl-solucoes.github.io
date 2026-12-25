@@ -333,9 +333,11 @@ export async function processar(req, deps = {}) {
       return { status: 500, corpo: { erro: 'Erro interno. Tente novamente mais tarde.' }, headers: {} };
     }
     // 'ocupado' é espera normal: outro leitor já está gerando o mesmo trecho.
-    if (e.status >= 500 && e.extras.motivo !== 'ocupado') {
+    // 'indisponivel' é falta do Redis, que redis.js já avisa.
+    if (e.status >= 500 && !['ocupado', 'indisponivel'].includes(e.extras.motivo)) {
       const detalhe = e.extras.detalhe ? ` (${e.extras.detalhe})` : '';
-      reportarErro(`${e.message}${detalhe}`, { origem: 'caderno:voz', nivel: 'warning' });
+      const texto = e.extras.motivo === 'sem_chave' ? 'GEMINI_API_KEY ausente: sem voz natural.' : `${e.message}${detalhe}`;
+      reportarErro(texto, { origem: 'caderno:voz', nivel: 'warning' });
     }
     const headers = {};
     if (e.extras.allow) headers.Allow = e.extras.allow;

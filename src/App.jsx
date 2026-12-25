@@ -166,7 +166,8 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       return;
     }
 
-    let camposRecusados = '';
+    // O que a equipe lê no Sentry se o envio falhar; muda conforme a etapa.
+    let falha = { motivo: 'o navegador não conseguiu falar com o Brevo', nivel: 'warning' };
     try {
       const formData = new FormData(formRef.current);
       formData.set('g-recaptcha-response', token);
@@ -179,11 +180,15 @@ function BrevoContactForm({ isReady, titulo, texto }) {
         body: new URLSearchParams(Array.from(formData.entries())),
       });
 
+      falha = { motivo: `o Brevo respondeu em formato inesperado (HTTP ${response.status})`, nivel: 'error' };
       const responseText = await response.text();
       const result = responseText ? JSON.parse(responseText) : {};
 
       if (!response.ok || !result.success) {
-        camposRecusados = Object.keys(result.errors || {}).join(', ');
+        const campos = Object.keys(result.errors || {}).join(', ');
+        falha = campos
+          ? { motivo: `o Brevo recusou os campos ${campos}`, nivel: 'warning' }
+          : { motivo: `o Brevo recusou o envio (HTTP ${response.status})`, nivel: 'error' };
         const fieldErrors = result.errors ? Object.values(result.errors).join(' ') : '';
         throw new Error(fieldErrors || result.message || 'Sua mensagem nao pode ser enviada.');
       }
@@ -192,11 +197,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       setFeedbackMessage('Sua mensagem para contato foi enviada com sucesso. Em breve entraremos em contato.');
       formRef.current.reset();
     } catch (error) {
-      // Campo recusado costuma ser erro de preenchimento; o resto é um contato que a HDL perdeu.
-      avisar(
-        `A mensagem do formulário de contato não foi enviada: ${camposRecusados ? `o Brevo recusou ${camposRecusados}` : error?.message}`,
-        { origem: 'contato', nivel: camposRecusados ? 'warning' : 'error' },
-      );
+      avisar(`A mensagem do formulário de contato não foi enviada: ${falha.motivo}.`, { origem: 'contato', nivel: falha.nivel });
       setSubmitState('error');
       setFeedbackMessage(error instanceof Error && error.message
         ? error.message

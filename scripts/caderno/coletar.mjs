@@ -67,7 +67,7 @@ async function carregarAgenda(env = process.env) {
   const redis = obterRedis(env);
   const config = await lerConfig(redis);
   if (!redis) console.log('Agenda: padrão (Redis não configurado).');
-  else if (config.meta) console.log(`Agenda: CMS (atualizada por ${config.meta.atualizadoPor || 'desconhecido'} em ${config.meta.atualizadoEm || 'data desconhecida'}).`);
+  else if (config.meta) console.log(`Agenda: CMS (atualizada em ${config.meta.atualizadoEm || 'data desconhecida'}).`);
   else console.log('Agenda: padrão.');
   return config;
 }
@@ -198,6 +198,7 @@ async function main() {
   // No máximo 3 chamadas de IA por rodada, para não queimar a cota diária gratuita.
   const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
+  let falhaDaIa = '';
   let posts = index.posts;
   const estado = { modelo: modeloPadrao() };
 
@@ -222,6 +223,7 @@ async function main() {
         r = await redigir(fontes, { estado, reforco });
         if (!r.ok) {
           console.warn(`  Falha na redação: ${r.motivo}`);
+          falhaDaIa = r.motivo;
           abortar = true;
           break;
         }
@@ -288,6 +290,7 @@ async function main() {
     throw e;
   }
 
+  if (falhaDaIa && !publicados.length) console.warn(`AVISO: nada foi publicado porque a IA não escreveu a notícia: ${falhaDaIa}`);
   console.log(`\nRodada concluída: ${publicados.length} notícia(s) publicada(s) em ${tentativas} tentativa(s).`);
   resumoDaRodada(publicados);
   return 0;

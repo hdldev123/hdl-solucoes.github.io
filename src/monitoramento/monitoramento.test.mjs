@@ -150,6 +150,16 @@ test('avisar envia a falha que a tela já tratou, com origem e nível', async ()
   assert.equal(p.avisos[0].nivel, 'warning');
 });
 
+test('arquivo com nome novo a cada publicação cai no mesmo item', async () => {
+  const grupo = async (arquivo) => {
+    const p = preparar(CONFIG, undefined, async () => resposta(404));
+    await p.disparar('vite:preloadError', { payload: new TypeError(`Failed to fetch dynamically imported module: https://hdl.dev/assets/${arquivo}`) });
+    return p.avisos[0].grupo;
+  };
+  assert.deepEqual(await grupo('Jogos-Ab12_d34.js'), ['recurso', '/assets/Jogos.js']);
+  assert.deepEqual(await grupo('Jogos-Zz-99x34.js'), ['recurso', '/assets/Jogos.js']);
+});
+
 // ---------- respostas do servidor ----------
 const resposta = (status, headers = {}, url = 'https://hdl.dev/api/caderno/resumo?slugs=a') => Object.defineProperty(
   new Response(status === 204 ? null : '{}', { status, headers }), 'url', { value: url },
@@ -194,6 +204,8 @@ test('arquivo que falta no site gera aviso; rede do visitante e outros domínios
     [img('https://hdl.dev/caderno/a.webp'), async () => resposta(200, { 'content-type': 'text/html' }), /não encontrado/],
     [img('https://loja.public.blob.vercel-storage.com/a.webp'), async () => resposta(404), /HTTP 404/],
     [img('https://hdl.dev/a.webp'), async () => resposta(200, { 'content-type': 'image/webp' }), null],
+    [img(''), async () => resposta(404), null],
+    [{ target: { tagName: 'LINK', rel: 'modulepreload', href: 'https://hdl.dev/assets/a-12345678.js' } }, async () => resposta(404), null],
     [img('https://hdl.dev/a.webp'), async () => { throw new TypeError('Failed to fetch'); }, null],
     [img('https://cdn.deezer.com/a.jpg'), async () => resposta(404), null],
     [{ target: { tagName: 'AUDIO', src: 'https://hdl.dev/api/caderno/voz' } }, async () => resposta(404), null],
@@ -211,6 +223,7 @@ test('parte do site que não carregou só avisa se faltar mesmo no servidor', as
   const comErro = preparar(CONFIG, undefined, async () => resposta(404));
   await comErro.disparar('vite:preloadError', falha());
   await comErro.disparar('unhandledrejection', { reason: falha().payload });
+  await comErro.disparar('vite:preloadError', { payload: new Error('Unable to preload CSS for /assets/x.css') });
   assert.equal(comErro.avisos.length, 1);
   const semInternet = preparar(CONFIG, undefined, async () => { throw new TypeError('Failed to fetch'); });
   await semInternet.disparar('vite:preloadError', falha());

@@ -9,12 +9,12 @@ export const SECOES = [
     titulo: 'Dados que usamos',
     itens: [
       ['Formulário de contato', 'A descrição e o e-mail que você escreve, para responder à sua mensagem.'],
-      ['Newsletter', 'Seu e-mail, suas preferências (assuntos, relevância e pausa) e a data do último envio, para mandar as notícias que combinam com você. A inscrição só vale depois que você confirma pelo link que mandamos.'],
-      ['Comentários no Caderno', 'O nome e o texto que você escreve ficam públicos na notícia, com a data. Antes de publicar, um filtro automático e uma inteligência artificial (Google Gemini) procuram ofensas no texto. O nome não vai para a inteligência artificial.'],
+      ['Newsletter', 'Seu e-mail, suas preferências (assuntos, relevância, resumo mensal e pausa), quantas vezes você marcou “Isso não me interessou” em cada assunto e a data do último envio, para mandar as notícias que combinam com você. A inscrição só vale depois que você confirma pelo link; antes disso, o Brevo recebe o e-mail só para enviar esse link.'],
+      ['Comentários no Caderno', 'O nome e o texto que você escreve ficam públicos na notícia, com a data. Antes de publicar, um filtro automático e uma inteligência artificial (Google Gemini) procuram ofensas no texto. O nome não vai para a inteligência artificial. O Google pode usar o texto para melhorar os serviços dele, então não escreva dados pessoais no comentário.'],
       ['Curtidas e denúncias', 'Um código aleatório criado no seu navegador, para contar uma vez por pessoa. Nas denúncias, guardamos também uma versão embaralhada (hash) do seu IP.'],
       ['Jogos', 'Um código aleatório de sessão, no cookie hdl_jogos, e o que cada jogo precisa para funcionar. O detalhe está em “Privacidade no jogo”, dentro de cada um.'],
       ['Proteção contra abuso', 'Uma versão embaralhada (hash) do seu IP, para limitar tentativas repetidas.'],
-      ['Aviso de erro', 'Quando algo falha em uma página, seu navegador envia um aviso técnico: a mensagem do erro, a parte do código e a página. Retiramos e-mails e códigos de acesso, e não mandamos o que você digita. Sem erro, nada é enviado.'],
+      ['Aviso de erro', 'Quando algo falha em uma página ou no nosso servidor, um aviso técnico é enviado: a mensagem do erro, a parte do código e a página. Retiramos e-mails e códigos de acesso, e não mandamos o que você digita. Sem erro, nada é enviado.'],
     ],
   },
   {
@@ -23,21 +23,23 @@ export const SECOES = [
     itens: [
       ['Vercel e Upstash', 'Hospedam o site e guardam comentários, curtidas e o andamento dos jogos.'],
       ['Brevo', 'Recebe o formulário de contato, guarda a lista da newsletter e envia os e-mails.'],
+      ['GitHub', 'Executa o envio da newsletter e, nesse momento, processa os e-mails dos assinantes.'],
       ['Google', 'Fornece as fontes do site, o reCAPTCHA (que confere se você não é um robô e carrega na página inicial) e o Gemini, que revisa os comentários.'],
       ['Cloudflare', 'O Turnstile confere, nos jogos, se você não é um robô.'],
       ['Deezer', 'Fornece as músicas e as capas dos jogos.'],
+      ['Sites de notícias e Wikimedia', 'As imagens das notícias do Caderno vêm direto dos sites de origem. Não informamos a eles qual página você está lendo.'],
       ['Sentry', 'Recebe os avisos de erro. Pedimos que ele não guarde o seu IP.'],
     ],
   },
   {
     titulo: 'O que fica no seu aparelho',
-    texto: 'O tema escolhido, uma cópia dos textos da página inicial, o código e as marcas de curtidas e denúncias do Caderno e, nos jogos, seus resultados e preferências. O cookie dos jogos vale por 180 dias. Limpar os dados do navegador apaga tudo isso.',
+    texto: 'O tema escolhido, uma cópia dos textos da página inicial, o tamanho da letra, o nome que você usou para comentar, o código e as marcas de curtidas e denúncias do Caderno e, nos jogos, seus resultados e preferências. O cookie dos jogos vale por 180 dias desde a última jogada ou voto. Limpar os dados do navegador apaga tudo isso.',
   },
   {
     titulo: 'Por quanto tempo guardamos',
     itens: [
       ['Contato e newsletter', 'Não há prazo automático. Ao cancelar a newsletter você deixa de receber, mas o e-mail continua no Brevo até você pedir a exclusão.'],
-      ['“Isso não me interessou”', 'O registro do clique guarda uma versão embaralhada do seu e-mail por 400 dias.'],
+      ['“Isso não me interessou”', 'O registro de cada clique guarda uma versão embaralhada do seu e-mail por 400 dias. A contagem por assunto fica com o seu cadastro no Brevo, sem prazo automático.'],
       ['Comentários, curtidas e denúncias', 'Não há prazo automático. Cada notícia guarda os 500 comentários mais recentes.'],
       ['Limite de tentativas', 'A versão embaralhada do IP fica por até um dia.'],
       ['Jogos', 'De 2 a 180 dias, conforme o jogo.'],

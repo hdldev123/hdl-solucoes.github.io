@@ -113,11 +113,17 @@ test('robô com falha avisa o motivo do log, com o link da execução, antes de 
 test('rodada boa não avisa; com ressalva gera alerta; exceção que sai com 0 é erro', async () => {
   assert.deepEqual(await rodada({ log: ['tudo certo'] }), [0]);
   const [alerta] = await rodada({ log: ['[falha] The Register: HTTP 403', 'fim'] });
-  assert.deepEqual([alerta.motivo, alerta.nivel], ['The Register: HTTP 403', 'warning']);
+  assert.deepEqual([alerta.motivo, alerta.nivel], ['A fonte de notícias The Register não respondeu (HTTP 403).', 'warning']);
   const [queda] = await rodada({ erro: new Error('caiu') });
   assert.deepEqual([queda.motivo.message, queda.nivel], ['caiu', 'error']);
   const [calado] = await rodada({ codigo: 2 });
   assert.match(calado.motivo, /código 2/);
+});
+
+test('cada ressalva diferente vira um alerta, e as fontes vêm por último', async () => {
+  const log = ['[falha] G1: timeout', 'AVISO: radar não atualizado: x', 'AVISO: radar não atualizado: x'];
+  const [a, b, saida] = await rodada({ log });
+  assert.deepEqual([a.motivo, b.motivo, saida], ['radar não atualizado: x', 'A fonte de notícias G1 não respondeu (timeout).', 0]);
 });
 
 test('a mesma ressalva em outra notícia cai no mesmo item', async () => {
