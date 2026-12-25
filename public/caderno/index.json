@@ -1,8 +1,56 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T13:07:52.387Z",
-  "proximaAtualizacao": "2026-12-25T17:05:00.000Z",
+  "atualizadoEm": "2026-12-25T17:04:47.700Z",
+  "proximaAtualizacao": "2026-12-25T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "rei-charles-alerta-sobre-riscos-da-inteligencia-artificial-no-20261225",
+      "titulo": "Rei Charles alerta sobre riscos da inteligência artificial no discurso de Natal",
+      "subtitulo": "Monarca britânico destacou que a tecnologia traz enorme potencial para o bem, mas também grandes perigos, enfatizando que a essência humana não pode ser substituída por códigos",
+      "resumo": "Em seu tradicional pronunciamento natalino, o rei Charles III advertiu contra o avanço desmedido da inteligência artificial e resgatou a importância dos valores humanos que nenhuma máquina consegue replicar.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "tecnologia",
+        "sociedade",
+        "inovação"
+      ],
+      "publicadoEm": "2026-12-25T17:04:47.700Z",
+      "tempoLeitura": 3,
+      "destaque": 5.72,
+      "imagem": {
+        "url": "https://media.guim.co.uk/ad40eba8098c56bf2ac875480e9d25d1185988a8/508_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity"
+        }
+      ],
+      "chave": [
+        "king",
+        "christmas",
+        "address",
+        "warns",
+        "against",
+        "letting",
+        "white",
+        "heat",
+        "ai",
+        "eclipse",
+        "light",
+        "humanity"
+      ],
+      "entidades": [
+        "christmas",
+        "charles",
+        "natal"
+      ],
+      "urls": [
+        "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity"
+      ]
+    },
     {
       "slug": "ataque-hacker-com-suspeita-de-ia-expoe-dados-de-860-mil-viajantes-na-20261225",
       "titulo": "Ataque hacker com suspeita de IA expõe dados de 860 mil viajantes na Coreia do Sul",
