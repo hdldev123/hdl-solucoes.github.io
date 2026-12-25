@@ -1,28 +1,33 @@
 // Parte pesada do monitoramento no navegador, baixada só no primeiro erro (ver navegador.js).
 // Cliente montado à mão, sem as integrações padrão (sessões, cliques, console, gravação de tela).
-// Não importe nada do site aqui: este arquivo dependeria do pacote principal e não carregaria
-// justamente quando ele quebra. O que for preciso vem por parâmetro.
+// Só importe aqui o que o resto do site não usa: arquivo em comum iria para o pacote principal, e o
+// aviso não carregaria justamente quando ele quebra.
 import {
   BrowserClient, Scope, defaultStackParser, linkedErrorsIntegration, makeFetchTransport,
 } from '@sentry/browser';
+import { prepararEvento } from './avisos.js';
+import { SEM_COLETA } from './limpar.js';
 
-export function criarRelator({ dsn, ambiente, versao, coleta, limparEvento }) {
+/** @param {typeof fetch} buscar fetch original, sem a observação feita em navegador.js */
+export function criarRelator({ dsn, ambiente, versao }, buscar) {
   const cliente = new BrowserClient({
     dsn,
     environment: ambiente,
     release: versao || undefined,
-    transport: makeFetchTransport,
+    transport: (opcoes) => makeFetchTransport(opcoes, buscar),
     stackParser: defaultStackParser,
     integrations: [linkedErrorsIntegration()],
-    dataCollection: coleta,
+    dataCollection: SEM_COLETA,
     sendClientReports: false,
-    beforeSend: limparEvento,
+    beforeSend: prepararEvento,
   });
   cliente.init();
-  return (erro, etiquetas) => {
+  return (erro, { etiquetas, nivel, grupo }) => {
     const escopo = new Scope();
     escopo.setClient(cliente);
     escopo.setTags(etiquetas);
+    escopo.setLevel(nivel);
+    if (grupo) escopo.setFingerprint(grupo);
     escopo.captureException(erro, { mechanism: { type: 'site', handled: false } });
   };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { limparEvento, limparTexto, limparUrl } from './limpar.js';
-import { MAX_POR_PAGINA, deveIgnorar, iniciarMonitoramento } from './navegador.js';
+import { MAX_POR_PAGINA, avisar, deveIgnorar, iniciarMonitoramento } from './navegador.js';
 
 // ---------- limpeza ----------
 test('limparUrl tira parâmetros e âncora', () => {
@@ -67,20 +67,24 @@ test('limparEvento só deixa passar os campos permitidos', () => {
 // ---------- captura no navegador ----------
 const CONFIG = { dsn: 'https://k@o1.ingest.sentry.io/1', ambiente: 'production', versao: 'abc' };
 
-function preparar(config = CONFIG, carregar) {
+function preparar(config = CONFIG, carregar, fetch) {
   const janela = new EventTarget();
-  janela.location = { pathname: '/jogos/' };
+  janela.location = { pathname: '/jogos/', href: 'https://hdl.dev/jogos/', origin: 'https://hdl.dev' };
+  janela.fetch = fetch;
   const avisos = [];
   let cargas = 0;
   iniciarMonitoramento(config, {
     janela,
-    carregar: carregar || (async () => { cargas += 1; return { criarRelator: () => (erro, tags) => avisos.push({ erro, tags }) }; }),
+    carregar: carregar || (async () => { cargas += 1; return { criarRelator: () => (erro, opcoes) => avisos.push({ erro, ...opcoes }) }; }),
   });
+  const esperar = () => new Promise((r) => { setTimeout(r, 5); });
   const disparar = async (tipo, dados) => {
-    janela.dispatchEvent(Object.assign(new Event(tipo), dados));
-    await new Promise((r) => { setImmediate(r); });
+    const evento = new Event(tipo);
+    for (const [campo, value] of Object.entries(dados)) Object.defineProperty(evento, campo, { value });
+    janela.dispatchEvent(evento);
+    await esperar();
   };
-  return { disparar, avisos, cargas: () => cargas };
+  return { janela, esperar, disparar, avisos, cargas: () => cargas };
 }
 
 test('sem DSN não escuta nem carrega nada', async () => {
@@ -96,7 +100,8 @@ test('o SDK só é carregado no primeiro erro, e uma vez só', async () => {
   await p.disparar('unhandledrejection', { reason: new Error('outro') });
   assert.equal(p.cargas(), 1);
   assert.deepEqual(p.avisos.map((a) => a.erro.message), ['quebrou', 'outro']);
-  assert.deepEqual(p.avisos[0].tags, { parte: 'navegador', pagina: '/jogos/' });
+  const { etiquetas, nivel } = p.avisos[0];
+  assert.deepEqual([etiquetas.parte, etiquetas.pagina, nivel], ['navegador', '/jogos/', 'error']);
 });
 
 test('não repete o mesmo erro e para no limite por página', async () => {
@@ -110,7 +115,7 @@ test('não repete o mesmo erro e para no limite por página', async () => {
 test('rejeição com objeto qualquer não envia o conteúdo', async () => {
   const p = preparar();
   await p.disparar('unhandledrejection', { reason: { email: 'ana@hdl.dev' } });
-  assert.equal(p.avisos[0].erro.message, 'Promessa rejeitada sem erro (object)');
+  assert.equal(p.avisos[0].erro.message, 'Uma operação falhou sem dizer o motivo (object)');
 });
 
 test('se o SDK não carregar, não gera outro erro e tenta de novo depois', async () => {
@@ -135,4 +140,79 @@ test('ignora extensão, rede do visitante e cancelamento, mas não parte do site
   assert.ok(deveIgnorar(com('Error', 'x', 'at f (chrome-extension://abc/x.js:1:1)')));
   assert.ok(!deveIgnorar(com('TypeError', 'Failed to fetch dynamically imported module: https://hdl.dev/assets/Jogos-1.js')));
   assert.ok(!deveIgnorar(com('TypeError', 'x is not a function', 'at f (https://hdl.dev/assets/i.js:1:1)')));
+});
+
+test('avisar envia a falha que a tela já tratou, com origem e nível', async () => {
+  const p = preparar();
+  avisar('A mensagem do formulário de contato não foi enviada', { origem: 'contato', nivel: 'warning' });
+  await p.esperar();
+  assert.equal(p.avisos[0].etiquetas.origem, 'contato');
+  assert.equal(p.avisos[0].nivel, 'warning');
+});
+
+// ---------- respostas do servidor ----------
+const resposta = (status, headers = {}, url = 'https://hdl.dev/api/caderno/resumo?slugs=a') => Object.defineProperty(
+  new Response(status === 204 ? null : '{}', { status, headers }), 'url', { value: url },
+);
+
+test('servidor que caiu ou estourou o tempo gera aviso; erro que a API já avisou, não', async () => {
+  const casos = [
+    [resposta(504, { 'x-vercel-error': 'FUNCTION_INVOCATION_TIMEOUT', 'content-type': 'application/json' }), /demorou demais.*HTTP 504\): \/api\/caderno\/resumo$/],
+    [resposta(500, { 'content-type': 'text/plain' }), /caiu ao responder/],
+    [resposta(500, { 'content-type': 'application/json' }), null],
+    [resposta(404, { 'content-type': 'text/html' }), null],
+    [resposta(502, {}, 'https://api.deezer.com/x'), null],
+  ];
+  for (const [r, esperado] of casos) {
+    const p = preparar(CONFIG, undefined, async () => r);
+    assert.equal(await p.janela.fetch('/api/x'), r);
+    await p.esperar();
+    if (esperado) {
+      assert.match(p.avisos[0].erro.message, esperado);
+      assert.equal(p.avisos[0].erro.name, 'Aviso');
+    } else assert.equal(p.avisos.length, 0);
+  }
+});
+
+test('quem chamou o fetch continua recebendo a falha de rede', async () => {
+  const p = preparar(CONFIG, undefined, async () => { throw new TypeError('Failed to fetch'); });
+  await assert.rejects(p.janela.fetch('/api/x'), /Failed to fetch/);
+  await p.esperar();
+  assert.equal(p.avisos.length, 0);
+});
+
+test('sem DSN o fetch da página não é trocado', () => {
+  const original = async () => resposta(200);
+  assert.equal(preparar({ ...CONFIG, dsn: '' }, undefined, original).janela.fetch, original);
+});
+
+// ---------- arquivos do site ----------
+test('arquivo que falta no site gera aviso; rede do visitante e outros domínios, não', async () => {
+  const img = (src) => ({ target: { tagName: 'IMG', src } });
+  const casos = [
+    [img('https://hdl.dev/a.webp?x=1'), async () => resposta(404), /^Uma imagem do site não carregou \(HTTP 404\): \/a\.webp$/],
+    [img('https://hdl.dev/caderno/a.webp'), async () => resposta(200, { 'content-type': 'text/html' }), /não encontrado/],
+    [img('https://loja.public.blob.vercel-storage.com/a.webp'), async () => resposta(404), /HTTP 404/],
+    [img('https://hdl.dev/a.webp'), async () => resposta(200, { 'content-type': 'image/webp' }), null],
+    [img('https://hdl.dev/a.webp'), async () => { throw new TypeError('Failed to fetch'); }, null],
+    [img('https://cdn.deezer.com/a.jpg'), async () => resposta(404), null],
+    [{ target: { tagName: 'AUDIO', src: 'https://hdl.dev/api/caderno/voz' } }, async () => resposta(404), null],
+  ];
+  for (const [evento, buscar, esperado] of casos) {
+    const p = preparar(CONFIG, undefined, buscar);
+    await p.disparar('error', evento);
+    if (esperado) assert.match(p.avisos[0]?.erro.message, esperado);
+    else assert.equal(p.avisos.length, 0, evento.target.src);
+  }
+});
+
+test('parte do site que não carregou só avisa se faltar mesmo no servidor', async () => {
+  const falha = () => ({ payload: new TypeError('Failed to fetch dynamically imported module: https://hdl.dev/assets/Jogos-1.js') });
+  const comErro = preparar(CONFIG, undefined, async () => resposta(404));
+  await comErro.disparar('vite:preloadError', falha());
+  await comErro.disparar('unhandledrejection', { reason: falha().payload });
+  assert.equal(comErro.avisos.length, 1);
+  const semInternet = preparar(CONFIG, undefined, async () => { throw new TypeError('Failed to fetch'); });
+  await semInternet.disparar('vite:preloadError', falha());
+  assert.equal(semInternet.avisos.length, 0);
 });

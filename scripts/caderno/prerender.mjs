@@ -356,6 +356,7 @@ export function gerarSitemap(posts, site, agora = new Date()) {
     { loc: `${site}/`, lastmod: hoje },
     { loc: `${site}/caderno/`, lastmod: ultimaNoticia },
     { loc: `${site}/caderno/links/`, lastmod: ultimaNoticia },
+    { loc: `${site}/privacidade/` },
     ...posts.map((p) => ({ loc: urlPost(site, p.slug), lastmod: iso(p.atualizadoEm || p.publicadoEm)?.slice(0, 10) })),
   ];
   const corpo = urls

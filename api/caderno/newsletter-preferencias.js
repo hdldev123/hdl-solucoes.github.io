@@ -34,11 +34,16 @@ function validarToken(bruto, acaoEsperada, agora) {
 
 const inscrito = (contato, listId) => Boolean(contato && !contato.bloqueado && contato.listIds.includes(listId));
 
+function semBrevo() {
+  reportarErro('BREVO_API_KEY ausente: as preferências da newsletter não abrem.', { origem: 'caderno:newsletter-preferencias' });
+  return { status: 503, corpo: { erro: 'Preferências indisponíveis no momento.' } };
+}
+
 export async function processarLer({ query, agora, deps = {} }) {
   const v = validarToken(query.t, 'preferencias', agora);
   if (v.erro) return v.erro;
   const brevo = obterBrevo(deps);
-  if (!brevo.configurado) return { status: 503, corpo: { erro: 'Preferências indisponíveis no momento.' } };
+  if (!brevo.configurado) return semBrevo();
   try {
     const listId = await brevo.obterListaNewsletter();
     const contato = await brevo.obterContato(v.t.email);
@@ -67,7 +72,7 @@ export async function processarSalvar({ corpo, agora, redis, deps = {} }) {
   const { email, dados } = v.t;
 
   const brevo = obterBrevo(deps);
-  if (!brevo.configurado) return { status: 503, corpo: { erro: 'Preferências indisponíveis no momento.' } };
+  if (!brevo.configurado) return semBrevo();
   try {
     const listId = await brevo.obterListaNewsletter();
 

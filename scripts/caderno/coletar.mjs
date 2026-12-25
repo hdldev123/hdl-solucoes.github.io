@@ -16,8 +16,7 @@ import { obterRedis } from '../../api/_lib/redis.js';
 import { lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
 import { avisarAssuntosQuentes } from './radar-aviso.mjs';
-import { encerrar } from './encerrar.mjs';
-import { reportarErro } from '../../api/_lib/monitoramento.js';
+import { acompanharLog, encerrar } from './encerrar.mjs';
 
 export { INTERVALO_MIN_MS };
 
@@ -162,8 +161,7 @@ async function main() {
   }
 
   if (semChave) {
-    console.warn('AVISO: GEMINI_API_KEY não definida. Nada será publicado nesta rodada (use --dry-run para só listar os clusters).');
-    await reportarErro('GEMINI_API_KEY não definida: o Caderno não publica.', { origem: 'robo:caderno-coleta' });
+    console.error('ERRO: GEMINI_API_KEY não definida. Nada será publicado nesta rodada (use --dry-run para só listar os clusters).');
     resumoDaRodada([]);
     return 0;
   }
@@ -296,6 +294,7 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  acompanharLog();
   main().then(
     (codigo) => encerrar('caderno-coleta', codigo),
     (e) => {

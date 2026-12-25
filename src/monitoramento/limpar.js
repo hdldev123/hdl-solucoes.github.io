@@ -56,10 +56,10 @@ const limparExcecao = (x) => ({
 });
 
 const limparEtiquetas = (tags) => Object.fromEntries(
-  Object.entries(tags || {}).map(([nome, valor]) => [nome, limparTexto(valor).slice(0, 200)]),
+  Object.entries(tags || {}).filter(([, valor]) => valor != null).map(([nome, valor]) => [nome, limparTexto(valor).slice(0, 200)]),
 );
 
-/** beforeSend do SDK. */
+/** Só os campos permitidos, limpos. O texto em português é acrescentado depois, em avisos.js. */
 export function limparEvento(evento) {
   return {
     event_id: evento.event_id,
@@ -71,6 +71,7 @@ export function limparEvento(evento) {
     sdk: evento.sdk,
     debug_meta: evento.debug_meta, // liga a pilha aos mapas do código enviados no build
     tags: limparEtiquetas(evento.tags),
+    fingerprint: evento.fingerprint?.map(limparTexto), // junta avisos iguais em um só item
     exception: evento.exception?.values && { values: evento.exception.values.map(limparExcecao) },
   };
 }

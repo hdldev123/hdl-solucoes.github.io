@@ -39,6 +39,7 @@ import { useTema } from './tema.js';
 import { dataRelativa, rotuloCategoria, urlDoPost, slugDaUrl, useIndice } from './caderno/dados.js';
 import { useConteudo } from './cms/useConteudo.js';
 import { resolverTokens } from './cms/tokens.js';
+import { avisar } from './monitoramento/navegador.js';
 import './estilos/global.css';
 import './estilos/cms-site.css';
 
@@ -48,6 +49,7 @@ const CadernoLista = lazy(() => import('./caderno/CadernoLista.jsx'));
 const CadernoArtigo = lazy(() => import('./caderno/CadernoArtigo.jsx'));
 const Painel = lazy(() => import('./admin/Painel.jsx'));
 const Jogos = lazy(() => import('./jogos/Jogos.tsx'));
+const Privacidade = lazy(() => import('./privacidade/Privacidade.jsx'));
 
 // Nome (ICONES do esquema do CMS) -> componente do lucide-react.
 const ICONES_LUCIDE = {
@@ -164,6 +166,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       return;
     }
 
+    let camposRecusados = '';
     try {
       const formData = new FormData(formRef.current);
       formData.set('g-recaptcha-response', token);
@@ -180,6 +183,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       const result = responseText ? JSON.parse(responseText) : {};
 
       if (!response.ok || !result.success) {
+        camposRecusados = Object.keys(result.errors || {}).join(', ');
         const fieldErrors = result.errors ? Object.values(result.errors).join(' ') : '';
         throw new Error(fieldErrors || result.message || 'Sua mensagem nao pode ser enviada.');
       }
@@ -188,6 +192,11 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       setFeedbackMessage('Sua mensagem para contato foi enviada com sucesso. Em breve entraremos em contato.');
       formRef.current.reset();
     } catch (error) {
+      // Campo recusado costuma ser erro de preenchimento; o resto é um contato que a HDL perdeu.
+      avisar(
+        `A mensagem do formulário de contato não foi enviada: ${camposRecusados ? `o Brevo recusou ${camposRecusados}` : error?.message}`,
+        { origem: 'contato', nivel: camposRecusados ? 'warning' : 'error' },
+      );
       setSubmitState('error');
       setFeedbackMessage(error instanceof Error && error.message
         ? error.message
@@ -205,6 +214,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       size: 'invisible',
       callback: submitToBrevo,
       'error-callback': () => {
+        avisar('O reCAPTCHA do formulário de contato não respondeu.', { origem: 'contato', nivel: 'warning' });
         setSubmitState('error');
         setFeedbackMessage('Nao foi possivel validar o reCAPTCHA. Tente novamente.');
       },
@@ -860,7 +870,7 @@ function HomeConteudo({ conteudo }) {
           <img className="brand-logo brand-logo-dark" src={logoEscuro} alt={site.nome} width="600" height="358" />
         </a>
         <p>{site.fraseRodape}</p>
-        <span>© {new Date().getFullYear()} {site.nome}</span>
+        <span>© {new Date().getFullYear()} {site.nome}{' · '}<a className="link-privacidade" href="/privacidade/">Privacidade</a></span>
       </footer>
 
       <div
@@ -980,6 +990,10 @@ function App() {
 
   if (pathname.startsWith('/jogos/')) {
     return <Suspense fallback={<PaginaCarregando />}><Jogos /></Suspense>;
+  }
+
+  if (pathname === '/privacidade/') {
+    return <Suspense fallback={<PaginaCarregando />}><Privacidade /></Suspense>;
   }
 
   if (pathname === '/caderno/') {

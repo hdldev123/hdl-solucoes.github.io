@@ -1,6 +1,7 @@
 // @ts-check
 // Registro dos jogos diários no servidor (docs/jogos/diario/PLANO.md, seção 4.9). Imports literais, um por vaga:
 // o bundler da Vercel só empacota o que enxerga, então nada de import() montado nem de leitura de arquivo.
+import { reportarErro } from '../../monitoramento.js';
 import { criarRotasDiarias } from './motor.js';
 import { validarDefinicao } from './definicao.js';
 import JOGO_PANELINHAS from '../panelinhas/jogo.js';
@@ -38,6 +39,7 @@ export function rotasDosJogosDiarios(definicoes = DEFINICOES_DIARIAS) {
     const v = validarDefinicao(def);
     if (!v.ok || def.slug !== slug) {
       console.error(`[jogos-diarios] ${slug}: definição inválida`);
+      reportarErro('O jogo está fora do ar: definição inválida.', { origem: `jogos:${slug}` });
       continue;
     }
     rotas[slug] = criarRotasDiarias(def);

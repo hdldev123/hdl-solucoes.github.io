@@ -119,6 +119,7 @@ test('sitemap contém home, lista e posts com lastmod', () => {
   const xml = gerarSitemap([post()], SITE, new Date('2026-11-25T15:00:00Z'));
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/exemplo\.test\/privacidade\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/links\/<\/loc>\s*<lastmod>2026-11-25<\/lastmod>/);
   assert.match(xml, /<loc>https:\/\/exemplo\.test\/caderno\/novo-modelo-20261125\/<\/loc>\s*<lastmod>2026-11-25<\/lastmod>/);
 });

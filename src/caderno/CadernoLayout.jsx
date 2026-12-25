@@ -42,7 +42,7 @@ export default function CadernoLayout({ children }) {
           <img className="brand-logo brand-logo-dark" src={logoEscuro} alt="HDL Soluções" width="600" height="358" />
         </a>
         <p>Produtos digitais pensados para funcionar.</p>
-        <span>© {new Date().getFullYear()} HDL Soluções</span>
+        <span>© {new Date().getFullYear()} HDL Soluções{' · '}<a className="link-privacidade" href="/privacidade/">Privacidade</a></span>
       </footer>
     </div>
   );

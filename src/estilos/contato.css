@@ -690,6 +690,12 @@ a.support-link-card:focus-visible {
   justify-self: end;
 }
 
+.link-privacidade {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .brand-footer .brand-logo {
   height: 48px;
   width: auto;

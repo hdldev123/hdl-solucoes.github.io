@@ -32,7 +32,10 @@ export async function processar({ corpo, agora, deps = {} }) {
   if ((typeof corpo.site === 'string' && corpo.site.trim()) || !(Number(corpo.tempo) >= 2000)) return neutro();
 
   const brevo = deps.brevo || (brevoPadrao ||= criarBrevo());
-  if (!brevo.configurado) return { status: 503, corpo: { erro: 'Newsletter indisponível no momento.' } };
+  if (!brevo.configurado) {
+    reportarErro('BREVO_API_KEY ausente: a newsletter não aceita inscrições.', { origem: 'caderno:newsletter' });
+    return { status: 503, corpo: { erro: 'Newsletter indisponível no momento.' } };
+  }
 
   let dados;
   if (corpo.acao === 'assinar') {

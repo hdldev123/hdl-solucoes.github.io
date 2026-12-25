@@ -5,28 +5,41 @@ rastreio de desempenho e sem estatística de visita. **Sem `SENTRY_DSN`, nada é
 
 | Parte | Quando avisa | Onde está |
 |---|---|---|
-| Navegador (home, Caderno, Jogos, painel) | Erro de JavaScript não tratado | `src/monitoramento/` |
-| API (`api/`) | Falha inesperada (resposta 500) ou falha de serviço que a API contorna (Brevo, Blob, fila dos jogos) | `api/_lib/monitoramento.js` |
-| Robôs do Caderno (GitHub Actions) | Rodada que termina com falha; o aviso leva o link da execução | `scripts/caderno/encerrar.mjs` |
+| Navegador (home, Caderno, Jogos, painel) | Erro de JavaScript; função da API que caiu ou estourou o tempo; imagem, estilo ou código do site que não existe; formulário de contato que não foi enviado | `navegador.js` |
+| API (`api/`) | Falha inesperada, serviço fora do ar ou variável de ambiente ausente | `api/_lib/monitoramento.js` |
+| Robôs do Caderno (GitHub Actions) | Rodada que falha ou termina com ressalva, com o motivo e as últimas linhas do log | `scripts/caderno/encerrar.mjs` |
 
-Não avisam: erros esperados (`ErroHttp`: dado inválido, limite de tentativas), rede do visitante,
-extensões do navegador, rodada de robô pulada de propósito, limite de uso do Gemini e recusas passageiras do
-Instagram ou da voz natural. Rodada de robô em `dry_run` avisa com o ambiente `ensaio`.
+**Nível:** `error` é algo que não funcionou; `warning` é algo que o site contornou (voz natural, revisão por IA,
+trecho do Deezer) ou uma ressalva do robô.
 
-**Limite:** o robô só avisa se chegar a rodar. Se o GitHub não disparar a execução, ou se ela parar
-antes (`npm ci`, por exemplo), não há aviso.
+Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante, extensões do
+navegador, rodada de robô pulada de propósito e as páginas estáticas do app Luz de Minas (`public/rotaluzdeminas/`).
+Rodada de robô em `dry_run` avisa com o ambiente `ensaio`.
 
-## Antes de ativar (LGPD)
+**Limites:** até 5 avisos por página aberta; na API, a mesma falha avisa a cada 10 minutos (alerta, a cada hora) por
+instância. O robô só avisa se chegar a rodar: se o GitHub não disparar a execução, ou se ela parar antes
+(`npm ci`, por exemplo), não há aviso.
 
-Só crie o `SENTRY_DSN` depois destes pontos, com quem cuida de LGPD na HDL. O navegador do visitante conversa
-direto com o Sentry, que recebe o IP na conexão, em qualquer página do site.
+## Como ler um aviso
 
-- Citar o Sentry nos textos "Privacidade no jogo" (`src/jogos/diario`, `disco-de-ouro` e `primeiro-acorde`,
-  em `textos.js`): recebe IP e dados técnicos do navegador, só quando há erro.
-- Ter um aviso de privacidade que valha para o site inteiro. Hoje a home e o Caderno não têm.
-- Definir base legal, prazo de retenção e transferência internacional, e aceitar o contrato de tratamento de
-  dados (DPA) do Sentry.
-- Escolher a região dos dados ao criar a organização: confira na hora se dá para mudar depois.
+O texto é escrito em `avisos.js`. A tela do Sentry continua em inglês; o conteúdo do aviso vem em português:
+
+- **Título:** `[Site]`, `[API]` ou `[Robô]` e o lugar. Ex.: `[Robô] Envio da newsletter`.
+- **Mensagem:** o que houve, com a mensagem técnica original entre parênteses quando ela foi traduzida.
+- **Resumo:** o que aconteceu, onde, impacto, o que fazer e a mensagem original.
+- **Últimas linhas do log:** só nos robôs.
+
+Etiquetas para filtrar: `parte` (`navegador`, `api`, `robos`), `area`, `pagina`, `origem`, `status`, `tipo_tecnico` e
+`execucao` (link do log no GitHub). Ex.: `parte:navegador area:Jogos`.
+
+Origem nova? Dê um nome e um impacto a ela em `LUGARES`. Mensagem comum ainda em inglês? Inclua em `TRADUCOES`.
+
+## Privacidade (LGPD)
+
+O aviso de privacidade do site (`/privacidade/`, texto em `src/privacidade/textos.js`) e os textos "Privacidade no
+jogo" citam o Sentry. Eles descrevem o que o código faz e ainda precisam de validação jurídica. Faltam definir:
+encarregado de dados, base legal, prazos de guarda e transferência internacional, além de aceitar o contrato de
+tratamento de dados (DPA) do Sentry.
 
 ## Como ativar
 
@@ -49,17 +62,18 @@ direto com o Sentry, que recebe o IP na conexão, em qualquer página do site.
 Os mapas são apagados do `dist` antes da publicação. Se o Sentry estiver fora do ar, o site é publicado
 do mesmo jeito.
 
-## Privacidade
+## O que sai no aviso
 
-O evento é refeito em `src/monitoramento/limpar.js` por **lista de permitidos**: saem tipo, mensagem limpa,
-pilha, página (sem parâmetros), origem, ambiente e versão. Nunca saem cookies, cabeçalhos, corpo da
-requisição, usuário nem parâmetros de endereço (os links da newsletter levam o e-mail no `?t=`). E-mails e
-tokens na mensagem viram `[e-mail]` e `[token]`, e mensagens que repetem o conteúdo lido são cortadas. Campo novo no aviso precisa entrar nessa lista.
+O evento do SDK é refeito em `limpar.js` por **lista de permitidos**: tipo, mensagem limpa, pilha, página (sem
+parâmetros), etiquetas, ambiente e versão. Nunca saem cookies, cabeçalhos, corpo da requisição, usuário nem
+parâmetros de endereço (os links da newsletter levam o e-mail no `?t=`). E-mails e tokens viram `[e-mail]` e
+`[token]`, e mensagens que repetem o conteúdo lido são cortadas. O log dos robôs passa pela mesma limpeza e perde
+o valor das variáveis secretas. Campo novo do SDK precisa entrar nessa lista.
 
 O navegador do visitante conversa direto com o Sentry, que por isso vê o IP na conexão; o aviso pede que ele
 não seja guardado.
 
-## Avisar em um ponto novo da API
+## Avisar em um ponto novo
 
 ```js
 import { reportarErro } from '../_lib/monitoramento.js';
@@ -70,5 +84,15 @@ catch (e) {
 }
 ```
 
-Use `sigiloso: true` se a mensagem do erro puder ter dado pessoal: vão só o tipo, o código e a pilha.
-A mesma falha gera no máximo um aviso a cada 10 minutos por instância.
+Use `sigiloso: true` se a mensagem do erro puder ter dado pessoal: vão só o tipo, o código e a pilha. Use
+`nivel: 'warning'` se o site contornou a falha.
+
+No navegador, para uma falha que a tela já tratou:
+
+```js
+import { avisar } from '../monitoramento/navegador.js';
+
+avisar('A mensagem do formulário de contato não foi enviada.', { origem: 'contato' });
+```
+
+Nos robôs, basta escrever `ERRO: …` (falhou) ou `AVISO: …` (contornou) no console.

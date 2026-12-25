@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { gunzipSync } from 'node:zlib';
 import { ErroHttp, criarHandler } from '../_lib/http.js';
 import { _reiniciar, reportarErro } from '../_lib/monitoramento.js';
-import { encerrar } from '../../scripts/caderno/encerrar.mjs';
+import { acompanharLog, encerrar } from '../../scripts/caderno/encerrar.mjs';
 
 const recebidos = [];
 let servidor;
@@ -33,17 +33,21 @@ test('sem SENTRY_DSN não envia', async () => {
   assert.equal(recebidos.length, 0);
 });
 
-test('envia tipo, mensagem limpa, pilha, origem e ambiente, sem dados da máquina', async () => {
+test('envia mensagem limpa e em português, pilha, origem e ambiente, sem dados da máquina', async () => {
   const erro = Object.assign(new TypeError('falhou para ana@gmail.com'), { status: 503, code: 'x_y' });
   assert.equal(await reportarErro(erro, { origem: 'cms:rascunho' }, { env }), true);
   const { evento, texto } = recebidos[0];
   assert.equal(evento.environment, 'production');
   assert.equal(evento.release, 'abc123');
-  assert.deepEqual(evento.tags, { parte: 'api', origem: 'cms:rascunho', status: '503', code: 'x_y' });
-  assert.equal(evento.exception.values[0].type, 'TypeError');
+  assert.deepEqual(evento.tags, {
+    parte: 'api', origem: 'cms:rascunho', status: '503', code: 'x_y', area: 'Painel de edição', tipo_tecnico: 'TypeError',
+  });
+  assert.equal(evento.level, 'error');
+  assert.equal(evento.exception.values[0].type, '[API] Painel de edição');
   assert.equal(evento.exception.values[0].value, 'falhou para [e-mail]');
   assert.ok(evento.exception.values[0].stacktrace.frames.length > 0);
-  for (const campo of ['server_name', 'user', 'request', 'contexts', 'breadcrumbs', 'extra']) assert.ok(!(campo in evento), campo);
+  for (const campo of ['server_name', 'user', 'request', 'breadcrumbs', 'extra']) assert.ok(!(campo in evento), campo);
+  assert.deepEqual(Object.keys(evento.contexts), ['Resumo']);
   assert.ok(!texto.includes('ana@gmail.com'));
 });
 
@@ -53,7 +57,7 @@ test('sigiloso omite a mensagem e a causa, mas mantém tipo, status e pilha', as
   const { evento, texto } = recebidos[0];
   assert.ok(!texto.includes('Maria'));
   assert.equal(evento.exception.values.length, 1);
-  assert.equal(evento.exception.values[0].type, 'RangeError');
+  assert.equal(evento.tags.tipo_tecnico, 'RangeError');
   assert.equal(evento.tags.status, '400');
   assert.ok(evento.exception.values[0].stacktrace.frames.length > 0);
 });
@@ -67,6 +71,17 @@ test('a mesma falha só avisa de novo depois de 10 minutos', async () => {
   assert.equal(recebidos.length, 2);
 });
 
+test('alerta vai com nível próprio, se repete no máximo a cada hora, e texto puro agrupa por origem', async () => {
+  const alertar = (agora) => reportarErro('Falha ao gerar o áudio.', { origem: 'caderno:voz', nivel: 'warning' }, { env, agora });
+  await alertar(0);
+  await alertar(30 * 60_000);
+  assert.equal(recebidos.length, 1);
+  assert.equal(recebidos[0].evento.level, 'warning');
+  assert.deepEqual(recebidos[0].evento.fingerprint, ['caderno:voz', 'Falha ao gerar o áudio.']);
+  await alertar(60 * 60_000);
+  assert.equal(recebidos.length, 2);
+});
+
 test('Sentry fora do ar não lança erro', async () => {
   const transporte = () => ({ send: () => Promise.reject(new Error('fora')), flush: async () => true });
   await assert.doesNotReject(reportarErro(new Error('x'), { origem: 'cms' }, { env, transporte }));
@@ -75,38 +90,72 @@ test('Sentry fora do ar não lança erro', async () => {
 // ---------- robôs ----------
 const ACTIONS = { GITHUB_ACTIONS: 'true', GITHUB_RUN_ID: '77', GITHUB_SERVER_URL: 'https://github.com', GITHUB_REPOSITORY: 'hdl/site' };
 
-test('robô com falha avisa com o link da execução antes de sair', async () => {
+const LINK = 'https://github.com/hdl/site/actions/runs/77';
+
+async function rodada({ codigo = 0, erro, log = [], env: envRobo = ACTIONS }) {
   const ordem = [];
-  await encerrar('caderno-coleta', 1, undefined, {
-    env: ACTIONS,
-    relatar: async (erro, opcoes) => { ordem.push([erro.message, opcoes]); },
-    sair: (c) => ordem.push(c),
+  await encerrar('caderno-coleta', codigo, erro, {
+    env: envRobo, log, relatar: async (motivo, opcoes) => { ordem.push({ motivo, ...opcoes }); }, sair: (c) => ordem.push(c),
   });
-  assert.match(ordem[0][0], /caderno-coleta terminou com falha/);
-  assert.deepEqual(ordem[0][1], { origem: 'robo:caderno-coleta', execucao: 'https://github.com/hdl/site/actions/runs/77' });
-  assert.equal(ordem[1], 1);
+  return ordem;
+}
+
+test('robô com falha avisa o motivo do log, com o link da execução, antes de sair', async () => {
+  const log = ['início', 'AVISO: Redis lento', 'ERRO: Brevo respondeu 401 ("lista 9")'];
+  const [aviso, saida] = await rodada({ codigo: 1, log });
+  assert.equal(aviso.motivo, 'Brevo respondeu 401 ("lista 9")');
+  assert.equal(aviso.nivel, 'error');
+  assert.equal(aviso.execucao, LINK);
+  assert.deepEqual(aviso.registro, log);
+  assert.equal(saida, 1);
 });
 
-test('robô que terminou bem não avisa; exceção que sai com 0 avisa', async () => {
-  const avisos = [];
-  const saidas = [];
-  const deps = { env: {}, relatar: async (erro) => { avisos.push(erro.message); }, sair: (c) => saidas.push(c) };
-  await encerrar('instagram-metricas', 0, undefined, deps);
-  assert.deepEqual(avisos, []);
-  await encerrar('instagram-metricas', 0, new Error('caiu'), deps);
-  assert.deepEqual(avisos, ['caiu']);
-  assert.deepEqual(saidas, [0, 0]);
+test('rodada boa não avisa; com ressalva gera alerta; exceção que sai com 0 é erro', async () => {
+  assert.deepEqual(await rodada({ log: ['tudo certo'] }), [0]);
+  const [alerta] = await rodada({ log: ['[falha] The Register: HTTP 403', 'fim'] });
+  assert.deepEqual([alerta.motivo, alerta.nivel], ['The Register: HTTP 403', 'warning']);
+  const [queda] = await rodada({ erro: new Error('caiu') });
+  assert.deepEqual([queda.motivo.message, queda.nivel], ['caiu', 'error']);
+  const [calado] = await rodada({ codigo: 2 });
+  assert.match(calado.motivo, /código 2/);
 });
 
-test('o aviso do robô chega ao Sentry com ambiente e link legível', async () => {
+test('a mesma ressalva em outra notícia cai no mesmo item', async () => {
+  const [a] = await rodada({ log: ['AVISO: story de "noticia-a" falhou (190)'] });
+  const [b] = await rodada({ log: ['AVISO: story de "noticia-b" falhou (4)'] });
+  assert.deepEqual(a.grupo, b.grupo);
+});
+
+test('segredo que aparece no log não vai no aviso', async () => {
+  const [aviso] = await rodada({ codigo: 1, log: ['ERRO: chave abc12345 recusada'], env: { ...ACTIONS, BREVO_API_KEY: 'abc12345' } });
+  assert.equal(aviso.motivo, 'chave [segredo] recusada');
+  assert.ok(!JSON.stringify(aviso).includes('abc12345'));
+});
+
+test('acompanharLog guarda as linhas e continua escrevendo no console', async () => {
+  const escrito = [];
+  const alvo = { log: (...a) => escrito.push(a), warn: () => {}, error: () => {} };
+  acompanharLog(alvo);
+  alvo.log('publicadas: %d', 2);
+  alvo.error('ERRO: sem cota\n  detalhe');
+  assert.deepEqual(escrito, [['publicadas: %d', 2]]);
+  let aviso;
+  await encerrar('caderno-coleta', 0, undefined, { env: ACTIONS, relatar: async (_, opcoes) => { aviso = opcoes; }, sair: () => {} });
+  assert.deepEqual(aviso.registro, ['publicadas: 2', 'ERRO: sem cota', 'detalhe']);
+});
+
+test('o aviso do robô chega ao Sentry com ambiente, log e link legível', async () => {
   await encerrar('caderno-coleta', 1, new Error('RSS fora'), {
     env: ACTIONS,
+    log: ['buscando fontes'],
     relatar: (erro, opcoes) => reportarErro(erro, opcoes, { env: { ...ACTIONS, SENTRY_DSN: env.SENTRY_DSN, GITHUB_SHA: 'def' } }),
     sair: () => {},
   });
   const { evento } = recebidos[0];
   assert.equal(evento.environment, 'production');
-  assert.deepEqual(evento.tags, { parte: 'robos', origem: 'robo:caderno-coleta', execucao: 'https://github.com/hdl/site/actions/runs/77' });
+  assert.equal(evento.tags.execucao, LINK);
+  assert.equal(evento.exception.values[0].type, '[Robô] Coleta de notícias');
+  assert.deepEqual(evento.contexts['Últimas linhas do log'], { 'linha 01': 'buscando fontes' });
 });
 
 // ---------- ligação com os handlers ----------
@@ -132,5 +181,5 @@ test('falha inesperada na API avisa; erro esperado do visitante não', async () 
   }
   assert.equal(recebidos.length, 1);
   assert.equal(recebidos[0].evento.tags.origem, 'caderno:teste');
-  assert.equal(recebidos[0].evento.exception.values[0].value, 'Redis fora');
+  assert.match(recebidos[0].evento.exception.values[0].value, /mensagem original: Redis fora/);
 });

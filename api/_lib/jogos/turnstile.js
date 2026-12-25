@@ -40,7 +40,8 @@ export async function verificarTurnstile(token, { env = process.env, fetchFn = f
       return { ok: false, motivo: 'recusado' };
     }
     return { ok: true };
-  } catch {
+  } catch (e) {
+    reportarErro(e, { origem: 'jogos:turnstile', nivel: 'warning' });
     return { ok: false, motivo: 'falha' };
   } finally {
     clearTimeout(timer);
