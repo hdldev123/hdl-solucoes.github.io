@@ -1,14 +1,15 @@
-// Função única das rotas pequenas do Caderno: curtir, denunciar e interações.
+// Função única das rotas pequenas do Caderno (curtir, denunciar e interações) e do formulário de contato do site.
 // Existe para caber no limite de 12 funções do plano Hobby da Vercel (junto com a função dos jogos).
-// As URLs não mudam: /api/caderno/curtir, /api/caderno/denunciar e /api/caderno/interacoes.
+// As URLs não mudam: /api/caderno/curtir, /denunciar, /interacoes e /contato.
 // Os arquivos estáticos irmãos (agendador, comentarios, newsletter…, resumo, voz) têm precedência
 // sobre a rota dinâmica api/caderno/[rota].js, então continuam sendo funções próprias.
 import { criarHandler, responder } from '../http.js';
 import { rota as curtir } from './curtir.js';
 import { rota as denunciar } from './denunciar.js';
 import { rota as interacoes } from './interacoes.js';
+import { rota as contato } from './contato.js';
 
-export const ROTAS_CADERNO = { curtir, denunciar, interacoes };
+export const ROTAS_CADERNO = { curtir, denunciar, interacoes, contato };
 
 // A rota vem só do caminho (/api/caderno/{rota}), nunca de ?rota=…, como no CMS.
 export function nomeDaRota(req) {

@@ -39,6 +39,7 @@ import { useTema } from './tema.js';
 import { dataRelativa, rotuloCategoria, urlDoPost, slugDaUrl, useIndice } from './caderno/dados.js';
 import { useConteudo } from './cms/useConteudo.js';
 import { resolverTokens } from './cms/tokens.js';
+import { enviarMensagem, guardarNoBrevo } from './contato/enviar.js';
 import { avisar } from './monitoramento/navegador.js';
 import './estilos/global.css';
 import './estilos/cms-site.css';
@@ -156,57 +157,12 @@ function BrevoContactForm({ isReady, titulo, texto }) {
   const formRef = useRef(null);
   const recaptchaRef = useRef(null);
   const widgetIdRef = useRef(null);
-  const enviandoRef = useRef(false);
+  const copiaRef = useRef(null); // dados à espera do reCAPTCHA para a cópia no Brevo
+  const abertoEmRef = useRef(Date.now());
   const [submitState, setSubmitState] = useState('idle');
   const [feedbackMessage, setFeedbackMessage] = useState('');
 
-  const submitToBrevo = async (token) => {
-    enviandoRef.current = false;
-    if (!formRef.current) {
-      setSubmitState('error');
-      setFeedbackMessage('Nao foi possivel preparar o envio do formulario.');
-      return;
-    }
-
-    // O que a equipe lê no Sentry se o envio falhar; muda conforme a etapa.
-    let falha = { motivo: 'o navegador não conseguiu falar com o Brevo', nivel: 'warning' };
-    try {
-      const formData = new FormData(formRef.current);
-      formData.set('g-recaptcha-response', token);
-
-      const response = await fetch(`${formRef.current.action}?isAjax=1`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-        },
-        body: new URLSearchParams(Array.from(formData.entries())),
-      });
-
-      falha = { motivo: `o Brevo respondeu em formato inesperado (HTTP ${response.status})`, nivel: 'error' };
-      const responseText = await response.text();
-      const result = responseText ? JSON.parse(responseText) : {};
-
-      if (!response.ok || !result.success) {
-        const campos = Object.keys(result.errors || {}).join(', ');
-        falha = campos
-          ? { motivo: `o Brevo recusou os campos ${campos}`, nivel: 'warning' }
-          : { motivo: `o Brevo recusou o envio (HTTP ${response.status})`, nivel: 'error' };
-        const fieldErrors = result.errors ? Object.values(result.errors).join(' ') : '';
-        throw new Error(fieldErrors || result.message || 'Sua mensagem nao pode ser enviada.');
-      }
-
-      setSubmitState('success');
-      setFeedbackMessage('Sua mensagem para contato foi enviada com sucesso. Em breve entraremos em contato.');
-      formRef.current.reset();
-    } catch (error) {
-      avisar(`A mensagem do formulário de contato não foi enviada: ${falha.motivo}.`, { origem: 'contato', nivel: falha.nivel });
-      setSubmitState('error');
-      setFeedbackMessage(error instanceof Error && error.message
-        ? error.message
-        : 'Sua mensagem nao pode ser enviada.');
-    }
-  };
-
+  // O reCAPTCHA pertence ao formulário do Brevo: só a cópia depende dele, nunca a entrega da mensagem.
   useEffect(() => {
     if (!isReady || !window.grecaptcha || !recaptchaRef.current || widgetIdRef.current !== null) {
       return;
@@ -215,38 +171,43 @@ function BrevoContactForm({ isReady, titulo, texto }) {
     widgetIdRef.current = window.grecaptcha.render(recaptchaRef.current, {
       sitekey: '6LelGXQtAAAAAENeVrTnvxegZQN6D1Sz8IfWq8XU',
       size: 'invisible',
-      callback: submitToBrevo,
+      callback: (token) => {
+        const campos = copiaRef.current;
+        copiaRef.current = null;
+        if (!campos) return;
+        campos.set('g-recaptcha-response', token);
+        guardarNoBrevo(formRef.current.action, campos);
+      },
       'error-callback': () => {
         // Em endereço não autorizado (o de cada deploy), o reCAPTCHA falha só de abrir a página.
-        if (!enviandoRef.current) return;
-        enviandoRef.current = false;
-        avisar('O reCAPTCHA do formulário de contato não respondeu.', { origem: 'contato', nivel: 'warning' });
-        setSubmitState('error');
-        setFeedbackMessage('Nao foi possivel validar o reCAPTCHA. Tente novamente.');
+        if (!copiaRef.current) return;
+        copiaRef.current = null;
+        avisar('O reCAPTCHA do formulário de contato não respondeu.', { origem: 'contato:copia', nivel: 'warning' });
       },
     });
   }, [isReady]);
 
-  const handleSend = () => {
-    if (!formRef.current) {
-      return;
-    }
+  const handleSend = async () => {
+    if (!formRef.current?.reportValidity()) return;
 
-    if (!formRef.current.reportValidity()) {
-      return;
-    }
-
-    if (widgetIdRef.current === null || !window.grecaptcha) {
-      setSubmitState('error');
-      setFeedbackMessage('O formulario ainda esta carregando. Aguarde alguns segundos e tente novamente.');
-      return;
-    }
-
-    enviandoRef.current = true;
     setSubmitState('loading');
     setFeedbackMessage('');
-    window.grecaptcha.reset(widgetIdRef.current);
-    window.grecaptcha.execute(widgetIdRef.current);
+    const campos = new URLSearchParams(new FormData(formRef.current));
+    if (widgetIdRef.current !== null) {
+      copiaRef.current = campos;
+      window.grecaptcha.reset(widgetIdRef.current);
+      window.grecaptcha.execute(widgetIdRef.current);
+    }
+
+    const erro = await enviarMensagem({
+      email: campos.get('EMAIL'),
+      descricao: campos.get('BREVE_DESCRICAO'),
+      site: campos.get('email_address_check'),
+      tempo: Date.now() - abertoEmRef.current,
+    });
+    setSubmitState(erro ? 'error' : 'success');
+    setFeedbackMessage(erro || 'Sua mensagem para contato foi enviada com sucesso. Em breve entraremos em contato.');
+    if (!erro) formRef.current?.reset();
   };
 
   return (
@@ -260,7 +221,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
           <div className="sib-form-message-panel__text sib-form-message-panel__text--center">
             <span className="sib-form-message-panel__icon" aria-hidden="true">!</span>
             <span className="sib-form-message-panel__inner-text">
-              {feedbackMessage || 'Sua mensagem nao pode ser enviada.'}
+              {feedbackMessage || 'Sua mensagem não pôde ser enviada.'}
             </span>
           </div>
         </div>
@@ -354,7 +315,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
                 <label className="entry__error entry__error--primary" />
 
                 <label className="entry__specification">
-                  Forneca um e-mail valido para entrarmos em contato com voce.
+                  Forneça um e-mail válido para entrarmos em contato com você.
                 </label>
               </div>
             </div>
@@ -363,15 +324,11 @@ function BrevoContactForm({ isReady, titulo, texto }) {
               <button
                 className="sib-form-block__button sib-form-block__button-with-loader"
                 type="button"
-                disabled={!isReady || submitState === 'loading'}
+                disabled={submitState === 'loading'}
                 onClick={handleSend}
               >
                 <span>
-                  {submitState === 'loading'
-                    ? 'Enviando...'
-                    : isReady
-                      ? 'Enviar'
-                      : 'Carregando formulario...'}
+                  {submitState === 'loading' ? 'Enviando...' : 'Enviar'}
                 </span>
               </button>
             </div>

@@ -70,6 +70,7 @@ const areaDaPagina = (pagina) => AREAS.find(([inicio]) => `${pagina}/`.startsWit
 // origem → [nome, impacto]. Vale a entrada mais longa que casar com o começo da origem.
 const LUGARES = {
   contato: ['Formulário de contato', 'Uma pessoa tentou falar com a HDL e a mensagem não chegou.'],
+  'contato:copia': ['Cadastro do contato no Brevo', 'A pessoa não entrou na lista de contatos do Brevo. A mensagem dela vai por e-mail, à parte.'],
   servidor: ['Resposta do servidor', 'O servidor caiu ou demorou demais; a parte da página que dependia dele não funcionou.'],
   recurso: ['Arquivo do site', 'A página abriu incompleta: sem uma imagem, estilo ou função.'],
   'caderno:lista': ['Lista de notícias do Caderno', 'O visitante não viu as notícias do Caderno.'],
@@ -82,6 +83,7 @@ const LUGARES = {
   'caderno:newsletter-preferencias': ['Preferências da newsletter', 'O assinante não conseguiu ver ou mudar as preferências.'],
   'caderno:newsletter-confirmar': ['Confirmação da newsletter', 'A inscrição ou o cancelamento não foi concluído.'],
   'caderno:newsletter': ['Inscrição na newsletter', 'O e-mail de confirmação não foi enviado.'],
+  'caderno:contato': ['Formulário de contato', 'Uma pessoa tentou falar com a HDL e a mensagem não chegou à caixa de e-mail.'],
   'caderno:voz': ['Voz das notícias', 'O áudio natural não tocou; o leitor usa a voz do navegador.'],
   'caderno:ig': ['Imagens para o Instagram', 'A arte da notícia não foi gerada e a postagem pode atrasar.'],
   caderno: ['Caderno HDL', 'Uma função do Caderno não respondeu.'],
@@ -129,7 +131,8 @@ const ORIENTACOES = [
   [/^A fonte de notícias/, 'Caso isolado pode ser ignorado: as outras fontes seguem valendo. Se durar dias, o site da fonte mudou ou passou a bloquear a coleta; revise-a em scripts/caderno/fontes.mjs.'],
   [/^O servidor (?:caiu|demorou)/, 'Abra os logs da função na Vercel, no mesmo horário deste aviso.'],
   [/Brevo recusou os campos/, 'Em geral é erro de preenchimento. Se repetir, confira no Brevo se os campos do formulário mudaram.'],
-  [/formulário de contato/, 'Faça um envio de teste pelo site e confira o formulário no Brevo.'],
+  [/^O Brevo recusou o cadastro|^O reCAPTCHA do formulário/, 'A mensagem segue por e-mail mesmo assim. Se repetir, confira no Brevo o formulário de inscrição e o reCAPTCHA dele.'],
+  [/^A mensagem do formulário de contato/, 'Faça um envio de teste pelo site e confira se chegou à caixa de e-mail. No Brevo, veja os envios transacionais.'],
   [/do site não carregou \(/, 'Confira se o arquivo existe no último deploy. Se for imagem do painel, envie de novo.'],
   [/dynamically imported module|module script failed|preload CSS/, 'Confira se o último deploy na Vercel terminou bem. Se foi um caso isolado logo depois de uma publicação, o visitante estava com a versão antiga aberta e pode ser ignorado.'],
   [/ausente|não (?:foi |está )?(?:definid|configurad)/i, 'Confira a variável de ambiente ou a configuração citada: na Vercel para o site e a API, no GitHub Actions para os robôs. Depois, publique ou rode de novo.'],

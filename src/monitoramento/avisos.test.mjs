@@ -59,6 +59,9 @@ test('a orientação combina com a falha', () => {
   assert.match(oQueFazer({}, 'Falha ao gerar o áudio. (HTTP 429)'), /limite de uso/);
   assert.match(oQueFazer({}, 'Falha ao gerar o áudio. (HTTP 503)'), /fora do ar/);
   assert.match(oQueFazer({}, 'algo'), /stack trace/);
+  assert.match(oQueFazer({}, 'BREVO_API_KEY ausente: o formulário de contato não envia mensagens.'), /variável de ambiente/);
+  assert.match(oQueFazer({}, 'O formulário de contato passou do limite de 60 mensagens por dia.'), /limite de uso/);
+  assert.match(oQueFazer({}, 'O Brevo recusou o cadastro (HTTP 400) no formulário de contato.'), /segue por e-mail/);
 });
 
 test('só o erro avisado ganha o título; as causas mantêm o tipo', () => {

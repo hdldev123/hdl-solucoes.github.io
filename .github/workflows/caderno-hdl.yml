@@ -99,7 +99,7 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           CADERNO_REMETENTE_EMAIL: ${{ vars.CADERNO_REMETENTE_EMAIL }}
           SITE_URL: ${{ vars.SITE_URL }}
-          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN || secrets.SENTRY_DSN }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             node scripts/caderno/coletar.mjs --max="$MAX_NOTICIAS" --dry-run
