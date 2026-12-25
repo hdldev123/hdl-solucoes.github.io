@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexarCatalogo, validarCatalogo } from '../../../src/jogos/disco-de-ouro/contrato.js';
 import { emProducao } from './sessao.js';
+import { reportarErro } from '../monitoramento.js';
 
 const ARQUIVO = fileURLToPath(new URL('../../../public/jogos/disco-de-ouro/catalogo.v1.json', import.meta.url));
 const RELER_FALHA_MS = 60 * 1000;
@@ -40,6 +41,9 @@ export function carregarCatalogoServidor(env = process.env, agora = Date.now()) 
     console.error('[jogos] catálogo não carregou:', erro.message);
     cache = null;
   }
-  if (!cache) falhouEm = agora;
+  if (!cache) {
+    falhouEm = agora;
+    reportarErro('Catálogo do Disco de Ouro indisponível. Veja o motivo no log.', { origem: 'jogos:catalogo' });
+  }
   return cache;
 }

@@ -11,6 +11,7 @@ import { obterRedis } from '../_lib/redis.js';
 import { verificarLimite } from '../_lib/limite.js';
 import { slugValido } from '../_lib/slug.js';
 import { montarFila, hashTexto } from '../../src/caderno/artigo/filaLeitura.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const RE_HASH = /^[0-9a-f]{8}$/;
 const RE_HOST = /^[a-z0-9.-]+(?::\d{1,5})?$/i;
@@ -326,6 +327,7 @@ export async function processar(req, deps = {}) {
   } catch (e) {
     if (!(e instanceof ErroVoz)) {
       console.error('[voz] erro:', e?.message);
+      reportarErro(e, { origem: 'caderno:voz' });
       return { status: 500, corpo: { erro: 'Erro interno. Tente novamente mais tarde.' }, headers: {} };
     }
     const headers = {};

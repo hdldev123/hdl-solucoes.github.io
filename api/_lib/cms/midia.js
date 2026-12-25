@@ -1,6 +1,7 @@
 // Biblioteca de mídia (Vercel Blob). Só funciona com BLOB_READ_WRITE_TOKEN.
 import { ErroHttp } from '../http.js';
 import { lerJson } from './registro.js';
+import { reportarErro } from '../monitoramento.js';
 
 const CHAVE = 'cms:midia';
 const MAX_ITENS = 500;
@@ -78,6 +79,7 @@ function lojaPrivada(e) {
 function traduzirErroBlob(e) {
   if (e instanceof ErroHttp) return e;
   console.error('[midia] falha no Blob:', e?.name, e?.message);
+  reportarErro(e, { origem: 'cms:midia' });
   const msg = String(e?.message || '');
   const nome = nomeErro(e);
   if (nome === 'BlobAccessError' || /access denied/i.test(msg)) {

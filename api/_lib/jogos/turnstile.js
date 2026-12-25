@@ -2,6 +2,7 @@
 // Sem TURNSTILE_SECRET_KEY: em produção e em prévia recusa; só a máquina do dev usa a chave pública de teste
 // do Cloudflare, que sempre aprova.
 import { emMaquinaLocal } from './sessao.js';
+import { reportarErro } from '../monitoramento.js';
 
 export const SEGREDO_TESTE = '1x0000000000000000000000000000000AA';
 const URL_VERIFICACAO = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -23,6 +24,7 @@ export async function verificarTurnstile(token, { env = process.env, fetchFn = f
   const segredo = segredoTurnstile(env);
   if (!segredo) {
     console.error('[jogos] TURNSTILE_SECRET_KEY ausente: votos recusados.');
+    reportarErro('TURNSTILE_SECRET_KEY ausente: votos recusados.', { origem: 'jogos:config' });
     return { ok: false, motivo: 'nao_configurado' };
   }
   if (typeof token !== 'string' || token.length < 1 || token.length > 2048) return { ok: false, motivo: 'sem_token' };

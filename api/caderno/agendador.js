@@ -13,6 +13,7 @@ import { obterRedis } from '../_lib/redis.js';
 import {
   lerConfig, dentroDaJanela, modoAntigo, formatoDoHorario, horaBrt,
 } from '../_lib/caderno/agenda.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const REPO_PADRAO = 'hdldev123/hdl-solucoes.github.io';
 const TIMEOUT_MS = 15000;
@@ -103,5 +104,10 @@ export async function executarAgendamento(metadata, {
 }
 
 export const POST = handleSchedule(async (metadata) => {
-  await executarAgendamento(metadata);
+  try {
+    await executarAgendamento(metadata);
+  } catch (e) {
+    await reportarErro(e, { origem: `agendador:${metadata.name}` });
+    throw e;
+  }
 });

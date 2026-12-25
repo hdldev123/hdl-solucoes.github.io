@@ -14,6 +14,7 @@ import {
   lerConfig, modoAntigo, podePostarInstagram, storiesLigados as storiesLigadosNaAgenda,
 } from '../../api/_lib/caderno/agenda.js';
 import { chaveMetricas, pesosPorEditoria } from '../../api/_lib/caderno/metricas.js';
+import { encerrar } from './encerrar.mjs';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
@@ -918,10 +919,10 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().then(
-    (codigo) => process.exit(codigo),
+    (codigo) => encerrar('caderno-instagram', codigo),
     (e) => {
       console.error('Falha inesperada:', e?.message || e);
-      process.exit(1);
+      return encerrar('caderno-instagram', 1, e);
     },
   );
 }

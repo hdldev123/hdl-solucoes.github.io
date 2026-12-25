@@ -6,6 +6,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 import { escolherToken } from './instagram.mjs';
+import { encerrar } from './encerrar.mjs';
+import { reportarErro } from '../../api/_lib/monitoramento.js';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const JANELA_MS = 12 * 24 * 3600 * 1000;
@@ -102,8 +104,10 @@ export async function executarMetricas({
       }
     };
     const interromper = async (e) => {
-      if (ehPermissao(e)) await aviso(MSG_PERMISSAO, env);
-      else if (ehLimite(e)) await aviso(MSG_LIMITE, env);
+      if (ehPermissao(e)) {
+        await aviso(MSG_PERMISSAO, env);
+        await reportarErro(e, { origem: 'robo:instagram-metricas' });
+      } else if (ehLimite(e)) await aviso(MSG_LIMITE, env);
       else return false;
       return true;
     };
@@ -185,6 +189,7 @@ export async function executarMetricas({
     }
   } catch (e) {
     await aviso(`AVISO: coleta de métricas do Instagram falhou: ${e?.message || e}`, env);
+    await reportarErro(e, { origem: 'robo:instagram-metricas' });
   }
   return 0;
 }
@@ -196,10 +201,10 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().then(
-    (codigo) => process.exit(codigo),
+    (codigo) => encerrar('instagram-metricas', codigo),
     (e) => {
       console.error('Falha inesperada nas métricas:', e?.message || e);
-      process.exit(0);
+      return encerrar('instagram-metricas', 0, e);
     },
   );
 }

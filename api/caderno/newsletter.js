@@ -3,6 +3,7 @@ import { criarBrevo, urlSite } from '../_lib/brevo.js';
 import { gerarToken } from '../_lib/token.js';
 import { emailConfirmarInscricao, emailConfirmarCancelamento, emailLinkPreferencias } from '../_lib/emails-newsletter.js';
 import { normalizarPreferencias, NIVEL_PADRAO } from '../../src/caderno/relevancia.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const MENSAGEM = 'Se o endereço for válido, você receberá um e-mail para confirmar.';
 const RE_EMAIL = /^[^\s@<>"',;:()[\]\\]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
@@ -52,6 +53,7 @@ export async function processar({ corpo, agora, deps = {} }) {
   } catch (e) {
     // A mensagem do ErroBrevo já vem sem a chave; ajuda a diagnosticar remetente/domínio não verificado.
     console.error('[caderno] newsletter: falha ao enviar e-mail:', e?.status, e?.code, e?.message);
+    reportarErro(e, { origem: 'caderno:newsletter' });
     if (e?.status === 429) return { status: 503, corpo: { erro: 'Newsletter indisponível no momento.' } };
     // Mantém a resposta neutra para não revelar nada sobre o endereço.
   }

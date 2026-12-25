@@ -7,6 +7,7 @@ import { gerarToken, lerToken } from '../_lib/token.js';
 import {
   normalizarPreferencias, paraAtributos, deAtributos, registrarDesinteresse, fimDaPausa,
 } from '../../src/caderno/relevancia.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 let brevoPadrao;
 
@@ -52,6 +53,7 @@ export async function processarLer({ query, agora, deps = {} }) {
     };
   } catch (e) {
     console.error('[caderno] newsletter-preferencias (ler):', e?.status, e?.code);
+    reportarErro(e, { origem: 'caderno:newsletter-preferencias-ler', sigiloso: true });
     return { status: 503, corpo: { erro: 'Preferências indisponíveis no momento.' } };
   }
 }
@@ -126,6 +128,7 @@ export async function processarSalvar({ corpo, agora, redis, deps = {} }) {
     return { status: 200, corpo: { ok: true, preferencias: prefs, ...extra } };
   } catch (e) {
     console.error('[caderno] newsletter-preferencias (salvar):', e?.status, e?.code);
+    reportarErro(e, { origem: 'caderno:newsletter-preferencias-salvar', sigiloso: true });
     return { status: 503, corpo: { erro: 'Preferências indisponíveis no momento.' } };
   }
 }
