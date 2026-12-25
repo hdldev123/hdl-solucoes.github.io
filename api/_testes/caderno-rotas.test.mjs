@@ -42,8 +42,8 @@ async function chamar(req, deps) {
   return res;
 }
 
-test('a função única atende exatamente curtir, denunciar e interacoes', () => {
-  assert.deepEqual(Object.keys(ROTAS_CADERNO).sort(), ['curtir', 'denunciar', 'interacoes']);
+test('a função única atende exatamente estas rotas', () => {
+  assert.deepEqual(Object.keys(ROTAS_CADERNO).sort(), ['contato', 'curtir', 'denunciar', 'interacoes']);
 });
 
 test('nomeDaRota lê só o caminho, nunca ?rota=', () => {

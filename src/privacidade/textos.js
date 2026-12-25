@@ -8,7 +8,7 @@ export const SECOES = [
   {
     titulo: 'Dados que usamos',
     itens: [
-      ['Formulário de contato', 'A descrição e o e-mail que você escreve, para responder à sua mensagem.'],
+      ['Formulário de contato', 'A descrição e o e-mail que você escreve, para responder à sua mensagem. Eles chegam à nossa caixa de e-mail e ficam também na lista de contatos do Brevo.'],
       ['Newsletter', 'Seu e-mail, suas preferências (assuntos, relevância, resumo mensal e pausa), quantas vezes você marcou “Isso não me interessou” em cada assunto e a data do último envio, para mandar as notícias que combinam com você. A inscrição só vale depois que você confirma pelo link; antes disso, o Brevo recebe o e-mail só para enviar esse link.'],
       ['Comentários no Caderno', 'O nome e o texto que você escreve ficam públicos na notícia, com a data. Antes de publicar, um filtro automático e uma inteligência artificial (Google Gemini) procuram ofensas no texto. O nome não vai para a inteligência artificial. O Google pode usar o texto para melhorar os serviços dele, então não escreva dados pessoais no comentário.'],
       ['Curtidas e denúncias', 'Um código aleatório criado no seu navegador, para contar uma vez por pessoa. Nas denúncias, guardamos também uma versão embaralhada (hash) do seu IP.'],
@@ -21,8 +21,9 @@ export const SECOES = [
     titulo: 'Com quem compartilhamos',
     texto: 'Estes serviços recebem dados para o site funcionar. Todo serviço que o seu navegador acessa direto recebe também o seu IP e dados técnicos do navegador. Alguns podem tratar os dados fora do Brasil.',
     itens: [
-      ['Vercel e Upstash', 'Hospedam o site e guardam comentários, curtidas e o andamento dos jogos.'],
-      ['Brevo', 'Recebe o formulário de contato, guarda a lista da newsletter e envia os e-mails.'],
+      ['Vercel', 'Hospeda o site e recebe a mensagem do formulário de contato para enviá-la.'],
+      ['Upstash', 'Guarda comentários, curtidas e o andamento dos jogos.'],
+      ['Brevo', 'Recebe o formulário de contato e entrega a mensagem na nossa caixa de e-mail, guarda a lista da newsletter e envia os e-mails.'],
       ['GitHub', 'Executa o envio da newsletter e, nesse momento, processa os e-mails dos assinantes.'],
       ['Google', 'Fornece as fontes do site, o reCAPTCHA (que confere se você não é um robô e carrega na página inicial) e o Gemini, que revisa os comentários.'],
       ['Cloudflare', 'O Turnstile confere, nos jogos, se você não é um robô.'],

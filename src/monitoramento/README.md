@@ -48,7 +48,7 @@ tratamento de dados (DPA) do Sentry.
 2. Em *Settings › Security & Privacy* do projeto, ligue **Prevent Storing of IP Addresses**.
 3. Copie o DSN (*Settings › Client Keys*). Ele é um endereço público, não é senha.
 4. Na Vercel, crie `SENTRY_DSN` (Production e, se quiser, Preview) e faça um novo deploy: o navegador recebe o DSN no build.
-5. No GitHub, em *Settings › Secrets and variables › Actions › Variables*, crie `SENTRY_DSN` com o mesmo valor.
+5. No GitHub, em *Settings › Secrets and variables › Actions*, crie (em Variables ou em Secrets) `SENTRY_DSN` com o mesmo valor.
 6. Teste: no site publicado, abra o console do navegador e rode
    `setTimeout(() => { throw new Error('Teste do Sentry') })`. O aviso chega em segundos.
 
@@ -56,7 +56,7 @@ tratamento de dados (DPA) do Sentry.
 
 | Variável | Onde | Uso |
 |---|---|---|
-| `SENTRY_DSN` | Vercel e variáveis do GitHub Actions | Liga o monitoramento |
+| `SENTRY_DSN` | Vercel e GitHub Actions | Liga o monitoramento |
 | `SENTRY_AUTH_TOKEN` | Vercel, **secreta** | Opcional. Crie só em Production, com permissão apenas para enviar mapas. Com as duas abaixo, o build envia os mapas do código e a pilha de erros do navegador fica legível |
 | `SENTRY_ORG`, `SENTRY_PROJECT` | Vercel | Identificadores (slugs) da organização e do projeto |
 
