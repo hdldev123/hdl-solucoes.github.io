@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-24T21:05:38.471Z",
-  "proximaAtualizacao": "2026-12-25T01:05:00.000Z",
+  "atualizadoEm": "2026-12-25T01:08:32.525Z",
+  "proximaAtualizacao": "2026-12-25T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "trump-confirma-sancao-a-projeto-que-restringe-acesso-da-china-a-chips-20261224",
+      "titulo": "Trump confirma sanção a projeto que restringe acesso da China a chips de IA",
+      "subtitulo": "Congresso americano aprova por unanimidade novas regras de controle de exportação de semicondutores, gerando ameaças de retaliação por parte de Pequim e críticas de aliados.",
+      "resumo": "O presidente dos Estados Unidos, Donald Trump, anunciou que vai sancionar uma nova legislação que endurece o controle sobre a exportação de chips de inteligência artificial para a China.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "chip",
+        "china",
+        "estados unidos",
+        "donald trump"
+      ],
+      "publicadoEm": "2026-12-25T01:08:32.525Z",
+      "tempoLeitura": 3,
+      "destaque": 8.17,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/li80smTGFpFRGLSVQOk9hluELiw=/2249x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/D/NSusYgQFaDics1vLTLQQ/reuters-carlos-barria.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/pro/trump-vai-sancionar-lei-que-restringe-exportacao-de-chips-de-ia-para-china"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/pro/china-ameaca-retaliar-se-eua-restringirem-exportacao-de-chips-de-ia"
+        }
+      ],
+      "chave": [
+        "chips",
+        "ia",
+        "china",
+        "trump",
+        "lei",
+        "restringe",
+        "exportacao",
+        "eua",
+        "vai",
+        "sancionar",
+        "ameaca",
+        "retaliar",
+        "restringirem",
+        "assinara",
+        "acesso"
+      ],
+      "entidades": [
+        "china",
+        "eua"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml",
+        "https://olhardigital.com.br/2026/12/24/pro/trump-vai-sancionar-lei-que-restringe-exportacao-de-chips-de-ia-para-china",
+        "https://olhardigital.com.br/2026/12/24/pro/china-ameaca-retaliar-se-eua-restringirem-exportacao-de-chips-de-ia"
+      ]
+    },
     {
       "slug": "microsoft-alerta-para-falha-sem-correcao-no-smb-do-windows-e-20261224",
       "titulo": "Microsoft alerta para falha sem correção no SMB do Windows e recomenda mitigações",
