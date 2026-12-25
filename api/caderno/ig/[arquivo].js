@@ -1,16 +1,21 @@
 // Slides JPEG do carrossel do Instagram, servidos por URL pública:
 //   /api/caderno/ig/{slug}.{n}.jpg      (n = 1..9, 1-based: slides do carrossel, 1080x1350)
 //   /api/caderno/ig/{slug}.story.jpg    (arte vertical do story, 1080x1920)
+//   /api/caderno/ig/{id}.data.jpg       (story da data comemorativa de hoje, 1080x1920)
 // O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
 import {
   renderizarSlide, renderizarStory, contarSlides, carregarFotoPost,
 } from '../../_lib/instagram-slides.js';
+import { renderizarStoryData } from '../../_lib/instagram-datas.js';
+import { datasDoMomento, lerDatas } from '../../_lib/caderno/datas.js';
+import { obterRedis } from '../../_lib/redis.js';
 import { reportarErro } from '../../_lib/monitoramento.js';
 
 export const CACHE_LONGO = 'public, max-age=86400, s-maxage=31536000, immutable';
 export const CACHE_CURTO = 'public, max-age=60, s-maxage=300';
 
 const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9]|story)\.jpg$/;
+const PADRAO_DATA = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.data\.jpg$/;
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
 const TIMEOUT_MS = 8000;
 
@@ -26,10 +31,32 @@ const texto = (status, mensagem) => ({
   corpo: mensagem,
 });
 
+/**
+ * Arte de uma data comemorativa. Só é pública no dia, a partir do horário e com a data ligada: antes
+ * disso, a mensagem ainda é rascunho da equipe. O texto muda no CMS, então o cache é curto.
+ */
+async function processarData(id, redis, agora) {
+  try {
+    const item = redis ? datasDoMomento(await lerDatas(redis), agora).find((d) => d.id === id) : null;
+    if (!item) return texto(404, 'Data não encontrada.');
+    return {
+      status: 200,
+      headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': CACHE_CURTO },
+      corpo: await renderizarStoryData(item),
+    };
+  } catch (erro) {
+    console.error('[caderno/ig] erro ao gerar a arte da data:', erro);
+    reportarErro(erro, { origem: 'caderno:ig' });
+    return texto(500, 'Erro ao gerar a arte.');
+  }
+}
+
 /** Lógica pura (testável): resolve o nome do arquivo em { status, headers, corpo }. */
 export async function processar({
-  arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env,
+  arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env, redis, agora = new Date(),
 }) {
+  const data = PADRAO_DATA.exec(String(arquivo ?? ''));
+  if (data) return processarData(data[1], redis === undefined ? obterRedis(env) : redis, agora);
   const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
   if (!m) return texto(400, 'Nome de arquivo inválido.');
   const [, slug, nTexto] = m;

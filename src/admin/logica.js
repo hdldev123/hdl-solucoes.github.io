@@ -4,7 +4,7 @@ import { SECOES_POR_ID } from '../cms/esquema.js';
 
 /* ---------------- Rotas ---------------- */
 
-const ROTAS_SIMPLES = ['conteudo', 'estrutura', 'configuracao', 'revisoes', 'midia', 'pessoas', 'registro', 'agendamentos', 'radar', 'conta'];
+const ROTAS_SIMPLES = ['conteudo', 'estrutura', 'configuracao', 'revisoes', 'midia', 'pessoas', 'registro', 'agendamentos', 'datas', 'radar', 'conta'];
 
 /** '#/editar/hero' -> { nome: 'editar', param: 'hero' }. Hash desconhecido vira 'naoEncontrada'. */
 /** Endereço completo de uma URL da biblioteca (as da loja privada são caminhos como /api/cms/midia-arquivo?p=...). */
@@ -166,6 +166,9 @@ export const ROTULOS_ACAO = {
   'midia-enviar': 'Imagem enviada',
   'midia-remover': 'Imagem removida',
   'agenda-salvar': 'Alterou os agendamentos',
+  'data-criar': 'Criou uma data comemorativa',
+  'data-salvar': 'Alterou uma data comemorativa',
+  'data-excluir': 'Excluiu uma data comemorativa',
   'radar-kit': 'Gerou um kit de Reel no radar',
   '2fa-cadastrar': 'Verificação em 2 etapas cadastrada',
   'usuario-zerar-2fa': 'Verificação em 2 etapas redefinida',

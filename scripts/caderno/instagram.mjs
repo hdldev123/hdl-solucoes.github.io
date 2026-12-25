@@ -297,7 +297,7 @@ export async function carregarPesos(redis, posts, agora) {
   }
 }
 
-async function aviso(texto, env) {
+export async function aviso(texto, env) {
   console.log(texto);
   if (env.GITHUB_STEP_SUMMARY) {
     try {
@@ -383,7 +383,7 @@ const MSG_TOKEN_190 = 'o token do Instagram foi revogado ou é inválido (códig
  * (sem token). executar(fn) chama fn(cliente) e, no modo antigo, cai para o secret se o token do
  * Redis for rejeitado (190). Compartilhado por carrossel e story, para não duplicar essa lógica.
  */
-async function abrirSessao({ instagram, redis, env, agora, fetchFn }) {
+export async function abrirSessao({ instagram, redis, env, agora, fetchFn }) {
   const unificado = env.INSTAGRAM_MODO !== 'instagram';
   const criarCliente = typeof instagram === 'function'
     ? instagram
@@ -500,8 +500,8 @@ async function publicarStory({ ig, redis, env, agora, site, fetchFn, esperar, sl
   }
 }
 
-/** Trata um erro de publicação (carrossel ou Reel) e devolve o código de saída. */
-async function tratarErroPublicacao(e, env) {
+/** Trata um erro de publicação (carrossel, Reel ou data comemorativa) e devolve o código de saída. */
+export async function tratarErroPublicacao(e, env) {
   if (ehLimite(e)) {
     await aviso(`AVISO: limite da API do Instagram atingido (${e.codigo ?? e.status}): ${e.mensagem}. Nada publicado agora.`, env);
     return 0;

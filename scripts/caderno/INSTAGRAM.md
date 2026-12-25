@@ -144,6 +144,34 @@ Cada notícia publicada como carrossel também vai para os **Stories** da conta,
 - **Limite:** cada notícia passa a gerar **2 publicações** (carrossel + story), cerca de 14 por dia,
   bem abaixo das 50 por 24h da Meta.
 
+## Datas comemorativas
+
+Natal, Ano-Novo, Dia das Mães e outras datas têm story próprio, criado no CMS em **Conteúdo →
+Datas comemorativas**, sem mexer em código.
+
+- **O que se define:** nome, quando acontece (todo ano no mesmo dia, em um dia da semana do mês, a
+  partir da Páscoa ou uma vez só), horário, tema da arte, título e mensagem. A prévia mostra a arte
+  que vai ao ar.
+- **Só sai o que está ligado.** A lista vem com sugestões prontas e, delas, só o Natal vem ligado:
+  revise o texto e ligue as outras. Alterar exige a permissão de configurar os
+  agendamentos do Caderno (administradores e editores); quem não a tem só vê a lista.
+- **Como sai:** o schedule `instagram-datas` da Vercel roda de hora em hora, no minuto 0. Quando há
+  data ligada para hoje, com o horário já atingido e ainda sem story no ano, ele dispara este
+  workflow com `formato=data`, que roda `scripts/caderno/instagram-datas.mjs`. A arte é servida em
+  `/api/caderno/ig/{id}.data.jpg`. Se uma rodada falhar, a hora seguinte tenta de novo, até o fim
+  do dia. Por isso o horário vai só até 22h.
+- **A arte só fica pública** no dia, a partir do horário e com a data ligada.
+- **Como desligar:** uma data, na própria tela. Todas, desligando o Instagram em **Agendamentos** ou
+  com `INSTAGRAM_ATIVO` diferente de `true` ou `INSTAGRAM_STORIES=false` no GitHub. A opção
+  "Stories automáticos" e a janela de horário de Agendamentos valem só para as notícias.
+- **Não repete:** a marca `caderno:instagram:data:{id}:{ano}` garante um story por data e ano. Para
+  publicar de novo no mesmo ano, apague a marca e a trava `{marca}:trava`. Se a Meta não confirmar a publicação, essa
+  trava segura novas tentativas por 24h: confira no app se o story saiu e, se não saiu,
+  apague a trava.
+- **Testar sem publicar:** Actions > Run workflow com `formato=data` e `dry_run`. As artes das
+  datas pendentes saem no artifact `instagram-preview`.
+- **Tema novo:** nome em `TEMAS` (`src/cms/datas.js`), cores e desenho em `api/_lib/instagram-datas.js`.
+
 ## Destaque Caderno HDL
 
 A API oficial da Meta **não oferece endpoint para destaques** (highlights). Por isso colocar o story
@@ -155,10 +183,10 @@ Destaque).
 
 Duas opções, e basta uma delas:
 
-- Na tela **Agendamentos** do CMS, desligue o Instagram (ou estreite a janela de horário). A mudança vale já na próxima rodada, sem mexer no GitHub.
+- Na tela **Agendamentos** do CMS, desligue o Instagram (ou estreite a janela de horário, que segura só as notícias). A mudança vale já na próxima rodada, sem mexer no GitHub.
 - Defina `INSTAGRAM_ATIVO=false` (chave-mestra). Nada é publicado e nenhuma chamada à API é feita.
 
-Para publicar, as duas precisam estar ligadas: `INSTAGRAM_ATIVO=true` e o Instagram ligado no CMS, dentro da janela.
+Para publicar, as duas precisam estar ligadas: `INSTAGRAM_ATIVO=true` e o Instagram ligado no CMS. As notícias ainda precisam estar dentro da janela; as datas comemorativas não a seguem.
 
 ## Token revogado
 

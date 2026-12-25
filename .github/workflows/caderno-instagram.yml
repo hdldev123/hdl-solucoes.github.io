@@ -9,9 +9,11 @@
 #   (carrossel logo depois de cada coleta).
 # - Reel: vídeo montado com ffmpeg a partir dos slides, com narração do Gemini TTS (GEMINI_API_KEY);
 #   o envio é resumível, sem hospedagem. O ffmpeg é instalado só quando formato=reel.
+# - Datas comemorativas (CMS > Datas comemorativas): o schedule instagram-datas confere de hora em hora
+#   e dispara com formato=data; quem publica é scripts/caderno/instagram-datas.mjs.
 # - Depois de publicar, coleta as métricas (insights) dos posts com 48h ou mais (continue-on-error).
 #
-# Grupos de concorrência separados (coleta, carrossel, reel): uma rodada de horário fixo pendente nunca
+# Grupos de concorrência separados (coleta, carrossel, reel, data): uma rodada de horário fixo pendente nunca
 # é substituída por outra disparada pela coleta; as travas no Redis evitam publicação duplicada.
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
 # publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
@@ -39,6 +41,7 @@ on:
         options:
           - carrossel
           - reel
+          - data
         default: carrossel
       agendado:
         description: 'Disparo do agendador da Vercel'
@@ -92,6 +95,10 @@ jobs:
           CADERNO_VOZ: ${{ vars.CADERNO_VOZ }}
           FORMATO: ${{ github.event_name == 'workflow_run' && 'coleta' || inputs.formato || 'carrossel' }}
         run: |
+          if [ "$FORMATO" = "data" ]; then
+            if [ "$DRY_RUN" = "true" ]; then node scripts/caderno/instagram-datas.mjs --dry-run; else node scripts/caderno/instagram-datas.mjs; fi
+            exit
+          fi
           ARGS=""
           if [ "$DRY_RUN" = "true" ]; then
             ARGS="$ARGS --dry-run --saida=instagram-preview"
@@ -104,7 +111,7 @@ jobs:
           node scripts/caderno/instagram.mjs $ARGS
 
       - name: Coletar métricas do Instagram
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && inputs.formato != 'data' }}
         continue-on-error: true
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
