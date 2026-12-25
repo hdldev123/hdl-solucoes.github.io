@@ -56,7 +56,11 @@
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     },
     "api/caderno/voz.js": { "maxDuration": 60 },
-    "api/cms/[rota].js": { "maxDuration": 60 },
+    "api/cms/[rota].js": {
+      "maxDuration": 60,
+      "includeFiles": "api/_assets/fontes/**",
+      "memory": 1024
+    },
     "api/caderno/ig/[arquivo].js": {
       "includeFiles": "api/_assets/fontes/**",
       "memory": 1024
@@ -78,6 +82,11 @@
     },
     "caderno-instagram": {
       "schedule": "30 * * * *",
+      "timezone": "America/Sao_Paulo",
+      "function": "api/caderno/agendador"
+    },
+    "instagram-datas": {
+      "schedule": "0 * * * *",
       "timezone": "America/Sao_Paulo",
       "function": "api/caderno/agendador"
     }

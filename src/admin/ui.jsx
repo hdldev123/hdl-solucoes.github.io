@@ -8,6 +8,7 @@ import { useDocumento, useMensagens } from './Contexto.jsx';
 
 export function Modal({ aberto, onFechar, titulo, children, largo = false }) {
   const ref = useRef(null);
+  const cliqueNoFundo = useRef(false);
   const tituloId = useId();
 
   useEffect(() => {
@@ -23,7 +24,9 @@ export function Modal({ aberto, onFechar, titulo, children, largo = false }) {
       className={largo ? 'adm-modal adm-modal--largo' : 'adm-modal'}
       aria-labelledby={tituloId}
       onClose={onFechar}
-      onClick={(e) => { if (e.target === ref.current) onFechar(); }}
+      // Só fecha se o clique também começou no fundo: arrastar para selecionar texto pode terminar nele.
+      onMouseDown={(e) => { cliqueNoFundo.current = e.target === ref.current; }}
+      onClick={(e) => { if (e.target === ref.current && cliqueNoFundo.current) onFechar(); }}
     >
       {aberto && (
         <div className="adm-modal-conteudo">

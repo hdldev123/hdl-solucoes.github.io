@@ -1226,3 +1226,15 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-radar-legenda { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--adm-fundo, transparent); border: 1px solid var(--adm-borda-forte); border-radius: 8px; padding: 12px; }
 .adm-radar-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
 .adm-radar-copiar { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Datas comemorativas */
+.adm-data-acoes { flex-wrap: nowrap; }
+.adm-data-acoes .adm-botao { flex: none; white-space: nowrap; }
+.adm-tabela th.adm-data-quebra { min-width: 100px; white-space: normal; }
+.adm-data-editor { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
+.adm-data-editor > .adm-modal-acoes { grid-column: 1 / -1; }
+.adm-data-regra { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.adm-data-previa { display: grid; gap: 8px; justify-items: start; }
+.adm-data-previa img, .adm-data-previa-vazia { width: 100%; max-width: 270px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--adm-borda); border-radius: 12px; }
+.adm-data-previa-vazia { display: grid; place-items: center; padding: 20px; text-align: center; color: var(--adm-suave); }
+@media (max-width: 760px) { .adm-data-editor { grid-template-columns: minmax(0, 1fr); } }
