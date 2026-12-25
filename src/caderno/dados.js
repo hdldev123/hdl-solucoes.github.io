@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { avisar } from '../monitoramento/navegador.js';
 
 export { proximaRodada } from './agenda.js';
 
@@ -55,6 +56,7 @@ export function carregarIndice({ forcar = false } = {}) {
       }))
       .catch((erro) => {
         indiceCache = null;
+        if (!(erro.status >= 500)) avisar(erro, { origem: 'caderno:lista' }); // 5xx já é avisado na resposta
         throw erro;
       });
   }

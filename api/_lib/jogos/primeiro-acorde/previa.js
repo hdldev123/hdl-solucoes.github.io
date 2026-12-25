@@ -1,6 +1,7 @@
 // Prévia do dia no servidor (docs/jogos/primeiro-acorde/PLANO.md, seção 4.5): lê só o campo `preview` de
 // api.deezer.com/track/{id} e entrega a URL assinada ao navegador. Nunca baixa áudio.
 // Cache em memória e no Redis, por no máximo 10 min (o token do Deezer vale 15 min).
+import { reportarErro } from '../../monitoramento.js';
 import { URL_API_DEEZER } from '../../../../src/jogos/disco-de-ouro/contrato.js';
 import { RE_LINK_PREVIA } from '../../../../src/jogos/primeiro-acorde/contrato.js';
 
@@ -72,6 +73,7 @@ async function buscarNoDeezer(ctx, id, chave) {
   const agora = ctx.agora;
   const falhar = (motivo) => {
     console.error(`[primeiro-acorde] prévia indisponível (${motivo}).`);
+    reportarErro(`O trecho da música do dia não veio do Deezer: ${motivo}.`, { origem: 'jogos:primeiro-acorde', nivel: 'warning' });
     falhas.set(id, agora + FALHA_MS);
     return null;
   };

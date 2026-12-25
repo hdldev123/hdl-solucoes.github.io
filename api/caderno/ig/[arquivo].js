@@ -5,6 +5,7 @@
 import {
   renderizarSlide, renderizarStory, contarSlides, carregarFotoPost,
 } from '../../_lib/instagram-slides.js';
+import { reportarErro } from '../../_lib/monitoramento.js';
 
 export const CACHE_LONGO = 'public, max-age=86400, s-maxage=31536000, immutable';
 export const CACHE_CURTO = 'public, max-age=60, s-maxage=300';
@@ -80,6 +81,7 @@ export async function processar({
     };
   } catch (erro) {
     console.error('[caderno/ig] erro ao gerar slide:', erro);
+    reportarErro(erro, { origem: 'caderno:ig' });
     return texto(500, 'Erro ao gerar o slide.');
   }
 }

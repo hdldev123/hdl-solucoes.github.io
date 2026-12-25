@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { montarEmailResumo, montarEmailMensal } from './email-resumo.mjs';
 import { notaRelevancia, passaNoFiltro, deAtributos, pausado, diaBRT, simularFiltro, zonaDe } from '../../src/caderno/relevancia.js';
+import { acompanharLog, encerrar } from './encerrar.mjs';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const MAX_POSTS = 5;
@@ -277,11 +278,12 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  acompanharLog();
   main().then(
-    (codigo) => process.exit(codigo),
+    (codigo) => encerrar('caderno-newsletter', codigo),
     (e) => {
       console.error('Falha inesperada:', e?.message || e);
-      process.exit(1);
+      return encerrar('caderno-newsletter', 1, e);
     },
   );
 }

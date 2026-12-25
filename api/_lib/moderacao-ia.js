@@ -1,6 +1,8 @@
 // Camada 2 da moderação: revisão por IA (Gemini), opcional e fail-open.
 // Retorna { ofensivo: boolean | null }; null = não avaliado (vale só a camada 1).
 
+import { reportarErro } from './monitoramento.js';
+
 const INSTRUCAO = [
   'Você é um moderador de comentários de um site de notícias de tecnologia em português do Brasil.',
   'Classifique o comentário como ofensivo (ofensivo=true) se ele contiver palavrão, xingamento,',
@@ -14,6 +16,11 @@ const INSTRUCAO = [
 ].join(' ');
 
 const NAO_AVALIADO = { ofensivo: null };
+
+// Só o motivo: nem o comentário nem a resposta da IA entram no aviso.
+function avisarFalha(motivo) {
+  reportarErro(`A IA não revisou um comentário: ${motivo}.`, { origem: 'caderno:moderacao', nivel: 'warning' });
+}
 
 export async function revisarComIa(texto, {
   fetch: fetchFn = globalThis.fetch,
@@ -51,12 +58,14 @@ export async function revisarComIa(texto, {
     );
     if (!resp || !resp.ok) {
       console.warn(`[moderacao-ia] resposta HTTP ${resp?.status ?? '?'}; seguindo só com a camada 1`);
+      avisarFalha(`HTTP ${resp?.status ?? 'sem resposta'}`);
       return NAO_AVALIADO;
     }
     const dados = await resp.json();
     const cand = dados?.candidates?.[0];
     if (cand?.finishReason !== 'STOP') {
       console.warn(`[moderacao-ia] finishReason=${cand?.finishReason ?? 'ausente'}; não avaliado`);
+      avisarFalha(`resposta incompleta (${cand?.finishReason ?? 'sem motivo'})`);
       return NAO_AVALIADO;
     }
     const saida = (cand.content?.parts || [])
@@ -69,6 +78,7 @@ export async function revisarComIa(texto, {
   } catch (e) {
     // Nunca logar a mensagem do erro inteira (poderia carregar URL/cabeçalhos).
     console.warn(`[moderacao-ia] falha (${e?.name || 'erro'}); não avaliado`);
+    avisarFalha(e?.name === 'AbortError' ? 'tempo esgotado' : `falha (${e?.name || 'erro'})`);
     return NAO_AVALIADO;
   } finally {
     clearTimeout(timer);

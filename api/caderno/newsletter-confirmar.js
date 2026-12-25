@@ -2,6 +2,7 @@ import { criarHandler } from '../_lib/http.js';
 import { criarBrevo } from '../_lib/brevo.js';
 import { gerarToken, lerToken } from '../_lib/token.js';
 import { normalizarPreferencias, paraAtributos, NIVEL_PADRAO } from '../../src/caderno/relevancia.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const DESTINO = '/caderno/?newsletter=';
 let brevoPadrao;
@@ -33,6 +34,7 @@ export async function processar({ query, agora, deps = {} }) {
     return { location: `${DESTINO}cancelada` };
   } catch (e) {
     console.error('[caderno] newsletter-confirmar:', e?.status, e?.code);
+    reportarErro(e, { origem: 'caderno:newsletter-confirmar', sigiloso: true });
     return { location: `${DESTINO}erro` };
   }
 }

@@ -11,6 +11,7 @@ import { codigoDaFaixa } from '../../../../src/jogos/diario/comunidade.js';
 import { refazerPartida } from '../../../../src/jogos/diario/refazer.js';
 import { cookieDaSessao, novaSessao } from '../sessao.js';
 import { verificarTurnstile } from '../turnstile.js';
+import { reportarErro } from '../../monitoramento.js';
 import { cacheAteAVirada, cacheComunidade, semCache } from './cache.js';
 import { lerDistribuicao, montarRespostaComunidade } from './comunidade.js';
 import { conteudoDoDia, inicioDoModulo } from './conteudo.js';
@@ -112,6 +113,7 @@ export function criarRotasDiarias(def) {
       conteudo = def.paraOAparelho(r.desafio, { dia, numero: r.numero });
     } catch {
       console.error(`[jogos-diarios] ${slug}: paraOAparelho falhou.`);
+      reportarErro('Preparo do desafio do dia falhou.', { origem: `jogos:${slug}` });
       return {
         status: 200,
         corpo: { status: 'sem_desafio', jogo: slug, motivo: 'indisponivel', dia, proximoEm, comecaEm: null, ensaio: r.ensaio },

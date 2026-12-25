@@ -25,6 +25,7 @@ import { lerJson } from './registro.js';
 import { salvarConfig } from '../caderno/agenda.js';
 import { montarPainelAgenda } from './agendamentos.js';
 import { procRadarGet, procRadarKit, procRadarKitGet } from './radar.js';
+import { reportarErro } from '../monitoramento.js';
 
 const LIMITE_JSON = 256 * 1024;
 const REGRAS_ENTRAR = [{ janela: 900, max: 10 }];
@@ -64,7 +65,8 @@ async function procPublico({ redis }) {
   let c;
   try {
     c = await conteudoPublico(redis);
-  } catch {
+  } catch (e) {
+    reportarErro(e, { origem: 'cms:publico' });
     // Redis com problema: 503 sem cache. O CDN segue servindo a última resposta boa
     // (stale-while-revalidate) e o navegador mantém o conteúdo que já tem em cache.
     return { status: 503, corpo: { erro: 'Conteúdo indisponível no momento.' }, extras: { 'Cache-Control': 'no-store' } };
@@ -508,6 +510,7 @@ export function criarHandlerCms(deps = {}) {
     } catch (e) {
       if (e instanceof ErroHttp) return responder(res, e.status, { erro: e.message }, sem);
       console.error('[cms] erro:', e?.message);
+      reportarErro(e, { origem: `cms:${nomeDaRota(req)}` });
       return responder(res, 500, { erro: 'Erro interno. Tente novamente mais tarde.' }, sem);
     }
   };

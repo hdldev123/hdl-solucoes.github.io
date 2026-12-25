@@ -77,6 +77,7 @@ export const TEXTOS = {
       'Ao terminar, o servidor recebe as jogadas da partida e calcula o resultado; as jogadas não são guardadas. O gráfico da comunidade soma quantas pessoas tiveram cada resultado, sem identificar ninguém.',
       'Para contar o resultado uma vez por dia, um cookie (hdl_jogos, o mesmo dos outros jogos do site) guarda um código aleatório da sua sessão por 180 dias e se renova a cada envio. O servidor guarda por 2 dias só a marca de que essa sessão já mandou o resultado do dia, e a contagem da comunidade é guardada sem a sessão. Para conter abusos, o servidor também conta as tentativas por sessão e por IP, só na memória, por alguns minutos.',
       'Quando o servidor ainda não conhece a sua sessão, o Cloudflare Turnstile confere que você não é um robô ao final da partida; para isso, o Cloudflare recebe seu IP e dados técnicos do navegador.',
+      'Se algo falhar na página, o seu navegador envia um aviso técnico ao Sentry, o serviço que usamos para achar erros: ele recebe seu IP e dados técnicos do navegador, e pedimos que não guarde o IP. Sem erro, nada é enviado.',
     ],
     controlador: 'Quem trata estes dados é a HDL Soluções. Para dúvidas ou pedidos sobre os seus dados, use a',
     linkContato: 'seção Contato do site',

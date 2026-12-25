@@ -46,6 +46,7 @@ jobs:
           CADERNO_REMETENTE_EMAIL: ${{ vars.CADERNO_REMETENTE_EMAIL }}
           BREVO_LISTA_ID: ${{ vars.BREVO_LISTA_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           FORCAR: ${{ inputs.forcar && 'true' || 'false' }}
         run: |

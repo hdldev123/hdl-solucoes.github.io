@@ -16,6 +16,7 @@ import { obterRedis } from '../../api/_lib/redis.js';
 import { lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
 import { avisarAssuntosQuentes } from './radar-aviso.mjs';
+import { acompanharLog, encerrar } from './encerrar.mjs';
 
 export { INTERVALO_MIN_MS };
 
@@ -66,7 +67,7 @@ async function carregarAgenda(env = process.env) {
   const redis = obterRedis(env);
   const config = await lerConfig(redis);
   if (!redis) console.log('Agenda: padrão (Redis não configurado).');
-  else if (config.meta) console.log(`Agenda: CMS (atualizada por ${config.meta.atualizadoPor || 'desconhecido'} em ${config.meta.atualizadoEm || 'data desconhecida'}).`);
+  else if (config.meta) console.log(`Agenda: CMS (atualizada em ${config.meta.atualizadoEm || 'data desconhecida'}).`);
   else console.log('Agenda: padrão.');
   return config;
 }
@@ -160,7 +161,7 @@ async function main() {
   }
 
   if (semChave) {
-    console.warn('AVISO: GEMINI_API_KEY não definida. Nada será publicado nesta rodada (use --dry-run para só listar os clusters).');
+    console.error('ERRO: GEMINI_API_KEY não definida. Nada será publicado nesta rodada (use --dry-run para só listar os clusters).');
     resumoDaRodada([]);
     return 0;
   }
@@ -197,6 +198,7 @@ async function main() {
   // No máximo 3 chamadas de IA por rodada, para não queimar a cota diária gratuita.
   const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
+  let falhaDaIa = '';
   let posts = index.posts;
   const estado = { modelo: modeloPadrao() };
 
@@ -221,6 +223,7 @@ async function main() {
         r = await redigir(fontes, { estado, reforco });
         if (!r.ok) {
           console.warn(`  Falha na redação: ${r.motivo}`);
+          falhaDaIa = r.motivo;
           abortar = true;
           break;
         }
@@ -287,17 +290,19 @@ async function main() {
     throw e;
   }
 
+  if (falhaDaIa && !publicados.length) console.warn(`AVISO: nada foi publicado porque a IA não escreveu a notícia: ${falhaDaIa}`);
   console.log(`\nRodada concluída: ${publicados.length} notícia(s) publicada(s) em ${tentativas} tentativa(s).`);
   resumoDaRodada(publicados);
   return 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  acompanharLog();
   main().then(
-    (codigo) => process.exit(codigo),
+    (codigo) => encerrar('caderno-coleta', codigo),
     (e) => {
       console.error('Falha inesperada:', e);
-      process.exit(1);
+      return encerrar('caderno-coleta', 1, e);
     },
   );
 }

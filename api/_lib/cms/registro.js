@@ -1,4 +1,6 @@
 // Registro de atividades (watchdog): quem fez o quê e quando.
+import { reportarErro } from '../monitoramento.js';
+
 const CHAVE = 'cms:registro';
 const MAX = 1000;
 
@@ -19,6 +21,7 @@ export async function registrar(redis, { quem, acao, detalhe = '', ipHash = '' }
   } catch (e) {
     // O registro nunca deve derrubar a operação principal.
     console.error('[cms] falha ao registrar:', e?.message);
+    reportarErro(e, { origem: 'cms:registro' });
   }
 }
 

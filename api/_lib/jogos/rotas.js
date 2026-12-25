@@ -11,6 +11,7 @@ import { ROTAS_PRIMEIRO_ACORDE } from './primeiro-acorde/rotas.js';
 import { criarLimitadorEmMemoria } from './diario/limite-memoria.js';
 import { rotasDosJogosDiarios } from './diario/registro.js';
 import { criarChaves, lerSid, prefixoDoAmbiente, segredoDaSessao } from './sessao.js';
+import { reportarErro } from '../monitoramento.js';
 
 // Limites por pessoa: pela sessão (cookie assinado, que só nasce depois do Turnstile) ou, sem sessão, pelo IP.
 export const LIMITES_JOGOS = {
@@ -215,6 +216,7 @@ export function criarHandlerJogos(deps = {}) {
       const segredo = segredoDaSessao(env);
       if (cfg.precisaSegredo && !segredo) {
         console.error('[jogos] JOGOS_SEGREDO_SESSAO ausente: API dos jogos indisponível neste ambiente.');
+        reportarErro('JOGOS_SEGREDO_SESSAO ausente: API dos jogos indisponível.', { origem: 'jogos:config' });
         return falha(res, 503, 'O jogo está indisponível no momento.', 'indisponivel');
       }
       const usaRedis = cfg.usaRedis !== false;
@@ -262,6 +264,7 @@ export function criarHandlerJogos(deps = {}) {
         return falha(res, erro.status, erro.message, codigo);
       }
       console.error('[jogos]', erro);
+      reportarErro(erro, { origem: `jogos:${nomeDaRota(req)}` });
       return falha(res, 500, 'Algo deu errado. Tente de novo.');
     }
   };

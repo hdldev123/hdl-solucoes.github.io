@@ -9,13 +9,17 @@ import { chaveValida, decifrar } from './cifra.js';
 import exemplo from './fila.exemplo.js';
 import gerada from './fila.gerada.js';
 import { validarFila, validarModuloFila } from './validar-fila.js';
+import { reportarErro } from '../../monitoramento.js';
 
 const RELER_FALHA_MS = 60 * 1000;
 /** @type {{ inicio: string | null, fila: any, exemplo: boolean } | null | undefined} */
 let cache;
 let falhouEm = 0;
 
-const log = (motivo) => console.error(`[primeiro-acorde] fila indisponível: ${motivo}`);
+const log = (motivo) => {
+  console.error(`[primeiro-acorde] fila indisponível: ${motivo}`);
+  reportarErro(`Fila indisponível: ${motivo}`, { origem: 'jogos:primeiro-acorde' });
+};
 
 /**
  * Prepara o módulo da fila. `null` = sem fila neste ambiente (o servidor registra o motivo no log).
@@ -95,6 +99,9 @@ export function desafioDoDia(dados, dia) {
   const numero = numeroDoDesafio(dados.inicio, dia);
   if (numero < 1) return { tipo: 'sem_desafio', motivo: 'antes_do_inicio', comecaEm: dados.inicio };
   const desafio = dados.fila.dias[numero - 1];
-  if (!desafio) return { tipo: 'sem_desafio', motivo: 'fila_encerrada', comecaEm: null };
+  if (!desafio) {
+    log('os desafios da fila acabaram.');
+    return { tipo: 'sem_desafio', motivo: 'fila_encerrada', comecaEm: null };
+  }
   return { tipo: 'ativo', numero, desafio };
 }

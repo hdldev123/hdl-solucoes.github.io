@@ -9,6 +9,7 @@ import { aadDaFila, chaveDasFilas, sementeDoDia } from './chaves.js';
 import { chaveValida, decifrar } from './cifra.js';
 import { ambienteDoServidor, modoDoDia, numeroNoModo } from './estreia.js';
 import { validarEnvelopeFila, validarModuloFila } from './modulo-fila.js';
+import { reportarErro } from '../../monitoramento.js';
 
 const RELER_FALHA_MS = 60 * 1000;
 
@@ -31,7 +32,10 @@ const cacheFilas = new Map();
 const cacheExemplos = new Map();
 
 /** @param {string} slug @param {string} motivo */
-const log = (slug, motivo) => console.error(`[jogos-diarios] ${slug}: fila indisponível: ${motivo}`);
+const log = (slug, motivo) => {
+  console.error(`[jogos-diarios] ${slug}: fila indisponível: ${motivo}`);
+  reportarErro(`Fila indisponível: ${motivo}`, { origem: `jogos:${slug}` });
+};
 
 /** Só para os testes. */
 export function _limparCacheConteudo() {
@@ -190,7 +194,10 @@ export function conteudoDoDia({ def, dia, env = process.env, estreia = ESTREIA_D
   if (def.conteudo.tipo === 'fila') {
     if (filaReal.situacao !== 'ok') return indisponivel;
     const desafio = filaReal.fila.dias[numero - 1];
-    if (!desafio) return { status: 'sem_desafio', modo, motivo: 'fila_encerrada', comecaEm: null, ensaio: null };
+    if (!desafio) {
+      log(slug, 'os desafios da fila acabaram.');
+      return { status: 'sem_desafio', modo, motivo: 'fila_encerrada', comecaEm: null, ensaio: null };
+    }
     return { status: 'ativo', modo, numero, desafio, ensaio: null };
   }
   const chave = chaveDasFilas(env);
@@ -205,6 +212,7 @@ export function conteudoDoDia({ def, dia, env = process.env, estreia = ESTREIA_D
     return { status: 'ativo', modo, numero, desafio, ensaio: null };
   } catch {
     console.error(`[jogos-diarios] ${slug}: geração falhou.`);
+    reportarErro('Geração do desafio do dia falhou.', { origem: `jogos:${slug}` });
     return indisponivel;
   }
 }
