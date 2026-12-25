@@ -13,6 +13,7 @@ import { obterRedis } from '../_lib/redis.js';
 import {
   lerConfig, dentroDaJanela, modoAntigo, formatoDoHorario, horaBrt,
 } from '../_lib/caderno/agenda.js';
+import { datasPendentes } from '../_lib/caderno/datas.js';
 import { reportarErro } from '../_lib/monitoramento.js';
 
 const REPO_PADRAO = 'hdldev123/hdl-solucoes.github.io';
@@ -29,6 +30,7 @@ export const AGENDAMENTOS = {
   'caderno-coleta': { workflow: 'caderno-hdl.yml', inputs: { agendado: 'true' } },
   'caderno-newsletter': { workflow: 'caderno-newsletter.yml', inputs: {} },
   'caderno-instagram': { workflow: 'caderno-instagram.yml', inputs: {} },
+  'instagram-datas': { workflow: 'caderno-instagram.yml', inputs: { formato: 'data', agendado: 'true' } },
 };
 
 export async function dispararWorkflow(nome, { env = process.env, fetchFn = fetch, inputs = {} } = {}) {
@@ -76,6 +78,17 @@ export async function executarAgendamento(metadata, {
     else if (!dentroDaJanela(agora, config.coleta)) {
       motivo = `fora da janela de horário (${config.coleta.horaInicio}h-${config.coleta.horaFim}h de Brasília)`;
     }
+    if (motivo) {
+      console.log(`[agendador] ${metadata.name} (${metadata.executionId}) não disparado: ${motivo}.`);
+      return { disparado: false, motivo };
+    }
+  }
+  if (metadata.name === 'instagram-datas') {
+    // De hora em hora: se o story da data falhar, a hora seguinte do mesmo dia tenta de novo.
+    const banco = redis === undefined ? obterRedis(env) : redis;
+    let motivo = '';
+    if (!(await lerConfig(banco)).instagram.ativo) motivo = 'postagem no Instagram desativada no CMS (Agendamentos)';
+    else if (!(await datasPendentes(banco, agora)).length) motivo = 'nenhuma data comemorativa para agora';
     if (motivo) {
       console.log(`[agendador] ${metadata.name} (${metadata.executionId}) não disparado: ${motivo}.`);
       return { disparado: false, motivo };

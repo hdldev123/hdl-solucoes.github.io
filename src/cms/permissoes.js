@@ -10,7 +10,7 @@ export const PERMISSOES = {
   'midia.remover': 'Remover imagens da biblioteca de mídia',
   'usuarios.gerenciar': 'Gerenciar pessoas e papéis',
   'registro.ver': 'Ver o registro de atividades',
-  'agenda.editar': 'Configurar os agendamentos do Caderno (coleta e Instagram)',
+  'agenda.editar': 'Configurar os agendamentos do Caderno (coleta e Instagram) e as datas comemorativas',
 };
 
 export const PAPEIS = {
