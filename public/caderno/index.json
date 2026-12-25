@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T01:08:32.525Z",
-  "proximaAtualizacao": "2026-12-25T09:05:00.000Z",
+  "atualizadoEm": "2026-12-25T09:05:51.626Z",
+  "proximaAtualizacao": "2026-12-25T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "justica-da-holanda-suspende-venda-de-oculos-inteligentes-da-meta-por-20261225",
+      "titulo": "Justiça da Holanda suspende venda de óculos inteligentes da Meta por violação de privacidade",
+      "subtitulo": "Tribunal de Amsterdã proíbe comercialização dos dispositivos com câmeras e veta o uso de gravações de moradores no treinamento de modelos de inteligência artificial.",
+      "resumo": "Tribunal na Holanda determinou a suspensão cautelar dos óculos inteligentes da Meta, apontando riscos à privacidade por filmagens sem consentimento e proibindo o treino de IA com imagens de residentes locais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "meta",
+        "inteligência artificial",
+        "privacidade",
+        "ray-ban meta",
+        "tecnologia vestível"
+      ],
+      "publicadoEm": "2026-12-25T09:05:51.626Z",
+      "tempoLeitura": 3,
+      "destaque": 6.91,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/GzwtTVizrO78eN2yl3MOJ7FgGdo=/2791x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/A/B/df37E8QK6R5skk3tJ7Iw/2026-11-18t110012z-748331565-rc2cpnaat2a5-rtrmadp-3-ai-agent-meta.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/24/justica-da-holanda-manda-meta-suspender-vendas-de-oculos-inteligentes-por-risco-a-privacidade.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/seguranca/oculos-da-meta-sao-proibidos-na-holanda-por-risco-a-privacidade"
+        }
+      ],
+      "chave": [
+        "oculos",
+        "meta",
+        "holanda",
+        "risco",
+        "privacidade",
+        "proibidos",
+        "justica",
+        "manda",
+        "suspender",
+        "vendas",
+        "inteligentes"
+      ],
+      "entidades": [
+        "meta",
+        "holanda"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/24/justica-da-holanda-manda-meta-suspender-vendas-de-oculos-inteligentes-por-risco-a-privacidade.ghtml",
+        "https://olhardigital.com.br/2026/12/24/seguranca/oculos-da-meta-sao-proibidos-na-holanda-por-risco-a-privacidade"
+      ]
+    },
     {
       "slug": "trump-confirma-sancao-a-projeto-que-restringe-acesso-da-china-a-chips-20261224",
       "titulo": "Trump confirma sanção a projeto que restringe acesso da China a chips de IA",
