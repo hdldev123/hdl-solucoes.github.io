@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T09:05:51.626Z",
-  "proximaAtualizacao": "2026-12-25T13:05:00.000Z",
+  "atualizadoEm": "2026-12-25T13:07:52.387Z",
+  "proximaAtualizacao": "2026-12-25T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataque-hacker-com-suspeita-de-ia-expoe-dados-de-860-mil-viajantes-na-20261225",
+      "titulo": "Ataque hacker com suspeita de IA expõe dados de 860 mil viajantes na Coreia do Sul",
+      "subtitulo": "Investida contra o sistema de declaração alfandegária comprometeu registros pessoais de quase um milhão de pessoas em meio a uma onda de incidentes no país.",
+      "resumo": "O Serviço Alfandegário da Coreia do Sul investiga um ataque cibernético que expôs dados de cerca de 860 mil viajantes. Especialistas apontam para o avanço de agentes de inteligência artificial capazes de executar invasões em escala ampliada.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "inteligência artificial",
+        "vazamento de dados",
+        "hacker",
+        "coreia do sul"
+      ],
+      "publicadoEm": "2026-12-25T13:07:52.387Z",
+      "tempoLeitura": 3,
+      "destaque": 8.83,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/H2bZLfKyP8S-W5eaIaFDMN9TAsY=/5472x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/B/D/9Q8nk1RuGrll5s7uldEg/kevin-horvat-pyjp2zmxulk-unsplash.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/25/seguranca/mais-um-ataque-hacker-com-ia-expoe-dados-de-milhares-de-pessoas-na-coreia-do-sul"
+        }
+      ],
+      "chave": [
+        "ataque",
+        "hacker",
+        "ia",
+        "dados",
+        "860",
+        "mil",
+        "coreia",
+        "sul",
+        "expoe",
+        "pessoas",
+        "suposto",
+        "expos",
+        "viajantes"
+      ],
+      "entidades": [
+        "ataque",
+        "coreia",
+        "sul"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml",
+        "https://olhardigital.com.br/2026/12/25/seguranca/mais-um-ataque-hacker-com-ia-expoe-dados-de-milhares-de-pessoas-na-coreia-do-sul"
+      ]
+    },
     {
       "slug": "justica-da-holanda-suspende-venda-de-oculos-inteligentes-da-meta-por-20261225",
       "titulo": "Justiça da Holanda suspende venda de óculos inteligentes da Meta por violação de privacidade",
