@@ -156,10 +156,12 @@ function BrevoContactForm({ isReady, titulo, texto }) {
   const formRef = useRef(null);
   const recaptchaRef = useRef(null);
   const widgetIdRef = useRef(null);
+  const enviandoRef = useRef(false);
   const [submitState, setSubmitState] = useState('idle');
   const [feedbackMessage, setFeedbackMessage] = useState('');
 
   const submitToBrevo = async (token) => {
+    enviandoRef.current = false;
     if (!formRef.current) {
       setSubmitState('error');
       setFeedbackMessage('Nao foi possivel preparar o envio do formulario.');
@@ -215,6 +217,9 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       size: 'invisible',
       callback: submitToBrevo,
       'error-callback': () => {
+        // Em endereço não autorizado (o de cada deploy), o reCAPTCHA falha só de abrir a página.
+        if (!enviandoRef.current) return;
+        enviandoRef.current = false;
         avisar('O reCAPTCHA do formulário de contato não respondeu.', { origem: 'contato', nivel: 'warning' });
         setSubmitState('error');
         setFeedbackMessage('Nao foi possivel validar o reCAPTCHA. Tente novamente.');
@@ -237,6 +242,7 @@ function BrevoContactForm({ isReady, titulo, texto }) {
       return;
     }
 
+    enviandoRef.current = true;
     setSubmitState('loading');
     setFeedbackMessage('');
     window.grecaptcha.reset(widgetIdRef.current);

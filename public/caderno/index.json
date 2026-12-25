@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T17:04:47.700Z",
-  "proximaAtualizacao": "2026-12-25T21:05:00.000Z",
+  "atualizadoEm": "2026-12-25T20:47:09.741Z",
+  "proximaAtualizacao": "2026-12-26T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "eua-aprovam-novas-restricoes-a-chips-e-china-alerta-para-caos-no-20261225",
+      "titulo": "EUA aprovam novas restrições a chips e China alerta para caos no mercado global",
+      "subtitulo": "Legislação impõe controle rígido sobre semicondutores e maquinário; Pequim promete retaliações contra barreiras comerciais.",
+      "resumo": "O Congresso dos EUA aprovou regras mais severas para exportação de chips de inteligência artificial e máquinas de fabricação. O presidente Donald Trump prometeu sancionar o texto, enquanto a China ameaça retaliar e alerta para graves prejuízos na cadeia global de suprimentos.",
+      "categoria": "hardware",
+      "tags": [
+        "semicondutores",
+        "chip",
+        "processador",
+        "hardware",
+        "inteligência artificial",
+        "geopolítica"
+      ],
+      "publicadoEm": "2026-12-25T20:47:09.741Z",
+      "tempoLeitura": 3,
+      "destaque": 5,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "china",
+        "warns",
+        "global",
+        "economic",
+        "chaos",
+        "us",
+        "chip",
+        "law"
+      ],
+      "entidades": [
+        "eua",
+        "china"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "rei-charles-alerta-sobre-riscos-da-inteligencia-artificial-no-20261225",
       "titulo": "Rei Charles alerta sobre riscos da inteligência artificial no discurso de Natal",
