@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { obterRedis } from './redis.js';
 import { verificarLimite } from './limite.js';
 import { slugValido, visitanteValido, slugExiste } from './slug.js';
+import { reportarErro } from './monitoramento.js';
 
 const LIMITE_CORPO = 8 * 1024;
 const SAL_PADRAO = 'hdl-caderno-sal-padrao';
@@ -37,6 +38,7 @@ export function gerarIpHash(ip, env = process.env) {
     if (!avisouSal) {
       avisouSal = true;
       console.warn('[caderno] CADERNO_SALT ausente: usando sal padrão (configure na Vercel).');
+      if (env.VERCEL_ENV) reportarErro('CADERNO_SALT ausente: usando o sal padrão.', { origem: 'caderno:config', nivel: 'warning' });
     }
     sal = SAL_PADRAO;
   }
@@ -133,7 +135,8 @@ export function criarHandler(config, deps = {}) {
         let existe;
         try {
           existe = await slugExiste(slug, req, redis, deps.fetchFn);
-        } catch {
+        } catch (e) {
+          reportarErro(e, { origem: `caderno:${config.acao}` });
           return responder(res, 503, { erro: 'Não foi possível validar a notícia agora.' });
         }
         if (!existe) return responder(res, 404, { erro: 'Notícia não encontrada.' });
@@ -145,6 +148,7 @@ export function criarHandler(config, deps = {}) {
     } catch (e) {
       if (e instanceof ErroHttp) return responder(res, e.status, { erro: e.message });
       console.error('[caderno] erro:', e?.message);
+      reportarErro(e, { origem: `caderno:${config.acao}` });
       return responder(res, 500, { erro: 'Erro interno. Tente novamente mais tarde.' });
     }
   };

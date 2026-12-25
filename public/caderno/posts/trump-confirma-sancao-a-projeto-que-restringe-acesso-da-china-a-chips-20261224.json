@@ -1,0 +1,91 @@
+{
+  "versao": 1,
+  "slug": "trump-confirma-sancao-a-projeto-que-restringe-acesso-da-china-a-chips-20261224",
+  "titulo": "Trump confirma sanção a projeto que restringe acesso da China a chips de IA",
+  "subtitulo": "Congresso americano aprova por unanimidade novas regras de controle de exportação de semicondutores, gerando ameaças de retaliação por parte de Pequim e críticas de aliados.",
+  "resumo": "O presidente dos Estados Unidos, Donald Trump, anunciou que vai sancionar uma nova legislação que endurece o controle sobre a exportação de chips de inteligência artificial para a China.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "chip",
+    "china",
+    "estados unidos",
+    "donald trump"
+  ],
+  "publicadoEm": "2026-12-25T01:08:32.525Z",
+  "atualizadoEm": "2026-12-25T01:08:32.525Z",
+  "tempoLeitura": 3,
+  "palavras": 418,
+  "pontosChave": [
+    "Trump afirma que assinará projeto de lei apesar de prever problemas econômicos e diplomáticos.",
+    "Pacote legislativo foi aprovado por unanimidade na Câmara e no Senado dos Estados Unidos.",
+    "Governo chinês promete adotar contramedidas caso as novas restrições entrem em vigor.",
+    "Legislação reúne medidas para rastrear chips, fiscalizar exportações e pressionar aliados."
+  ],
+  "secoes": [
+    {
+      "titulo": "Sanção presidencial e votação unânime",
+      "paragrafos": [
+        "O presidente dos Estados Unidos, Donald Trump, declarou que vai assinar a legislação que amplia os controles sobre a exportação de semicondutores e equipamentos para inteligência artificial destinados à China. O texto foi aprovado por unanimidade pelo Congresso americano, recebendo 331 votos favoráveis na Câmara dos Representantes após passar pelo Senado. Embora tenha admitido que a medida pode gerar diversos problemas, o presidente descartou qualquer veto à proposta.",
+        "A decisão ocorre em um cenário de mudanças na composição política de Washington e de debates sobre a segurança nacional. Defensores da iniciativa no Congresso argumentam que as novas exigências são fundamentais para impedir que entidades chinesas tenham acesso a capacidades computacionais avançadas e mantenham a vantagem tecnológica americana sobre Pequim."
+      ]
+    },
+    {
+      "titulo": "Conteúdo do pacote e impacto nos mercados",
+      "paragrafos": [
+        "A nova legislação consolida três iniciativas principais de controle tecnológico. A primeira delas é a Lei de Segurança dos Chips, que cria mecanismos para verificar a localização exata de semicondutores exportados e obriga o relato de suspeitas de desvio. O pacote também inclui a Lei de Supervisão da IA, que amplia a fiscalização do Congresso sobre as decisões do Departamento de Comércio, e a Lei MATCH, voltada a impor restrições similares às exportações de aliados dos Estados Unidos.",
+        "O anúncio repercutiu de imediato no mercado financeiro global. Durante o pregão, as ações de diversas empresas do setor de semicondutores, como Intel, AMD, Micron, Marvell e Applied Materials, registraram quedas. Fabricantes europeias como a neerlandesa ASML também sentiram o reflexo do recuo nas negociações devido ao endurecimento das regras de fornecimento de equipamentos."
+      ]
+    },
+    {
+      "titulo": "Reação de Pequim e trégua comercial",
+      "paragrafos": [
+        "O governo da China manifestou forte oposição à medida por meio do Ministério das Relações Exteriores, afirmando que o projeto contraria consensos alcançados entre os chefes de Estado dos dois países. Pequim declarou que a iniciativa prejudica a ordem comercial internacional e advertiu que responderá com contramedidas resolutas caso a lei seja implementada.",
+        "As tensões coincidem com a prorrogação da trégua comercial entre americanos e chineses por mais seis meses, mantendo suspensas tarifas elevadas. Analistas avaliam que uma eventual resposta de Pequim pode envolver restrições à exportação de terras raras, materiais essenciais para a fabricação de eletrônicos, automóveis e tecnologias médicas."
+      ]
+    }
+  ],
+  "porQueImporta": "A nova legislação e o acirramento das restrições de exportação de chips de inteligência artificial alteram diretamente a dinâmica da cadeia global de suprimentos tecnológicos. Para o mercado brasileiro e empresas que dependem de infraestrutura avançada, o cenário impõe um monitoramento rigoroso sobre a disponibilidade de hardware, os custos de importação e possíveis gargalos logísticos decorrentes das tensões comerciais entre as duas maiores potências do mundo.",
+  "gancho": "Donald Trump confirmou que vai assinar nova lei para restringir o envio de chips de IA dos Estados Unidos para a China.",
+  "chamada": "EUA restringem chips de IA para a China",
+  "assuntosImagem": [
+    "Donald Trump",
+    "Xi Jinping",
+    "Nvidia"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/li80smTGFpFRGLSVQOk9hluELiw=/2249x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/D/NSusYgQFaDics1vLTLQQ/reuters-carlos-barria.jpg",
+    "largura": 2249,
+    "altura": 1500,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml",
+      "titulo": "Trump diz que assinará lei que restringe acesso da China a chips de IA dos EUA",
+      "publicadoEm": "2026-12-24T18:51:47.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/24/pro/trump-vai-sancionar-lei-que-restringe-exportacao-de-chips-de-ia-para-china",
+      "titulo": "Trump vai sancionar lei que restringe exportação de chips de IA para China",
+      "publicadoEm": "2026-12-24T19:32:19.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/24/pro/china-ameaca-retaliar-se-eua-restringirem-exportacao-de-chips-de-ia",
+      "titulo": "China ameaça retaliar se EUA restringirem exportação de chips de IA",
+      "publicadoEm": "2026-12-24T15:39:25.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-25T01:08:32.525Z"
+  }
+}

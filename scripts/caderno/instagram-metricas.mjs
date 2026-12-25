@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { criarInstagram, ErroInstagram } from './instagram-api.mjs';
 import { escolherToken } from './instagram.mjs';
+import { acompanharLog, encerrar } from './encerrar.mjs';
 
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 const JANELA_MS = 12 * 24 * 3600 * 1000;
@@ -130,7 +131,7 @@ export async function executarMetricas({
         await redis.set(chaveMetricas(formato, post.slug), JSON.stringify(registro));
       } catch (e) {
         if (await interromper(e)) return 0;
-        await aviso(`AVISO: não foi possível coletar as métricas de ${formato} ${post.slug}: ${e?.message || e}`, env);
+        await aviso(`AVISO: não foi possível coletar as métricas de ${formato} "${post.slug}": ${e?.message || e}`, env);
       }
     }
 
@@ -175,7 +176,7 @@ export async function executarMetricas({
           novos.push(String(m.id));
         } catch (e) {
           if (await interromper(e)) break;
-          await aviso(`AVISO: não foi possível coletar as métricas do Reel autoral ${m.id}: ${e?.message || e}`, env);
+          await aviso(`AVISO: não foi possível coletar as métricas do Reel autoral "${m.id}": ${e?.message || e}`, env);
         }
       }
       if (novos.length === 0) return;
@@ -195,11 +196,12 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  acompanharLog();
   main().then(
-    (codigo) => process.exit(codigo),
+    (codigo) => encerrar('instagram-metricas', codigo),
     (e) => {
       console.error('Falha inesperada nas métricas:', e?.message || e);
-      process.exit(0);
+      return encerrar('instagram-metricas', 0, e);
     },
   );
 }

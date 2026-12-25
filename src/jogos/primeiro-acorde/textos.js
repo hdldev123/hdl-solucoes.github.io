@@ -123,6 +123,7 @@ export const TEXTOS = {
       'Para conter abusos, guardamos só um hash (versão embaralhada) do seu IP, por no máximo um dia. Na primeira jogada, o Cloudflare Turnstile confere que você não é um robô; para isso, o Cloudflare recebe seu IP e dados técnicos do navegador.',
       'O trecho e a capa vêm do Deezer. Nosso servidor pede ao Deezer o endereço da prévia do dia, sem enviar nenhum dado seu; depois, o seu navegador carrega o áudio e a capa direto dos servidores do Deezer, que recebem seu IP.',
       'Neste aparelho ficam seus resultados (para a sequência), o volume e a ordem sorteada das opções. Limpar os dados do navegador apaga tudo isso.',
+      'Se algo falhar na página, o seu navegador envia um aviso técnico ao Sentry, o serviço que usamos para achar erros: ele recebe seu IP e dados técnicos do navegador, e pedimos que não guarde o IP. Sem erro, nada é enviado.',
     ],
     controlador: 'Quem trata estes dados é a HDL Soluções. Para dúvidas ou pedidos sobre os seus dados, use a',
     linkContato: 'seção Contato do site',

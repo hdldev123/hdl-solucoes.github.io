@@ -1,0 +1,101 @@
+{
+  "versao": 1,
+  "slug": "spacex-impos-trava-de-velocidade-fisica-no-starlink-na-ucrania-apos-20261224",
+  "titulo": "SpaceX impôs trava de velocidade física no Starlink na Ucrânia após uso em drones",
+  "subtitulo": "Empresa de Elon Musk restringiu conectividade de terminais em movimento rápido e acelerou transferência da rede militar para o governo dos EUA.",
+  "resumo": "A SpaceX confirmou que limitou a velocidade de locomoção de terminais Starlink a 80 mph na Ucrânia em outubro, justificando que o contrato militar proibia o uso dos satélites comerciais em drones de ataque.",
+  "categoria": "negocios",
+  "tags": [
+    "spacex",
+    "starlink",
+    "elon musk",
+    "big tech",
+    "defesa",
+    "satelites"
+  ],
+  "publicadoEm": "2026-12-24T09:05:11.369Z",
+  "atualizadoEm": "2026-12-24T09:05:11.369Z",
+  "tempoLeitura": 4,
+  "palavras": 655,
+  "pontosChave": [
+    "A SpaceX limitou a velocidade física de conexão a 80 milhas por hora na Ucrânia para impedir o acoplamento de antenas Starlink a aeronaves não tripuladas.",
+    "A restrição afetou cerca de 3.500 linhas do plano militar Starshield Roaming contratadas pela Força Aérea dos Estados Unidos.",
+    "Diplomatas ucranianos afirmaram que entendiam que plataformas de baixa velocidade eram permitidas e não foram avisados previamente do corte.",
+    "Para evitar decisões operacionais em zonas de guerra, a SpaceX planeja entregar uma constelação militar dedicada ao governo norte-americano até março."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A SpaceX confirmou ter aplicado restrições operacionais ao serviço de internet via satélite Starlink em território ucraniano em meados de outubro de 2026. A medida foi justificada pela empresa sob o argumento de que a Ucrânia violou termos contratuais ao integrar a tecnologia de comunicação a drones de combate. O episódio levou a companhia a detalhar os limites aplicados ao Congresso dos Estados Unidos, em um momento de crescente escrutínio parlamentar sobre o poder de decisão da companhia em conflitos internacionais.",
+        "Em vez de reduzir a taxa de transmissão ou a largura de banda da conexão, a intervenção técnica consistiu em limitar a velocidade física na qual os terminais em movimento conseguem manter a comunicação ativa com os satélites. Ao impor uma barreira técnica de deslocamento, a empresa buscou inviabilizar o direcionamento de veículos aéreos em alta velocidade controlados por meio de sua infraestrutura."
+      ]
+    },
+    {
+      "titulo": "Teto de deslocamento e termos contratuais",
+      "paragrafos": [
+        "A Força Aérea dos Estados Unidos contratou cerca de 3.500 linhas da modalidade Starshield Roaming para uso pelas forças ucranianas, sob o pacote denominado Ukraine Group Service Plan. Segundo a SpaceX, o acordo estipulava expressamente que a conectividade só estaria disponível para plataformas terrestres e marítimas, proibindo o embarque dos sistemas em qualquer tipo de aeronave.",
+        "Ao identificar atividades aéreas contínuas associadas a essas linhas e a antenas comerciais Starlink Mini adquiridas no varejo, a empresa fixou a velocidade máxima padrão dos terminais em 80 milhas por hora, equivalente ao teto permitido em rodovias ucranianas. Ajustes menores também foram aplicados a linhas civis, já configuradas anteriormente para um limite de 35 milhas por hora.",
+        "A SpaceX sustentou que a imposição de limites de deslocamento foi considerada pelo comando do programa da Força Aérea norte-americana como compatível com as cláusulas contratuais. Contudo, o Departamento de Defesa dos Estados Unidos não respondeu a pedidos de confirmação formal sobre essa validação, nem esclareceu se autorizou previamente a intervenção da operadora."
+      ]
+    },
+    {
+      "titulo": "Divergência entre Kiev e a operadora",
+      "paragrafos": [
+        "A interpretação ucraniana diverge das alegações apresentadas pela fornecedora. O encarregado de negócios da embaixada da Ucrânia em Washington, Denys Sienik, declarou que o entendimento do país era de que plataformas aéreas de baixa velocidade eram permitidas pelas diretrizes acordadas com o governo norte-americano.",
+        "Sienik pontuou ainda que o país não recebeu alertas ou comunicações prévias da empresa antes da aplicação das travas. O diplomata ressaltou que as restrições coincidiram com uma intensificação de bombardeios aéreos russos contra cidades ucranianas, período no qual a ONU registrou mais de 14 mil baixas civis entre junho e novembro de 2026.",
+        "Posteriormente, a SpaceX suspendeu os limites nas áreas sob controle de Kiev após avaliar que parte da operação de drones possuía finalidade estritamente defensiva. Por outro lado, a restrição de velocidade segue ativa nas áreas ucranianas ocupadas por tropas russas, com o objetivo declarado de evitar missões ofensivas com o sistema."
+      ]
+    },
+    {
+      "titulo": "Cobrança política e rede militar independente",
+      "paragrafos": [
+        "A intervenção gerou atritos políticos nos Estados Unidos. O presidente ucraniano Volodymyr Zelensky apontou que a oscilação do sinal prejudicou defesas por vários dias em outubro, o que motivou o senador democrata Richard Blumenthal a abrir um inquérito parlamentar para avaliar o grau de dependência das forças militares em relação a serviços da big tech.",
+        "Para afastar sua gestão civil de escolhas bélicas, a SpaceX informou aos congressistas que acelerou o desenvolvimento de uma constelação proprietária do governo norte-americano, batizada de Space Data Network, integrada pelos satélites militares Starshield. A empresa declarou ter priorizado esses lançamentos em detrimento de missões comerciais para que o sistema esteja plenamente funcional na Ucrânia até o fim de março, transferindo as decisões de uso de forma integral para as autoridades de Washington."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso expõe a fragilidade e os dilemas de soberania que governos e empresas enfrentam ao depender de infraestruturas críticas mantidas por fornecedores privados de telecomunicações. Para o mercado corporativo e o setor público brasileiro, que aceleram a adoção de conectividade via satélite em áreas remotas e operações logísticas, o episódio reforça a necessidade de contratos com regras de governança transparentes, prevenindo paralisações arbitrárias de serviços essenciais.",
+  "gancho": "A SpaceX admitiu que impôs um limite de velocidade física de 80 mph no Starlink para frear drones na Ucrânia.",
+  "chamada": "SpaceX freou Starlink na Ucrânia",
+  "assuntosImagem": [
+    "Starlink",
+    "SpaceX",
+    "Elon Musk"
+  ],
+  "imagem": {
+    "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1a33/live/2a8196d0-ff6d-11f1-857b-116d6e26972c.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "tipo": "image/jpeg",
+    "fonte": "BBC Technology"
+  },
+  "fontes": [
+    {
+      "nome": "BBC Technology",
+      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+      "publicadoEm": "2026-12-23T23:54:02.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Ars Technica",
+      "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine",
+      "titulo": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+      "publicadoEm": "2026-12-23T21:00:50.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+      "titulo": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
+      "publicadoEm": "2026-12-23T21:40:44.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-24T09:05:11.369Z"
+  }
+}

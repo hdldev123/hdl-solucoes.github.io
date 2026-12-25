@@ -13,6 +13,7 @@ import { obterRedis } from '../_lib/redis.js';
 import {
   lerConfig, dentroDaJanela, modoAntigo, formatoDoHorario, horaBrt,
 } from '../_lib/caderno/agenda.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const REPO_PADRAO = 'hdldev123/hdl-solucoes.github.io';
 const TIMEOUT_MS = 15000;
@@ -56,12 +57,15 @@ export async function dispararWorkflow(nome, { env = process.env, fetchFn = fetc
   return { workflow: alvo.workflow };
 }
 
+const avisarAtraso = (nome) => reportarErro('A Vercel entregou o horário com atraso demais e a rodada foi pulada.', { origem: `agendador:${nome}`, nivel: 'warning' });
+
 export async function executarAgendamento(metadata, {
   env = process.env, fetchFn = fetch, agora = new Date(), redis,
 } = {}) {
   const atraso = agora.getTime() - new Date(metadata.scheduledAt).getTime();
   if (Number.isFinite(atraso) && atraso > ATRASO_MAX_MS) {
     console.warn(`[agendador] ${metadata.name} (${metadata.executionId}) descartado: ${Math.round(atraso / 60000)} min de atraso.`);
+    await avisarAtraso(metadata.name);
     return { disparado: false };
   }
   if (metadata.name === 'caderno-coleta') {
@@ -82,6 +86,7 @@ export async function executarAgendamento(metadata, {
     if (Number.isFinite(atraso) && atraso > ATRASO_MAX_INSTAGRAM_MS) {
       const motivo = `entrega com ${Math.round(atraso / 60000)} min de atraso (limite do Instagram: ${ATRASO_MAX_INSTAGRAM_MS / 60000} min)`;
       console.warn(`[agendador] ${metadata.name} (${metadata.executionId}) descartado: ${motivo}.`);
+      await avisarAtraso(metadata.name);
       return { disparado: false, motivo };
     }
     const config = await lerConfig(redis === undefined ? obterRedis(env) : redis);
@@ -103,5 +108,10 @@ export async function executarAgendamento(metadata, {
 }
 
 export const POST = handleSchedule(async (metadata) => {
-  await executarAgendamento(metadata);
+  try {
+    await executarAgendamento(metadata);
+  } catch (e) {
+    await reportarErro(e, { origem: `agendador:${metadata.name}` });
+    throw e;
+  }
 });

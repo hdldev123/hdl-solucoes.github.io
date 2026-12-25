@@ -1,8 +1,462 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-23T22:05:24.035Z",
-  "proximaAtualizacao": "2026-12-24T09:05:00.000Z",
+  "atualizadoEm": "2026-12-25T17:04:47.700Z",
+  "proximaAtualizacao": "2026-12-25T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "rei-charles-alerta-sobre-riscos-da-inteligencia-artificial-no-20261225",
+      "titulo": "Rei Charles alerta sobre riscos da inteligência artificial no discurso de Natal",
+      "subtitulo": "Monarca britânico destacou que a tecnologia traz enorme potencial para o bem, mas também grandes perigos, enfatizando que a essência humana não pode ser substituída por códigos",
+      "resumo": "Em seu tradicional pronunciamento natalino, o rei Charles III advertiu contra o avanço desmedido da inteligência artificial e resgatou a importância dos valores humanos que nenhuma máquina consegue replicar.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "tecnologia",
+        "sociedade",
+        "inovação"
+      ],
+      "publicadoEm": "2026-12-25T17:04:47.700Z",
+      "tempoLeitura": 3,
+      "destaque": 5.72,
+      "imagem": {
+        "url": "https://media.guim.co.uk/ad40eba8098c56bf2ac875480e9d25d1185988a8/508_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity"
+        }
+      ],
+      "chave": [
+        "king",
+        "christmas",
+        "address",
+        "warns",
+        "against",
+        "letting",
+        "white",
+        "heat",
+        "ai",
+        "eclipse",
+        "light",
+        "humanity"
+      ],
+      "entidades": [
+        "christmas",
+        "charles",
+        "natal"
+      ],
+      "urls": [
+        "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity"
+      ]
+    },
+    {
+      "slug": "ataque-hacker-com-suspeita-de-ia-expoe-dados-de-860-mil-viajantes-na-20261225",
+      "titulo": "Ataque hacker com suspeita de IA expõe dados de 860 mil viajantes na Coreia do Sul",
+      "subtitulo": "Investida contra o sistema de declaração alfandegária comprometeu registros pessoais de quase um milhão de pessoas em meio a uma onda de incidentes no país.",
+      "resumo": "O Serviço Alfandegário da Coreia do Sul investiga um ataque cibernético que expôs dados de cerca de 860 mil viajantes. Especialistas apontam para o avanço de agentes de inteligência artificial capazes de executar invasões em escala ampliada.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "inteligência artificial",
+        "vazamento de dados",
+        "hacker",
+        "coreia do sul"
+      ],
+      "publicadoEm": "2026-12-25T13:07:52.387Z",
+      "tempoLeitura": 3,
+      "destaque": 8.83,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/H2bZLfKyP8S-W5eaIaFDMN9TAsY=/5472x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/B/D/9Q8nk1RuGrll5s7uldEg/kevin-horvat-pyjp2zmxulk-unsplash.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/25/seguranca/mais-um-ataque-hacker-com-ia-expoe-dados-de-milhares-de-pessoas-na-coreia-do-sul"
+        }
+      ],
+      "chave": [
+        "ataque",
+        "hacker",
+        "ia",
+        "dados",
+        "860",
+        "mil",
+        "coreia",
+        "sul",
+        "expoe",
+        "pessoas",
+        "suposto",
+        "expos",
+        "viajantes"
+      ],
+      "entidades": [
+        "ataque",
+        "coreia",
+        "sul"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml",
+        "https://olhardigital.com.br/2026/12/25/seguranca/mais-um-ataque-hacker-com-ia-expoe-dados-de-milhares-de-pessoas-na-coreia-do-sul"
+      ]
+    },
+    {
+      "slug": "justica-da-holanda-suspende-venda-de-oculos-inteligentes-da-meta-por-20261225",
+      "titulo": "Justiça da Holanda suspende venda de óculos inteligentes da Meta por violação de privacidade",
+      "subtitulo": "Tribunal de Amsterdã proíbe comercialização dos dispositivos com câmeras e veta o uso de gravações de moradores no treinamento de modelos de inteligência artificial.",
+      "resumo": "Tribunal na Holanda determinou a suspensão cautelar dos óculos inteligentes da Meta, apontando riscos à privacidade por filmagens sem consentimento e proibindo o treino de IA com imagens de residentes locais.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "meta",
+        "inteligência artificial",
+        "privacidade",
+        "ray-ban meta",
+        "tecnologia vestível"
+      ],
+      "publicadoEm": "2026-12-25T09:05:51.626Z",
+      "tempoLeitura": 3,
+      "destaque": 6.91,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/GzwtTVizrO78eN2yl3MOJ7FgGdo=/2791x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/A/B/df37E8QK6R5skk3tJ7Iw/2026-11-18t110012z-748331565-rc2cpnaat2a5-rtrmadp-3-ai-agent-meta.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/24/justica-da-holanda-manda-meta-suspender-vendas-de-oculos-inteligentes-por-risco-a-privacidade.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/seguranca/oculos-da-meta-sao-proibidos-na-holanda-por-risco-a-privacidade"
+        }
+      ],
+      "chave": [
+        "oculos",
+        "meta",
+        "holanda",
+        "risco",
+        "privacidade",
+        "proibidos",
+        "justica",
+        "manda",
+        "suspender",
+        "vendas",
+        "inteligentes"
+      ],
+      "entidades": [
+        "meta",
+        "holanda"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/24/justica-da-holanda-manda-meta-suspender-vendas-de-oculos-inteligentes-por-risco-a-privacidade.ghtml",
+        "https://olhardigital.com.br/2026/12/24/seguranca/oculos-da-meta-sao-proibidos-na-holanda-por-risco-a-privacidade"
+      ]
+    },
+    {
+      "slug": "trump-confirma-sancao-a-projeto-que-restringe-acesso-da-china-a-chips-20261224",
+      "titulo": "Trump confirma sanção a projeto que restringe acesso da China a chips de IA",
+      "subtitulo": "Congresso americano aprova por unanimidade novas regras de controle de exportação de semicondutores, gerando ameaças de retaliação por parte de Pequim e críticas de aliados.",
+      "resumo": "O presidente dos Estados Unidos, Donald Trump, anunciou que vai sancionar uma nova legislação que endurece o controle sobre a exportação de chips de inteligência artificial para a China.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "chip",
+        "china",
+        "estados unidos",
+        "donald trump"
+      ],
+      "publicadoEm": "2026-12-25T01:08:32.525Z",
+      "tempoLeitura": 3,
+      "destaque": 8.17,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/li80smTGFpFRGLSVQOk9hluELiw=/2249x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/D/NSusYgQFaDics1vLTLQQ/reuters-carlos-barria.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/pro/trump-vai-sancionar-lei-que-restringe-exportacao-de-chips-de-ia-para-china"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/pro/china-ameaca-retaliar-se-eua-restringirem-exportacao-de-chips-de-ia"
+        }
+      ],
+      "chave": [
+        "chips",
+        "ia",
+        "china",
+        "trump",
+        "lei",
+        "restringe",
+        "exportacao",
+        "eua",
+        "vai",
+        "sancionar",
+        "ameaca",
+        "retaliar",
+        "restringirem",
+        "assinara",
+        "acesso"
+      ],
+      "entidades": [
+        "china",
+        "eua"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml",
+        "https://olhardigital.com.br/2026/12/24/pro/trump-vai-sancionar-lei-que-restringe-exportacao-de-chips-de-ia-para-china",
+        "https://olhardigital.com.br/2026/12/24/pro/china-ameaca-retaliar-se-eua-restringirem-exportacao-de-chips-de-ia"
+      ]
+    },
+    {
+      "slug": "microsoft-alerta-para-falha-sem-correcao-no-smb-do-windows-e-20261224",
+      "titulo": "Microsoft alerta para falha sem correção no SMB do Windows e recomenda mitigações",
+      "subtitulo": "Vulnerabilidade no protocolo de rede permite adulterar ou ler arquivos compartilhados sem autenticação prévia em versões do Windows 11 e Windows Server.",
+      "resumo": "A Microsoft emitiu um alerta sobre uma vulnerabilidade no protocolo SMB que atinge o Windows 11 e o Windows Server. O erro possibilita que invasores leiam e modifiquem arquivos em redes corporativas por meio de interceptação de tráfego, enquanto um pacote definitivo de correção segue em desenvolvimento.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "microsoft",
+        "windows 11",
+        "smb",
+        "redes",
+        "vulnerabilidade"
+      ],
+      "publicadoEm": "2026-12-24T21:05:38.471Z",
+      "tempoLeitura": 3,
+      "destaque": 9.36,
+      "imagem": {
+        "url": "https://image.theregister.com/5274310.jpg?imageId=5274310&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "fonte": "The Register"
+      },
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw"
+        }
+      ],
+      "chave": [
+        "mitigations",
+        "unpatched",
+        "windows",
+        "smb",
+        "apply",
+        "bug",
+        "microsoft",
+        "shares",
+        "flaw"
+      ],
+      "entidades": [
+        "windows",
+        "smb"
+      ],
+      "urls": [
+        "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
+        "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw"
+      ]
+    },
+    {
+      "slug": "roblox-pagara-us-75-milhoes-no-texas-para-encerrar-processo-sobre-20261224",
+      "titulo": "Roblox pagará US$ 75 milhões no Texas para encerrar processo sobre segurança infantil",
+      "subtitulo": "Acordo judicial impõe auditorias independentes, verificação etária mais rígida e limite de tempo de tela para menores de 13 anos na plataforma de jogos.",
+      "resumo": "A Roblox concordou em pagar US$ 75 milhões ao estado do Texas após processo sobre segurança infantil. O acordo estabelece limites de tempo de tela, restrições de contato com adultos e auditorias externas.",
+      "categoria": "seguranca",
+      "tags": [
+        "roblox",
+        "segurança digital",
+        "jogos online",
+        "privacidade",
+        "proteção de dados"
+      ],
+      "publicadoEm": "2026-12-24T17:10:19.862Z",
+      "tempoLeitura": 3,
+      "destaque": 8.79,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton/l-intro-1798110259.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton"
+        }
+      ],
+      "chave": [
+        "roblox",
+        "pay",
+        "settle",
+        "texas",
+        "lawsuit",
+        "75m",
+        "child",
+        "safety",
+        "75",
+        "million",
+        "ag",
+        "ken",
+        "paxton"
+      ],
+      "entidades": [
+        "75m",
+        "texas",
+        "ag",
+        "ken",
+        "paxton"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit",
+        "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton"
+      ]
+    },
+    {
+      "slug": "justica-holandesa-proibe-venda-de-oculos-inteligentes-da-meta-por-20261224",
+      "titulo": "Justiça holandesa proíbe venda de óculos inteligentes da Meta por riscos à privacidade",
+      "subtitulo": "Tribunal impõe suspensão comercial imediata, barra uso de imagens para treinar inteligência artificial e estipula multas diárias que podem chegar a 10 milhões de euros.",
+      "resumo": "Um tribunal da Holanda ordenou que a Meta interrompa imediatamente a venda de seus óculos inteligentes no país e cesse o uso de gravações de cidadãos para treinar modelos de inteligência artificial, sob pena de multas de até 10 milhões de euros.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "privacidade",
+        "meta",
+        "smart glasses",
+        "segurança digital"
+      ],
+      "publicadoEm": "2026-12-24T13:10:28.819Z",
+      "tempoLeitura": 4,
+      "destaque": 14.95,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/0e46/live/2be357a0-ff97-11f1-9dfe-497ae87e6995.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns"
+        }
+      ],
+      "chave": [
+        "meta",
+        "smart",
+        "glasses",
+        "netherlands",
+        "ordered",
+        "stop",
+        "selling",
+        "bans",
+        "sales",
+        "privacy",
+        "concerns",
+        "sale",
+        "banned"
+      ],
+      "entidades": [
+        "netherlands",
+        "meta"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+        "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns"
+      ]
+    },
+    {
+      "slug": "spacex-impos-trava-de-velocidade-fisica-no-starlink-na-ucrania-apos-20261224",
+      "titulo": "SpaceX impôs trava de velocidade física no Starlink na Ucrânia após uso em drones",
+      "subtitulo": "Empresa de Elon Musk restringiu conectividade de terminais em movimento rápido e acelerou transferência da rede militar para o governo dos EUA.",
+      "resumo": "A SpaceX confirmou que limitou a velocidade de locomoção de terminais Starlink a 80 mph na Ucrânia em outubro, justificando que o contrato militar proibia o uso dos satélites comerciais em drones de ataque.",
+      "categoria": "negocios",
+      "tags": [
+        "spacex",
+        "starlink",
+        "elon musk",
+        "big tech",
+        "defesa",
+        "satelites"
+      ],
+      "publicadoEm": "2026-12-24T09:05:11.369Z",
+      "tempoLeitura": 4,
+      "destaque": 20.82,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1a33/live/2a8196d0-ff6d-11f1-857b-116d6e26972c.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "starlink",
+        "ukraine",
+        "drone",
+        "use",
+        "deliberately",
+        "slowed",
+        "prevent",
+        "misuse",
+        "facing",
+        "congressional",
+        "inquiries",
+        "details",
+        "restrictions",
+        "throttled",
+        "connection",
+        "due",
+        "unauthorized",
+        "musk",
+        "restricted"
+      ],
+      "entidades": [
+        "spacex",
+        "starlink",
+        "ukraine",
+        "ucrania"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+        "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine",
+        "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+        "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use"
+      ]
+    },
     {
       "slug": "tesla-entrega-o-primeiro-cybercab-autonomo-sem-volante-a-comprador-20261223",
       "titulo": "Tesla entrega o primeiro Cybercab autônomo sem volante a comprador particular no Texas",

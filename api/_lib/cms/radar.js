@@ -3,6 +3,7 @@
 import { verificarLimite } from '../limite.js';
 import { registrar } from './registro.js';
 import { urlDoSite } from './agendamentos.js';
+import { reportarErro } from '../monitoramento.js';
 
 const REGRAS_KIT = [{ janela: 3600, max: 10 }];
 const TIMEOUT_POST_MS = 8000;
@@ -52,6 +53,7 @@ export async function procRadarGet({ redis, agora, caderno: deps }) {
     };
   } catch (e) {
     console.error('[cms] radar:', e?.message);
+    reportarErro(e, { origem: 'cms:radar' });
     avisos.push(MSG_REDIS);
   }
   return { status: 200, corpo: { agora: iso, radar, avisos } };
@@ -77,6 +79,7 @@ export async function procRadarKitGet({ redis, query, caderno: deps }) {
     kit = await caderno.lerKit(redis, chave);
   } catch (e) {
     console.error('[cms] radar-kit:', e?.message);
+    reportarErro(e, { origem: 'cms:radar-kit' });
   }
   if (!kit) return { status: 404, corpo: { erro: 'Ainda não há kit de Reel para esse assunto.' } };
   return { status: 200, corpo: { kit } };

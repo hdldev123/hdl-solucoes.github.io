@@ -1,0 +1,91 @@
+{
+  "versao": 1,
+  "slug": "ataque-hacker-com-suspeita-de-ia-expoe-dados-de-860-mil-viajantes-na-20261225",
+  "titulo": "Ataque hacker com suspeita de IA expõe dados de 860 mil viajantes na Coreia do Sul",
+  "subtitulo": "Investida contra o sistema de declaração alfandegária comprometeu registros pessoais de quase um milhão de pessoas em meio a uma onda de incidentes no país.",
+  "resumo": "O Serviço Alfandegário da Coreia do Sul investiga um ataque cibernético que expôs dados de cerca de 860 mil viajantes. Especialistas apontam para o avanço de agentes de inteligência artificial capazes de executar invasões em escala ampliada.",
+  "categoria": "seguranca",
+  "tags": [
+    "segurança digital",
+    "inteligência artificial",
+    "vazamento de dados",
+    "hacker",
+    "coreia do sul"
+  ],
+  "publicadoEm": "2026-12-25T13:07:52.387Z",
+  "atualizadoEm": "2026-12-25T13:07:52.387Z",
+  "tempoLeitura": 3,
+  "palavras": 461,
+  "pontosChave": [
+    "Cerca de 860 mil pessoas tiveram dados expostos após invasão ao sistema online da alfândega sul-coreana.",
+    "Registros afetados incluem nomes, datas de nascimento e os três primeiros dígitos de passaportes.",
+    "Ação é atribuída preliminarmente a ferramentas de inteligência artificial, sem suspeitos identificados.",
+    "Episódio soma-se a ataques recentes contra bancos, concessionárias e o Ministério da Justiça no país."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A autoridade alfandegária da Coreia do Sul confirmou a ocorrência de uma invasão cibernética em sua plataforma de declarações eletrônicas, incidente que resultou na exposição de informações confidenciais pertencentes a aproximadamente 860 mil passageiros. As autoridades locais trabalham com a hipótese de que o ataque tenha sido executado com o emprego de inteligência artificial.",
+        "O acesso não autorizado foi detectado inicialmente em uma terça-feira, levando os administradores da infraestrutura a acionarem protocolos emergenciais de contenção para interromper o fluxo indevido de conexões. O episódio amplia o alerta de segurança no país asiático, que vem registrando ações hostis coordenadas contra diferentes setores estratégicos da administração pública e do sistema financeiro."
+      ]
+    },
+    {
+      "titulo": "Dados alfandegários expostos e resposta técnica",
+      "paragrafos": [
+        "Entre os registros atingidos pelo incidente estão dados biográficos básicos, como nome completo e data de nascimento dos usuários, além de fragmentos documentais correspondentes aos três primeiros dígitos do número de passaporte. Também constam entre as informações potencialmente acessadas detalhes específicos preenchidos no formulário aduaneiro, o total de acompanhantes familiares e a sinalização de eventuais vínculos com tripulações de voo.",
+        "O Serviço Alfandegário da Coreia declarou que notificará individualmente os cidadãos e estrangeiros afetados pela brecha à medida que a verificação avançar. Em paralelo, o órgão solicitou uma auditoria conjunta com a agência de espionagem e a entidade nacional encarregada da segurança cibernética para apurar a extensão precisa dos danos e identificar as vulnerabilidades exploradas na plataforma."
+      ]
+    },
+    {
+      "titulo": "Sequência de ofensivas a instituições estratégicas",
+      "paragrafos": [
+        "A violação na alfândega não representa um fato isolado, inserindo-se em uma série de investidas cibernéticas constatadas nos últimos meses em território sul-coreano. O rol de alvos recentes abrange instituições bancárias e financeiras, companhias estatais provedoras de serviços essenciais e sistemas vinculados ao Ministério da Justiça.",
+        "Apesar da gravidade e da frequência das investidas, os órgãos de investigação ainda não apontaram autores específicos nem grupos responsáveis pela quebra dos sistemas. Da mesma forma, as autoridades governamentais não tornaram públicos quais elementos técnicos embasam a conclusão de que agentes inteligentes foram empregados na condução direta da ofensiva aduaneira."
+      ]
+    },
+    {
+      "titulo": "A ameaça de agentes autônomos em ciberataques",
+      "paragrafos": [
+        "Especialistas em segurança digital ressaltam que o avanço de agentes orientados por inteligência artificial tem modificado o patamar operacional do crime virtual. Esses mecanismos conseguem estruturar e executar incursões em múltiplas etapas sucessivas com necessidade mínima de orientação humana direta.",
+        "Como consequência dessa automação tática, atores maliciosos adquirem a capacidade de identificar brechas sistêmicas com maior agilidade e deflagrar operações em escalas muito superiores aos métodos tradicionais, reduzindo o tempo de reação disponível para as defesas institucionais."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso reforça para organizações e profissionais de tecnologia no Brasil a urgência de blindar portais voltados ao público contra ameaças automatizadas. A utilização potencial de agentes de inteligência artificial para orquestrar invasões acelera o ritmo das ofensivas digitais e exige mecanismos de defesa igualmente ágeis, sobretudo em plataformas que custodiam cadastros governamentais e documentos de identificação de milhares de usuários.",
+  "gancho": "Um ataque com suspeita de inteligência artificial expôs dados de 860 mil viajantes na alfândega da Coreia do Sul.",
+  "chamada": "Ataque com IA expõe 860 mil viajantes",
+  "assuntosImagem": [
+    "Korea Customs Service",
+    "Cyberattack",
+    "South Korea"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/H2bZLfKyP8S-W5eaIaFDMN9TAsY=/5472x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/B/D/9Q8nk1RuGrll5s7uldEg/kevin-horvat-pyjp2zmxulk-unsplash.jpg",
+    "largura": 5472,
+    "altura": 3648,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml",
+      "titulo": "Coreia do Sul diz que suposto ataque hacker com IA expôs dados de 860 mil viajantes",
+      "publicadoEm": "2026-12-25T06:30:41.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/25/seguranca/mais-um-ataque-hacker-com-ia-expoe-dados-de-milhares-de-pessoas-na-coreia-do-sul",
+      "titulo": "Mais um! Ataque hacker com IA expõe dados de 860 mil pessoas na Coreia do Sul",
+      "publicadoEm": "2026-12-25T11:56:52.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-25T13:07:52.387Z"
+  }
+}

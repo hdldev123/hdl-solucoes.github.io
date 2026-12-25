@@ -1,0 +1,83 @@
+{
+  "versao": 1,
+  "slug": "roblox-pagara-us-75-milhoes-no-texas-para-encerrar-processo-sobre-20261224",
+  "titulo": "Roblox pagará US$ 75 milhões no Texas para encerrar processo sobre segurança infantil",
+  "subtitulo": "Acordo judicial impõe auditorias independentes, verificação etária mais rígida e limite de tempo de tela para menores de 13 anos na plataforma de jogos.",
+  "resumo": "A Roblox concordou em pagar US$ 75 milhões ao estado do Texas após processo sobre segurança infantil. O acordo estabelece limites de tempo de tela, restrições de contato com adultos e auditorias externas.",
+  "categoria": "seguranca",
+  "tags": [
+    "roblox",
+    "segurança digital",
+    "jogos online",
+    "privacidade",
+    "proteção de dados"
+  ],
+  "publicadoEm": "2026-12-24T17:10:19.862Z",
+  "atualizadoEm": "2026-12-24T17:10:19.862Z",
+  "tempoLeitura": 3,
+  "palavras": 426,
+  "pontosChave": [
+    "A Roblox pagará US$ 75 milhões para encerrar uma ação judicial movida pelo procurador-geral do Texas.",
+    "A plataforma terá de aplicar checagem etária mais rigorosa e travas na comunicação entre adultos e crianças.",
+    "Haverá limites padrão de tempo de tela para usuários menores de 13 anos e fiscalização por auditorias independentes.",
+    "A empresa também enfrenta processo recente da Federal Trade Commission (FTC) sobre a eficácia de seus filtros."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A desenvolvedora da plataforma Roblox firmou um acordo de US$ 75 milhões para encerrar um processo judicial movido pelo estado do Texas, nos Estados Unidos. A ação, protocolada originalmente em novembro de 2025 pelo procurador-geral Ken Paxton, acusava o serviço de deturpar a eficiência de seus filtros de segurança digital, expondo o público jovem a conteúdo sexualmente explícito, tentativas de aliciamento e contato desprotegido com predadores.",
+        "Como parte da resolução negociada, a empresa se comprometeu a reformular profundamente os mecanismos de proteção infantil em seu ecossistema. Além do desembolso financeiro milionário, o acordo estabelece a implementação de restrições técnicas obrigatórias e submete as operações da companhia ao monitoramento de auditorias independentes conduzidas por terceiros."
+      ]
+    },
+    {
+      "titulo": "Novas exigências técnicas e controle parental",
+      "paragrafos": [
+        "Os termos homologados exigem que a plataforma reforce os processos de checagem de idade dos usuários e estabeleça restrições mais severas nas ferramentas de comunicação direta entre adultos e crianças. A empresa também deverá expandir as opções de controle parental e instituir um limite padrão de tempo de tela para jogadores com menos de 13 anos.",
+        "Outro eixo central da determinação envolve sistemas de alerta imediato aos responsáveis sempre que forem detectadas interações potencialmente perigosas dentro do ambiente virtual. O pacto determina ainda que a companhia intensifique a colaboração direta com forças de segurança pública para combater a exploração infantil e prevenir episódios de aliciamento."
+      ]
+    },
+    {
+      "titulo": "Escalada judicial e resposta da plataforma",
+      "paragrafos": [
+        "A resolução no Texas ocorre em meio a uma onda de contestações judiciais enfrentada pela Roblox Corporation. Poucos dias antes do acordo estadual, a Federal Trade Commission (FTC), em ação conjunta com os estados da Pensilvânia e de Utah, processou a empresa e seu presidente-executivo, David Baszucki, sob a alegação de que a marca enganava pais com promessas vazias a respeito da eficácia de seus filtros e controles.",
+        "Em resposta às acusações federais, a Roblox declarou discordar veementemente dos argumentos apresentados, apontando que mantém certificações consolidadas de programas voltados à privacidade infantil aprovados pela própria FTC. A companhia defendeu seu histórico ao destacar o pioneirismo na exigência de verificação real de idade antes da liberação de salas de bate-papo, além de restringir mensagens diretas apenas a usuários pertencentes à mesma faixa etária."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso da Roblox reforça uma tendência global em que plataformas interativas e redes sociais passam a responder civil e financeiramente pela integridade física e psicológica de menores. Para desenvolvedores, estúdios de jogos e empresas que operam ambientes digitais voltados a famílias no Brasil, o precedente sinaliza que filtros reativos não são mais suficientes: órgãos reguladores e a justiça exigem salvaguardas nativas, verificações de idade consistentes e limites operacionais claros contra riscos de segurança digital.",
+  "gancho": "A Roblox vai pagar US$ 75 milhões após processo judicial por falhas na proteção de crianças.",
+  "chamada": "Roblox fecha acordo de US$ 75 milhões",
+  "assuntosImagem": [
+    "Roblox",
+    "Roblox Corporation"
+  ],
+  "imagem": {
+    "url": "https://www.engadget.com/img/gallery/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton/l-intro-1798110259.jpg",
+    "largura": 1600,
+    "altura": 899,
+    "tipo": "image/jpeg",
+    "fonte": "Engadget"
+  },
+  "fontes": [
+    {
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit",
+      "titulo": "Roblox to pay $75M to settle Texas child safety lawsuit",
+      "publicadoEm": "2026-12-24T15:40:17.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton",
+      "titulo": "Roblox will pay $75 million to settle lawsuit by Texas AG Ken Paxton",
+      "publicadoEm": "2026-12-24T11:05:54.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-24T17:10:19.862Z"
+  }
+}

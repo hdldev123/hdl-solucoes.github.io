@@ -1,6 +1,7 @@
 // Biblioteca de mídia (Vercel Blob). Só funciona com BLOB_READ_WRITE_TOKEN.
 import { ErroHttp } from '../http.js';
 import { lerJson } from './registro.js';
+import { reportarErro } from '../monitoramento.js';
 
 const CHAVE = 'cms:midia';
 const MAX_ITENS = 500;
@@ -78,6 +79,7 @@ function lojaPrivada(e) {
 function traduzirErroBlob(e) {
   if (e instanceof ErroHttp) return e;
   console.error('[midia] falha no Blob:', e?.name, e?.message);
+  reportarErro(e, { origem: 'cms:midia' });
   const msg = String(e?.message || '');
   const nome = nomeErro(e);
   if (nome === 'BlobAccessError' || /access denied/i.test(msg)) {
@@ -124,7 +126,10 @@ export async function listarMidia(redis, env) {
 
 /** -> item salvo. Lança ErroHttp em caso de recusa. */
 export async function enviarMidia(redis, { req, quem, env, blob }, agora = Date.now()) {
-  if (!midiaDisponivel(env)) throw new ErroHttp(503, 'A biblioteca de mídia não está configurada.');
+  if (!midiaDisponivel(env)) {
+    reportarErro('BLOB_READ_WRITE_TOKEN ausente: o painel não envia imagens.', { origem: 'cms:midia' });
+    throw new ErroHttp(503, 'A biblioteca de mídia não está configurada.');
+  }
   const tipo = String(req.headers?.['content-type'] || '').split(';')[0].trim().toLowerCase();
   if (!TIPOS.has(tipo)) throw new ErroHttp(415, 'Tipo de imagem não permitido. Use PNG, JPEG, WebP, GIF ou AVIF.');
   const buf = await lerBinario(req);

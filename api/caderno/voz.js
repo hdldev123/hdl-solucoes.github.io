@@ -11,6 +11,7 @@ import { obterRedis } from '../_lib/redis.js';
 import { verificarLimite } from '../_lib/limite.js';
 import { slugValido } from '../_lib/slug.js';
 import { montarFila, hashTexto } from '../../src/caderno/artigo/filaLeitura.js';
+import { reportarErro } from '../_lib/monitoramento.js';
 
 const RE_HASH = /^[0-9a-f]{8}$/;
 const RE_HOST = /^[a-z0-9.-]+(?::\d{1,5})?$/i;
@@ -154,8 +155,9 @@ export async function gerarFala(texto, { fetchFn = globalThis.fetch, env = proce
     throw new ErroVoz(502, 'Falha ao gerar o áudio.', { detalhe: e?.name });
   }
   if (!resp || !resp.ok) {
-    console.warn(`[voz] Gemini falhou (${resp ? `HTTP ${resp.status}` : 'sem tempo'})`);
-    throw new ErroVoz(502, 'Falha ao gerar o áudio.');
+    const detalhe = resp ? `HTTP ${resp.status}` : 'sem tempo';
+    console.warn(`[voz] Gemini falhou (${detalhe})`);
+    throw new ErroVoz(502, 'Falha ao gerar o áudio.', { detalhe });
   }
 
   let dados;
@@ -318,6 +320,7 @@ export async function processar(req, deps = {}) {
         if (total === 1) await redis.expire(chaveDia, 90000);
       } catch (e) {
         console.warn('[voz] falha ao gravar no Redis:', e?.message);
+        reportarErro(e, { origem: 'caderno:voz', nivel: 'warning' });
       }
       return respostaAudio(req, mp3);
     } finally {
@@ -326,7 +329,15 @@ export async function processar(req, deps = {}) {
   } catch (e) {
     if (!(e instanceof ErroVoz)) {
       console.error('[voz] erro:', e?.message);
+      reportarErro(e, { origem: 'caderno:voz' });
       return { status: 500, corpo: { erro: 'Erro interno. Tente novamente mais tarde.' }, headers: {} };
+    }
+    // 'ocupado' é espera normal: outro leitor já está gerando o mesmo trecho.
+    // 'indisponivel' é falta do Redis, que redis.js já avisa.
+    if (e.status >= 500 && !['ocupado', 'indisponivel'].includes(e.extras.motivo)) {
+      const detalhe = e.extras.detalhe ? ` (${e.extras.detalhe})` : '';
+      const texto = e.extras.motivo === 'sem_chave' ? 'GEMINI_API_KEY ausente: sem voz natural.' : `${e.message}${detalhe}`;
+      reportarErro(texto, { origem: 'caderno:voz', nivel: 'warning' });
     }
     const headers = {};
     if (e.extras.allow) headers.Allow = e.extras.allow;

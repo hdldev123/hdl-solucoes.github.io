@@ -1,0 +1,92 @@
+{
+  "versao": 1,
+  "slug": "microsoft-alerta-para-falha-sem-correcao-no-smb-do-windows-e-20261224",
+  "titulo": "Microsoft alerta para falha sem correção no SMB do Windows e recomenda mitigações",
+  "subtitulo": "Vulnerabilidade no protocolo de rede permite adulterar ou ler arquivos compartilhados sem autenticação prévia em versões do Windows 11 e Windows Server.",
+  "resumo": "A Microsoft emitiu um alerta sobre uma vulnerabilidade no protocolo SMB que atinge o Windows 11 e o Windows Server. O erro possibilita que invasores leiam e modifiquem arquivos em redes corporativas por meio de interceptação de tráfego, enquanto um pacote definitivo de correção segue em desenvolvimento.",
+  "categoria": "seguranca",
+  "tags": [
+    "segurança digital",
+    "microsoft",
+    "windows 11",
+    "smb",
+    "redes",
+    "vulnerabilidade"
+  ],
+  "publicadoEm": "2026-12-24T21:05:38.471Z",
+  "atualizadoEm": "2026-12-24T21:05:38.471Z",
+  "tempoLeitura": 3,
+  "palavras": 586,
+  "pontosChave": [
+    "A vulnerabilidade CVE-2026-126983 atinge o protocolo SMB 3.1.1 no Windows 11 e no Windows Server.",
+    "Atores maliciosos capazes de interceptar a rede podem ler ou alterar arquivos sem possuir conta no servidor.",
+    "Falha já é pública, mas a Microsoft afirma que não há registros de exploração ativa até o momento.",
+    "Administradores de rede precisam escolher entre três mitigações temporárias antes do lançamento do patch oficial."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Microsoft alertou administradores de sistemas para uma falha de segurança ainda sem correção definitiva no protocolo de compartilhamento de arquivos Server Message Block (SMB). Registrada sob o código CVE-2026-126983, a vulnerabilidade possibilita que agentes mal-intencionados interceptem comunicações e consigam ler, modificar ou até excluir dados compartilhados sem a necessidade de credenciais de login no servidor.",
+        "O problema atinge diversas compilações do Windows 11, cobrindo as atualizações da versão 23H2 até a 26H2, além das plataformas Windows Server 2022 e Windows Server 2025. Embora a brecha tenha se tornado de conhecimento público, a empresa de Redmond informou que não há registros de exploração em ambiente real e classificou um ataque iminente como improvável, devido à complexidade técnica exigida para a execução."
+      ]
+    },
+    {
+      "titulo": "Mecanismo da falha e reutilização de nonce",
+      "paragrafos": [
+        "A vulnerabilidade foi identificada como uma falha de reutilização de nonce na versão SMB 3.1.1. Na prática, um cibercriminoso posicionado na mesma rota de tráfego consegue executar um ataque do tipo homem-no-meio (man-in-the-middle) se a conexão negociar o algoritmo de assinatura AES-GMAC. Ao interceptar essa sessão, o invasor tem a capacidade de forjar pacotes legítimos e assinados.",
+        "Em seu comunicado de segurança, a companhia explicou que o agente malicioso \"poderia ler, modificar ou excluir quaisquer arquivos aos quais o usuário conectado tenha acesso\", ressaltando que máquinas que não negociam a assinatura AES-GMAC permanecem protegidas contra o vetor de ataque."
+      ]
+    },
+    {
+      "titulo": "Relato da falha e correção no ecossistema de código aberto",
+      "paragrafos": [
+        "A notificação inicial foi encaminhada à Microsoft pelos pesquisadores da equipe do projeto Samba, responsável pela interoperabilidade de SMB em ambientes Linux e Unix, com participação de Stefan Metzmacher e de Dave Aitel, da OpenAI. De acordo com os desenvolvedores do Samba, a raiz do problema decorre da forma como a reutilização de nonce durante a vinculação de sessões foi descrita na especificação formal do protocolo.",
+        "Enquanto os sistemas operacionais da Microsoft continuam aguardando uma atualização cumulativa oficial, o projeto Samba já havia disponibilizado pacotes de correção no início de dezembro para as versões 4.25.3, 4.24.10 e 4.23.14, eliminando a fraqueza em distribuições baseadas em software livre."
+      ]
+    },
+    {
+      "titulo": "Caminhos de mitigação e impactos de desempenho",
+      "paragrafos": [
+        "Como a atualização oficial ainda está em fase de preparação, a Microsoft orientou as organizações a adotarem uma entre três medidas paliativas, frisando que cada escolha impõe restrições operacionais. A primeira alternativa consiste em forçar a criptografia obrigatória do SMB, o que bloqueia o risco de forja mas impede conexões de clientes antigos que não utilizem o SMB 3.0 ou posterior.",
+        "A segunda abordagem envolve remover o algoritmo AES-GMAC da ordem de preferências, forçando o uso do AES-CMAC. Essa medida, contudo, não pode ser aplicada em ambientes que utilizam SMB sobre RDMA (Remote Direct Memory Access), pois um conflito prévio faz o sistema apresentar uma tela azul de erro com código 0x27. Já a terceira opção elimina a vinculação de sessões ao desativar o SMB Multichannel, mas traz como desvantagem a desativação do SMB Direct e uma perda expressiva de desempenho em redes com múltiplas placas.",
+        "Caso as organizações não consigam aplicar nenhuma dessas alterações de configuração de imediato, a recomendação técnica emergencial é restringir a porta TCP 445 estritamente aos segmentos confiáveis da rede interna, diminuindo a exposição à interceptação."
+      ]
+    }
+  ],
+  "porQueImporta": "O protocolo SMB é a espinha dorsal do compartilhamento de arquivos em grande parte das empresas brasileiras, o que torna a brecha um ponto crítico de atenção para gestores de TI e profissionais de segurança digital. A ausência de um patch imediato obriga administradores a avaliarem com precisão a arquitetura de suas redes antes de aplicar mitigações, equilibrando a proteção contra vazamentos de dados corporativos com o risco de perda de performance em servidores que utilizam aceleração RDMA.",
+  "gancho": "Uma falha no SMB do Windows permite que invasores leiam ou alterem arquivos compartilhados sem precisar de senha.",
+  "chamada": "Alerta de falha no SMB do Windows",
+  "assuntosImagem": [
+    "Server Message Block",
+    "Microsoft Windows"
+  ],
+  "imagem": {
+    "url": "https://image.theregister.com/5274310.jpg?imageId=5274310&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "largura": 1200,
+    "altura": 683,
+    "tipo": "image/jpeg",
+    "fonte": "The Register"
+  },
+  "fontes": [
+    {
+      "nome": "The Register",
+      "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
+      "titulo": "Apply mitigations now for this unpatched Windows SMB bug",
+      "publicadoEm": "2026-12-24T16:48:25.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+      "titulo": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "publicadoEm": "2026-12-24T10:50:25.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-24T21:05:38.471Z"
+  }
+}

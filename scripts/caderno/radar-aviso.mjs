@@ -196,7 +196,7 @@ export async function avisarAssuntosQuentes({ redis, radar, config, env = proces
     const pode = podeAvisarRadar || (await padraoPodeAvisar());
     const { pode: liberado, motivo } = pode(config, { agora });
     if (!liberado) {
-      console.warn(`AVISO: aviso do radar não enviado: ${motivo}.`);
+      console.log(`Radar: e-mail não enviado: ${motivo}.`); // horário ou aviso desligado: é o esperado
       return { enviados: 0, motivo };
     }
     const destinatarios = cfg.destinatarios;

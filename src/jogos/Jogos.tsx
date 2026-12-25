@@ -54,7 +54,7 @@ function Layout({ children, creditos }: { children: ReactNode; creditos: ReactNo
       </main>
       <footer className="jogos-rodape">
         {creditos}
-        <span>© {new Date().getFullYear()} HDL Soluções</span>
+        <span>© {new Date().getFullYear()} HDL Soluções{' · '}<a className="link-privacidade" href="/privacidade/">Privacidade</a></span>
       </footer>
     </div>
   );

@@ -1,0 +1,64 @@
+/* Aviso de privacidade (/privacidade/) */
+.privacidade {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 80px) 20px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.privacidade h1,
+.privacidade h2 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.privacidade h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+.privacidade h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.privacidade section {
+  margin-top: 40px;
+}
+
+.privacidade p + p {
+  margin-top: 12px;
+}
+
+.privacidade .privacidade-data {
+  margin: 12px 0 28px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.privacidade p + dl {
+  margin-top: 16px;
+}
+
+.privacidade dl > div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.privacidade dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.privacidade dd {
+  margin: 0;
+}
+
+.privacidade a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}

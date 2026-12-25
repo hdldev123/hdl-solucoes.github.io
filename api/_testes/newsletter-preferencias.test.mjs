@@ -95,7 +95,7 @@ test('assinar leva preferências (compactas) ao token', async () => {
   assert.equal(res.statusCode, 200);
   assert.ok(!brevo.estado.enviado.texto.includes('resumo diário'));
   const m = brevo.estado.enviado.html.match(/newsletter-confirmar\?t=([^"&]+)/);
-  assert.deepEqual(lerToken(decodeURIComponent(m[1])).dados, { p: { n: 80, a: 'ia,nuvem', m: 0 } });
+  assert.deepEqual(lerToken(decodeURIComponent(m[1]), AGORA).dados, { p: { n: 80, a: 'ia,nuvem', m: 0 } });
 });
 
 test('preferencias: envia link de gerenciamento, resposta neutra', async () => {
