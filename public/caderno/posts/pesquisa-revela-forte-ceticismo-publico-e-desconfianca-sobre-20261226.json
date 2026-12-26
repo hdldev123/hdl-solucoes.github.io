@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "slug": "pesquisa-revela-forte-ceticismo-publico-e-desconfianca-sobre-20261226",
+  "titulo": "Pesquisa revela forte ceticismo público e desconfiança sobre inteligência artificial no Ocidente",
+  "subtitulo": "Estudo aponta que cidadãos de países ocidentais defendem regulamentação mais rígida para a inteligência artificial e um ritmo de desenvolvimento mais lento",
+  "resumo": "Levantamento realizado em países ocidentais indica que o ceticismo em relação à inteligência artificial supera o otimismo, com forte desconfiança nas empresas desenvolvedoras e apoio a regras mais rígidas.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "regulamentação",
+    "pesquisa",
+    "tecnologia",
+    "mercado"
+  ],
+  "publicadoEm": "2026-12-26T09:08:33.784Z",
+  "atualizadoEm": "2026-12-26T09:08:33.784Z",
+  "tempoLeitura": 3,
+  "palavras": 447,
+  "pontosChave": [
+    "Pessimismo sobre os impactos sociais da inteligência artificial supera o otimismo por proporção de dois para um",
+    "Entre 62% e 80% da população demonstra desconfiança na capacidade das empresas de agirem com responsabilidade",
+    "Maioria em todos os países pesquisados apoia o desaceleramento do desenvolvimento tecnológico",
+    "Cresce a parcela da população que enxerga a tecnologia como uma ameaça de extinção para a humanidade"
+  ],
+  "secoes": [
+    {
+      "titulo": "Ceticismo e pessimismo superam otimismo no Ocidente",
+      "paragrafos": [
+        "Uma nova pesquisa de opinião realizada pela YouGov em dezembro em seis países ocidentais, incluindo Estados Unidos, Reino Unido, França, Alemanha, Itália e Dinamarca, revelou que a percepção pública sobre a inteligência artificial é amplamente marcada pelo ceticismo e pela cautela. Os dados mostram que os sentimentos de pessimismo em relação aos reflexos da tecnologia na sociedade superam os de otimismo por uma margem de aproximadamente dois para um.",
+        "Enquanto uma fatia entre 39% e 53% dos entrevistados expressou visões pessimistas, apenas 17% a 24% demonstraram entusiasmo com o avanço tecnológico. Esse descontentamento e a apreensão gerada pela corrida tecnológica transcenderam barreiras políticas, unindo eleitores de diferentes matizes em torno do receio de que o ritmo atual traga mais danos do que benefícios imediatos ao cotidiano."
+      ]
+    },
+    {
+      "titulo": "Falta de confiança na indústria e governos",
+      "paragrafos": [
+        "O levantamento também apontou uma desconfiança generalizada em relação às companhias responsáveis por criar e gerenciar sistemas de inteligência artificial. Entre 62% e 80% dos participantes nos países consultados afirmaram ter pouca ou nenhuma confiança de que o setor tecnológico desenvolverá essas ferramentas de maneira responsável. No mesmo sentido, altos índices de dúvida foram registrados quanto à capacidade dos governos de fiscalizar adequadamente o mercado.",
+        "Diante desse cenário, há um amplo consenso favorável a uma intervenção estatal mais firme. As taxas de cidadãos que acreditam que as empresas de tecnologia enfrentam pouca regulamentação oscilaram entre 49% na França e 71% no Reino Unido. Mesmo entre usuários frequentes de ferramentas de IA, que se mostraram estatisticamente mais otimistas do que os não usuários, a preferência por regras mais duras e por um avanço moderado permaneceu evidente."
+      ]
+    },
+    {
+      "titulo": "Preocupações com o futuro e promessas questionadas",
+      "paragrafos": [
+        "As grandiosas promessas feitas por executivos do setor no Vale do Silício, que sugerem avanços expressivos na economia e na medicina, encontram resistência na opinião pública. O ceticismo é ainda mais agudo quando o assunto são ganhos políticos, com parcelas diminutas acreditando que a inteligência artificial possa fortalecer a democracia e a liberdade.",
+        "Além disso, embora as maiores preocupações girem em torno de impactos no mercado de trabalho e na vida cotidiana, o temor de uma eventual destruição da civilização humana apresentou alta. Entre 20% e 32% dos entrevistados colocaram a inteligência artificial e robôs entre as três causas mais prováveis de extinção humana, dobrando o índice registrado no ano anterior e refletindo um endurecimento na reação pública contra o setor."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas, desenvolvedores e formuladores de políticas públicas que operam no Brasil e no exterior, os resultados demonstram que a pressão social por governança ética, transparência e controle regulatório é uma tendência global consolidadas. O descontentamento com o setor tecnológico reforça a necessidade de estratégias corporativas que priorizem a segurança e a responsabilidade social para mitigar a resistência pública e reconquistar a confiança do mercado.",
+  "gancho": "Pesquisa internacional aponta que a desconfiança pública na inteligência artificial supera o otimismo no Ocidente.",
+  "chamada": "Ceticismo e pressão por regras na inteligência artificial",
+  "assuntosImagem": [
+    "Artificial intelligence",
+    "YouGov",
+    "Technology"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "titulo": "Western public opinion towards AI defined by distrust, survey finds",
+      "publicadoEm": "2026-12-26T08:08:11.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-26T09:08:33.784Z"
+  }
+}

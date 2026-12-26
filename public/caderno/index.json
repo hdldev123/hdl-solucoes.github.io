@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T01:12:48.642Z",
-  "proximaAtualizacao": "2026-12-26T09:05:00.000Z",
+  "atualizadoEm": "2026-12-26T09:08:33.784Z",
+  "proximaAtualizacao": "2026-12-26T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisa-revela-forte-ceticismo-publico-e-desconfianca-sobre-20261226",
+      "titulo": "Pesquisa revela forte ceticismo público e desconfiança sobre inteligência artificial no Ocidente",
+      "subtitulo": "Estudo aponta que cidadãos de países ocidentais defendem regulamentação mais rígida para a inteligência artificial e um ritmo de desenvolvimento mais lento",
+      "resumo": "Levantamento realizado em países ocidentais indica que o ceticismo em relação à inteligência artificial supera o otimismo, com forte desconfiança nas empresas desenvolvedoras e apoio a regras mais rígidas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "regulamentação",
+        "pesquisa",
+        "tecnologia",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-26T09:08:33.784Z",
+      "tempoLeitura": 3,
+      "destaque": 5.86,
+      "imagem": {
+        "url": "https://media.guim.co.uk/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+        }
+      ],
+      "chave": [
+        "western",
+        "public",
+        "opinion",
+        "towards",
+        "ai",
+        "defined",
+        "distrust",
+        "survey",
+        "finds"
+      ],
+      "entidades": [
+        "ocidente"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+      ]
+    },
     {
       "slug": "em-mensagem-de-natal-rei-charles-iii-pede-que-avanco-tecnologico-nao-20261225",
       "titulo": "Em mensagem de Natal, rei Charles III pede que avanço tecnológico não ofusque a humanidade",
