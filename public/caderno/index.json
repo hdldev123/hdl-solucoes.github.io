@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T20:47:09.741Z",
-  "proximaAtualizacao": "2026-12-26T01:05:00.000Z",
+  "atualizadoEm": "2026-12-26T01:12:48.642Z",
+  "proximaAtualizacao": "2026-12-26T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "em-mensagem-de-natal-rei-charles-iii-pede-que-avanco-tecnologico-nao-20261225",
+      "titulo": "Em mensagem de Natal, rei Charles III pede que avanço tecnológico não ofusque a humanidade",
+      "subtitulo": "Monarca britânico ressalta o poder transformador das inovações e defende que virtudes como compaixão e solidariedade não podem ser programadas em chips",
+      "resumo": "Durante seu tradicional pronunciamento de fim de ano gravado em Highgrove, o rei Charles III alertou sobre os impactos do avanço acelerado da tecnologia e defendeu a preservação de valores humanos essenciais diante da expansão da inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "tecnologia",
+        "reino unido",
+        "ética"
+      ],
+      "publicadoEm": "2026-12-26T01:12:48.642Z",
+      "tempoLeitura": 3,
+      "destaque": 8.22,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/yMNqGkW4t41ZmdjMyFUlZJCSZbE=/4480x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/5/N/quw5kJQYKE8lmJXUQ5RA/2026-04-29t174245z-1861301134-rc24zka48uv6-rtrmadp-3-usa-britain-king.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/25/charles-ia.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/25/carros-e-tecnologia/rei-charles-iii-alerta-para-que-inteligencia-artificial-nao-ofusque-qualidades-humanas"
+        }
+      ],
+      "chave": [
+        "rei",
+        "charles",
+        "iii",
+        "nao",
+        "ofusque",
+        "qualidades",
+        "humanas",
+        "alerta",
+        "inteligencia",
+        "artificial",
+        "faz",
+        "apelo",
+        "ia"
+      ],
+      "entidades": [
+        "charles",
+        "iii",
+        "natal"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/25/charles-ia.ghtml",
+        "https://olhardigital.com.br/2026/12/25/carros-e-tecnologia/rei-charles-iii-alerta-para-que-inteligencia-artificial-nao-ofusque-qualidades-humanas"
+      ]
+    },
     {
       "slug": "eua-aprovam-novas-restricoes-a-chips-e-china-alerta-para-caos-no-20261225",
       "titulo": "EUA aprovam novas restrições a chips e China alerta para caos no mercado global",
